@@ -97,6 +97,7 @@ def main():
     ap.add_argument("--drop", type=float, help="segundo do drop na faixa original")
     ap.add_argument("--compassos", type=int, help="total de compassos no vídeo (par)")
     ap.add_argument("--max", type=float, default=MAX_TRECHO, help="duração máxima do trecho (s)")
+    ap.add_argument("--inicio", type=float, help="segundo de início do trecho (o drop pode cair fora do meio)")
     ap.add_argument("--projeto", help="pasta do projeto HyperFrames (padrão: este)")
     a = ap.parse_args()
     global RAIZ
@@ -114,7 +115,7 @@ def main():
         drop, ganho = achar_drop(mono, compasso)
         drop = refinar_drop(mono, drop)
         print(f"drop encontrado em {drop:.2f}s (grave +{ganho:.1f} dB)")
-    inicio = max(0.0, drop - antes * compasso)
+    inicio = a.inicio if a.inicio is not None else max(0.0, drop - antes * compasso)
     dur = n_comp * compasso
     if inicio + dur > len(st) / SR:
         inicio = max(0.0, len(st) / SR - dur)
@@ -210,7 +211,7 @@ def main():
 
     dados = {
         "fps": FPS, "bpm": round(bpm), "compassos": n_comp, "compasso": compasso,
-        "duracao": dur, "drop": drop_rel, "dropCompasso": antes + 1,
+        "duracao": dur, "drop": drop_rel, "dropCompasso": int(round(drop_rel / compasso)) + 1,
         "espectro": espec.tolist(), "fantasma": fantasma, "faixas": faixas.tolist(), "faixas6": f6.tolist(),
         "estereo": estereo, "onda": onda, "golpes": golpes,
     }

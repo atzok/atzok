@@ -42,13 +42,15 @@
     },
     {
       "audio": "05.aiff",
-      "saida": "raio-x-05-desejos-gelados-dj-melted-remix",
+      "saida": "raio-x-05-dj-melted-reels",
       "titulo": "Desejos Gelados",
       "versao": "DJ Melted Remix",
       "nota1": "track tema com remix por DJ Melted",
       "nota2": "Ätzøk e DJ Melted já se cruzaram por aí em outras collabs",
       "nota3": "a faixa Desejos Gelados traz duas interpretações diferentes do tema",
-      "nota4": "descobrimos isso trocando ideia algum tempo depois num festival"
+      "nota4": "descobrimos isso trocando ideia algum tempo depois num festival",
+      "drop": 194.5,
+      "inicio": 172.0
     },
     {
       "audio": "06.aiff",

@@ -6438,9 +6438,9 @@
     "semantic_hash": ""
   },
   "docs/ATZOK.md": {
-    "mtime": 1796053283.7848802,
-    "seen": 1796053294.8106353,
-    "ast_hash": "5c6b52aa9eb19298238906d7c7bbb139",
+    "mtime": 1796070012.9800305,
+    "seen": 1796070025.088925,
+    "ast_hash": "b600e3f5da7a60144df7388097291932",
     "semantic_hash": ""
   },
   "docs/figma-design-system-rules.md": {
@@ -7878,9 +7878,9 @@
     "semantic_hash": ""
   },
   "videos/raio-x/tools/analisar.py": {
-    "mtime": 1796053188.074785,
-    "seen": 1796053294.8096175,
-    "ast_hash": "78a58c279b5cfd9bb3d885101595a59e",
+    "mtime": 1796069782.7335773,
+    "seen": 1796070025.0880642,
+    "ast_hash": "de6a76106ad3e3dfb2a62722e6366697",
     "semantic_hash": ""
   },
   "videos/raio-x/COMO-USAR.md": {
@@ -7932,21 +7932,21 @@
     "semantic_hash": ""
   },
   "videos/raio-x/tools/lote.py": {
-    "mtime": 1795565131.041639,
-    "seen": 1795566553.4330266,
-    "ast_hash": "c7ba36714a5ca0f2029d381a4a04e64f",
+    "mtime": 1796069782.7344058,
+    "seen": 1796070025.0880659,
+    "ast_hash": "ac0292917c9e9d5067dd3240914547e2",
     "semantic_hash": ""
   },
   "videos/raio-x-bliss030/compositions/painel.html": {
-    "mtime": 1796053255.251293,
-    "seen": 1796053294.8107924,
-    "ast_hash": "7778d90db0c0a8adca00437a02efd805",
+    "mtime": 1796069796.95132,
+    "seen": 1796070025.0890455,
+    "ast_hash": "1c2e8930fe6cd268dbeb1a518f806ecf",
     "semantic_hash": ""
   },
   "videos/raio-x-bliss030/index.html": {
-    "mtime": 1796053211.5005605,
-    "seen": 1796053294.8107936,
-    "ast_hash": "844d88b2aeb131000a60d80c90bf7fb3",
+    "mtime": 1796069797.0025566,
+    "seen": 1796070025.089047,
+    "ast_hash": "b47485f40024403eee3c8d08c8e7ff9a",
     "semantic_hash": ""
   },
   "videos/raio-x-bliss030/assets/bliss.png": {
@@ -7974,9 +7974,9 @@
     "semantic_hash": ""
   },
   "videos/raio-x-bliss030/faixas/bliss030.json": {
-    "mtime": 1795715502.3734488,
-    "seen": 1795716036.0148501,
-    "ast_hash": "77f3c851cd134a6ecc2dc37e77b050a9",
+    "mtime": 1796069782.7424576,
+    "seen": 1796070025.0880365,
+    "ast_hash": "7424ba16994d1bd1a6c2c2c12dadd795",
     "semantic_hash": ""
   },
   "videos/raio-x-bliss030/assets/bliss-lilas.png": {
@@ -8985,6 +8985,18 @@
     "mtime": 1795818826.5747898,
     "seen": 1796053294.811146,
     "ast_hash": "f4f0cb5f450b99ca3540ac3101813b84",
+    "semantic_hash": ""
+  },
+  "posts/melted-notas.jpg": {
+    "mtime": 1796054073.9776354,
+    "seen": 1796070025.0891948,
+    "ast_hash": "2b7ff2a2e2de1802d6a467f06402c1df",
+    "semantic_hash": ""
+  },
+  "posts/melted-rusty.jpg": {
+    "mtime": 1796054610.4420805,
+    "seen": 1796070025.0891984,
+    "ast_hash": "0a0a988d3a072a2639b162e6d30e49fc",
     "semantic_hash": ""
   }
 }

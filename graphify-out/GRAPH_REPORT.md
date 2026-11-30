@@ -1,9 +1,9 @@
-# Graph Report - atzok  (2026-11-27)
+# Graph Report - atzok  (2026-11-30)
 
 ## Corpus Check
-- 1033 files · ~1,144,916 words
+- 1033 files · ~1,148,120 words
 - Verdict: corpus is large enough that graph structure adds value.
-- Unclassified: 197 file(s) not represented in the graph (top: .ttf 54, .css 48, .csv 37)
+- Unclassified: 213 file(s) not represented in the graph (top: .ttf 54, .css 48, .woff2 38)
 
 ## Summary
 - 8638 nodes · 12043 edges · 678 communities (622 shown, 56 thin omitted)
@@ -11,7 +11,7 @@
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `2d566790`
+- Built from commit: `dcd850b2`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
@@ -689,14 +689,14 @@
 ## Surprising Connections (you probably didn't know these)
 - `Custom effects` --references--> `resolve()`  [INFERRED]
   .agents/skills/remotion-best-practices/remotion-markup/effects.md → .claude/skills/ui-ux-pro-max/scripts/tests/test_skill_script_paths.py
-- `Available effects` --references--> `contrast()`  [INFERRED]
-  .agents/skills/remotion-best-practices/remotion-markup/effects.md → .claude/skills/hallmark/scripts/sloplint-render.mjs
 - `Available effects` --references--> `outline()`  [INFERRED]
   .agents/skills/remotion-best-practices/remotion-markup/effects.md → site/assets/diagrams/diagram.js
 - `Available effects` --references--> `outline()`  [INFERRED]
   .agents/skills/remotion-best-practices/remotion-markup/REFERENCE.md → site/assets/diagrams/diagram.js
 - `Available effects` --references--> `outline()`  [INFERRED]
   .claude/skills/remotion-best-practices/remotion-markup/effects.md → site/assets/diagrams/diagram.js
+- `Available effects` --references--> `outline()`  [INFERRED]
+  .claude/skills/remotion-best-practices/remotion-markup/REFERENCE.md → site/assets/diagrams/diagram.js
 
 ## Import Cycles
 - None detected.
@@ -3198,16 +3198,16 @@ Nodes (3): Compose the result, Generate the layers, Video matting
 _Questions this graph is uniquely positioned to answer:_
 
 - **Why does `contrast()` connect `contrast` to `Color correction`, `Color correction`, `Color correction`, `sloplint-render.mjs`?**
-  _High betweenness centrality (0.105) - this node is a cross-community bridge._
+  _High betweenness centrality (0.080) - this node is a cross-community bridge._
 - **Are the 2 inferred relationships involving `shader()` (e.g. with `fx.js` and `draw()`) actually correct?**
   _`shader()` has 2 INFERRED edges - model-reasoned connections that need verification._
 - **Should `ref_node_fs` be split into smaller, more focused modules?**
   _Cohesion score 0.043945068664169785 - nodes in this community are weakly interconnected._
 - **Why does `resolve()` connect `test_skill_script_paths.py` to `Color correction`, `Color correction`?**
-  _High betweenness centrality (0.076) - this node is a cross-community bridge._
+  _High betweenness centrality (0.053) - this node is a cross-community bridge._
 - **Should `core.py` be split into smaller, more focused modules?**
   _Cohesion score 0.04417670682730924 - nodes in this community are weakly interconnected._
 - **Why does `outline()` connect `diagram.js` to `Color correction`, `Color correction`, `.render`, `Color correction`, `contrast`?**
-  _High betweenness centrality (0.058) - this node is a cross-community bridge._
+  _High betweenness centrality (0.046) - this node is a cross-community bridge._
 - **Should `preview.py` be split into smaller, more focused modules?**
   _Cohesion score 0.05376972530683811 - nodes in this community are weakly interconnected._

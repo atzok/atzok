@@ -30,7 +30,7 @@ for f in cfg["faixas"]:
     args = [sys.executable, str(ANALISAR), str(pasta / f["audio"]), "--projeto", str(RAIZ)]
     if cfg.get("max"):
         args += ["--max", str(cfg["max"])]
-    for k in ("bpm", "drop", "compassos"):
+    for k in ("bpm", "drop", "compassos", "inicio"):
         if k in f:
             args += [f"--{k}", str(f[k])]
     subprocess.run(args, check=True)
