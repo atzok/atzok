@@ -1,0 +1,119 @@
+<template>
+  <style>
+    @font-face { font-family: "Bebas"; src: url("assets/fonts/bebas-neue-400-latin.woff2"); }
+    @font-face { font-family: "Barlow C"; font-weight: 700; src: url("assets/fonts/barlow-condensed-700-latin.woff2"); unicode-range: U+0000-00FF; }
+    @font-face { font-family: "Barlow C"; font-weight: 700; src: url("assets/fonts/barlow-condensed-700-latin-ext.woff2"); unicode-range: U+0100-024F; }
+    #root { position: absolute; inset: 0; overflow: hidden; background: #f1ebde; color: #171412; }
+    .k { position: absolute; }
+    #ct-xadrez { left: 0; top: 0; }
+    .miolo { left: 64px; top: 64px; width: 952px; height: 1792px; background: #f1ebde; }
+    .logo { left: 362px; top: 140px; width: 356px; }
+    #ct-cometa { left: 60px; top: 330px; width: 960px; height: 640px; }
+    .titulo { left: 0; right: 0; top: 880px; text-align: center; font-family: Bebas; font-size: 250px; line-height: 0.8; letter-spacing: 0.01em; }
+    .sub { left: 0; right: 0; top: 1088px; text-align: center; font-family: "Barlow C"; font-weight: 700; font-size: 34px; letter-spacing: 0.32em; }
+    .datas { left: 130px; right: 130px; top: 1170px; }
+    .linha { display: grid; grid-template-columns: 150px 1fr auto; align-items: baseline; gap: 24px; padding: 10px 0 8px; border-top: 3px solid #171412;
+      font-family: "Barlow C"; font-weight: 700; font-size: 40px; text-transform: uppercase; line-height: 1; }
+    .linha:last-child { border-bottom: 3px solid #171412; }
+    .linha b { display: inline-block; font-family: Bebas; font-weight: 400; font-size: 52px; color: #e2452b; letter-spacing: 0.02em; }
+    .linha i { font-style: normal; font-size: 30px; letter-spacing: 0.06em; }
+    .aberta { left: 130px; right: 130px; top: 1640px; display: flex; justify-content: space-between; align-items: baseline; font-family: Bebas; font-size: 56px; letter-spacing: 0.02em; }
+    .aberta span { color: #e2452b; }
+    .rodape { left: 130px; right: 130px; top: 1730px; display: flex; justify-content: space-between; font-family: "Barlow C"; font-weight: 700; font-size: 28px; letter-spacing: 0.2em; }
+    #ct-grao { left: -40px; top: -40px; pointer-events: none; mix-blend-mode: multiply; opacity: 0.35; }
+  </style>
+
+  <div id="root" data-composition-id="cometa" data-width="1080" data-height="1920" data-layout-allow-overlap>
+    <svg id="ct-xadrez" class="k" width="1080" height="1920" data-layout-ignore></svg>
+    <div class="k miolo"></div>
+    <img class="k logo" src="assets/wordmark-preto.png" alt="Ätzøk" />
+    <svg id="ct-cometa" class="k" viewBox="0 0 960 640" data-layout-ignore>
+      <defs>
+        <filter id="ct-guache" x="-10%" y="-10%" width="120%" height="120%">
+          <feTurbulence type="fractalNoise" baseFrequency="0.02" numOctaves="2" seed="3" result="t" />
+          <feDisplacementMap in="SourceGraphic" in2="t" scale="14" result="d" />
+          <feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" seed="8" result="n" />
+          <feColorMatrix in="n" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -0.5 1.25" result="m" />
+          <feComposite in="d" in2="m" operator="in" />
+        </filter>
+      </defs>
+      <g filter="url(#ct-guache)"><g id="ct-cauda" fill="#e2452b" transform="rotate(16 700 380)"></g></g>
+      <g filter="url(#ct-guache)"><path id="ct-estrela" fill="#f3b21c" /></g>
+    </svg>
+    <div class="k titulo">AGENDA</div>
+    <div class="k sub">DEZEMBRO · JANEIRO</div>
+    <div class="k datas">
+      <div class="linha"><b>05.12</b><span>Ferve</span><i></i></div>
+      <div class="linha"><b>09.12</b><span>Rádio Veneno</span><i>live</i></div>
+      <div class="linha"><b>09.12</b><span>Luci Bar</span><i>long set</i></div>
+      <div class="linha"><b>18.12</b><span>Lhama Takeover · Carmem</span><i>Hanky Panky</i></div>
+      <div class="linha"><b>27.12</b><span>Universo Paralelo</span><i>chillout stage</i></div>
+      <div class="linha"><b>11.01</b><span>Festa no Barco</span><i>Lhama</i></div>
+    </div>
+    <div class="k aberta">AGENDA ABERTA <span>BAHIA 02—14.01</span></div>
+    <div class="k rodape"><span>BOOKING · LHAMA BOOKINGS</span><span>@_ATZOK</span></div>
+    <svg id="ct-grao" class="k" width="1160" height="2000" data-layout-ignore><filter id="ct-g"><feTurbulence type="fractalNoise" baseFrequency="0.8" numOctaves="2" seed="5" /><feColorMatrix type="saturate" values="0" /></filter><rect width="1160" height="2000" filter="url(#ct-g)" /></svg>
+  </div>
+
+  <script>
+    (function () {
+      const $ = (id) => document.getElementById(id);
+      const L = 40, TAU = Math.PI * 2, C = 64;
+      const hash = (n) => { n = (n * 2654435761) >>> 0; return Math.abs(((n ^ (n >>> 15)) % 1000)) / 1000; };
+
+      // moldura: casas da borda numeradas no perímetro; o padrão anda 1 casa a cada 2 s (20 passos = 10 ciclos de 2 casas)
+      const NX = 1080 / C, NY = 1920 / C, borda = [];
+      for (let i = 0; i < NX; i++) borda.push([i, 0]);
+      for (let j = 1; j < NY; j++) borda.push([NX - 1, j]);
+      for (let i = NX - 2; i >= 0; i--) borda.push([i, NY - 1]);
+      for (let j = NY - 2; j >= 1; j--) borda.push([0, j]);
+      $("ct-xadrez").innerHTML = borda.map((p, k) => `<rect data-k="${k}" x="${p[0] * C}" y="${p[1] * C}" width="${C}" height="${C}"/>`).join("");
+      const casas = [...$("ct-xadrez").children];
+
+      function chama(sx, sy, len, amp, ondas, larg, ang, fase) {
+        const pts = [], N = 60, ca = Math.cos(ang), sa = Math.sin(ang);
+        const P = (u, side) => { const along = u * len, w = larg * (1 - u) ** 0.8 * side;
+          const off = amp * Math.sin(u * ondas * TAU + fase) * (0.4 + u * 1.4);
+          const px = -along, py = off + w; return [sx + px * ca - py * sa, sy + px * sa + py * ca]; };
+        for (let i = 0; i <= N; i++) pts.push(P(i / N, 1));
+        for (let i = N; i >= 0; i--) pts.push(P(i / N, -1));
+        return "M" + pts.map((p) => p[0].toFixed(1) + " " + p[1].toFixed(1)).join(" L") + " Z";
+      }
+      const SX = 700, SY = 380;
+      const FIOS = [[600, 20, 1.5, 62, -0.10, 0.0], [520, 18, 1.8, 48, -0.30, 1.1], [540, 18, 1.7, 50, 0.12, 2.0], [430, 16, 2.0, 40, -0.48, 0.5],
+        [450, 16, 2.0, 40, 0.32, 2.6], [340, 14, 2.2, 32, -0.64, 1.6], [360, 14, 2.2, 32, 0.52, 0.2], [620, 22, 1.4, 56, 0.0, 3.0]];
+      const datas = [...document.querySelectorAll(".linha b")];
+
+      function quadro(t) {
+        t = ((t % L) + L) % L;
+        // chamas: fase anda uma volta a cada 2 s (20 voltas em 40 s) e o comprimento respira
+        $("ct-cauda").innerHTML = FIOS.map((f, i) => {
+          const fase = f[5] - TAU * (t / 2), len = f[0] * (1 + 0.04 * Math.sin(TAU * (t / 4) + i));
+          return `<path d="${chama(SX, SY, len, f[1], f[2], f[3], f[4], fase)}"/>`;
+        }).join("");
+        // estrela: gira 1/8 de volta a cada 5 s e pulsa no ritmo de 4 s
+        const rot = (t / 5) * (Math.PI / 4), pul = 1 + 0.07 * Math.max(0, Math.sin(TAU * t / 4)) ** 4;
+        let d = ""; for (let i = 0; i < 16; i++) { const a = (i / 16) * TAU - Math.PI / 2 + rot, r = (i % 2 ? 46 : (i % 4 ? 110 : 150)) * pul;
+          d += (i ? "L" : "M") + (SX + 40 + Math.cos(a) * r).toFixed(1) + " " + (SY + Math.sin(a) * r).toFixed(1) + " "; }
+        $("ct-estrela").setAttribute("d", d + "Z");
+        // moldura corre
+        const passo = Math.floor(t / 2);
+        casas.forEach((el, k) => el.setAttribute("fill", (k + passo) % 2 === 0 ? "#171412" : "#f1ebde"));
+        // datas: uma de cada vez sobe (ciclo de 20 s, 2 s por data, divide 40)
+        datas.forEach((el, i) => {
+          const l = ((t % 20) - i * 2 + 20) % 20;
+          const s = (x) => x * x * (3 - 2 * x);
+          const k = l < 0.4 ? s(l / 0.4) : l < 1.6 ? 1 : l < 2 ? 1 - s((l - 1.6) / 0.4) : 0;
+          el.style.transform = `translateY(${(-6 * k).toFixed(2)}px)`;
+        });
+        const g = Math.floor(t * 12);
+        $("ct-grao").style.transform = `translate(${Math.round(hash(g) * 40 - 20)}px, ${Math.round(hash(g + 77) * 40 - 20)}px)`;
+      }
+      window.addEventListener("hf-seek", (e) => quadro(e.detail.time));
+      quadro(0);
+      const tl = gsap.timeline({ paused: true });
+      tl.to({}, { duration: 0.01 }, 39.99);
+      window.__timelines["cometa"] = tl;
+    })();
+  </script>
+</template>

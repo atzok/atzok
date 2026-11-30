@@ -6438,9 +6438,9 @@
     "semantic_hash": ""
   },
   "docs/ATZOK.md": {
-    "mtime": 1796070012.9800305,
-    "seen": 1796070025.088925,
-    "ast_hash": "b600e3f5da7a60144df7388097291932",
+    "mtime": 1796080756.5023801,
+    "seen": 1796080781.6343486,
+    "ast_hash": "7f6bb1f919736ab2010138efd3e74065",
     "semantic_hash": ""
   },
   "docs/figma-design-system-rules.md": {
@@ -8997,6 +8997,72 @@
     "mtime": 1796054610.4420805,
     "seen": 1796070025.0891984,
     "ast_hash": "0a0a988d3a072a2639b162e6d30e49fc",
+    "semantic_hash": ""
+  },
+  "videos/agenda-cometa/hyperframes.json": {
+    "mtime": 1796080354.4559977,
+    "seen": 1796080781.6335208,
+    "ast_hash": "7b33c6cb9ecfe380a4657c509ff8af33",
+    "semantic_hash": ""
+  },
+  "videos/agenda-cometa/meta.json": {
+    "mtime": 1796080354.4581301,
+    "seen": 1796080781.633523,
+    "ast_hash": "44783f4178f0854942a771d56c4446ef",
+    "semantic_hash": ""
+  },
+  "videos/agenda-cometa/package.json": {
+    "mtime": 1796080354.4581301,
+    "seen": 1796080781.6335242,
+    "ast_hash": "e5efb3896c5067d2d4c9770118ecbe03",
+    "semantic_hash": ""
+  },
+  "posts/agenda-cometa/agenda.html": {
+    "mtime": 1796079840.1925611,
+    "seen": 1796080781.6343522,
+    "ast_hash": "6180db7fcb7120523d9f721cf061e43c",
+    "semantic_hash": ""
+  },
+  "videos/agenda-cometa/compositions/cometa.html": {
+    "mtime": 1796080391.0462377,
+    "seen": 1796080781.6344597,
+    "ast_hash": "df90c9b1be9089b2703ceef1920305fb",
+    "semantic_hash": ""
+  },
+  "videos/agenda-cometa/index.html": {
+    "mtime": 1796080354.4605203,
+    "seen": 1796080781.6344612,
+    "ast_hash": "2e06bd654d2dd36e327eedc5831979a1",
+    "semantic_hash": ""
+  },
+  "posts/agenda-cometa/agenda-baixa.jpg": {
+    "mtime": 1796079841.330604,
+    "seen": 1796080781.6346035,
+    "ast_hash": "3f7b1b9d7a341969fc8b3defd0da4b46",
+    "semantic_hash": ""
+  },
+  "posts/agenda-cometa/agenda-cometa-card.png": {
+    "mtime": 1796080749.6641026,
+    "seen": 1796080781.6346045,
+    "ast_hash": "24461e63db493c257993565714fcb42e",
+    "semantic_hash": ""
+  },
+  "posts/agenda-cometa/agenda.png": {
+    "mtime": 1796079841.1285613,
+    "seen": 1796080781.6346056,
+    "ast_hash": "00a1ae8c2ff5a63014d5dd693fab6fba",
+    "semantic_hash": ""
+  },
+  "posts/agenda-cometa/wordmark-preto.png": {
+    "mtime": 1796079775.9606147,
+    "seen": 1796080781.6346066,
+    "ast_hash": "4e21a2bb5f70ceeee99730436b7fdd78",
+    "semantic_hash": ""
+  },
+  "videos/agenda-cometa/assets/wordmark-preto.png": {
+    "mtime": 1796080354.4541776,
+    "seen": 1796080781.6347775,
+    "ast_hash": "4e21a2bb5f70ceeee99730436b7fdd78",
     "semantic_hash": ""
   }
 }
