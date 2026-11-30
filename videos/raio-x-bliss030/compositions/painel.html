@@ -28,22 +28,22 @@
     #sx-fq { left: 580px; top: 1046px; }
     #sx-divisor { left: 548px; top: 990px; width: 2px; height: 360px; background: #4a423c; }
     #sx-st-cap { left: 90px; top: 1366px; }
-    .sx-nota { left: 90px; top: 1362px; width: 900px; display: flex; align-items: center; gap: 18px; white-space: nowrap; }
+    .sx-nota { left: 90px; top: 1360px; width: 900px; display: flex; align-items: flex-start; gap: 18px; }
     .sx-nota b { font-family: "Space Mono", monospace; font-weight: 700; font-size: 28px; color: #1f1b18; background: #bda8df;
       border-radius: 22px; padding: 4px 16px; }
-    .sx-nota span { font-family: Inter, sans-serif; font-weight: 700; font-size: 38px; color: #efe9df; letter-spacing: -0.01em; }
+    .sx-nota span { font-family: Inter, sans-serif; font-weight: 700; font-size: 32px; line-height: 1.15; color: #efe9df; letter-spacing: -0.01em; }
     #sx-grao { left: -60px; top: -60px; width: 1200px; height: 2040px; pointer-events: none; mix-blend-mode: overlay; opacity: 0.55; z-index: 50; }
     #sx-vinheta { left: 0; top: 0; width: 1080px; height: 1920px; pointer-events: none; z-index: 49;
       background: radial-gradient(120% 90% at 50% 45%, rgba(0,0,0,0) 55%, rgba(0,0,0,0.38) 100%); }
 
-    #sx-l-onda { left: 90px; top: 1440px; }
-    #sx-onda { left: 90px; top: 1494px; }
-    #sx-t0 { left: 90px; top: 1626px; }
-    #sx-tdrop { left: 90px; top: 1626px; color: #a0f0c0; }
-    #sx-t1 { right: 90px; top: 1626px; text-align: right; }
+    #sx-l-onda { left: 90px; top: 1476px; }
+    #sx-onda { left: 90px; top: 1526px; }
+    #sx-t0 { left: 90px; top: 1656px; }
+    #sx-tdrop { left: 90px; top: 1656px; color: #a0f0c0; }
+    #sx-t1 { right: 90px; top: 1656px; text-align: right; }
 
-    #sx-estado { left: 90px; top: 1722px; }
-    #sx-comp { right: 90px; top: 1722px; text-align: right; color: #bda8df; }
+    #sx-estado { left: 90px; top: 1738px; }
+    #sx-comp { right: 90px; top: 1738px; text-align: right; color: #bda8df; }
 
 
     #sx-fim { left: 0; top: 0; width: 1080px; height: 1920px; background: #1f1b18; }
@@ -75,17 +75,18 @@
     <div id="sx-divisor" class="sx" data-layout-ignore></div>
     <canvas id="sx-st" class="sx" width="960" height="640" style="width: 480px; height: 320px" data-layout-ignore></canvas>
     <canvas id="sx-fq" class="sx" width="820" height="600" style="width: 410px; height: 300px" data-layout-ignore></canvas>
-    <div class="sx-rule" style="top: 1414px"></div>
+    <div class="sx-rule" style="top: 1450px"></div>
 
     <div id="sx-l-onda" class="sx sx-mono">Forma de onda</div>
-    <div id="sx-nota1" class="sx sx-nota" data-layout-allow-overlap><b>01</b><span data-var-text="nota1"></span></div>
-    <div id="sx-nota2" class="sx sx-nota" data-layout-allow-overlap><b>02</b><span data-var-text="nota2"></span></div>
-    <div id="sx-nota3" class="sx sx-nota" data-layout-allow-overlap><b>03</b><span data-var-text="nota3"></span></div>
+    <div id="sx-nota1" class="sx sx-nota" data-layout-allow-overlap><b>01</b><span data-var-text="nota1">track tema com remix por DJ Melted</span></div>
+    <div id="sx-nota2" class="sx sx-nota" data-layout-allow-overlap><b>02</b><span data-var-text="nota2">Ätzøk e DJ Melted já se cruzaram por aí em outras collabs</span></div>
+    <div id="sx-nota3" class="sx sx-nota" data-layout-allow-overlap><b>03</b><span data-var-text="nota3">a faixa Desejos Gelados traz duas interpretações diferentes do tema</span></div>
+    <div id="sx-nota4" class="sx sx-nota" data-layout-allow-overlap><b>04</b><span data-var-text="nota4">descobrimos isso trocando ideia algum tempo depois num festival</span></div>
     <canvas id="sx-onda" class="sx" width="1800" height="240" style="width: 900px; height: 120px" data-layout-ignore></canvas>
     <div id="sx-t0" class="sx sx-mono sx-mini">00:00</div>
     <div id="sx-tdrop" class="sx sx-mono sx-mini" data-layout-allow-overlap>Compasso 17&nbsp; /&nbsp; Drop</div>
     <div id="sx-t1" class="sx sx-mono sx-mini">01:00</div>
-    <div class="sx-rule" style="top: 1694px"></div>
+    <div class="sx-rule" style="top: 1714px"></div>
 
     <div id="sx-estado" class="sx sx-mono">Break até o drop</div>
     <div id="sx-comp" class="sx sx-mono">Compasso 01 / 32</div>
@@ -212,7 +213,7 @@
       }
 
 
-      const NOTAS = [0.6, D.drop + 0.4, D.drop + 6 * D.compasso];
+      const NOTAS = [0.6, D.drop / 2, D.drop + 0.4, D.drop + 8 * D.compasso];
       const temNota = (i) => (($("sx-nota" + (i + 1)).querySelector("span").textContent) || "").trim().length > 0;
       const hash = (n) => { n = (n * 2654435761) >>> 0; return ((n ^ (n >>> 15)) % 1000) / 1000; };
 
@@ -253,14 +254,14 @@
       desenhar(0);
 
       const tl = gsap.timeline({ paused: true });
-      const ids = ["#sx-nota1", "#sx-nota2", "#sx-nota3"];
+      const ids = ["#sx-nota1", "#sx-nota2", "#sx-nota3", "#sx-nota4"];
       tl.fromTo(ids, { opacity: 0, y: 10 }, { opacity: 0, y: 10, duration: 0.01 }, 0);
       ids.forEach((id, i) => {
         if (!temNota(i)) return;
         tl.to(id, { opacity: 1, y: 0, duration: 0.4, ease: "expo.out" }, NOTAS[i]);
         if (i < ids.length - 1) tl.to(id, { opacity: 0, y: -10, duration: 0.25, ease: "power2.in" }, NOTAS[i + 1] - 0.25);
       });
-      tl.to("#sx-nota3", { opacity: 0, duration: 0.3 }, D.duracao - 0.3);
+      tl.to("#sx-nota4", { opacity: 0, duration: 0.3 }, D.duracao - 0.3);
       tl.fromTo("#sx-fim", { opacity: 0 }, { opacity: 0, duration: 0.01 }, 0);
       tl.to("#sx-fim", { opacity: 1, duration: 0.8, ease: "power2.inOut" }, D.duracao);
       tl.fromTo("#sx-fim-cobra", { opacity: 0, scale: 0.9 }, { opacity: 1, scale: 1, duration: 0.7, ease: "expo.out" }, D.duracao + 0.4);
