@@ -6438,9 +6438,9 @@
     "semantic_hash": ""
   },
   "docs/ATZOK.md": {
-    "mtime": 1795750067.1131291,
-    "seen": 1795750085.6550813,
-    "ast_hash": "e9dc0a193aa41dad929356929e68b7db",
+    "mtime": 1796053283.7848802,
+    "seen": 1796053294.8106353,
+    "ast_hash": "5c6b52aa9eb19298238906d7c7bbb139",
     "semantic_hash": ""
   },
   "docs/figma-design-system-rules.md": {
@@ -7878,9 +7878,9 @@
     "semantic_hash": ""
   },
   "videos/raio-x/tools/analisar.py": {
-    "mtime": 1795562574.6587646,
-    "seen": 1795562943.9908252,
-    "ast_hash": "cd64ab1b6839d19c70a2244183029bb3",
+    "mtime": 1796053188.074785,
+    "seen": 1796053294.8096175,
+    "ast_hash": "78a58c279b5cfd9bb3d885101595a59e",
     "semantic_hash": ""
   },
   "videos/raio-x/COMO-USAR.md": {
@@ -7938,15 +7938,15 @@
     "semantic_hash": ""
   },
   "videos/raio-x-bliss030/compositions/painel.html": {
-    "mtime": 1795715523.4927952,
-    "seen": 1795716036.0158126,
-    "ast_hash": "54056270ffb002c040894e4942ab0854",
+    "mtime": 1796053255.251293,
+    "seen": 1796053294.8107924,
+    "ast_hash": "7778d90db0c0a8adca00437a02efd805",
     "semantic_hash": ""
   },
   "videos/raio-x-bliss030/index.html": {
-    "mtime": 1795715523.4945903,
-    "seen": 1795716036.0158138,
-    "ast_hash": "5d20a658a6ef0294fce1c713ae0cb95f",
+    "mtime": 1796053211.5005605,
+    "seen": 1796053294.8107936,
+    "ast_hash": "844d88b2aeb131000a60d80c90bf7fb3",
     "semantic_hash": ""
   },
   "videos/raio-x-bliss030/assets/bliss.png": {
@@ -8847,6 +8847,144 @@
     "mtime": 1795749614.5731456,
     "seen": 1795750085.6554534,
     "ast_hash": "720f21b88b33fe368c57ce2a0f850bc9",
+    "semantic_hash": ""
+  },
+  "posts/ps1/previa-v2.html": {
+    "mtime": 1795752599.6444595,
+    "seen": 1796053294.81066,
+    "ast_hash": "10793bda021a18aced884212ede5bab8",
+    "semantic_hash": ""
+  },
+  "posts/ps1/previa.html": {
+    "mtime": 1795752453.0864668,
+    "seen": 1796053294.810662,
+    "ast_hash": "3242ac847ee4b6516a62c8449a74a70a",
+    "semantic_hash": ""
+  },
+  "posts/up-atracoes/arte.html": {
+    "mtime": 1795819095.7909715,
+    "seen": 1796053294.8106735,
+    "ast_hash": "ce1a37a91495b79895ad09964b7d2ff0",
+    "semantic_hash": ""
+  },
+  "posts/melted-previa.jpg": {
+    "mtime": 1796053274.3750856,
+    "seen": 1796053294.8110282,
+    "ast_hash": "150bba5a6530a587b10c375364d4a907",
+    "semantic_hash": ""
+  },
+  "posts/ps1/caio-ps1-small.png": {
+    "mtime": 1795752400.3855898,
+    "seen": 1796053294.8110294,
+    "ast_hash": "613ca43df1e9de64689cc8987114611c",
+    "semantic_hash": ""
+  },
+  "posts/ps1/caio-ps1.png": {
+    "mtime": 1795752400.3855414,
+    "seen": 1796053294.8110309,
+    "ast_hash": "d0b2c5650d8e71b616614202e3579032",
+    "semantic_hash": ""
+  },
+  "posts/ps1/cena-ps1.png": {
+    "mtime": 1795752567.315593,
+    "seen": 1796053294.8110318,
+    "ast_hash": "fb2f002b46bf6163cd69591f2c976332",
+    "semantic_hash": ""
+  },
+  "posts/ps1/previa-baixa.jpg": {
+    "mtime": 1795752454.0869706,
+    "seen": 1796053294.811033,
+    "ast_hash": "a77f6298b7ab8f021fe253d2608db086",
+    "semantic_hash": ""
+  },
+  "posts/ps1/previa-v2-baixa.jpg": {
+    "mtime": 1795752600.5208912,
+    "seen": 1796053294.811034,
+    "ast_hash": "3f188a6a3501a1475066fe1a2d914b32",
+    "semantic_hash": ""
+  },
+  "posts/ps1/previa-v2.png": {
+    "mtime": 1795752600.3755941,
+    "seen": 1796053294.811035,
+    "ast_hash": "c40bf45a74d0b26f09e13540b87e4b40",
+    "semantic_hash": ""
+  },
+  "posts/ps1/previa.png": {
+    "mtime": 1795752453.9035888,
+    "seen": 1796053294.8110359,
+    "ast_hash": "5fefab3bec4fd2ee77a914874df7b9dc",
+    "semantic_hash": ""
+  },
+  "posts/ps1/rosto.png": {
+    "mtime": 1795752400.4298759,
+    "seen": 1796053294.8110373,
+    "ast_hash": "60951fbe0df9fc07a7c0dcf058a01280",
+    "semantic_hash": ""
+  },
+  "posts/up-atracoes/atzok-up-feed.png": {
+    "mtime": 1795819096.5141795,
+    "seen": 1796053294.8111353,
+    "ast_hash": "8fba1cfa0f0d41c79e945f07597902fd",
+    "semantic_hash": ""
+  },
+  "posts/up-atracoes/atzok-up-story.png": {
+    "mtime": 1795819096.7101796,
+    "seen": 1796053294.8111365,
+    "ast_hash": "6fd03539176400ead21d1ce00cef7808",
+    "semantic_hash": ""
+  },
+  "posts/up-atracoes/caio-recorte.png": {
+    "mtime": 1795819078.7301784,
+    "seen": 1796053294.8111374,
+    "ast_hash": "9241a28871105de4b1a047d8ae71677c",
+    "semantic_hash": ""
+  },
+  "posts/up-atracoes/feed-v2.png": {
+    "mtime": 1795818826.5737474,
+    "seen": 1796053294.8111386,
+    "ast_hash": "7d988e0d3b96377314d4e16f51c0d95b",
+    "semantic_hash": ""
+  },
+  "posts/up-atracoes/foto-circulo.jpg": {
+    "mtime": 1795818828.020274,
+    "seen": 1796053294.8111396,
+    "ast_hash": "9bc2acf0f22383b64e0e30a544b0b4a6",
+    "semantic_hash": ""
+  },
+  "posts/up-atracoes/frente-feed.png": {
+    "mtime": 1795819078.0880058,
+    "seen": 1796053294.8111405,
+    "ast_hash": "b50cfd1efcc90bfc398095c7547d79d7",
+    "semantic_hash": ""
+  },
+  "posts/up-atracoes/frente-story.png": {
+    "mtime": 1795819078.0907772,
+    "seen": 1796053294.8111417,
+    "ast_hash": "b991182b11a037333e569140d1117ad9",
+    "semantic_hash": ""
+  },
+  "posts/up-atracoes/fundo-feed.png": {
+    "mtime": 1795819078.082345,
+    "seen": 1796053294.811143,
+    "ast_hash": "fccdb96bc12ac7b51b40cc04aa94f204",
+    "semantic_hash": ""
+  },
+  "posts/up-atracoes/fundo-story.png": {
+    "mtime": 1795819078.084964,
+    "seen": 1796053294.8111439,
+    "ast_hash": "2068239a193fab891c744c5972c3c512",
+    "semantic_hash": ""
+  },
+  "posts/up-atracoes/logo-creme.png": {
+    "mtime": 1795818882.7256544,
+    "seen": 1796053294.811145,
+    "ast_hash": "df782e90187356524881c83b5d892645",
+    "semantic_hash": ""
+  },
+  "posts/up-atracoes/story-v2.png": {
+    "mtime": 1795818826.5747898,
+    "seen": 1796053294.811146,
+    "ast_hash": "f4f0cb5f450b99ca3540ac3101813b84",
     "semantic_hash": ""
   }
 }

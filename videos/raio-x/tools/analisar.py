@@ -143,6 +143,8 @@ def main():
     nb = 64
     bordas = np.geomspace(30, 12000, nb + 1)
     bandas = [(30, 120), (120, 400), (400, 2000), (2000, 5000), (5000, 12000)]
+    bandas6 = [(30, 60), (60, 250), (250, 500), (500, 2000), (2000, 6000), (6000, 16000)]
+    faixas6 = []
     quadros = int(round(dur * FPS))
     espec, faixas, estereo = [], [], []
     pico = np.abs(trecho).max() + 1e-9
@@ -160,6 +162,7 @@ def main():
             linha.append(10 * np.log10(v + 1e-12))
         espec.append(linha)
         faixas.append([10 * np.log10(p[(freqs >= f0) & (freqs < f1)].sum() + 1e-12) for f0, f1 in bandas])
+        faixas6.append([10 * np.log10(p[(freqs >= f0) & (freqs < f1)].sum() + 1e-12) for f0, f1 in bandas6])
         # campo estéreo: 90 amostras do quadro
         bloco = trecho[c: c + SR // FPS]
         if len(bloco):
@@ -176,6 +179,11 @@ def main():
         espec[q] = np.maximum(espec[q], espec[q - 1] - 1.6)
     lo, hi = np.percentile(espec, 2), espec.max()
     espec = np.clip((espec - lo) / (hi - lo) * 100, 0, 100).round().astype(int)
+
+    f6 = np.array(faixas6)
+    for q in range(1, len(f6)):
+        f6[q] = np.maximum(f6[q], f6[q - 1] - 1.0)
+    f6 = np.clip((f6 - np.percentile(f6, 5, axis=0)) / (f6.max(axis=0) - np.percentile(f6, 5, axis=0) + 1e-9) * 100, 0, 100).round().astype(int)
 
     faixas = np.array(faixas)
     for q in range(1, len(faixas)):
@@ -203,7 +211,7 @@ def main():
     dados = {
         "fps": FPS, "bpm": round(bpm), "compassos": n_comp, "compasso": compasso,
         "duracao": dur, "drop": drop_rel, "dropCompasso": antes + 1,
-        "espectro": espec.tolist(), "fantasma": fantasma, "faixas": faixas.tolist(),
+        "espectro": espec.tolist(), "fantasma": fantasma, "faixas": faixas.tolist(), "faixas6": f6.tolist(),
         "estereo": estereo, "onda": onda, "golpes": golpes,
     }
     js = json.dumps(dados, separators=(",", ":"))
