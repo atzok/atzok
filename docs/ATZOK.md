@@ -78,10 +78,11 @@ Próximas faixas em fase de master (não mencionar na bio).
 
 Mamba Negra, VOODOOHOP, Veludo Festival, Casa Torta, Virada Cultural, Universo Paralelo (Chillout Stage). Do kit de 2023: Metanol FM, Caldo, SP na Rua, Na Manteiga, Galpão Quina.
 
-## Agenda (atualizada em 2026-11-25)
+## Agenda (atualizada em 2026-11-30)
 
 | Data | Evento | Formato |
 |---|---|---|
+| 5 dez | Ferve | |
 | 9 dez | Rádio Veneno Live | |
 | 9 dez | Luci Bar | Long set |
 | 18 dez | Lhama Takeover no Carmem | Hanky Panky |
@@ -256,3 +257,4 @@ Estilo aprovado para posts (v2): foto real, cards brancos, caixa alta condensada
 - That's Right (dsrptv soundsystem Remix) — o Caio chama de "remix do Palmer" — no estilo final, sem curiosidades: Reels 1 min, trecho 2:34–3:34, `renders/raio-x-06-thats-right-dsrptv-reels.mp4` (13 MB) + prévia. Crédito no vídeo: "dsrptv soundsystem rmx" (confirmar se deve virar Palmer).
 - That's Right (dsrptv) refeito no outro drop, o do grito: drop em 2:15, trecho 1:45–2:45 (antes estava 2:34–3:34).
 - DJ Melted Remix refeito a partir de 2:52 (pedido do Caio): trecho 2:52–3:52, a virada real cai no compasso 13 (3:14), marcada como drop; as 4 curiosidades mantidas. `renders/raio-x-05-dj-melted-reels.mp4` (14 MB) + prévia. O analisador agora aceita `--inicio` (início fixo, drop fora do meio).
+- Agenda: entrou 5.12 Ferve.
