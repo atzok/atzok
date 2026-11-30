@@ -21,11 +21,13 @@
     },
     {
       "audio": "02.aiff",
-      "saida": "raio-x-02-thats-right",
+      "saida": "raio-x-02-thats-right-reels",
       "titulo": "That's Right",
       "nota1": "o vocal veio de um vídeo maluco do youtube",
       "nota2": "a melodia é um arpeggiator em notas aleatórias",
-      "nota3": "perceba!"
+      "nota3": "perceba!",
+      "versao": "",
+      "nota4": ""
     },
     {
       "audio": "03.aiff",
