@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8" />
+<title>Ätzøk · agenda cometa</title>
+<style>
+  @font-face { font-family: "Bebas"; src: url("fonts/bebas-neue-400-latin.woff2"); }
+  @font-face { font-family: "Barlow C"; font-weight: 700; src: url("fonts/barlow-condensed-700-latin.woff2"); unicode-range: U+0000-00FF; }
+  @font-face { font-family: "Barlow C"; font-weight: 700; src: url("fonts/barlow-condensed-700-latin-ext.woff2"); unicode-range: U+0100-024F; }
+  :root { --papel: #f1ebde; --tinta: #171412; --verm: #e2452b; --ouro: #f3b21c; }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { background: #333; padding: 20px; width: max-content; }
+  .tela { position: relative; width: 1080px; height: 1920px; overflow: hidden; background: var(--papel); color: var(--tinta); }
+  .a { position: absolute; }
+  .xadrez { inset: 0; }
+  .miolo { left: 64px; top: 64px; width: 952px; height: 1792px; background: var(--papel); }
+  .cometa { left: 60px; top: 330px; width: 960px; height: 640px; }
+  .logo { left: 362px; top: 140px; width: 356px; }
+  .titulo { left: 0; right: 0; top: 880px; text-align: center; font-family: Bebas; font-size: 250px; line-height: 0.8; letter-spacing: 0.01em; }
+  .sub { left: 0; right: 0; top: 1088px; text-align: center; font-family: "Barlow C"; font-weight: 700; font-size: 34px; letter-spacing: 0.32em; }
+  .datas { left: 130px; right: 130px; top: 1170px; }
+  .linha { display: grid; grid-template-columns: 150px 1fr auto; align-items: baseline; gap: 24px; padding: 10px 0 8px; border-top: 3px solid var(--tinta);
+    font-family: "Barlow C"; font-weight: 700; font-size: 40px; text-transform: uppercase; line-height: 1; }
+  .linha:last-child { border-bottom: 3px solid var(--tinta); }
+  .linha b { font-family: Bebas; font-weight: 400; font-size: 52px; color: var(--verm); letter-spacing: 0.02em; }
+  .linha i { font-style: normal; font-size: 30px; letter-spacing: 0.06em; }
+  .aberta { left: 130px; right: 130px; top: 1640px; display: flex; justify-content: space-between; align-items: baseline;
+    font-family: Bebas; font-size: 56px; letter-spacing: 0.02em; }
+  .aberta span { color: var(--verm); }
+  .rodape { left: 130px; right: 130px; top: 1730px; display: flex; justify-content: space-between; font-family: "Barlow C"; font-weight: 700; font-size: 28px; letter-spacing: 0.2em; }
+  .grao { inset: 0; pointer-events: none; mix-blend-mode: multiply; opacity: 0.35; }
+</style>
+</head>
+<body>
+<div class="tela" id="tela">
+  <svg class="a xadrez" width="1080" height="1920" id="xadrez"></svg>
+  <div class="a miolo"></div>
+
+  <img class="a logo" src="wordmark-preto.png" alt="Ätzøk" />
+
+  <svg class="a cometa" viewBox="0 0 960 640">
+    <defs>
+      <filter id="guache" x="-10%" y="-10%" width="120%" height="120%">
+        <feTurbulence type="fractalNoise" baseFrequency="0.02" numOctaves="2" seed="3" result="t" />
+        <feDisplacementMap in="SourceGraphic" in2="t" scale="14" result="d" />
+        <feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" seed="8" result="n" />
+        <feColorMatrix in="n" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -0.5 1.25" result="m" />
+        <feComposite in="d" in2="m" operator="in" />
+      </filter>
+    </defs>
+    <g filter="url(#guache)"><g id="cauda" fill="#e2452b" transform="rotate(16 700 380)"></g></g>
+    <g filter="url(#guache)">
+      <path id="estrela" fill="#f3b21c" />
+    </g>
+  </svg>
+
+  <div class="a titulo">AGENDA</div>
+  <div class="a sub">DEZEMBRO · JANEIRO</div>
+
+  <div class="a datas">
+    <div class="linha"><b>05.12</b><span>Ferve</span><i></i></div>
+    <div class="linha"><b>09.12</b><span>Rádio Veneno</span><i>live</i></div>
+    <div class="linha"><b>09.12</b><span>Luci Bar</span><i>long set</i></div>
+    <div class="linha"><b>18.12</b><span>Lhama Takeover · Carmem</span><i>Hanky Panky</i></div>
+    <div class="linha"><b>27.12</b><span>Universo Paralelo</span><i>chillout stage</i></div>
+    <div class="linha"><b>11.01</b><span>Festa no Barco</span><i>Lhama</i></div>
+  </div>
+  <div class="a aberta">AGENDA ABERTA <span>BAHIA 02—14.01</span></div>
+  <div class="a rodape"><span>BOOKING · LHAMA BOOKINGS</span><span>@_ATZOK</span></div>
+
+  <svg class="a grao" width="1080" height="1920"><filter id="g"><feTurbulence type="fractalNoise" baseFrequency="0.8" numOctaves="2" seed="5" /><feColorMatrix type="saturate" values="0" /></filter><rect width="1080" height="1920" filter="url(#g)" /></svg>
+</div>
+<script>
+  // moldura quadriculada
+  let x = "", c = 64;
+  for (let i = 0; i < 1080 / c; i++) for (let j = 0; j < 1920 / c; j++) if ((i + j) % 2 === 0) x += `<rect x="${i * c}" y="${j * c}" width="${c}" height="${c}" fill="#171412"/>`;
+  document.getElementById("xadrez").innerHTML = x;
+
+  // cauda: chamas onduladas saindo da estrela para a esquerda
+  function chama(sx, sy, len, amp, ondas, larg, ang, fase) {
+    const pts = [], N = 60, ca = Math.cos(ang), sa = Math.sin(ang);
+    const P = (u, side) => { const along = u * len, w = larg * (1 - u) ** 0.8 * (side) ;
+      const off = amp * Math.sin(u * ondas * Math.PI * 2 + fase) * (0.4 + u * 1.4);
+      const px = -along, py = off + w; return [sx + px * ca - py * sa, sy + px * sa + py * ca]; };
+    for (let i = 0; i <= N; i++) pts.push(P(i / N, 1));
+    for (let i = N; i >= 0; i--) pts.push(P(i / N, -1));
+    return "M" + pts.map((p) => p[0].toFixed(1) + " " + p[1].toFixed(1)).join(" L") + " Z";
+  }
+  const SX = 700, SY = 380;
+  const fios = [[600, 20, 1.5, 62, -0.10, 0.0], [520, 18, 1.8, 48, -0.30, 1.1], [540, 18, 1.7, 50, 0.12, 2.0], [430, 16, 2.0, 40, -0.48, 0.5],
+    [450, 16, 2.0, 40, 0.32, 2.6], [340, 14, 2.2, 32, -0.64, 1.6], [360, 14, 2.2, 32, 0.52, 0.2], [620, 22, 1.4, 56, 0.0, 3.0]];
+  document.getElementById("cauda").innerHTML = fios.map((f) => `<path d="${chama(SX, SY, f[0], f[1], f[2], f[3], f[4], f[5])}"/>`).join("");
+  // estrela de 8 pontas
+  let d = ""; for (let i = 0; i < 16; i++) { const a = (i / 16) * Math.PI * 2 - Math.PI / 2, r = i % 2 ? 46 : (i % 4 ? 110 : 150);
+    d += (i ? "L" : "M") + (SX + 40 + Math.cos(a) * r).toFixed(1) + " " + (SY + Math.sin(a) * r).toFixed(1) + " "; }
+  document.getElementById("estrela").setAttribute("d", d + "Z");
+</script>
+</body>
+</html>
