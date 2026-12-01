@@ -70,13 +70,14 @@ Próximas faixas em fase de master (não mencionar na bio).
 
 ## Formatos de show
 
-1. **Set de pista**: breakbeat e house com vocais picotados (ex.: Desistência Clubber).
-2. **Long set**: horas de downtempo e trip hop com jazz e soul (ex.: Luci Bar).
-3. **Hanky Panky, com Boreu**: DJ set em dupla (não é live). Sessão da Veneno Live gravada no YouTube.
+Textos do Caio (2026-12-01), usados no press kit:
+1. **Set de pista**: house e electro, com pitadas de trance e progressive house.
+2. **Long set**: perfeito para salas de música e restaurantes: horas do melhor do lounge, downtempo e trip hop.
+3. **Hanky Panky, com Boreu**: projeto em parceria com Boreu, levando pesquisas que não exploram nos sets individuais. DJ set em dupla (não é live). Sessão da Veneno Live gravada no YouTube.
 
 ## Palcos onde já tocou
 
-Mamba Negra, VOODOOHOP, Veludo Festival, Casa Torta, Virada Cultural, Universo Paralelo (Chillout Stage). Do kit de 2023: Metanol FM, Caldo, SP na Rua, Na Manteiga, Galpão Quina.
+Lista do press kit 2026 (revisada pelo Caio em 2026-12-01): VOODOOHOP, Mamba Negra, Veludo Festival, Casa Torta, Galpão Quina, Virada Cultural, Universo Paralelo, Metanol FM, Caldo, SP na Rua, Caracol Bar. Saíram da lista: Na Manteiga e Luci Bar.
 
 ## Agenda (atualizada em 2026-11-30)
 
@@ -100,7 +101,7 @@ Saíram da agenda anterior: 4 dez (Hanky Panky, local a anunciar) e "11 jan Bahi
 - SoundCloud: soundcloud.com/atzokdj · Bandcamp: djatzok.bandcamp.com
 - Plataformas: SoundCloud, Bandcamp, Spotify.
 - Sets: YouTube (playlist "Ätzøk Sets", youtube.com/playlist?list=PLS5u70bALAnA) e SoundCloud (soundcloud.com/atzokdj/sets/aetzok-sets).
-- Email de booking: djatzok@gmail.com. Telefone do press kit 2023: +55 11 91369-3358 (confirmar se segue valendo).
+- Email de booking: djatzok@gmail.com. Telefone: +55 11 99444-5359 (confirmado pelo Caio em 2026-12-01; o +55 11 91369-3358 do kit de 2023 saiu).
 
 ## Ideias de conteúdo
 
@@ -186,7 +187,7 @@ Estilo aprovado para posts (v2): foto real, cards brancos, caixa alta condensada
 | Vídeo vertical de apresentação (60 s, 1080×1920, HyperFrames) | `videos/apresentacao/` | Cenas prontas, narração feminina pt-BR sincronizada |
 | Roteiro da narração | `videos/apresentacao/narracao.txt` | Grafia fonética para TTS |
 | Regras de design | `docs/figma-design-system-rules.md` | |
-| Press kit 2026 (8 páginas 1920×1080, PDF) | `posts/presskit-2026/` | Pronto; versão leve no Drive, pasta "ÄTZØK - PRESS KIT" |
+| Press kit 2026 (7 páginas 1920×1080, PDF, fotos P&B) | `posts/presskit-2026/` | v2 pronta; versão leve no Drive, pasta "ÄTZØK - PRESS KIT" |
 
 ## Diário
 
@@ -270,3 +271,5 @@ Estilo aprovado para posts (v2): foto real, cards brancos, caixa alta condensada
 - Press kit 2026 refeito a partir do PDF de 2023: `posts/presskit-2026/presskit.html` → `Atzok_Press_Kit_2026.pdf` (8 páginas, 7,7 MB, fotos em resolução cheia) e `Atzok_Press_Kit_2026_leve.pdf` (2,2 MB, para email/Drive). Páginas: 1 capa (wordmark, "Press kit 2026", foto da cortina vermelha); 2 bio v6; 3 Universo Paralelo (Chillout Stage 27.12, 19ª edição, Praia de Pratigi BA, arte oficial do UP); 4 Sets (playlists YouTube e SoundCloud com link clicável e QR code); 5 Lançamentos (L4/Amarela, Desejos Gelados, Jazzy); 6 Na pista (set de pista, long set, Hanky Panky com Boreu); 7 Palcos; 8 Booking (Lhama Bookings, email, telefone, Instagram, SoundCloud). Todas as fotos são as analógicas do Augusto Maravilha, com crédito. Identidade: papel #ECE7DC e tinta #111 alternando com páginas noite #121110, acento ember #BC6D21, Red Hat Display 900 + Red Hat Text.
 - Versão leve enviada ao Drive, pasta "ÄTZØK - PRESS KIT", como "Ätzøk · Press kit 2026.pdf".
 - A confirmar com o Caio: telefone (veio do kit de 2023), se a Lhama tem email/contato próprio para entrar no kit, e os dados do UP (19ª edição, 27.12.2026 a 4.1.2027, Praia de Pratigi), tirados do template oficial.
+- Press kit v2 (pedidos do Caio): todas as fotos em preto e branco (conversão suave, sem estourar os brancos); logo centralizado no papel da capa; bio mantida; página do Universo Paralelo cortada; Sets com fotos do kit de 2023 tocando (pick-ups e notebook); Lançamentos mantido; Na pista com os textos novos e a foto do kit de 2023 mixando; Palcos sem a data do UP, sem Na Manteiga e Luci Bar, com Caracol Bar; Booking com logo pequeno e discreto e telefone novo (+55 11 99444-5359). Ficou com 7 páginas: capa, bio, sets, lançamentos, na pista, palcos, booking. PDF completo 5,8 MB, leve 1,8 MB.
+- Drive: a versão leve nova substituiu a anterior na pasta "ÄTZØK - PRESS KIT" (a v1 foi para a lixeira).

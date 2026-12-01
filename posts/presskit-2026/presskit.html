@@ -27,16 +27,15 @@
   .noite .folio { color: var(--noite-suave); }
 
   .display { font-family: "Red Hat Display"; font-weight: 900; letter-spacing: -0.035em; line-height: 0.86; }
-  .corpo p { font-size: 30px; line-height: 1.5; max-width: 31em; }
+  .corpo p { font-size: 30px; line-height: 1.5; max-width: 31em; text-wrap: pretty; }
   .corpo p + p { margin-top: 0.85em; }
-  .em { color: var(--ember); }
 
   /* 1 · capa */
   .capa { grid-template-columns: 1fr 760px; }
-  .capa .esq { position: relative; padding: 96px; display: flex; flex-direction: column; justify-content: space-between; }
-  .capa .marca { width: 620px; margin-left: -14px; }
+  .capa .esq { position: relative; padding: 96px; display: grid; grid-template-rows: minmax(0, 1fr) auto; }
+  .capa .marca { width: 600px; place-self: center; margin-top: 40px; }
   .capa .linha-base { display: flex; justify-content: space-between; align-items: flex-end; }
-  .capa .titulo { font-size: 128px; }
+  .capa .titulo { font-size: 96px; }
   .capa .quem { font-family: "Red Hat Display"; font-weight: 600; font-size: 30px; line-height: 1.35; text-align: right; color: var(--suave); }
   .capa .quem b { color: var(--tinta); font-weight: 800; }
 
@@ -45,18 +44,7 @@
   .bio .txt { padding: 120px 120px 140px 120px; display: flex; flex-direction: column; justify-content: center; }
   .bio h2 { font-size: 150px; margin-bottom: 56px; }
 
-  /* 3 · universo paralelo */
-  .up { grid-template-columns: 1fr 800px; background: #10140f; color: #ece7dc; }
-  .up .txt { padding: 120px 96px 150px 120px; display: flex; flex-direction: column; justify-content: space-between; }
-  .up h2 { font-size: 168px; }
-  .up .palco { font-family: "Red Hat Display"; font-weight: 800; font-size: 64px; letter-spacing: -0.02em; color: #e8b04a; margin-top: 28px; }
-  .up .dados { display: grid; grid-template-columns: auto 1fr; column-gap: 48px; row-gap: 18px; font-size: 30px; align-items: baseline; }
-  .up .dados dt { font-family: "Red Hat Display"; font-weight: 800; font-size: 52px; letter-spacing: -0.02em; color: #ece7dc; }
-  .up .dados dd { color: #b6b6a6; }
-  .up .arte { display: flex; align-items: center; justify-content: flex-end; padding: 72px 96px 72px 0; min-height: 0; }
-  .up .arte img { height: 936px; width: auto; box-shadow: 0 30px 80px rgba(0, 0, 0, 0.55); }
-
-  /* 4 · sets */
+  /* 3 · sets */
   .sets { grid-template-rows: auto 1fr; padding: 112px 120px 140px; row-gap: 72px; }
   .sets h2 { font-size: 168px; }
   .sets .cartoes { display: grid; grid-template-columns: 1fr 1fr; column-gap: 72px; }
@@ -67,7 +55,7 @@
   .cartao .qr { width: 200px; height: 200px; background: var(--papel); padding: 18px; }
   .cartao .qr img { width: 100%; height: 100%; display: block; }
 
-  /* 5 · lançamentos */
+  /* 4 · lançamentos */
   .discos { grid-template-rows: auto minmax(0, 1fr); padding: 104px 120px 120px; row-gap: 64px; }
   .discos h2 { font-size: 168px; }
   .discos .lista { display: grid; grid-template-columns: repeat(3, 440px); column-gap: 120px; }
@@ -76,24 +64,23 @@
   .disco p { margin-top: 12px; font-size: 24px; line-height: 1.45; color: var(--suave); }
   .disco p b { color: var(--tinta); font-weight: 700; }
 
-  /* 6 · formatos */
+  /* 5 · na pista */
   .formatos { grid-template-columns: 1fr 760px; }
   .formatos .txt { padding: 120px 96px 140px 120px; display: flex; flex-direction: column; }
   .formatos h2 { font-size: 168px; margin-bottom: 64px; }
-  .formato { padding: 30px 0 32px; border-top: 2px solid var(--noite-fio); display: grid; grid-template-columns: 420px 1fr; column-gap: 48px; align-items: baseline; }
+  .formato { padding: 30px 0 32px; border-top: 2px solid var(--noite-fio); display: grid; grid-template-columns: 340px 1fr; column-gap: 48px; align-items: baseline; }
   .formato:last-child { border-bottom: 2px solid var(--noite-fio); }
   .formato h3 { font-family: "Red Hat Display"; font-weight: 800; font-size: 48px; letter-spacing: -0.02em; }
-  .formato p { font-size: 27px; line-height: 1.45; color: #c9c4ba; }
+  .formato p { font-size: 27px; line-height: 1.45; color: #c9c4ba; max-width: 22em; text-wrap: pretty; }
 
-  /* 7 · palcos */
+  /* 6 · palcos */
   .palcos { grid-template-columns: 760px 1fr; }
   .palcos .txt { padding: 120px 120px 140px 120px; display: flex; flex-direction: column; }
   .palcos h2 { font-size: 168px; margin-bottom: 64px; }
   .palcos ul { list-style: none; columns: 2; column-gap: 56px; }
   .palcos li { font-family: "Red Hat Display"; font-weight: 800; font-size: 44px; letter-spacing: -0.02em; line-height: 1.32; break-inside: avoid; }
-  .palcos li small { font-family: "Red Hat Text"; font-weight: 500; font-size: 22px; letter-spacing: 0; margin-left: 10px; color: var(--suave); }
 
-  /* 8 · contato */
+  /* 7 · booking */
   .contato { grid-template-columns: 760px 1fr; }
   .contato .txt { padding: 120px 120px 140px 120px; display: flex; flex-direction: column; justify-content: space-between; }
   .contato h2 { font-size: 168px; }
@@ -101,7 +88,7 @@
   .contato .dados dt { font-family: "Red Hat Display"; font-weight: 600; font-size: 24px; letter-spacing: 0.02em; color: var(--noite-suave); }
   .contato .dados dd { font-family: "Red Hat Display"; font-weight: 700; letter-spacing: -0.01em; }
   .contato .rodape { display: flex; justify-content: space-between; align-items: flex-end; }
-  .contato .rodape img { width: 360px; }
+  .contato .rodape img { width: 170px; opacity: 0.55; }
   .contato .credito { font-size: 22px; color: var(--noite-suave); }
 </style>
 </head>
@@ -133,41 +120,25 @@
   <div class="folio"><span></span><span>02</span></div>
 </section>
 
-<!-- 3 · universo paralelo -->
-<section class="pg up">
-  <div class="txt">
-    <div>
-      <h2 class="display">Universo<br>Paralelo</h2>
-      <div class="palco">Chillout Stage · 27.12</div>
-    </div>
-    <dl class="dados">
-      <dt>19ª</dt><dd>edição do festival, de 27 de dezembro de 2026 a 4 de janeiro de 2027</dd>
-      <dt>BA</dt><dd>Praia de Pratigi, Bahia</dd>
-    </dl>
-  </div>
-  <div class="arte"><img src="img/up-arte.jpg" alt="Arte oficial do Universo Paralelo com Ätzøk" /></div>
-  <div class="folio" style="color:#8f9a86; right: 896px"><span>Ätzøk · Press kit 2026</span><span>03</span></div>
-</section>
-
-<!-- 4 · sets -->
+<!-- 3 · sets -->
 <section class="pg noite sets">
   <h2 class="display">Sets</h2>
   <div class="cartoes">
     <a class="cartao" href="https://www.youtube.com/playlist?list=PLS5u70bALAnA">
-      <div class="img"><img class="foto" src="img/sets-youtube.jpg" alt="Set do Ätzøk gravado pela Lhama Bookings" /></div>
+      <div class="img"><img class="foto" src="img/antigo-pickups.jpg" alt="Caio Costa tocando nas pick-ups, de boné e fones" style="object-position: 50% 4%" /></div>
       <h3>Ätzøk Sets<small>Playlist no YouTube</small></h3>
       <div class="qr"><img src="img/qr-youtube.svg" alt="QR code da playlist no YouTube" /></div>
     </a>
     <a class="cartao" href="https://soundcloud.com/atzokdj/sets/aetzok-sets">
-      <div class="img"><img class="foto" src="img/foto09.jpg" alt="Caio Costa perto da janela" style="object-position: 50% 32%" /></div>
+      <div class="img"><img class="foto" src="img/antigo-notebook.jpg" alt="Caio Costa tocando no notebook" style="object-position: 50% 45%" /></div>
       <h3>Ätzøk Sets<small>Playlist no SoundCloud</small></h3>
       <div class="qr"><img src="img/qr-soundcloud.svg" alt="QR code da playlist no SoundCloud" /></div>
     </a>
   </div>
-  <div class="folio"><span>Ätzøk · Press kit 2026</span><span>04</span></div>
+  <div class="folio"><span>Ätzøk · Press kit 2026</span><span>03</span></div>
 </section>
 
-<!-- 5 · lançamentos -->
+<!-- 4 · lançamentos -->
 <section class="pg discos">
   <h2 class="display">Lançamentos</h2>
   <div class="lista">
@@ -187,22 +158,22 @@
       <p><b>EP com Tha_Guts</b>, remixes de Akin Deckard e DSRPTV<br>DSRPTV recs · DSRPTV003</p>
     </div>
   </div>
-  <div class="folio"><span>Ätzøk · Press kit 2026</span><span>05</span></div>
+  <div class="folio"><span>Ätzøk · Press kit 2026</span><span>04</span></div>
 </section>
 
-<!-- 6 · formatos -->
+<!-- 5 · na pista -->
 <section class="pg noite formatos">
   <div class="txt">
     <h2 class="display">Na pista</h2>
-    <div class="formato"><h3>Set de pista</h3><p>Do breakbeat ao house, para a pista cheia.</p></div>
-    <div class="formato"><h3>Long set</h3><p>Horas de downtempo e trip hop, com jazz e soul.</p></div>
-    <div class="formato"><h3>Hanky Panky</h3><p>DJ set em dupla com Boreu.</p></div>
+    <div class="formato"><h3>Set de pista</h3><p>House e electro, com pitadas de trance e progressive house.</p></div>
+    <div class="formato"><h3>Long set</h3><p>Perfeito para salas de música e restaurantes: horas do melhor do lounge, downtempo e trip hop.</p></div>
+    <div class="formato"><h3>Hanky Panky</h3><p>Projeto em parceria com Boreu, levando pesquisas que não exploramos nos nossos sets individuais.</p></div>
   </div>
-  <img class="foto" src="img/foto05.jpg" alt="Caio Costa sentado, de boné, entre plantas" style="object-position: 50% 30%" />
-  <div class="folio" style="right: 856px"><span>Ätzøk · Press kit 2026</span><span>06</span></div>
+  <img class="foto" src="img/antigo-dupla.jpg" alt="Caio Costa mixando, de boné e fones, ao lado de outro DJ" style="object-position: 12% 50%" />
+  <div class="folio" style="right: 856px"><span>Ätzøk · Press kit 2026</span><span>05</span></div>
 </section>
 
-<!-- 7 · palcos -->
+<!-- 6 · palcos -->
 <section class="pg palcos">
   <img class="foto" src="img/foto02.jpg" alt="Caio Costa sentado ao lado de uma mesa de madeira" style="object-position: 50% 40%" />
   <div class="txt">
@@ -214,18 +185,17 @@
       <li>Casa Torta</li>
       <li>Galpão Quina</li>
       <li>Virada Cultural</li>
-      <li>Universo Paralelo<small class="em">27.12</small></li>
+      <li>Universo Paralelo</li>
       <li>Metanol FM</li>
       <li>Caldo</li>
       <li>SP na Rua</li>
-      <li>Na Manteiga</li>
-      <li>Luci Bar</li>
+      <li>Caracol Bar</li>
     </ul>
   </div>
-  <div class="folio"><span></span><span>07</span></div>
+  <div class="folio"><span></span><span>06</span></div>
 </section>
 
-<!-- 8 · contato -->
+<!-- 7 · booking -->
 <section class="pg noite contato">
   <img class="foto" src="img/foto01.jpg" alt="Caio Costa sentado numa poltrona, ao lado de um abajur e de uma planta" style="object-position: 45% 50%" />
   <div class="txt">
@@ -233,7 +203,7 @@
     <dl class="dados">
       <dt>Agência</dt><dd>Lhama Bookings</dd>
       <dt>Email</dt><dd><a href="mailto:djatzok@gmail.com">djatzok@gmail.com</a></dd>
-      <dt>Telefone</dt><dd>+55 11 91369-3358</dd>
+      <dt>Telefone</dt><dd>+55 11 99444-5359</dd>
       <dt>Instagram</dt><dd><a href="https://www.instagram.com/_atzok/">@_atzok</a></dd>
       <dt>SoundCloud</dt><dd><a href="https://soundcloud.com/atzokdj">soundcloud.com/atzokdj</a></dd>
     </dl>

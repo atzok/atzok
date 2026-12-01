@@ -1,7 +1,7 @@
 # Graph Report - atzok  (2026-12-01)
 
 ## Corpus Check
-- 1036 files · ~1,152,325 words
+- 1036 files · ~1,152,315 words
 - Verdict: corpus is large enough that graph structure adds value.
 - Unclassified: 226 file(s) not represented in the graph (top: .ttf 54, .woff2 50, .css 48)
 
@@ -11,7 +11,7 @@
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `1bbd95ce`
+- Built from commit: `8373075b`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
@@ -3238,16 +3238,16 @@ Nodes (3): Content Pillars Framework, Example for a SaaS Founder, Pillar Develop
 _Questions this graph is uniquely positioned to answer:_
 
 - **Why does `contrast()` connect `contrast` to `Color correction`, `Color correction`, `Color correction`, `sloplint-render.mjs`?**
-  _High betweenness centrality (0.081) - this node is a cross-community bridge._
+  _High betweenness centrality (0.067) - this node is a cross-community bridge._
 - **Are the 2 inferred relationships involving `shader()` (e.g. with `fx.js` and `draw()`) actually correct?**
   _`shader()` has 2 INFERRED edges - model-reasoned connections that need verification._
 - **Should `ref_node_fs` be split into smaller, more focused modules?**
   _Cohesion score 0.032793822067068656 - nodes in this community are weakly interconnected._
 - **Why does `resolve()` connect `Color correction` to `Color correction`, `Color correction`?**
-  _High betweenness centrality (0.064) - this node is a cross-community bridge._
+  _High betweenness centrality (0.063) - this node is a cross-community bridge._
 - **Should `core.py` be split into smaller, more focused modules?**
   _Cohesion score 0.04274239816408491 - nodes in this community are weakly interconnected._
 - **Why does `outline()` connect `diagram.js` to `Color correction`, `Color correction`, `.render`, `Color correction`, `contrast`?**
-  _High betweenness centrality (0.052) - this node is a cross-community bridge._
+  _High betweenness centrality (0.040) - this node is a cross-community bridge._
 - **Should `design_system.py` be split into smaller, more focused modules?**
   _Cohesion score 0.04658454647256439 - nodes in this community are weakly interconnected._
