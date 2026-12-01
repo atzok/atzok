@@ -99,6 +99,8 @@ Saíram da agenda anterior: 4 dez (Hanky Panky, local a anunciar) e "11 jan Bahi
 - Instagram: **@_atzok** (confirmado pelo Caio em 2026-11-24)
 - SoundCloud: soundcloud.com/atzokdj · Bandcamp: djatzok.bandcamp.com
 - Plataformas: SoundCloud, Bandcamp, Spotify.
+- Sets: YouTube (playlist "Ätzøk Sets", youtube.com/playlist?list=PLS5u70bALAnA) e SoundCloud (soundcloud.com/atzokdj/sets/aetzok-sets).
+- Email de booking: djatzok@gmail.com. Telefone do press kit 2023: +55 11 91369-3358 (confirmar se segue valendo).
 
 ## Ideias de conteúdo
 
@@ -184,6 +186,7 @@ Estilo aprovado para posts (v2): foto real, cards brancos, caixa alta condensada
 | Vídeo vertical de apresentação (60 s, 1080×1920, HyperFrames) | `videos/apresentacao/` | Cenas prontas, narração feminina pt-BR sincronizada |
 | Roteiro da narração | `videos/apresentacao/narracao.txt` | Grafia fonética para TTS |
 | Regras de design | `docs/figma-design-system-rules.md` | |
+| Press kit 2026 (8 páginas 1920×1080, PDF) | `posts/presskit-2026/` | Pronto; versão leve no Drive, pasta "ÄTZØK - PRESS KIT" |
 
 ## Diário
 
@@ -262,3 +265,8 @@ Estilo aprovado para posts (v2): foto real, cards brancos, caixa alta condensada
 - Agenda cometa animada: `videos/agenda-cometa/` (loop 40 s sem corte, Reels 1080×1920): chamas ondulando (volta a cada 2 s), estrela girando 1 volta em 40 s e pulsando, moldura quadriculada correndo, datas subindo uma por vez, grão. Renders: agenda-cometa-1080.mp4 (17,5 MB) + prévia 720p; card estático em `posts/agenda-cometa/agenda-cometa-card.png`.
 - Agenda cometa: moldura agora corre contínua em volta (letreiro, sentido horário, 1 casa/s) no lugar do pulo a cada 2 s (o Caio achou que faltava dinâmica).
 - Bio atual (v6) salva no Drive, pasta "ÄTZØK - PRESS KIT", como Google Doc "Ätzøk · Bio 2026".
+
+### 2026-12-01
+- Press kit 2026 refeito a partir do PDF de 2023: `posts/presskit-2026/presskit.html` → `Atzok_Press_Kit_2026.pdf` (8 páginas, 7,7 MB, fotos em resolução cheia) e `Atzok_Press_Kit_2026_leve.pdf` (2,2 MB, para email/Drive). Páginas: 1 capa (wordmark, "Press kit 2026", foto da cortina vermelha); 2 bio v6; 3 Universo Paralelo (Chillout Stage 27.12, 19ª edição, Praia de Pratigi BA, arte oficial do UP); 4 Sets (playlists YouTube e SoundCloud com link clicável e QR code); 5 Lançamentos (L4/Amarela, Desejos Gelados, Jazzy); 6 Na pista (set de pista, long set, Hanky Panky com Boreu); 7 Palcos; 8 Booking (Lhama Bookings, email, telefone, Instagram, SoundCloud). Todas as fotos são as analógicas do Augusto Maravilha, com crédito. Identidade: papel #ECE7DC e tinta #111 alternando com páginas noite #121110, acento ember #BC6D21, Red Hat Display 900 + Red Hat Text.
+- Versão leve enviada ao Drive, pasta "ÄTZØK - PRESS KIT", como "Ätzøk · Press kit 2026.pdf".
+- A confirmar com o Caio: telefone (veio do kit de 2023), se a Lhama tem email/contato próprio para entrar no kit, e os dados do UP (19ª edição, 27.12.2026 a 4.1.2027, Praia de Pratigi), tirados do template oficial.

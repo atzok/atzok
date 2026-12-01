@@ -1,0 +1,248 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8" />
+<title>Ätzøk · Press kit 2026</title>
+<style>
+  @font-face { font-family: "Red Hat Display"; font-weight: 300 900; src: url("fonts/red-hat-display-latin.woff2") format("woff2"); unicode-range: U+0000-00FF, U+2013-2014, U+2018-201E, U+2022, U+2026; }
+  @font-face { font-family: "Red Hat Display"; font-weight: 300 900; src: url("fonts/red-hat-display-latin-ext.woff2") format("woff2"); unicode-range: U+0100-024F; }
+  @font-face { font-family: "Red Hat Text"; font-weight: 300 700; src: url("fonts/red-hat-text-latin.woff2") format("woff2"); unicode-range: U+0000-00FF, U+2013-2014, U+2018-201E, U+2022, U+2026; }
+  @font-face { font-family: "Red Hat Text"; font-weight: 300 700; src: url("fonts/red-hat-text-latin-ext.woff2") format("woff2"); unicode-range: U+0100-024F; }
+
+  :root {
+    --papel: #ece7dc; --tinta: #111111; --suave: #5f5c57; --ember: #bc6d21; --fio: rgba(17, 17, 17, 0.22);
+    --noite: #121110; --noite-tinta: #ece7dc; --noite-suave: #9a968e; --noite-fio: rgba(236, 231, 220, 0.2);
+  }
+  @page { size: 1920px 1080px; margin: 0; }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  body { background: #2a2826; font-family: "Red Hat Text", sans-serif; color: var(--tinta); font-kerning: normal; }
+  a { color: inherit; text-decoration: none; }
+
+  .pg { position: relative; width: 1920px; height: 1080px; overflow: hidden; background: var(--papel); page-break-after: always; break-after: page; display: grid; grid-template-rows: minmax(0, 1fr); }
+  .pg.noite { background: var(--noite); color: var(--noite-tinta); }
+  .foto { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .folio { position: absolute; left: 96px; right: 96px; bottom: 44px; display: flex; justify-content: space-between;
+    font-family: "Red Hat Display"; font-weight: 600; font-size: 19px; letter-spacing: 0.02em; color: var(--suave); }
+  .noite .folio { color: var(--noite-suave); }
+
+  .display { font-family: "Red Hat Display"; font-weight: 900; letter-spacing: -0.035em; line-height: 0.86; }
+  .corpo p { font-size: 30px; line-height: 1.5; max-width: 31em; }
+  .corpo p + p { margin-top: 0.85em; }
+  .em { color: var(--ember); }
+
+  /* 1 · capa */
+  .capa { grid-template-columns: 1fr 760px; }
+  .capa .esq { position: relative; padding: 96px; display: flex; flex-direction: column; justify-content: space-between; }
+  .capa .marca { width: 620px; margin-left: -14px; }
+  .capa .linha-base { display: flex; justify-content: space-between; align-items: flex-end; }
+  .capa .titulo { font-size: 128px; }
+  .capa .quem { font-family: "Red Hat Display"; font-weight: 600; font-size: 30px; line-height: 1.35; text-align: right; color: var(--suave); }
+  .capa .quem b { color: var(--tinta); font-weight: 800; }
+
+  /* 2 · bio */
+  .bio { grid-template-columns: 760px 1fr; }
+  .bio .txt { padding: 120px 120px 140px 120px; display: flex; flex-direction: column; justify-content: center; }
+  .bio h2 { font-size: 150px; margin-bottom: 56px; }
+
+  /* 3 · universo paralelo */
+  .up { grid-template-columns: 1fr 800px; background: #10140f; color: #ece7dc; }
+  .up .txt { padding: 120px 96px 150px 120px; display: flex; flex-direction: column; justify-content: space-between; }
+  .up h2 { font-size: 168px; }
+  .up .palco { font-family: "Red Hat Display"; font-weight: 800; font-size: 64px; letter-spacing: -0.02em; color: #e8b04a; margin-top: 28px; }
+  .up .dados { display: grid; grid-template-columns: auto 1fr; column-gap: 48px; row-gap: 18px; font-size: 30px; align-items: baseline; }
+  .up .dados dt { font-family: "Red Hat Display"; font-weight: 800; font-size: 52px; letter-spacing: -0.02em; color: #ece7dc; }
+  .up .dados dd { color: #b6b6a6; }
+  .up .arte { display: flex; align-items: center; justify-content: flex-end; padding: 72px 96px 72px 0; min-height: 0; }
+  .up .arte img { height: 936px; width: auto; box-shadow: 0 30px 80px rgba(0, 0, 0, 0.55); }
+
+  /* 4 · sets */
+  .sets { grid-template-rows: auto 1fr; padding: 112px 120px 140px; row-gap: 72px; }
+  .sets h2 { font-size: 168px; }
+  .sets .cartoes { display: grid; grid-template-columns: 1fr 1fr; column-gap: 72px; }
+  .cartao { display: grid; grid-template-columns: 1fr 200px; grid-template-rows: auto auto; column-gap: 40px; row-gap: 32px; align-content: start; }
+  .cartao .img { grid-column: 1 / -1; aspect-ratio: 16 / 9; height: 400px; width: 100%; overflow: hidden; }
+  .cartao h3 { font-family: "Red Hat Display"; font-weight: 800; font-size: 46px; letter-spacing: -0.02em; line-height: 1.05; }
+  .cartao h3 small { display: block; margin-top: 12px; font-family: "Red Hat Text"; font-weight: 500; font-size: 24px; letter-spacing: 0; color: var(--noite-suave); }
+  .cartao .qr { width: 200px; height: 200px; background: var(--papel); padding: 18px; }
+  .cartao .qr img { width: 100%; height: 100%; display: block; }
+
+  /* 5 · lançamentos */
+  .discos { grid-template-rows: auto minmax(0, 1fr); padding: 104px 120px 120px; row-gap: 64px; }
+  .discos h2 { font-size: 168px; }
+  .discos .lista { display: grid; grid-template-columns: repeat(3, 440px); column-gap: 120px; }
+  .disco img { width: 440px; height: 440px; object-fit: cover; display: block; margin-bottom: 30px; }
+  .disco h3 { font-family: "Red Hat Display"; font-weight: 800; font-size: 44px; letter-spacing: -0.02em; line-height: 1.05; }
+  .disco p { margin-top: 12px; font-size: 24px; line-height: 1.45; color: var(--suave); }
+  .disco p b { color: var(--tinta); font-weight: 700; }
+
+  /* 6 · formatos */
+  .formatos { grid-template-columns: 1fr 760px; }
+  .formatos .txt { padding: 120px 96px 140px 120px; display: flex; flex-direction: column; }
+  .formatos h2 { font-size: 168px; margin-bottom: 64px; }
+  .formato { padding: 30px 0 32px; border-top: 2px solid var(--noite-fio); display: grid; grid-template-columns: 420px 1fr; column-gap: 48px; align-items: baseline; }
+  .formato:last-child { border-bottom: 2px solid var(--noite-fio); }
+  .formato h3 { font-family: "Red Hat Display"; font-weight: 800; font-size: 48px; letter-spacing: -0.02em; }
+  .formato p { font-size: 27px; line-height: 1.45; color: #c9c4ba; }
+
+  /* 7 · palcos */
+  .palcos { grid-template-columns: 760px 1fr; }
+  .palcos .txt { padding: 120px 120px 140px 120px; display: flex; flex-direction: column; }
+  .palcos h2 { font-size: 168px; margin-bottom: 64px; }
+  .palcos ul { list-style: none; columns: 2; column-gap: 56px; }
+  .palcos li { font-family: "Red Hat Display"; font-weight: 800; font-size: 44px; letter-spacing: -0.02em; line-height: 1.32; break-inside: avoid; }
+  .palcos li small { font-family: "Red Hat Text"; font-weight: 500; font-size: 22px; letter-spacing: 0; margin-left: 10px; color: var(--suave); }
+
+  /* 8 · contato */
+  .contato { grid-template-columns: 760px 1fr; }
+  .contato .txt { padding: 120px 120px 140px 120px; display: flex; flex-direction: column; justify-content: space-between; }
+  .contato h2 { font-size: 168px; }
+  .contato .dados { display: grid; grid-template-columns: 300px 1fr; row-gap: 22px; font-size: 34px; align-items: baseline; }
+  .contato .dados dt { font-family: "Red Hat Display"; font-weight: 600; font-size: 24px; letter-spacing: 0.02em; color: var(--noite-suave); }
+  .contato .dados dd { font-family: "Red Hat Display"; font-weight: 700; letter-spacing: -0.01em; }
+  .contato .rodape { display: flex; justify-content: space-between; align-items: flex-end; }
+  .contato .rodape img { width: 360px; }
+  .contato .credito { font-size: 22px; color: var(--noite-suave); }
+</style>
+</head>
+<body>
+
+<!-- 1 · capa -->
+<section class="pg capa">
+  <div class="esq">
+    <img class="marca" src="img/wordmark-preto.png" alt="Ätzøk" />
+    <div class="linha-base">
+      <div class="display titulo">Press kit<br>2026</div>
+      <div class="quem"><b>Caio Costa</b><br>DJ e produtor<br>Zona Oeste, São Paulo</div>
+    </div>
+  </div>
+  <img class="foto" src="img/foto07.jpg" alt="Caio Costa, o Ätzøk, em pé diante de uma cortina vermelha" style="object-position: 50% 30%" />
+</section>
+
+<!-- 2 · bio -->
+<section class="pg bio">
+  <img class="foto" src="img/foto03.jpg" alt="Caio Costa de boné e óculos escuros, sentado" style="object-position: 50% 25%" />
+  <div class="txt">
+    <h2 class="display">Ätzøk</h2>
+    <div class="corpo">
+      <p>Ätzøk é o projeto de Caio Costa, DJ e produtor da Zona Oeste de São Paulo. Ele começou a tocar quando a VOODOOHOP espalhava festa pelas ruas da cidade, e de lá seguiu para a Mamba Negra, o Veludo Festival, a Casa Torta, o Galpão Quina e a Virada Cultural. Em dezembro, toca no Chillout Stage do Universo Paralelo.</p>
+      <p>Caio pesquisa música o tempo todo, e o set dele vai para onde a noite pede: o peak time de um pistão, aquele after que não tem hora para acabar, ou o downtempo e o trip hop que você ouve de meia na sala ou num jantar de listening bar.</p>
+      <p>Como produtor, lançou o álbum L4 / Amarela em fita K7 pela DSRPTV recs, o EP Desejos Gelados pela Bliss Records e o EP Jazzy, com Tha_Guts, também pela DSRPTV. Além dos sets solo, de pista ou longos, toca o Hanky Panky, DJ set em dupla com Boreu.</p>
+    </div>
+  </div>
+  <div class="folio"><span></span><span>02</span></div>
+</section>
+
+<!-- 3 · universo paralelo -->
+<section class="pg up">
+  <div class="txt">
+    <div>
+      <h2 class="display">Universo<br>Paralelo</h2>
+      <div class="palco">Chillout Stage · 27.12</div>
+    </div>
+    <dl class="dados">
+      <dt>19ª</dt><dd>edição do festival, de 27 de dezembro de 2026 a 4 de janeiro de 2027</dd>
+      <dt>BA</dt><dd>Praia de Pratigi, Bahia</dd>
+    </dl>
+  </div>
+  <div class="arte"><img src="img/up-arte.jpg" alt="Arte oficial do Universo Paralelo com Ätzøk" /></div>
+  <div class="folio" style="color:#8f9a86; right: 896px"><span>Ätzøk · Press kit 2026</span><span>03</span></div>
+</section>
+
+<!-- 4 · sets -->
+<section class="pg noite sets">
+  <h2 class="display">Sets</h2>
+  <div class="cartoes">
+    <a class="cartao" href="https://www.youtube.com/playlist?list=PLS5u70bALAnA">
+      <div class="img"><img class="foto" src="img/sets-youtube.jpg" alt="Set do Ätzøk gravado pela Lhama Bookings" /></div>
+      <h3>Ätzøk Sets<small>Playlist no YouTube</small></h3>
+      <div class="qr"><img src="img/qr-youtube.svg" alt="QR code da playlist no YouTube" /></div>
+    </a>
+    <a class="cartao" href="https://soundcloud.com/atzokdj/sets/aetzok-sets">
+      <div class="img"><img class="foto" src="img/foto09.jpg" alt="Caio Costa perto da janela" style="object-position: 50% 32%" /></div>
+      <h3>Ätzøk Sets<small>Playlist no SoundCloud</small></h3>
+      <div class="qr"><img src="img/qr-soundcloud.svg" alt="QR code da playlist no SoundCloud" /></div>
+    </a>
+  </div>
+  <div class="folio"><span>Ätzøk · Press kit 2026</span><span>04</span></div>
+</section>
+
+<!-- 5 · lançamentos -->
+<section class="pg discos">
+  <h2 class="display">Lançamentos</h2>
+  <div class="lista">
+    <div class="disco">
+      <img src="img/capa-l4.jpg" alt="Capa do álbum L4 / Amarela" />
+      <h3>L4 / Amarela</h3>
+      <p><b>Álbum em fita K7</b>, 8 faixas<br>DSRPTV recs · DSRPTV041</p>
+    </div>
+    <div class="disco">
+      <img src="img/capa-desejos.jpg" alt="Capa do EP Desejos Gelados" />
+      <h3>Desejos Gelados</h3>
+      <p><b>EP</b>, 4 faixas e remixes de DJ Melted e dsrptv soundsystem<br>Bliss Records · BLISS030</p>
+    </div>
+    <div class="disco">
+      <img src="img/capa-jazzy.jpg" alt="Capa do EP Jazzy" />
+      <h3>Jazzy</h3>
+      <p><b>EP com Tha_Guts</b>, remixes de Akin Deckard e DSRPTV<br>DSRPTV recs · DSRPTV003</p>
+    </div>
+  </div>
+  <div class="folio"><span>Ätzøk · Press kit 2026</span><span>05</span></div>
+</section>
+
+<!-- 6 · formatos -->
+<section class="pg noite formatos">
+  <div class="txt">
+    <h2 class="display">Na pista</h2>
+    <div class="formato"><h3>Set de pista</h3><p>Do breakbeat ao house, para a pista cheia.</p></div>
+    <div class="formato"><h3>Long set</h3><p>Horas de downtempo e trip hop, com jazz e soul.</p></div>
+    <div class="formato"><h3>Hanky Panky</h3><p>DJ set em dupla com Boreu.</p></div>
+  </div>
+  <img class="foto" src="img/foto05.jpg" alt="Caio Costa sentado, de boné, entre plantas" style="object-position: 50% 30%" />
+  <div class="folio" style="right: 856px"><span>Ätzøk · Press kit 2026</span><span>06</span></div>
+</section>
+
+<!-- 7 · palcos -->
+<section class="pg palcos">
+  <img class="foto" src="img/foto02.jpg" alt="Caio Costa sentado ao lado de uma mesa de madeira" style="object-position: 50% 40%" />
+  <div class="txt">
+    <h2 class="display">Palcos</h2>
+    <ul>
+      <li>VOODOOHOP</li>
+      <li>Mamba Negra</li>
+      <li>Veludo Festival</li>
+      <li>Casa Torta</li>
+      <li>Galpão Quina</li>
+      <li>Virada Cultural</li>
+      <li>Universo Paralelo<small class="em">27.12</small></li>
+      <li>Metanol FM</li>
+      <li>Caldo</li>
+      <li>SP na Rua</li>
+      <li>Na Manteiga</li>
+      <li>Luci Bar</li>
+    </ul>
+  </div>
+  <div class="folio"><span></span><span>07</span></div>
+</section>
+
+<!-- 8 · contato -->
+<section class="pg noite contato">
+  <img class="foto" src="img/foto01.jpg" alt="Caio Costa sentado numa poltrona, ao lado de um abajur e de uma planta" style="object-position: 45% 50%" />
+  <div class="txt">
+    <h2 class="display">Booking</h2>
+    <dl class="dados">
+      <dt>Agência</dt><dd>Lhama Bookings</dd>
+      <dt>Email</dt><dd><a href="mailto:djatzok@gmail.com">djatzok@gmail.com</a></dd>
+      <dt>Telefone</dt><dd>+55 11 91369-3358</dd>
+      <dt>Instagram</dt><dd><a href="https://www.instagram.com/_atzok/">@_atzok</a></dd>
+      <dt>SoundCloud</dt><dd><a href="https://soundcloud.com/atzokdj">soundcloud.com/atzokdj</a></dd>
+    </dl>
+    <div class="rodape">
+      <div class="credito">Fotos analógicas: Augusto Maravilha</div>
+      <img src="img/wordmark-branco.png" alt="Ätzøk" />
+    </div>
+  </div>
+</section>
+
+</body>
+</html>

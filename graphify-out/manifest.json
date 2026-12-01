@@ -6438,9 +6438,9 @@
     "semantic_hash": ""
   },
   "docs/ATZOK.md": {
-    "mtime": 1796080756.5023801,
-    "seen": 1796080781.6343486,
-    "ast_hash": "7f6bb1f919736ab2010138efd3e74065",
+    "mtime": 1796083770.3324633,
+    "seen": 1796083777.3120272,
+    "ast_hash": "521ffb47a14a0132ade0a6ffe5c52778",
     "semantic_hash": ""
   },
   "docs/figma-design-system-rules.md": {
@@ -9024,9 +9024,9 @@
     "semantic_hash": ""
   },
   "videos/agenda-cometa/compositions/cometa.html": {
-    "mtime": 1796080391.0462377,
-    "seen": 1796080781.6344597,
-    "ast_hash": "df90c9b1be9089b2703ceef1920305fb",
+    "mtime": 1796081080.7480245,
+    "seen": 1796083777.3122087,
+    "ast_hash": "fefeb6bd323dfde9ff4da3a494552d6e",
     "semantic_hash": ""
   },
   "videos/agenda-cometa/index.html": {
@@ -9063,6 +9063,132 @@
     "mtime": 1796080354.4541776,
     "seen": 1796080781.6347775,
     "ast_hash": "4e21a2bb5f70ceeee99730436b7fdd78",
+    "semantic_hash": ""
+  },
+  "posts/presskit-2026/presskit.html": {
+    "mtime": 1796083545.156242,
+    "seen": 1796083777.312046,
+    "ast_hash": "dd644a7ffe9cb07e19a70b843d8b1d7b",
+    "semantic_hash": ""
+  },
+  "posts/presskit-2026/Atzok_Press_Kit_2026.pdf": {
+    "mtime": 1796083720.141933,
+    "seen": 1796083777.3122742,
+    "ast_hash": "96294fa58cc99ddab9377b4ad8648623",
+    "semantic_hash": ""
+  },
+  "posts/presskit-2026/Atzok_Press_Kit_2026_leve.pdf": {
+    "mtime": 1796083749.9766695,
+    "seen": 1796083777.312276,
+    "ast_hash": "f555640ebd87a1c4dce02d00f274e0ba",
+    "semantic_hash": ""
+  },
+  "posts/presskit-2026/img/capa-desejos.jpg": {
+    "mtime": 1796083389.942871,
+    "seen": 1796083777.3125024,
+    "ast_hash": "0e2e5eed96a7be648a88f9a736576495",
+    "semantic_hash": ""
+  },
+  "posts/presskit-2026/img/capa-jazzy.jpg": {
+    "mtime": 1796083391.1185758,
+    "seen": 1796083777.312504,
+    "ast_hash": "f05ac357455a91be0c177fb982266fa1",
+    "semantic_hash": ""
+  },
+  "posts/presskit-2026/img/capa-l4.jpg": {
+    "mtime": 1796083389.5748544,
+    "seen": 1796083777.3125055,
+    "ast_hash": "e1793f45a4368e61903098c72e25e851",
+    "semantic_hash": ""
+  },
+  "posts/presskit-2026/img/foto01.jpg": {
+    "mtime": 1796083386.0569713,
+    "seen": 1796083777.3125072,
+    "ast_hash": "0786be692b551c980c677451a349da33",
+    "semantic_hash": ""
+  },
+  "posts/presskit-2026/img/foto02.jpg": {
+    "mtime": 1796083386.378069,
+    "seen": 1796083777.3125083,
+    "ast_hash": "fb4aff13796459aab5230096ddfaa1f1",
+    "semantic_hash": ""
+  },
+  "posts/presskit-2026/img/foto03.jpg": {
+    "mtime": 1796083386.7724025,
+    "seen": 1796083777.3125098,
+    "ast_hash": "1d6d9f646d9ee4969aae26468829e9dd",
+    "semantic_hash": ""
+  },
+  "posts/presskit-2026/img/foto04.jpg": {
+    "mtime": 1796083387.062822,
+    "seen": 1796083777.3125107,
+    "ast_hash": "09727920010e29820824a290806d95c0",
+    "semantic_hash": ""
+  },
+  "posts/presskit-2026/img/foto05.jpg": {
+    "mtime": 1796083387.3760529,
+    "seen": 1796083777.3125117,
+    "ast_hash": "53d008e40166c0c27bfe06b8085d218a",
+    "semantic_hash": ""
+  },
+  "posts/presskit-2026/img/foto06.jpg": {
+    "mtime": 1796083387.7248776,
+    "seen": 1796083777.312513,
+    "ast_hash": "5f88a87fd6c3cfbefbaa10271ff30d5d",
+    "semantic_hash": ""
+  },
+  "posts/presskit-2026/img/foto07.jpg": {
+    "mtime": 1796083388.0255518,
+    "seen": 1796083777.312514,
+    "ast_hash": "c98b8710c0afa688d1528baa35e342e9",
+    "semantic_hash": ""
+  },
+  "posts/presskit-2026/img/foto08.jpg": {
+    "mtime": 1796083388.254926,
+    "seen": 1796083777.312515,
+    "ast_hash": "f7ba64a14db81e4b6decd440409cd7ba",
+    "semantic_hash": ""
+  },
+  "posts/presskit-2026/img/foto09.jpg": {
+    "mtime": 1796083388.522659,
+    "seen": 1796083777.3125165,
+    "ast_hash": "6aca508597853590ea9b6aa5a345bd94",
+    "semantic_hash": ""
+  },
+  "posts/presskit-2026/img/qr-soundcloud.svg": {
+    "mtime": 1796083419.9235451,
+    "seen": 1796083777.312518,
+    "ast_hash": "159cc7372056c786a750ed44c77095db",
+    "semantic_hash": ""
+  },
+  "posts/presskit-2026/img/qr-youtube.svg": {
+    "mtime": 1796083419.9164858,
+    "seen": 1796083777.312519,
+    "ast_hash": "40a0901dbc0ec3f5b98703abdc70bc6c",
+    "semantic_hash": ""
+  },
+  "posts/presskit-2026/img/sets-youtube.jpg": {
+    "mtime": 1796083391.1340659,
+    "seen": 1796083777.3125205,
+    "ast_hash": "23988b885f86acfa8cf577d97a231a82",
+    "semantic_hash": ""
+  },
+  "posts/presskit-2026/img/up-arte.jpg": {
+    "mtime": 1796083391.3144166,
+    "seen": 1796083777.3125215,
+    "ast_hash": "e3beb5727294adf2967ec2bab3f7ac8b",
+    "semantic_hash": ""
+  },
+  "posts/presskit-2026/img/wordmark-branco.png": {
+    "mtime": 1796083391.3249042,
+    "seen": 1796083777.3125224,
+    "ast_hash": "720f21b88b33fe368c57ce2a0f850bc9",
+    "semantic_hash": ""
+  },
+  "posts/presskit-2026/img/wordmark-preto.png": {
+    "mtime": 1796083391.324413,
+    "seen": 1796083777.3125236,
+    "ast_hash": "d84a940644fe004de0a13e3d569a3fde",
     "semantic_hash": ""
   }
 }
