@@ -189,5 +189,18 @@
       ]
     },
     "unversioned": []
-  }
+  },
+  "renders": {
+    "latest": {
+      "id": "7cc90f52-7548-4de6-9479-01402aa87bf1",
+      "completedAt": 1796088094711,
+      "output": "/home/user/atzok/videos/sinistrao/renders/sinistrao-1080.mp4",
+      "status": "completed",
+      "revision": "460eb5c4-ba3e-4dcc-b9e3-9eafd94f75b3"
+    },
+    "retainedRevisions": [
+      "460eb5c4-ba3e-4dcc-b9e3-9eafd94f75b3"
+    ]
+  },
+  "pendingArtifactCleanup": []
 }
