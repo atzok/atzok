@@ -1,7 +1,7 @@
 {
   "version": 1,
   "historyId": "6b2cefe6-a7bc-4f3b-ab4d-6fc7f701970f",
-  "currentRevision": "b0b48fa6-7cd2-443d-81ed-2e03570b0472",
+  "currentRevision": "80eb161c-f092-44e7-a396-549fb2c54f9b",
   "pendingChanges": false,
   "files": {
     "assets/fonts/red-hat-display-latin-ext.woff2": {
@@ -17,8 +17,8 @@
       "content": "/root/.cache/hyperframes/history/6b2cefe6-a7bc-4f3b-ab4d-6fc7f701970f/blobs/21/2191e5d9ebd1f8a277c25a1b508e196ddfc64a7327ef05e19edafbeeafed05cc"
     },
     "compositions/sol.html": {
-      "hash": "d44b7985c8beade95fd4de659da0a3a712b933e3e37edaa3c44a54a4fe203c09",
-      "content": "/root/.cache/hyperframes/history/6b2cefe6-a7bc-4f3b-ab4d-6fc7f701970f/blobs/d4/d44b7985c8beade95fd4de659da0a3a712b933e3e37edaa3c44a54a4fe203c09"
+      "hash": "b4ecc4a3ce6dd7ddd4e2cf19a5b1504a00e7297e6918707597701ab78f444e05",
+      "content": "/root/.cache/hyperframes/history/6b2cefe6-a7bc-4f3b-ab4d-6fc7f701970f/blobs/b4/b4ecc4a3ce6dd7ddd4e2cf19a5b1504a00e7297e6918707597701ab78f444e05"
     },
     "hyperframes.json": {
       "hash": "35a6d4ea79ebe911f0d81705f7aace5d8ff0316b745b0311d56af50c9c237cb7",
@@ -52,6 +52,21 @@
           "after": "/root/.cache/hyperframes/history/6b2cefe6-a7bc-4f3b-ab4d-6fc7f701970f/blobs/d4/d44b7985c8beade95fd4de659da0a3a712b933e3e37edaa3c44a54a4fe203c09"
         }
       }
+    },
+    "80eb161c-f092-44e7-a396-549fb2c54f9b": {
+      "actor": {
+        "kind": "outside",
+        "name": "Outside"
+      },
+      "label": "Changed outside the app",
+      "startedAt": 1796087615877,
+      "endedAt": 1796087615878,
+      "files": {
+        "compositions/sol.html": {
+          "before": "/root/.cache/hyperframes/history/6b2cefe6-a7bc-4f3b-ab4d-6fc7f701970f/blobs/d4/d44b7985c8beade95fd4de659da0a3a712b933e3e37edaa3c44a54a4fe203c09",
+          "after": "/root/.cache/hyperframes/history/6b2cefe6-a7bc-4f3b-ab4d-6fc7f701970f/blobs/b4/b4ecc4a3ce6dd7ddd4e2cf19a5b1504a00e7297e6918707597701ab78f444e05"
+        }
+      }
     }
   },
   "checks": {
@@ -61,14 +76,15 @@
   },
   "snapshots": {
     "latest": {
-      "revision": "b0b48fa6-7cd2-443d-81ed-2e03570b0472",
-      "id": "509e4a73-ad1f-4496-8bbc-767d70eeb60e-0"
+      "revision": "80eb161c-f092-44e7-a396-549fb2c54f9b",
+      "id": "b30b19b0-cc4f-4bfe-8a6d-655b8cb88fc6-0"
     },
     "revisions": {
-      "b0b48fa6-7cd2-443d-81ed-2e03570b0472": [
+      "b0b48fa6-7cd2-443d-81ed-2e03570b0472": [],
+      "80eb161c-f092-44e7-a396-549fb2c54f9b": [
         {
           "scope": "full",
-          "id": "509e4a73-ad1f-4496-8bbc-767d70eeb60e-0",
+          "id": "b30b19b0-cc4f-4bfe-8a6d-655b8cb88fc6-0",
           "image": "/tmp/claude-0/-home-user-atzok/8563bd47-13cd-5f25-acb7-33920590bb3c/scratchpad/sinistrao/snap/frame-00-at-0.3s.png",
           "time": 0.3,
           "metadata": {
@@ -79,10 +95,10 @@
             "warnings": [],
             "partial": false
           },
-          "createdAt": 1796087508741,
-          "contentHash": "3c23ee1a37c8207afde99beb4fc7eeccce8fc4e633fd2879effeffe74a0a055c",
-          "revision": "b0b48fa6-7cd2-443d-81ed-2e03570b0472",
-          "inputFingerprint": "0e1cd0389f235b22f7fb1d6d24aabd215327aa639b44b203779f9cb573d8832e",
+          "createdAt": 1796087617657,
+          "contentHash": "25583075cfe4aa8aa48e995af2a6fad3b49b704eb2d734b37608435e0b3dcfa2",
+          "revision": "80eb161c-f092-44e7-a396-549fb2c54f9b",
+          "inputFingerprint": "9bf685e24d7c3961805ec338cd46f4cc82e00ca14a7d8f91fb13e87ad2338824",
           "inputScope": "local-project-files",
           "attribution": "recorded-revision"
         }
