@@ -29,6 +29,8 @@
   .display { font-family: "Red Hat Display"; font-weight: 900; letter-spacing: -0.035em; line-height: 0.86; }
   .corpo p { font-size: 30px; line-height: 1.5; max-width: 31em; text-wrap: pretty; }
   .corpo p + p { margin-top: 0.85em; }
+  .corpo .abre { font-weight: 600; }
+  .corpo .grifo { white-space: nowrap; }
 
   /* 1 · capa */
   .capa { grid-template-columns: 1fr 760px; }
@@ -118,8 +120,9 @@
   <div class="txt">
     <h2 class="display">Ätzøk</h2>
     <div class="corpo">
-      <p>Ätzøk é o projeto de Caio Costa, DJ e produtor da Zona Oeste de São Paulo. Ele começou a tocar quando a VOODOOHOP espalhava festa pelas ruas da cidade, e de lá seguiu para a Mamba Negra, o Veludo Festival, a Casa Torta, o Galpão Quina e a Virada Cultural. Em dezembro, toca no Chillout Stage do Universo Paralelo.</p>
-      <p>Caio pesquisa música o tempo todo, e o set dele vai para onde a noite pede: o peak time de um pistão, aquele after que não tem hora para acabar, ou o downtempo e o trip hop que você ouve de meia na sala ou num jantar de listening bar.</p>
+      <p class="abre">Ätzøk é o projeto de Caio Costa, DJ e produtor da <span class="grifo">Zona Oeste de São Paulo</span>.</p>
+      <p>Caio começou a tocar quando a VOODOOHOP espalhava festa pelas ruas da cidade e de lá seguiu para a Mamba Negra, Veludo Festival, Casa Torta, Galpão Quina e Virada Cultural. Em dezembro, toca no Chillout Stage do Universo Paralello, na Bahia.</p>
+      <p>Caio pesquisa música o tempo todo e seu set vai para onde a noite pede: o peak time de pistão, aquele after que não tem hora para acabar, ou o downtempo e o trip hop que você ouve de meia na sala ou num jantar de listening bar.</p>
       <p>Como produtor, lançou o álbum L4 / Amarela em fita K7 pela DSRPTV recs, o EP Desejos Gelados pela Bliss Records e o EP Jazzy, com Tha_Guts, também pela DSRPTV. Além dos sets solo, de pista ou longos, toca o Hanky Panky, DJ set em dupla com Boreu.</p>
     </div>
   </div>
@@ -191,7 +194,7 @@
       <li>Casa Torta</li>
       <li>Galpão Quina</li>
       <li>Virada Cultural</li>
-      <li>Universo Paralelo</li>
+      <li>Universo Paralello</li>
       <li>Metanol FM</li>
       <li>Caldo</li>
       <li>SP na Rua</li>
@@ -208,8 +211,9 @@
     <h2 class="display">Booking</h2>
     <dl class="dados">
       <dt>Agência</dt><dd>Lhama Bookings</dd>
-      <dt>Email</dt><dd><a href="mailto:djatzok@gmail.com">djatzok@gmail.com</a></dd>
-      <dt>Telefone</dt><dd>+55 11 99444-5359</dd>
+      <dt>Contato</dt><dd>Laura Loyola</dd>
+      <dt>Telefone</dt><dd>+55 11 97414-6064</dd>
+      <dt>Email</dt><dd><a href="mailto:lhamabookings@gmail.com">lhamabookings@gmail.com</a></dd>
       <dt>Instagram</dt><dd><a href="https://www.instagram.com/_atzok/">@_atzok</a></dd>
       <dt>SoundCloud</dt><dd><a href="https://soundcloud.com/atzokdj">soundcloud.com/atzokdj</a></dd>
     </dl>
@@ -286,33 +290,77 @@
       traco(svg, suave(pts), 5);
     }
 
+    function mancha(svg, d) { const p = document.createElementNS(NS, "path");
+      for (const [k, v] of Object.entries({ d, fill: AZUL, stroke: AZUL, "stroke-width": 3, "stroke-linejoin": "round" })) p.setAttribute(k, v);
+      svg.appendChild(p); }
+    const oval = (cx, cy, rx, ry, r, volta = 2 * Math.PI) => { const pts = [], N = 30, a0 = r() * 6.28;
+      for (let i = 0; i <= N; i++) { const t = a0 + (volta * i) / N, m = 1 + (r() - 0.5) * 0.05; pts.push([cx + Math.cos(t) * rx * m, cy + Math.sin(t) * ry * m]); }
+      return pts; };
+    // caixa de som em pé: frente, lateral em perspectiva, dois falantes cheios e um tweeter
+    function caixaSom(svg, x, y, w, h, prof, seed) {
+      const r = rng(seed), j = (q) => (r() - 0.5) * q, dx = prof, dy = -prof * 0.55;
+      const A = [x + j(5), y + j(5)], B = [x + w + j(5), y + j(5)], C = [x + w + j(5), y + h + j(5)], D = [x + j(5), y + h + j(5)];
+      const A2 = [A[0] + dx + j(4), A[1] + dy + j(4)], B2 = [B[0] + dx + j(4), B[1] + dy + j(4)], C2 = [C[0] + dx + j(4), C[1] + dy + j(4)];
+      traco(svg, reta([[A[0] - 6, A[1] + 3], B, C, D, A, [A[0] + 10, A[1] + j(3)]]), 5);
+      traco(svg, reta([A, A2, B2, C2, C]), 5);
+      traco(svg, reta([B, B2]), 4);
+      const cx = x + w / 2;
+      for (const [fy, fr] of [[0.3, 0.32], [0.7, 0.35]]) {
+        const rx = w * fr, ry = rx * 1.28, cy = y + h * fy;
+        mancha(svg, suave(oval(cx + j(3), cy, rx, ry, r)) + " Z");
+        traco(svg, suave(oval(cx, cy, rx + 9, ry + 10, r, 2 * Math.PI + 0.4)), 4);
+      }
+      mancha(svg, suave(oval(cx, y + h * 0.075, w * 0.06, w * 0.06, r)) + " Z");
+    }
+    // arcos de som
+    function ondas(svg, cx, cy, r0, n, passo, a0, a1, seed) {
+      const r = rng(seed);
+      for (let k = 0; k < n; k++) { const R = r0 + k * passo, pts = [], N = 14;
+        for (let i = 0; i <= N; i++) { const t = a0 + ((a1 - a0) * i) / N, m = 1 + (r() - 0.5) * 0.04; pts.push([cx + Math.cos(t) * R * m, cy + Math.sin(t) * R * m]); }
+        traco(svg, suave(pts), 5); }
+    }
+
     function desenhar() {
       const P = [...document.querySelectorAll("section.pg")];
       { // capa: curvas de nível em volta do logo, passando por baixo da foto
         const s = P[0], b = de(s, s.querySelector(".marca")), teto = de(s, s.querySelector(".capa .linha-base")).y - 40;
         const cy = b.cy - b.h * 0.16, ry = (b.y + b.h - cy) * 1.14;
-        aneis(camada(s), b.cx, cy, b.w * 0.82, ry, 4, 72, 34, 11, teto); }
+        aneis(camada(s), b.cx, cy, b.w * 0.82, ry, 4, 72, 34, 11, teto);
+        const fr = camada(s, true), t = doTexto(s, s.querySelector(".capa .titulo")), ft = de(s, s.querySelector(".capa .foto"));
+        estrela(fr, t.x + t.w * 0.62 + 54, t.y + t.h * 0.7, 40, 17, 5, 12, -Math.PI / 2);
+        zigue(fr, ft.x + 44, ft.y + ft.h - 70, 170, 110, 7, 13);
+        zigue(fr, ft.x + ft.w - 230, ft.y + ft.h - 110, 180, 120, 7, 14); }
       { // bio: estrela ao lado do nome, sinais sobre a foto
         const s = P[1], fr = camada(s, true), h = doTexto(s, s.querySelector(".bio h2")), ft = de(s, s.querySelector(".foto"));
         estrela(fr, h.x + h.w + 64, h.y + 34, 44, 19, 5, 21, -Math.PI / 2);
         zigue(fr, ft.x + 48, ft.y + ft.h - 120, 190, 120, 7, 22);
-        zigue(fr, ft.x + ft.w - 250, ft.y + ft.h - 160, 200, 140, 7, 23); }
+        zigue(fr, ft.x + ft.w - 250, ft.y + ft.h - 160, 200, 140, 7, 23);
+        const g = doTexto(s, s.querySelector(".grifo")); sublinha(fr, g.x - 4, g.x + g.w + 6, g.y + g.h + 2, 24); }
       { // sets: laço em volta de cada QR
         const s = P[2], fr = camada(s, true);
-        s.querySelectorAll(".qr").forEach((q, i) => laco(fr, de(s, q), 30, 26, 31 + i)); }
+        s.querySelectorAll(".qr").forEach((q, i) => laco(fr, de(s, q), 30, 26, 31 + i));
+        s.querySelectorAll(".cartao .img").forEach((im, i) => { const b = de(s, im); zigue(fr, b.x + b.w - 240, b.y + 130, 210, 110, 7, 35 + i); }); }
       { // lançamentos: estrela atrás do disco do meio
         const s = P[3], c = de(s, s.querySelectorAll(".disco img")[1]);
-        estrela(camada(s), c.cx, c.cy - 14, 350, 236, 9, 41, 0, 0.72); }
+        estrela(camada(s), c.cx, c.cy - 14, 350, 236, 9, 41, 0, 0.72);
+        const fr = camada(s, true), capas = s.querySelectorAll(".disco img"), c0 = de(s, capas[0]), c2 = de(s, capas[2]);
+        estrela(fr, c0.x - 6, c0.y + 4, 36, 8, 4, 42, 0.1);
+        estrela(fr, c2.x + c2.w + 4, c2.y + 2, 30, 7, 4, 43, 0.3);
+        estrela(fr, c2.x + c2.w - 30, c2.y + c2.h + 6, 22, 6, 4, 44, 0); }
       { // na pista: sinais saindo do mixer
         const s = P[4], fr = camada(s, true), ft = de(s, s.querySelector(".foto"));
         zigue(fr, ft.x + 36, ft.y + ft.h - 250, 200, 130, 7, 51);
-        zigue(fr, ft.x + ft.w - 240, ft.y + ft.h - 300, 200, 150, 7, 52); }
-      { // palcos: circula o Universo Paralelo
-        const s = P[5], li = [...s.querySelectorAll("li")].find((e) => e.textContent.trim() === "Universo Paralelo");
-        laco(camada(s, true), doTexto(s, li), 30, 4, 61); }
-      { // booking: sublinha o email
+        zigue(fr, ft.x + ft.w - 240, ft.y + ft.h - 300, 200, 150, 7, 52);
+        ondas(fr, ft.x + 330, ft.y + 130, 80, 3, 42, -0.62, 0.62, 53); }
+      { // palcos: circula o Universo Paralello; caixas de som no canto
+        const s = P[5], li = [...s.querySelectorAll("li")].find((e) => e.textContent.trim() === "Universo Paralello");
+        const fr = camada(s, true); laco(fr, doTexto(s, li), 30, 4, 61);
+        caixaSom(fr, 1524, 694, 102, 286, 30, 62);
+        caixaSom(fr, 1666, 716, 96, 264, 28, 63); }
+      { // booking: sublinha o email da Lhama, estrela no título
         const s = P[6], e = doTexto(s, s.querySelector('a[href^="mailto"]'));
-        sublinha(camada(s, true), e.x - 6, e.x + e.w + 12, e.y + e.h + 6, 71); }
+        sublinha(camada(s, true), e.x - 6, e.x + e.w + 12, e.y + e.h + 6, 71);
+        const h = doTexto(s, s.querySelector(".contato h2")); estrela(camada(s, true), h.x + h.w + 56, h.y + 30, 40, 17, 5, 73, -Math.PI / 2); }
       window.__rabiscos = true;
     }
     document.fonts.ready.then(() => requestAnimationFrame(desenhar));

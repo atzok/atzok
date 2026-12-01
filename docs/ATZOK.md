@@ -13,7 +13,19 @@ seções; decisões e novidades vão no diário.
 
 ## Bio
 
-### Bio atual (2026-11-23, v6, reescrita em tom mais natural; formato do press kit de 2023)
+### Bio atual (2026-12-01, v7, texto do Caio; é a do press kit 2026)
+
+Ätzøk é o projeto de Caio Costa, DJ e produtor da Zona Oeste de São Paulo.
+
+Caio começou a tocar quando a VOODOOHOP espalhava festa pelas ruas da cidade e de lá seguiu para a Mamba Negra, Veludo Festival, Casa Torta, Galpão Quina e Virada Cultural. Em dezembro, toca no Chillout Stage do Universo Paralello, na Bahia.
+
+Caio pesquisa música o tempo todo e seu set vai para onde a noite pede: o peak time de pistão, aquele after que não tem hora para acabar, ou o downtempo e o trip hop que você ouve de meia na sala ou num jantar de listening bar.
+
+Como produtor, lançou o álbum L4 / Amarela em fita K7 pela DSRPTV recs, o EP Desejos Gelados pela Bliss Records e o EP Jazzy, com Tha_Guts, também pela DSRPTV. Além dos sets solo, de pista ou longos, toca o Hanky Panky, DJ set em dupla com Boreu.
+
+Nota: o nome oficial do festival é **Universo Paralello** (com dois L); usar assim daqui em diante.
+
+### Bio anterior (2026-11-23, v6)
 
 Ätzøk é o projeto de Caio Costa, DJ e produtor da Zona Oeste de São Paulo. Ele começou a tocar quando a VOODOOHOP espalhava festa pelas ruas da cidade, e de lá seguiu para a Mamba Negra, o Veludo Festival, a Casa Torta, o Galpão Quina e a Virada Cultural. Em dezembro, toca no Chillout Stage do Universo Paralelo.
 
@@ -96,12 +108,12 @@ Saíram da agenda anterior: 4 dez (Hanky Panky, local a anunciar) e "11 jan Bahi
 
 ## Contato e links
 
-- Booking: **Lhama Bookings**, ou direto com o Caio.
+- Booking: **Lhama Bookings**, contato **Laura Loyola**, +55 11 97414-6064, lhamabookings@gmail.com. No press kit entra só o contato da Lhama (pedido do Caio em 2026-12-01).
 - Instagram: **@_atzok** (confirmado pelo Caio em 2026-11-24)
 - SoundCloud: soundcloud.com/atzokdj · Bandcamp: djatzok.bandcamp.com
 - Plataformas: SoundCloud, Bandcamp, Spotify.
 - Sets: YouTube (playlist "Ätzøk Sets", youtube.com/playlist?list=PLS5u70bALAnA) e SoundCloud (soundcloud.com/atzokdj/sets/aetzok-sets).
-- Email de booking: djatzok@gmail.com. Telefone: +55 11 99444-5359 (confirmado pelo Caio em 2026-12-01; o +55 11 91369-3358 do kit de 2023 saiu).
+- Contato direto do Caio (fora do press kit): djatzok@gmail.com, +55 11 99444-5359.
 
 ## Ideias de conteúdo
 
@@ -275,3 +287,4 @@ Estilo aprovado para posts (v2): foto real, cards brancos, caixa alta condensada
 - Drive: a versão leve nova substituiu a anterior na pasta "ÄTZØK - PRESS KIT" (a v1 foi para a lixeira).
 - Drive, pasta "ÄTZØK - PRESS KIT": "Ätzøk · Press kit 2026.pdf" (v2) na raiz. Criada a subpasta "Press kit 2023 (antigo)" para guardar o "Atzok_Press Kit.pdf" de 2023; o conector não tem permissão para mover esse arquivo (foi criado fora dele), então o Caio arrasta à mão.
 - Press kit v3 (prévia, aguardando ok para trocar no Drive): intervenções de caneta azul (#2F3CFF) seguindo a ref "Synk / Funky Shirts MZN" que o Caio mandou: curvas de nível em volta do logo na capa (logo reduzido para 460 px, anéis passam por baixo da foto e param antes do título), estrela e sinais em zigue-zague na bio, laço em volta dos QR codes nos Sets, estrela achatada atrás do Desejos Gelados nos Lançamentos, sinais saindo do mixer no Na pista, Universo Paralelo circulado nos Palcos, email sublinhado no Booking. Traços em vetor gerados por script com semente fixa.
+- Press kit v4: mais intervenções (pedido do Caio): caixas de som desenhadas no Palcos (duas torres com falantes cheios de azul), estrela e sinais na foto da capa, "Zona Oeste de São Paulo" sublinhado na bio, sinais saindo das fotos nos Sets, brilhos nas capas dos Lançamentos, ondas de som saindo dos fones no Na pista, estrela no título do Booking. Bio trocada pela v7 do Caio. Booking só com a Lhama: Laura Loyola, +55 11 97414-6064, lhamabookings@gmail.com (+ Instagram e SoundCloud). "Universo Paralello" com dois L.
