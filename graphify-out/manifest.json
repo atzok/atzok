@@ -6438,9 +6438,9 @@
     "semantic_hash": ""
   },
   "docs/ATZOK.md": {
-    "mtime": 1796084744.2403471,
-    "seen": 1796084749.6012237,
-    "ast_hash": "94e3a92cdb316a69370a5b90c8df17fc",
+    "mtime": 1796084868.7266636,
+    "seen": 1796085603.7215624,
+    "ast_hash": "5691a18d828f2e9ca4e6155c91881279",
     "semantic_hash": ""
   },
   "docs/figma-design-system-rules.md": {
@@ -9066,21 +9066,21 @@
     "semantic_hash": ""
   },
   "posts/presskit-2026/presskit.html": {
-    "mtime": 1796084632.9348333,
-    "seen": 1796084749.6012392,
-    "ast_hash": "bff51580b69365268969d7270afa0af5",
+    "mtime": 1796085560.7880783,
+    "seen": 1796085603.7215767,
+    "ast_hash": "48dc2a988c3569340a4f50149a45525c",
     "semantic_hash": ""
   },
   "posts/presskit-2026/Atzok_Press_Kit_2026.pdf": {
-    "mtime": 1796084649.6466506,
-    "seen": 1796084749.6014106,
-    "ast_hash": "307c4fc6677591361b905ac68a7c340d",
+    "mtime": 1796085596.342707,
+    "seen": 1796085603.721725,
+    "ast_hash": "49689c990837add29d16de8fbe0e9c39",
     "semantic_hash": ""
   },
   "posts/presskit-2026/Atzok_Press_Kit_2026_leve.pdf": {
-    "mtime": 1796084652.8466508,
-    "seen": 1796084749.6014118,
-    "ast_hash": "85a3162f230540dd849626e0ae81c0af",
+    "mtime": 1796085599.458707,
+    "seen": 1796085603.7217264,
+    "ast_hash": "bd70555286219dfabef153bd340de56d",
     "semantic_hash": ""
   },
   "posts/presskit-2026/img/capa-desejos.jpg": {
@@ -9195,6 +9195,12 @@
     "mtime": 1796084556.346645,
     "seen": 1796084749.6015623,
     "ast_hash": "2ca02f5a7dfe8363c926c5a9cdc42693",
+    "semantic_hash": ""
+  },
+  "posts/presskit-2026/paginas.jpg": {
+    "mtime": 1796085599.5170255,
+    "seen": 1796085603.7218974,
+    "ast_hash": "7547797bac5346038cf2cb4b892173d0",
     "semantic_hash": ""
   }
 }
