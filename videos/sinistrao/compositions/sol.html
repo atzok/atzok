@@ -1,0 +1,103 @@
+<template>
+  <style>
+    @font-face { font-family: "RHD"; font-weight: 300 900; src: url("assets/fonts/red-hat-display-latin.woff2"); unicode-range: U+0000-00FF; }
+    @font-face { font-family: "RHD"; font-weight: 300 900; src: url("assets/fonts/red-hat-display-latin-ext.woff2"); unicode-range: U+0100-024F; }
+    #root { position: absolute; inset: 0; overflow: hidden;
+      background: linear-gradient(180deg, #3438b0 0%, #2d62c9 34%, #17a3df 66%, #17a3df 100%); }
+    .k { position: absolute; }
+    #sx-cena { left: 0; top: 0; width: 1080px; height: 1920px; }
+    #sx-marca { left: 330px; top: 660px; width: 420px; height: 345px; background: #ff4b1f;
+      -webkit-mask: url("assets/wordmark-preto.png") center / contain no-repeat; mask: url("assets/wordmark-preto.png") center / contain no-repeat; }
+    .titulo { left: 0; right: 0; top: 118px; text-align: center; font-family: RHD; font-weight: 900; font-size: 112px; letter-spacing: -0.03em; line-height: 0.9; color: #ff4b1f; }
+    .sub { left: 0; right: 0; top: 250px; text-align: center; font-family: RHD; font-weight: 700; font-size: 30px; letter-spacing: 0.24em; color: #f6e64a; }
+  </style>
+
+  <div id="root" data-composition-id="sol" data-width="1080" data-height="1920" data-layout-allow-overlap>
+    <svg id="sx-cena" class="k" viewBox="0 0 1080 1920" data-layout-ignore>
+      <defs>
+        <radialGradient id="sx-halo-g">
+          <stop offset="0" stop-color="#fbf07a" />
+          <stop offset="0.5" stop-color="#f6e64a" />
+          <stop offset="0.84" stop-color="#f8a63a" />
+          <stop offset="1" stop-color="#ff4b1f" />
+        </radialGradient>
+      </defs>
+      <g id="sx-sol">
+        <g id="sx-raios" fill="#ff4b1f"></g>
+        <circle id="sx-halo" cx="540" cy="830" r="345" fill="url(#sx-halo-g)" />
+        <g id="sx-pontos" fill="#ff4b1f"></g>
+      </g>
+      <g id="sx-campo"></g>
+    </svg>
+    <div id="sx-marca" class="k" data-layout-ignore></div>
+    <div class="k titulo">beat sinistrão</div>
+    <div class="k sub">ÄTZØK · UNRELEASED</div>
+  </div>
+
+  <script>
+    (function () {
+      const $ = (id) => document.getElementById(id);
+      const NS = "http://www.w3.org/2000/svg", TAU = Math.PI * 2, CX = 540, CY = 830;
+      /*DADOS*/ const D = null; /*FIM*/
+      const L = D ? D.dur : 30, FPS = D ? D.fps : 30;
+      const rng = (s) => () => { s = (s + 0x6d2b79f5) | 0; let t = Math.imul(s ^ (s >>> 15), 1 | s); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
+      // energia do grave no tempo t (0..1); sem dados, um pulso de 90 BPM
+      const energia = (t) => { if (D) { const i = Math.min(D.e.length - 1, Math.max(0, Math.round(t * FPS))); return D.e[i]; }
+        const b = (t * 1.5) % 1; return Math.exp(-b * 6); };
+
+      // pontilhado do halo: denso na borda, ralo no meio (fixo)
+      { const r = rng(7); let h = "";
+        for (let i = 0; i < 2600; i++) { const a = r() * TAU, u = Math.sqrt(r()), d = 250 + u * 170;
+          if (r() > (d - 250) / 170 * 1.2) continue;
+          h += `<circle cx="${(CX + Math.cos(a) * d).toFixed(1)}" cy="${(CY + Math.sin(a) * d).toFixed(1)}" r="${(1.6 + r() * 1.8).toFixed(1)}"/>`; }
+        $("sx-pontos").innerHTML = h; }
+
+      // chama: língua ondulada saindo do círculo para fora
+      const RAIOS = [], NR = 26;
+      { const r = rng(3); for (let i = 0; i < NR; i++) RAIOS.push({ a: (i / NR) * TAU + (r() - 0.5) * 0.08, len: 200 + r() * 150, amp: 14 + r() * 14, ondas: 1.2 + r() * 0.9, larg: 22 + r() * 12, fase: r() * TAU, curva: (r() < 0.5 ? -1 : 1) }); }
+      function chama(R, t, e) {
+        const N = 40, pts = [], ca = Math.cos(R.a), sa = Math.sin(R.a), r0 = 330;
+        const teto = sa < -0.2 ? (CY - 360 - r0) / -sa : 1e9, len = Math.min(teto, R.len) * (1 + 0.06 * e + 0.03 * Math.sin(TAU * t / 6 + R.fase));
+        const P = (u, lado) => { const along = r0 + u * len, w = R.larg * (1 - u) ** 0.9 * lado;
+          const off = R.amp * Math.sin(u * R.ondas * TAU + R.fase - TAU * t / 3) * (0.3 + u) + R.curva * 40 * u * u;
+          return [CX + ca * along - sa * (off + w), CY + sa * along + ca * (off + w)]; };
+        for (let i = 0; i <= N; i++) pts.push(P(i / N, 1));
+        for (let i = N; i >= 0; i--) pts.push(P(i / N, -1));
+        return "M" + pts.map((p) => p[0].toFixed(1) + " " + p[1].toFixed(1)).join(" L") + " Z";
+      }
+
+      // campo de flores-leque (fileiras de trás para a frente)
+      const FLORES = [];
+      { const r = rng(11), linhas = 7;
+        for (let l = 0; l < linhas; l++) { const y = 1400 + l * 82, raio = 58 + l * 9, passo = raio * 1.55, x0 = (l % 2) * passo / 2 - passo / 2;
+          for (let x = x0; x < 1080 + passo; x += passo) FLORES.push({ x: x + (r() - 0.5) * 16, y: y + (r() - 0.5) * 10, raio: raio * (0.92 + r() * 0.16), fase: r() * TAU }); } }
+      function leque(f) {
+        const n = 7, R = f.raio; let d = `M${-R} 0`;
+        for (let i = 0; i < n; i++) { const a0 = Math.PI + (i / n) * Math.PI, a1 = Math.PI + ((i + 1) / n) * Math.PI, am = (a0 + a1) / 2;
+          d += ` Q${(Math.cos(am) * R * 1.16).toFixed(1)} ${(Math.sin(am) * R * 1.16).toFixed(1)} ${(Math.cos(a1) * R).toFixed(1)} ${(Math.sin(a1) * R).toFixed(1)}`; }
+        d += " Z"; let v = "";
+        for (let i = 1; i < n; i++) { const a = Math.PI + (i / n) * Math.PI; v += `M0 0 L${(Math.cos(a) * R * 0.92).toFixed(1)} ${(Math.sin(a) * R * 0.92).toFixed(1)} `; }
+        return `<path d="${d}" fill="#ff4b1f" stroke="#2f9e5e" stroke-width="6" stroke-linejoin="round"/><path d="${v}" stroke="#2f9e5e" stroke-width="5" stroke-linecap="round" fill="none"/><path d="M${-R * 0.34} 0 A${R * 0.34} ${R * 0.34} 0 0 1 ${R * 0.34} 0" stroke="#2f9e5e" stroke-width="5" fill="none"/>`;
+      }
+      $("sx-campo").innerHTML = `<rect x="0" y="1380" width="1080" height="560" fill="#2f9e5e"/>` +
+        FLORES.map((f, i) => `<g id="sx-f${i}" transform="translate(${f.x.toFixed(1)} ${f.y.toFixed(1)})">${leque(f)}</g>`).join("");
+      const flores = FLORES.map((_, i) => $("sx-f" + i));
+
+      function quadro(t) {
+        const e = energia(t);
+        $("sx-raios").innerHTML = RAIOS.map((R) => `<path d="${chama(R, t, e)}"/>`).join("");
+        $("sx-sol").setAttribute("transform", `rotate(${((t / L) * 12).toFixed(2)} ${CX} ${CY})`);
+        $("sx-halo").setAttribute("r", (345 * (1 + 0.035 * e)).toFixed(1));
+        $("sx-pontos").setAttribute("transform", `rotate(${(-(t / L) * 20).toFixed(2)} ${CX} ${CY})`);
+        const s = 1 + 0.025 * e; $("sx-marca").style.transform = `scale(${s.toFixed(4)})`;
+        flores.forEach((g, i) => { const f = FLORES[i], rot = 2.2 * Math.sin(TAU * t / 5 + f.fase + f.x / 300), sy = 1 + 0.04 * e * (f.y > 1700 ? 1 : 0.5);
+          g.setAttribute("transform", `translate(${f.x.toFixed(1)} ${f.y.toFixed(1)}) rotate(${rot.toFixed(2)}) scale(1 ${sy.toFixed(3)})`); });
+      }
+      window.addEventListener("hf-seek", (ev) => quadro(ev.detail.time));
+      quadro(0);
+      const tl = gsap.timeline({ paused: true });
+      tl.to({}, { duration: 0.01 }, L - 0.01);
+      window.__timelines["sol"] = tl;
+    })();
+  </script>
+</template>

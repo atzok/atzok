@@ -1,0 +1,93 @@
+{
+  "version": 1,
+  "historyId": "6b2cefe6-a7bc-4f3b-ab4d-6fc7f701970f",
+  "currentRevision": "b0b48fa6-7cd2-443d-81ed-2e03570b0472",
+  "pendingChanges": false,
+  "files": {
+    "assets/fonts/red-hat-display-latin-ext.woff2": {
+      "hash": "bacbe6f55aa267503b6668a57bb7803b29c32d3bc2f6f7c84effd99ddae17a97",
+      "content": "/root/.cache/hyperframes/history/6b2cefe6-a7bc-4f3b-ab4d-6fc7f701970f/blobs/ba/bacbe6f55aa267503b6668a57bb7803b29c32d3bc2f6f7c84effd99ddae17a97"
+    },
+    "assets/fonts/red-hat-display-latin.woff2": {
+      "hash": "39d2ddd13759cf61a3342d25f1f342d220e379f0e157bd963ee9cd5dd461d718",
+      "content": "/root/.cache/hyperframes/history/6b2cefe6-a7bc-4f3b-ab4d-6fc7f701970f/blobs/39/39d2ddd13759cf61a3342d25f1f342d220e379f0e157bd963ee9cd5dd461d718"
+    },
+    "assets/wordmark-preto.png": {
+      "hash": "2191e5d9ebd1f8a277c25a1b508e196ddfc64a7327ef05e19edafbeeafed05cc",
+      "content": "/root/.cache/hyperframes/history/6b2cefe6-a7bc-4f3b-ab4d-6fc7f701970f/blobs/21/2191e5d9ebd1f8a277c25a1b508e196ddfc64a7327ef05e19edafbeeafed05cc"
+    },
+    "compositions/sol.html": {
+      "hash": "d44b7985c8beade95fd4de659da0a3a712b933e3e37edaa3c44a54a4fe203c09",
+      "content": "/root/.cache/hyperframes/history/6b2cefe6-a7bc-4f3b-ab4d-6fc7f701970f/blobs/d4/d44b7985c8beade95fd4de659da0a3a712b933e3e37edaa3c44a54a4fe203c09"
+    },
+    "hyperframes.json": {
+      "hash": "35a6d4ea79ebe911f0d81705f7aace5d8ff0316b745b0311d56af50c9c237cb7",
+      "content": "/root/.cache/hyperframes/history/6b2cefe6-a7bc-4f3b-ab4d-6fc7f701970f/blobs/35/35a6d4ea79ebe911f0d81705f7aace5d8ff0316b745b0311d56af50c9c237cb7"
+    },
+    "index.html": {
+      "hash": "897a09f763cb4947cd76f73258a01966e0c59c4d66cb2b065358948e382addd8",
+      "content": "/root/.cache/hyperframes/history/6b2cefe6-a7bc-4f3b-ab4d-6fc7f701970f/blobs/89/897a09f763cb4947cd76f73258a01966e0c59c4d66cb2b065358948e382addd8"
+    },
+    "meta.json": {
+      "hash": "a141b27bd12ca5b5d2d3b456895766771115bcda59dbb4bbc314e9ca5a306e95",
+      "content": "/root/.cache/hyperframes/history/6b2cefe6-a7bc-4f3b-ab4d-6fc7f701970f/blobs/a1/a141b27bd12ca5b5d2d3b456895766771115bcda59dbb4bbc314e9ca5a306e95"
+    },
+    "package.json": {
+      "hash": "fdb3f39a5594023420f1992cdec68c5d5c2098e5436733f5fae07896d71ac2b1",
+      "content": "/root/.cache/hyperframes/history/6b2cefe6-a7bc-4f3b-ab4d-6fc7f701970f/blobs/fd/fdb3f39a5594023420f1992cdec68c5d5c2098e5436733f5fae07896d71ac2b1"
+    }
+  },
+  "revisions": {
+    "b0b48fa6-7cd2-443d-81ed-2e03570b0472": {
+      "actor": {
+        "kind": "outside",
+        "name": "Outside"
+      },
+      "label": "Changed outside the app",
+      "startedAt": 1796087507097,
+      "endedAt": 1796087507097,
+      "files": {
+        "compositions/sol.html": {
+          "before": "/root/.cache/hyperframes/history/6b2cefe6-a7bc-4f3b-ab4d-6fc7f701970f/blobs/91/912e616d0af616c8764c7993a822cd91f175c038d209386292a838db9d3e2eb0",
+          "after": "/root/.cache/hyperframes/history/6b2cefe6-a7bc-4f3b-ab4d-6fc7f701970f/blobs/d4/d44b7985c8beade95fd4de659da0a3a712b933e3e37edaa3c44a54a4fe203c09"
+        }
+      }
+    }
+  },
+  "checks": {
+    "latest": null,
+    "revisions": {},
+    "unversioned": []
+  },
+  "snapshots": {
+    "latest": {
+      "revision": "b0b48fa6-7cd2-443d-81ed-2e03570b0472",
+      "id": "509e4a73-ad1f-4496-8bbc-767d70eeb60e-0"
+    },
+    "revisions": {
+      "b0b48fa6-7cd2-443d-81ed-2e03570b0472": [
+        {
+          "scope": "full",
+          "id": "509e4a73-ad1f-4496-8bbc-767d70eeb60e-0",
+          "image": "/tmp/claude-0/-home-user-atzok/8563bd47-13cd-5f25-acb7-33920590bb3c/scratchpad/sinistrao/snap/frame-00-at-0.3s.png",
+          "time": 0.3,
+          "metadata": {
+            "width": 1080,
+            "height": 1920,
+            "zoomScale": 1,
+            "browserGpuMode": "auto",
+            "warnings": [],
+            "partial": false
+          },
+          "createdAt": 1796087508741,
+          "contentHash": "3c23ee1a37c8207afde99beb4fc7eeccce8fc4e633fd2879effeffe74a0a055c",
+          "revision": "b0b48fa6-7cd2-443d-81ed-2e03570b0472",
+          "inputFingerprint": "0e1cd0389f235b22f7fb1d6d24aabd215327aa639b44b203779f9cb573d8832e",
+          "inputScope": "local-project-files",
+          "attribution": "recorded-revision"
+        }
+      ]
+    },
+    "unversioned": []
+  }
+}
