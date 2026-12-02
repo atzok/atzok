@@ -195,7 +195,7 @@ Estilo aprovado para posts (v2): foto real, cards brancos, caixa alta condensada
 
 | Peça | Onde | Estado |
 |---|---|---|
-| Landing page (pt-BR) | `site/index.html` | Publicada no repo; destaque 27.12 Universo Paralelo |
+| Site (pt-BR), refeito a partir do press kit 2026 | `site/index.html`, `site/estilo.css`, `site/site.js` | Pronto no repo (2026-12-02), falta hospedar |
 | Vídeo vertical de apresentação (60 s, 1080×1920, HyperFrames) | `videos/apresentacao/` | Cenas prontas, narração feminina pt-BR sincronizada |
 | Roteiro da narração | `videos/apresentacao/narracao.txt` | Grafia fonética para TTS |
 | Regras de design | `docs/figma-design-system-rules.md` | |
@@ -289,3 +289,7 @@ Estilo aprovado para posts (v2): foto real, cards brancos, caixa alta condensada
 - Press kit v3 (prévia, aguardando ok para trocar no Drive): intervenções de caneta azul (#2F3CFF) seguindo a ref "Synk / Funky Shirts MZN" que o Caio mandou: curvas de nível em volta do logo na capa (logo reduzido para 460 px, anéis passam por baixo da foto e param antes do título), estrela e sinais em zigue-zague na bio, laço em volta dos QR codes nos Sets, estrela achatada atrás do Desejos Gelados nos Lançamentos, sinais saindo do mixer no Na pista, Universo Paralelo circulado nos Palcos, email sublinhado no Booking. Traços em vetor gerados por script com semente fixa.
 - Press kit v4: mais intervenções (pedido do Caio): caixas de som desenhadas no Palcos (duas torres com falantes cheios de azul), estrela e sinais na foto da capa, "Zona Oeste de São Paulo" sublinhado na bio, sinais saindo das fotos nos Sets, brilhos nas capas dos Lançamentos, ondas de som saindo dos fones no Na pista, estrela no título do Booking. Bio trocada pela v7 do Caio. Booking só com a Lhama: Laura Loyola, +55 11 97414-6064, lhamabookings@gmail.com (+ Instagram e SoundCloud). "Universo Paralello" com dois L.
 - Press kit exportado página por página (7 JPG 1920×1080): `posts/presskit-2026/paginas/` e no Drive, subpasta "Press kit 2026 · páginas" dentro de "ÄTZØK - PRESS KIT".
+
+### 2026-12-02
+- Site novo a partir do press kit 2026 (`site/`): HTML/CSS/JS puros, sem framework. Mesma identidade (papel e noite, Red Hat, fotos P&B, caneta azul que se desenha quando a seção aparece). Seções: capa (logo com anéis, "DJ e produtor da Zona Oeste de São Paulo", 27.12 UP), agenda (datas que já passaram somem sozinhas), bio v7, sets (YouTube e SoundCloud tocam dentro do site, o player só carrega no clique), lançamentos (Bandcamp e SoundCloud), na pista, palcos (caixas de som desenhadas), booking da Lhama (email, telefone, copiar email, press kit em PDF). Menu de tela cheia no celular. Testado em 1440, 820, 390 e 320 px. Falta: hospedar e um domínio.
+- Visualizer "beat sinistrão" (unreleased): `videos/sinistrao/`, Reels 1 min (0:28–1:28 do beat), sol de chamas no estilo pôster psicodélico, chamas reagem à onda do áudio. Render 1080 em `renders/` (54 MB, fora do git junto com o áudio).
