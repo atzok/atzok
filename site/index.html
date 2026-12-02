@@ -4,192 +4,227 @@
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>Ätzøk · DJ e produtor da Zona Oeste de São Paulo</title>
-<meta name="description" content="Ätzøk é Caio Costa, DJ e produtor da Zona Oeste de São Paulo. Sets de pista, long sets de downtempo e trip hop, lançamentos e booking pela Lhama Bookings." />
+<meta name="description" content="Ätzøk é Caio Costa, DJ e produtor da Zona Oeste de São Paulo. Agenda, sets, lançamentos, Raio-X das faixas e booking pela Lhama Bookings." />
 <meta property="og:title" content="Ätzøk · DJ e produtor da Zona Oeste de São Paulo" />
-<meta property="og:description" content="Sets, lançamentos, agenda e booking. Dia 27.12 no Chillout Stage do Universo Paralello." />
+<meta property="og:description" content="Agenda, sets, lançamentos e booking. 27.12 no Chillout Stage do Universo Paralello." />
 <meta property="og:type" content="website" />
 <meta property="og:image" content="share.jpg" />
 <meta name="twitter:card" content="summary_large_image" />
 <meta name="theme-color" content="#ece7dc" />
 <link rel="icon" href="fotos/wordmark-preto.png" />
 <link rel="preload" href="fontes/red-hat-display-latin.woff2" as="font" type="font/woff2" crossorigin />
-<link rel="preload" href="fontes/red-hat-text-latin.woff2" as="font" type="font/woff2" crossorigin />
-<link rel="stylesheet" href="estilo.css" />
 </head>
 <body>
 <a class="pular" href="#conteudo">Pular para o conteúdo</a>
 
-<header class="topo" id="topo">
-  <a class="topo-marca" href="#inicio" aria-label="Ätzøk, início"><img src="fotos/wordmark-preto.png" alt="" width="1200" height="986" /></a>
-  <nav class="topo-nav" id="menu" aria-label="Seções">
+<header class="nav" id="nav">
+  <a class="nav-marca" href="#inicio" aria-label="Ätzøk, início"><img src="fotos/wordmark-branco.png" alt="" width="1200" height="986" /></a>
+  <nav class="nav-links" id="menu" aria-label="Seções">
     <a href="#agenda">Agenda</a>
-    <a href="#bio">Bio</a>
-    <a href="#sets">Sets</a>
+    <a href="#ouvir">Ouvir</a>
     <a href="#lancamentos">Lançamentos</a>
-    <a href="#na-pista">Na pista</a>
-    <a href="#palcos">Palcos</a>
-    <a class="botao botao-cheio" href="#booking">Contratar</a>
+    <a href="#videos">Vídeos</a>
+    <a href="#sobre">Sobre</a>
+    <a href="#booking">Booking</a>
   </nav>
-  <button class="topo-menu" type="button" aria-expanded="false" aria-controls="menu"><span class="sr">Abrir menu</span><i></i><i></i></button>
+  <button class="nav-menu" type="button" aria-expanded="false" aria-controls="menu"><span class="sr">Abrir menu</span><i></i><i></i></button>
 </header>
 
 <main id="conteudo">
 
+  <!-- 1 · capa: colagem de fotos analógicas que se arrastam, logo correndo no meio -->
   <section class="capa" id="inicio" aria-labelledby="capa-t">
-    <div class="capa-papel" data-caneta="capa">
-      <img class="capa-logo" src="fotos/wordmark-preto.png" alt="Ätzøk" width="1200" height="986" />
-      <div class="capa-base">
-        <h1 id="capa-t" class="display">DJ e produtor da Zona Oeste de São Paulo</h1>
-        <p class="capa-fato"><b>27.12</b> Chillout Stage do Universo Paralello, Bahia</p>
-        <div class="acoes">
-          <a class="botao botao-cheio" href="#sets">Ouvir os sets</a>
-          <a class="botao" href="#booking">Contratar</a>
-        </div>
-      </div>
+    <div class="faixa" aria-hidden="true"><div class="faixa-trilho" id="faixa"></div></div>
+    <div class="colagem" id="colagem">
+      <figure class="cola" data-x="5" data-y="13" data-w="13" data-mx="3" data-my="9" data-mw="34" data-z="1" data-rabisco="anel"><img src="fotos/foto07-p.jpg" alt="Caio Costa diante de uma cortina" width="504" height="760" /></figure>
+      <figure class="cola" data-x="41" data-y="7" data-w="11" data-mx="62" data-my="7" data-mw="32" data-z="1"><img src="fotos/foto03-p.jpg" alt="Caio Costa de óculos escuros, sentado" width="504" height="760" /></figure>
+      <figure class="cola" data-x="74" data-y="10" data-w="13" data-mx="66" data-my="55" data-mw="30" data-z="1"><img src="fotos/foto05-p.jpg" alt="Caio Costa sentado entre plantas" width="504" height="760" /></figure>
+      <figure class="cola" data-x="22" data-y="55" data-w="14" data-mx="6" data-my="57" data-mw="40" data-z="3" data-rabisco="zigue"><img src="fotos/antigo-pickups-p.jpg" alt="Caio Costa tocando nas pick-ups" width="760" height="760" /></figure>
+      <figure class="cola" data-x="57" data-y="52" data-w="12" data-mx="38" data-my="36" data-mw="26" data-z="3" data-rabisco="estrela"><img src="fotos/foto09-p.jpg" alt="Caio Costa perto de uma janela" width="504" height="760" /></figure>
+      <figure class="cola so-grande" data-x="83" data-y="56" data-w="15" data-z="3"><img src="fotos/antigo-notebook-p.jpg" alt="Caio Costa tocando no notebook" width="760" height="507" /></figure>
+      <figure class="cola so-grande" data-x="2" data-y="60" data-w="9" data-z="1"><img src="fotos/foto08-p.jpg" alt="Caio Costa de óculos escuros diante de uma cortina" width="504" height="760" /></figure>
     </div>
-    <div class="capa-foto">
-      <img class="foto" src="fotos/foto07.jpg" srcset="fotos/foto07-p.jpg 504w, fotos/foto07.jpg 928w" sizes="(max-width: 860px) 100vw, 42vw" alt="Caio Costa, o Ätzøk, em pé diante de uma cortina" width="928" height="1400" fetchpriority="high" />
+    <div class="capa-base">
+      <h1 id="capa-t">DJ e produtor da Zona Oeste de São Paulo</h1>
+      <p class="arraste" aria-hidden="true">arraste as fotos</p>
+      <a class="proxima" id="proxima" href="#agenda"><span>Próxima data</span><b>27.12</b> Universo Paralello</a>
     </div>
   </section>
 
+  <!-- 2 · agenda -->
   <section class="secao noite" id="agenda" aria-labelledby="agenda-t">
-    <div class="miolo agenda" data-caneta="agenda">
-      <h2 id="agenda-t" class="display">Agenda</h2>
+    <div class="miolo">
+      <div class="cabeca"><h2 id="agenda-t" class="gigante">Agenda</h2><p class="cabeca-nota">Dez 2026 — Jan 2027</p></div>
       <ol class="datas" id="datas">
-        <li data-dia="2026-12-05"><time datetime="2026-12-05">05.12</time><span class="onde">Ferve</span><span class="como">São Paulo</span></li>
-        <li data-dia="2026-12-09"><time datetime="2026-12-09">09.12</time><span class="onde">Rádio Veneno</span><span class="como">Live</span></li>
-        <li data-dia="2026-12-09"><time datetime="2026-12-09">09.12</time><span class="onde">Luci Bar</span><span class="como">Long set</span></li>
-        <li data-dia="2026-12-18"><time datetime="2026-12-18">18.12</time><span class="onde">Lhama Takeover · Carmem</span><span class="como">Hanky Panky</span></li>
-        <li data-dia="2026-12-27" class="destaque"><time datetime="2026-12-27">27.12</time><span class="onde">Universo Paralello</span><span class="como">Chillout Stage · Bahia</span></li>
-        <li data-dia="2027-01-11"><time datetime="2027-01-11">11.01</time><span class="onde">Festa no Barco</span><span class="como">Lhama Bookings</span></li>
+        <li data-dia="2026-12-05" data-foto="fotos/foto09-p.jpg"><time datetime="2026-12-05">05.12</time><span class="d-onde">Ferve</span><span class="d-como">DJ set</span><span class="d-cidade">São Paulo</span></li>
+        <li data-dia="2026-12-09" data-foto="fotos/antigo-notebook-p.jpg"><time datetime="2026-12-09">09.12</time><span class="d-onde">Rádio Veneno</span><span class="d-como">Live</span><span class="d-cidade">São Paulo</span></li>
+        <li data-dia="2026-12-09" data-foto="fotos/foto01-p.jpg"><time datetime="2026-12-09">09.12</time><span class="d-onde">Luci Bar</span><span class="d-como">Long set</span><span class="d-cidade">São Paulo</span></li>
+        <li data-dia="2026-12-18" data-foto="fotos/antigo-dupla-p.jpg"><time datetime="2026-12-18">18.12</time><span class="d-onde">Lhama Takeover · Carmem</span><span class="d-como">Hanky Panky</span><span class="d-cidade">São Paulo</span></li>
+        <li data-dia="2026-12-27" data-foto="fotos/foto07-p.jpg" class="d-up"><time datetime="2026-12-27">27.12</time><span class="d-onde"><span class="d-up-nome">Universo Paralello</span></span><span class="d-como">Chillout Stage</span><span class="d-cidade">Pratigi, BA</span></li>
+        <li data-dia="2027-01-11" data-foto="fotos/foto05-p.jpg"><time datetime="2027-01-11">11.01</time><span class="d-onde">Festa no Barco</span><span class="d-como">Lhama Bookings</span><span class="d-cidade">Bahia</span></li>
       </ol>
       <div class="aberta">
         <p><b>Agenda aberta na Bahia</b> de 02 a 14 de janeiro.</p>
         <a class="botao botao-claro" href="#booking">Fechar uma data</a>
       </div>
     </div>
+    <img class="segue" id="segue" src="fotos/foto09-p.jpg" alt="" aria-hidden="true" />
   </section>
 
-  <section class="secao bio" id="bio" aria-labelledby="bio-t">
-    <div class="bio-foto"><img class="foto" src="fotos/foto03.jpg" srcset="fotos/foto03-p.jpg 504w, fotos/foto03.jpg 928w" sizes="(max-width: 860px) 100vw, 40vw" alt="Caio Costa de boné e óculos escuros, sentado num banco" width="928" height="1400" loading="lazy" /></div>
-    <div class="bio-texto" data-caneta="bio">
-      <h2 id="bio-t" class="display">Ätzøk</h2>
-      <p class="abre">Ätzøk é o projeto de Caio Costa, DJ e produtor da <span class="grifo">Zona Oeste de São Paulo</span>.</p>
-      <p>Caio começou a tocar quando a VOODOOHOP espalhava festa pelas ruas da cidade e de lá seguiu para a Mamba Negra, Veludo Festival, Casa Torta, Galpão Quina e Virada Cultural. Em dezembro, toca no Chillout Stage do Universo Paralello, na Bahia.</p>
-      <p>Caio pesquisa música o tempo todo e seu set vai para onde a noite pede: o peak time de pistão, aquele after que não tem hora para acabar, ou o downtempo e o trip hop que você ouve de meia na sala ou num jantar de listening bar.</p>
-      <p>Como produtor, lançou o álbum L4 / Amarela em fita K7 pela DSRPTV recs, o EP Desejos Gelados pela Bliss Records e o EP Jazzy, com Tha_Guts, também pela DSRPTV. Além dos sets solo, de pista ou longos, toca o Hanky Panky, DJ set em dupla com Boreu.</p>
-    </div>
-  </section>
-
-  <section class="secao noite" id="sets" aria-labelledby="sets-t">
-    <div class="miolo" data-caneta="sets">
-      <h2 id="sets-t" class="display">Sets</h2>
-      <div class="players">
-        <article class="player">
-          <div class="player-tela" data-embed="https://www.youtube-nocookie.com/embed/videoseries?list=PLS5u70bALAnA&amp;autoplay=1" data-titulo="Ätzøk Sets no YouTube">
-            <img class="foto" src="fotos/antigo-pickups.jpg" srcset="fotos/antigo-pickups-p.jpg 760w, fotos/antigo-pickups.jpg 1080w" sizes="(max-width: 860px) 100vw, 46vw" alt="Caio Costa tocando nas pick-ups, de boné e fones" width="1080" height="1080" loading="lazy" />
-            <button class="play" type="button"><span class="sr">Tocar a playlist no YouTube</span></button>
-          </div>
-          <div class="player-rodape">
-            <h3>Ätzøk Sets <small>Playlist no YouTube</small></h3>
-            <a class="link" href="https://www.youtube.com/playlist?list=PLS5u70bALAnA" target="_blank" rel="noopener">Abrir no YouTube</a>
-          </div>
-        </article>
-        <article class="player">
-          <div class="player-tela" data-embed="https://w.soundcloud.com/player/?url=https%3A//soundcloud.com/atzokdj/sets/aetzok-sets&amp;color=%232f3cff&amp;auto_play=true&amp;visual=true" data-titulo="Ätzøk Sets no SoundCloud">
-            <img class="foto" src="fotos/antigo-notebook.jpg" srcset="fotos/antigo-notebook-p.jpg 760w, fotos/antigo-notebook.jpg 1225w" sizes="(max-width: 860px) 100vw, 46vw" alt="Caio Costa tocando no notebook" width="1225" height="817" loading="lazy" />
-            <button class="play" type="button"><span class="sr">Tocar a playlist no SoundCloud</span></button>
-          </div>
-          <div class="player-rodape">
-            <h3>Ätzøk Sets <small>Playlist no SoundCloud</small></h3>
-            <a class="link" href="https://soundcloud.com/atzokdj/sets/aetzok-sets" target="_blank" rel="noopener">Abrir no SoundCloud</a>
-          </div>
-        </article>
+  <!-- 3 · ouvir: mixes tocam aqui mesmo, no player fixo -->
+  <section class="secao" id="ouvir" aria-labelledby="ouvir-t">
+    <div class="miolo ouvir">
+      <div class="ouvir-disco" aria-hidden="true">
+        <div class="vinil" id="vinil"><img id="vinil-capa" src="sets/sc-3.jpg" alt="" /></div>
+      </div>
+      <div class="ouvir-lista">
+        <div class="cabeca"><h2 id="ouvir-t" class="gigante">Ouvir</h2></div>
+        <ol class="mixes" id="mixes">
+          <li><button type="button" class="mix" data-url="https://soundcloud.com/voodoohop/isso-e-muito-voodoohop-40-atzok" data-capa="sets/sc-3.jpg"><span class="m-n">01</span><span class="m-t">Isso é muito VOODOOHOP #40<small>VOODOOHOP</small></span><span class="m-d">58:30</span><span class="m-eq" aria-hidden="true"><i></i><i></i><i></i></span></button></li>
+          <li><button type="button" class="mix" data-url="https://soundcloud.com/tijolorecords/mix-series-010-atzok" data-capa="sets/sc-2.jpg"><span class="m-n">02</span><span class="m-t">Mix Series 010<small>Tijolo Records</small></span><span class="m-d">44:34</span><span class="m-eq" aria-hidden="true"><i></i><i></i><i></i></span></button></li>
+          <li><button type="button" class="mix" data-url="https://soundcloud.com/dsrptvrec/dsrptv_files_001-atzok" data-capa="sets/sc-1.jpg"><span class="m-n">03</span><span class="m-t">dsrptv_files 003 on Veneno<small>DSRPTV</small></span><span class="m-d">50:43</span><span class="m-eq" aria-hidden="true"><i></i><i></i><i></i></span></button></li>
+          <li><button type="button" class="mix" data-url="https://soundcloud.com/namanteigaradio/atzok-191023" data-capa="sets/sc-4.jpg"><span class="m-n">04</span><span class="m-t">19.10.23<small>Na Manteiga Radio</small></span><span class="m-d">1:01:17</span><span class="m-eq" aria-hidden="true"><i></i><i></i><i></i></span></button></li>
+        </ol>
+        <p class="mais"><a class="link" href="https://soundcloud.com/atzokdj/sets/aetzok-sets" target="_blank" rel="noopener">Todos os sets no SoundCloud</a></p>
       </div>
     </div>
   </section>
 
-  <section class="secao" id="lancamentos" aria-labelledby="lanc-t">
-    <div class="miolo" data-caneta="lancamentos">
-      <h2 id="lanc-t" class="display">Lançamentos</h2>
+  <!-- 4 · lançamentos: o disco sai da capa -->
+  <section class="secao noite" id="lancamentos" aria-labelledby="lanc-t">
+    <div class="miolo">
+      <div class="cabeca"><h2 id="lanc-t" class="gigante">Lançamentos</h2></div>
       <div class="discos">
-        <article class="disco">
-          <img src="fotos/capa-l4.jpg" alt="Capa do álbum L4 / Amarela" width="900" height="900" loading="lazy" />
+        <article class="disco disco-fita">
+          <div class="capa-disco"><span class="sai" aria-hidden="true"><i></i><i></i></span><img src="fotos/capa-l4.jpg" alt="Capa do álbum L4 / Amarela" width="900" height="900" loading="lazy" /></div>
           <h3>L4 / Amarela</h3>
-          <p><b>Álbum em fita K7</b>, 8 faixas<br />DSRPTV recs · DSRPTV041</p>
+          <p class="disco-info">Álbum em fita K7 · DSRPTV recs</p>
+          <details><summary>8 faixas</summary><ol class="faixas"><li>C3ntr0 <span>4:39</span></li><li>Fluxø <span>4:00</span></li><li>Paul!sta <span>6:24</span></li><li>Øscar <span>2:20</span></li><li>Av!s0s <span>0:36</span></li><li>Marg!nal <span>3:54</span></li><li>0est3 <span>8:13</span></li><li>Sønia <span>2:24</span></li></ol></details>
         </article>
         <article class="disco">
-          <img src="fotos/capa-desejos.jpg" alt="Capa do EP Desejos Gelados" width="900" height="900" loading="lazy" />
+          <div class="capa-disco"><span class="sai" aria-hidden="true"></span><img src="fotos/capa-desejos.jpg" alt="Capa do EP Desejos Gelados" width="900" height="900" loading="lazy" /></div>
           <h3>Desejos Gelados</h3>
-          <p><b>EP</b>, 4 faixas e remixes de DJ Melted e dsrptv soundsystem<br />Bliss Records · BLISS030</p>
+          <p class="disco-info">EP · Bliss Records</p>
+          <details><summary>6 faixas</summary><ol class="faixas"><li>Desejos Gelados</li><li>That's Right</li><li>Spacial Keys</li><li>Baile</li><li>Desejos Gelados <em>DJ Melted Remix</em></li><li>That's Right <em>dsrptv soundsystem Remix</em></li></ol></details>
         </article>
         <article class="disco">
-          <img src="fotos/capa-jazzy.jpg" alt="Capa do EP Jazzy" width="900" height="900" loading="lazy" />
+          <div class="capa-disco"><span class="sai" aria-hidden="true"></span><img src="fotos/capa-jazzy.jpg" alt="Capa do EP Jazzy" width="900" height="900" loading="lazy" /></div>
           <h3>Jazzy</h3>
-          <p><b>EP com Tha_Guts</b>, remixes de Akin Deckard e DSRPTV<br />DSRPTV recs · DSRPTV003</p>
+          <p class="disco-info">EP com Tha_Guts · DSRPTV recs</p>
+          <details><summary>4 faixas</summary><ol class="faixas"><li>Jazzy</li><li>Kitchen</li><li>Jazzy <em>Akin Deckard Legato Acid Remix</em></li><li>Kitchen <em>DSRPTV Remix</em></li></ol></details>
         </article>
       </div>
-      <div class="acoes">
-        <a class="botao botao-cheio" href="https://djatzok.bandcamp.com" target="_blank" rel="noopener">Ouvir no Bandcamp</a>
-        <a class="botao" href="https://soundcloud.com/atzokdj" target="_blank" rel="noopener">Ouvir no SoundCloud</a>
+      <div class="acoes"><a class="botao botao-claro" href="https://djatzok.bandcamp.com" target="_blank" rel="noopener">Ouvir no Bandcamp</a></div>
+    </div>
+  </section>
+
+  <!-- 5 · sets em vídeo -->
+  <section class="secao" id="videos" aria-labelledby="videos-t">
+    <div class="miolo">
+      <div class="cabeca"><h2 id="videos-t" class="gigante">Sets em vídeo</h2><a class="link cabeca-nota" href="https://www.youtube.com/playlist?list=PLS5u70bALAnA" target="_blank" rel="noopener">Playlist no YouTube</a></div>
+      <div class="telas" id="telas">
+        <button class="tela" type="button" data-yt="2xUZS1hFKP0"><span class="tela-img"><img src="sets/yt-2xUZS1hFKP0.jpg" alt="" width="960" height="540" loading="lazy" /></span><span class="tela-t">Lhama Sessions</span><span class="tela-d">1:15:18</span></button>
+        <button class="tela" type="button" data-yt="FRutfI49NMo"><span class="tela-img"><img src="sets/yt-FRutfI49NMo.jpg" alt="" width="960" height="540" loading="lazy" /></span><span class="tela-t">LAB · Hanky Panky</span><span class="tela-d">59:23</span></button>
+        <button class="tela" type="button" data-yt="kP1vFtRqtqU"><span class="tela-img"><img src="sets/yt-kP1vFtRqtqU.jpg" alt="" width="960" height="540" loading="lazy" /></span><span class="tela-t">dsrptv_files #038 · Jazzy &amp; Hip Hop</span><span class="tela-d">1:00:01</span></button>
+        <button class="tela" type="button" data-yt="xBVPW7mX4Yc"><span class="tela-img"><img src="sets/yt-xBVPW7mX4Yc.jpg" alt="" width="960" height="540" loading="lazy" /></span><span class="tela-t">LAB · 15.02.2025</span><span class="tela-d">57:11</span></button>
+        <button class="tela" type="button" data-yt="4G_A8Qe2Nq4"><span class="tela-img"><img src="sets/yt-4G_A8Qe2Nq4.jpg" alt="" width="960" height="540" loading="lazy" /></span><span class="tela-t">CT / Inquilinos 001</span><span class="tela-d">52:11</span></button>
+        <button class="tela" type="button" data-yt="kxniW2ta9S8"><span class="tela-img"><img src="sets/yt-kxniW2ta9S8.jpg" alt="" width="960" height="540" loading="lazy" /></span><span class="tela-t">Na Manteiga Radio</span><span class="tela-d">59:35</span></button>
+        <button class="tela" type="button" data-yt="5gRFLcBxhqk"><span class="tela-img"><img src="sets/yt-5gRFLcBxhqk.jpg" alt="" width="960" height="540" loading="lazy" /></span><span class="tela-t">Na Manteiga Radio, parte 2</span><span class="tela-d">54:18</span></button>
+        <button class="tela" type="button" data-yt="sMgvMI4gcCo"><span class="tela-img"><img src="sets/yt-sMgvMI4gcCo.jpg" alt="" width="960" height="540" loading="lazy" /></span><span class="tela-t">Cobrasalamandra de Buaty Orgânica</span><span class="tela-d">3:53:35</span></button>
       </div>
     </div>
   </section>
 
-  <section class="secao noite pista" id="na-pista" aria-labelledby="pista-t">
-    <div class="pista-texto">
-      <h2 id="pista-t" class="display">Na pista</h2>
-      <div class="formatos">
-        <div class="formato"><h3>Set de pista</h3><p>House e electro, com pitadas de trance e progressive house.</p></div>
-        <div class="formato"><h3>Long set</h3><p>Perfeito para salas de música e restaurantes: horas do melhor do lounge, downtempo e trip hop.</p></div>
-        <div class="formato"><h3>Hanky Panky</h3><p>Projeto em parceria com Boreu, levando pesquisas que não exploramos nos nossos sets individuais.</p></div>
+  <!-- 6 · raio-x -->
+  <section class="secao noite" id="raio-x" aria-labelledby="rx-t">
+    <div class="miolo">
+      <div class="cabeca"><h2 id="rx-t" class="gigante">Raio-X</h2><p class="cabeca-nota">As faixas por dentro: espectro, estéreo e o drop.</p></div>
+      <div class="raios">
+        <figure class="raio"><video muted loop playsinline preload="none" poster="videos/kitchen.jpg" src="videos/kitchen.mp4" aria-label="Raio-X da faixa Kitchen"></video><button class="som" type="button" aria-pressed="false"><span class="sr">Ligar o som de Kitchen</span></button></figure>
+        <figure class="raio"><video muted loop playsinline preload="none" poster="videos/desejos-melted.jpg" src="videos/desejos-melted.mp4" aria-label="Raio-X de Desejos Gelados, DJ Melted Remix"></video><button class="som" type="button" aria-pressed="false"><span class="sr">Ligar o som de Desejos Gelados</span></button></figure>
+        <figure class="raio"><video muted loop playsinline preload="none" poster="videos/thats-right.jpg" src="videos/thats-right.mp4" aria-label="Raio-X da faixa That's Right"></video><button class="som" type="button" aria-pressed="false"><span class="sr">Ligar o som de That's Right</span></button></figure>
+        <figure class="raio"><video muted loop playsinline preload="none" poster="videos/c3ntr0.jpg" src="videos/c3ntr0.mp4" aria-label="Raio-X da faixa C3ntr0"></video><button class="som" type="button" aria-pressed="false"><span class="sr">Ligar o som de C3ntr0</span></button></figure>
       </div>
-    </div>
-    <div class="pista-foto" data-caneta="pista"><img class="foto" src="fotos/antigo-dupla.jpg" srcset="fotos/antigo-dupla-p.jpg 760w, fotos/antigo-dupla.jpg 1400w" sizes="(max-width: 860px) 100vw, 44vw" alt="Caio Costa mixando, de boné e fones" width="1400" height="1050" loading="lazy" /></div>
-  </section>
-
-  <section class="secao palcos" id="palcos" aria-labelledby="palcos-t">
-    <div class="palcos-foto"><img class="foto" src="fotos/foto02.jpg" srcset="fotos/foto02-p.jpg 504w, fotos/foto02.jpg 928w" sizes="(max-width: 860px) 100vw, 40vw" alt="Caio Costa sentado ao lado de uma mesa de madeira" width="928" height="1400" loading="lazy" /></div>
-    <div class="palcos-texto" data-caneta="palcos">
-      <h2 id="palcos-t" class="display">Palcos</h2>
-      <ul class="lista-palcos">
-        <li>VOODOOHOP</li><li>Mamba Negra</li><li>Veludo Festival</li><li>Casa Torta</li><li>Galpão Quina</li><li>Virada Cultural</li>
-        <li class="up">Universo Paralello</li><li>Metanol FM</li><li>Caldo</li><li>SP na Rua</li><li>Caracol Bar</li>
-      </ul>
-      <div class="caixas" aria-hidden="true"></div>
     </div>
   </section>
 
-  <section class="secao noite booking" id="booking" aria-labelledby="booking-t">
-    <div class="booking-foto"><img class="foto" src="fotos/foto01.jpg" srcset="fotos/foto01-p.jpg 504w, fotos/foto01.jpg 928w" sizes="(max-width: 860px) 100vw, 40vw" alt="Caio Costa sentado numa poltrona, ao lado de um abajur e de uma planta" width="928" height="1400" loading="lazy" /></div>
-    <div class="booking-texto" data-caneta="booking">
-      <h2 id="booking-t" class="display">Booking</h2>
-      <p class="agencia"><b>Lhama Bookings</b> · Laura Loyola</p>
-      <dl class="contatos">
-        <dt>Email</dt><dd><a class="link" id="email" href="mailto:lhamabookings@gmail.com?subject=Booking%20%C3%84tz%C3%B8k">lhamabookings@gmail.com</a></dd>
-        <dt>Telefone</dt><dd><a class="link" href="tel:+5511974146064">+55 11 97414-6064</a></dd>
-      </dl>
-      <div class="acoes">
-        <a class="botao botao-claro" href="mailto:lhamabookings@gmail.com?subject=Booking%20%C3%84tz%C3%B8k">Pedir uma data</a>
-        <button class="botao botao-linha" type="button" id="copiar" data-texto="lhamabookings@gmail.com">Copiar email</button>
+  <!-- 7 · sobre + na pista -->
+  <section class="secao sobre" id="sobre" aria-labelledby="sobre-t">
+    <div class="miolo sobre-grade">
+      <div class="sobre-fotos">
+        <figure class="sobre-f1"><img src="fotos/foto03.jpg" srcset="fotos/foto03-p.jpg 504w, fotos/foto03.jpg 928w" sizes="(max-width: 860px) 90vw, 34vw" alt="Caio Costa de boné e óculos escuros, sentado num banco" width="928" height="1400" loading="lazy" /></figure>
+        <figure class="sobre-f2"><img src="fotos/antigo-dupla-p.jpg" alt="Caio Costa mixando, de fones" width="760" height="570" loading="lazy" /></figure>
       </div>
-      <ul class="redes">
-        <li><a class="link" href="https://www.instagram.com/_atzok/" target="_blank" rel="noopener">Instagram @_atzok</a></li>
-        <li><a class="link" href="https://soundcloud.com/atzokdj" target="_blank" rel="noopener">SoundCloud</a></li>
-        <li><a class="link" href="https://djatzok.bandcamp.com" target="_blank" rel="noopener">Bandcamp</a></li>
-        <li><a class="link" href="atzok-press-kit-2026.pdf" download>Baixar o press kit (PDF)</a></li>
-      </ul>
+      <div class="sobre-texto">
+        <h2 id="sobre-t" class="gigante">Sobre</h2>
+        <p class="abre" id="abre">Ätzøk é o projeto de Caio Costa, DJ e produtor da Zona Oeste de São Paulo.</p>
+        <p>Caio começou a tocar quando a VOODOOHOP espalhava festa pelas ruas da cidade e de lá seguiu para a Mamba Negra, Veludo Festival, Casa Torta, Galpão Quina e Virada Cultural. Em dezembro, toca no Chillout Stage do Universo Paralello, na Bahia.</p>
+        <p>Caio pesquisa música o tempo todo e seu set vai para onde a noite pede: o peak time de pistão, aquele after que não tem hora para acabar, ou o downtempo e o trip hop que você ouve de meia na sala ou num jantar de listening bar.</p>
+        <p>Como produtor, lançou o álbum L4 / Amarela em fita K7 pela DSRPTV recs, o EP Desejos Gelados pela Bliss Records e o EP Jazzy, com Tha_Guts, também pela DSRPTV.</p>
+        <h3 class="pista-t">Na pista</h3>
+        <div class="formatos">
+          <div class="formato"><h4>Set de pista</h4><p>House e electro, com pitadas de trance e progressive house.</p></div>
+          <div class="formato"><h4>Long set</h4><p>Perfeito para salas de música e restaurantes: horas do melhor do lounge, downtempo e trip hop.</p></div>
+          <div class="formato"><h4>Hanky Panky</h4><p>Projeto em parceria com Boreu, levando pesquisas que não exploramos nos nossos sets individuais.</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 8 · palcos em letreiro -->
+  <section class="palcos noite" id="palcos" aria-labelledby="palcos-t">
+    <h2 id="palcos-t" class="palcos-t">Palcos</h2>
+    <div class="letreiro" data-vel="1"><div class="letreiro-trilho"><span>VOODOOHOP</span><span>Mamba Negra</span><span>Veludo Festival</span><span>Casa Torta</span><span>Galpão Quina</span><span>Virada Cultural</span></div></div>
+    <div class="letreiro" data-vel="-1"><div class="letreiro-trilho"><span class="up">Universo Paralello</span><span>Metanol FM</span><span>Caldo</span><span>SP na Rua</span><span>Caracol Bar</span></div></div>
+    <div class="caixas" id="caixas" aria-hidden="true"></div>
+  </section>
+
+  <!-- 9 · booking -->
+  <section class="secao booking" id="booking" aria-labelledby="booking-t">
+    <div class="miolo booking-grade">
+      <div class="booking-texto">
+        <h2 id="booking-t" class="gigante">Booking</h2>
+        <p class="agencia"><b>Lhama Bookings</b> · Laura Loyola</p>
+        <p class="email"><a id="email" href="mailto:lhamabookings@gmail.com?subject=Booking%20%C3%84tz%C3%B8k">lhamabookings@gmail.com</a></p>
+        <p class="fone"><a class="link" href="tel:+5511974146064">+55 11 97414-6064</a></p>
+        <div class="acoes">
+          <a class="botao botao-cheio" href="mailto:lhamabookings@gmail.com?subject=Booking%20%C3%84tz%C3%B8k">Pedir uma data</a>
+          <button class="botao" type="button" id="copiar" data-texto="lhamabookings@gmail.com">Copiar email</button>
+          <a class="botao" href="atzok-press-kit-2026.pdf" download>Press kit (PDF)</a>
+        </div>
+      </div>
+      <figure class="booking-foto"><img src="fotos/foto01-p.jpg" alt="Caio Costa sentado numa poltrona, ao lado de um abajur" width="504" height="760" loading="lazy" /></figure>
     </div>
   </section>
 
 </main>
 
-<footer class="rodape">
-  <img src="fotos/wordmark-branco.png" alt="Ätzøk" width="1200" height="986" loading="lazy" />
-  <p>Fotos analógicas: Augusto Maravilha · © 2026 Ätzøk</p>
+<footer class="rodape noite">
+  <ul class="redes">
+    <li><a class="link" href="https://www.instagram.com/_atzok/" target="_blank" rel="noopener">Instagram</a></li>
+    <li><a class="link" href="https://soundcloud.com/atzokdj" target="_blank" rel="noopener">SoundCloud</a></li>
+    <li><a class="link" href="https://www.youtube.com/playlist?list=PLS5u70bALAnA" target="_blank" rel="noopener">YouTube</a></li>
+    <li><a class="link" href="https://djatzok.bandcamp.com" target="_blank" rel="noopener">Bandcamp</a></li>
+  </ul>
+  <img class="rodape-marca" src="fotos/wordmark-branco.png" alt="Ätzøk" width="1200" height="986" loading="lazy" />
+  <p class="rodape-pe">Fotos analógicas: Augusto Maravilha · © 2026 Ätzøk</p>
 </footer>
 
+<!-- player fixo: toca os mixes do SoundCloud sem sair da página -->
+<div class="player esconde" id="player" data-estado="parado">
+  <button class="player-play" id="player-play" type="button" aria-label="Tocar"><span></span></button>
+  <div class="player-info"><span class="player-t" id="player-t">Isso é muito VOODOOHOP #40</span><span class="player-s" id="player-s">Ouvir Ätzøk</span><span class="player-barra"><i id="player-barra"></i></span></div>
+  <button class="player-prox" id="player-prox" type="button" aria-label="Próximo set"><span></span></button>
+</div>
+<iframe id="sc" class="sc" title="Player do SoundCloud" allow="autoplay" src="about:blank" tabindex="-1" aria-hidden="true"></iframe>
+
+<dialog class="modal" id="modal" aria-label="Set em vídeo">
+  <button class="modal-fecha" type="button" id="modal-fecha"><span class="sr">Fechar o vídeo</span></button>
+  <div class="modal-tela" id="modal-tela"></div>
+</dialog>
+
+<div class="cursor" id="cursor" aria-hidden="true"><span id="cursor-t"></span></div>
 <p class="aviso" id="aviso" role="status" aria-live="polite"></p>
-<script src="site.js" defer></script>
+<script type="module" src="/src/main.js"></script>
 </body>
 </html>

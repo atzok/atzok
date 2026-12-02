@@ -1,0 +1,5 @@
+# Site do Ätzøk: o Netlify roda o build da pasta site/ e publica site/dist
+[build]
+  base = "site"
+  command = "npm ci && npm run build"
+  publish = "dist"
