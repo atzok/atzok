@@ -36,6 +36,15 @@
         ],
         "createdAt": "2026-12-02T04:33:24.552Z",
         "reason": "Ätzøk brand paper #ECE7DC (docs/figma-design-system-rules.md, press kit 2026); the site was asked to follow the press kit layout"
+      },
+      {
+        "rule": "flat-type-hierarchy",
+        "value": "*",
+        "files": [
+          "site/index.html"
+        ],
+        "createdAt": "2026-12-02T04:56:02.617Z",
+        "reason": "assistant triage: index.html carries no styles; the CSS is imported by src/main.js (Vite), which the file scan cannot see. Rendered page: section titles 64-232px (.gigante) over 17-20px body, a 10x step, checked in screenshots at 1440 and 390"
       }
     ]
   }
