@@ -26,6 +26,16 @@
         "value": "inter",
         "createdAt": "2026-11-25T18:30:38.040Z",
         "reason": "Ätzøk brand system (docs/figma-design-system-rules.md) specifies Inter for display/body"
+      },
+      {
+        "rule": "cream-palette",
+        "value": "*",
+        "files": [
+          "site/index.html",
+          "site/estilo.css"
+        ],
+        "createdAt": "2026-12-02T04:33:24.552Z",
+        "reason": "Ätzøk brand paper #ECE7DC (docs/figma-design-system-rules.md, press kit 2026); the site was asked to follow the press kit layout"
       }
     ]
   }
