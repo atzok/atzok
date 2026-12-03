@@ -10,7 +10,8 @@
 | Etapa | Responsável | Situação | Data |
 |---|---|---|---|
 | 00 Abertura | gerente-de-projetos | feita | 2026-12-03 |
-| 01 Atendimento | atendimento | em andamento | 2026-12-03 |
+| 01 Atendimento | atendimento | feita: `01-briefing.md` | 2026-12-03 |
+| — Portão 1 | Caio | esperando resposta | 2026-12-03 |
 | 02 Diagnóstico | pesquisador | pendente (depois do Portão 1) | |
 | 03 Estratégia | estrategista | pendente | |
 | 04 Referências | curador-de-referencias | pendente (pode andar junto com a 02) | |
@@ -31,3 +32,4 @@
 ## Decisões e histórico
 - 2026-12-03: agência instalada no repositório do Ätzøk a pedido do Caio ("faz ela se inteirar de tudo pra termos ela aqui nessa conversa sobre Ätzøk"). Job aberto. Material de entrada em `00-entrada.md`.
 - Particularidade deste job: a identidade visual já existe e já tem muita peça aprovada (press kit 2026, padrão RAIO-X, site v2). A agência entra para continuar e organizar o trabalho, não para recomeçar a marca do zero.
+- 2026-12-03: etapa 01 entregue pelo atendimento. Gerente conferiu e corrigiu duas linhas (som atual e "agenda aberta na Bahia", sem "sul"). Leitura de volta enviada ao Caio. Portão 1 aberto.

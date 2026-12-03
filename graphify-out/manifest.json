@@ -8166,9 +8166,15 @@
     "semantic_hash": ""
   },
   "trabalhos/atzok/00-ficha.md": {
-    "mtime": 1796340312.611112,
-    "seen": 1796340517.141644,
-    "ast_hash": "0922b69a0ee2ee10f7f0b29d1a462319",
+    "mtime": 1796340611.1573236,
+    "seen": 1796340615.4973779,
+    "ast_hash": "d128232c7a2969f2acf38b54f448f424",
+    "semantic_hash": ""
+  },
+  "trabalhos/atzok/01-briefing.md": {
+    "mtime": 1796340611.1570137,
+    "seen": 1796340615.4973798,
+    "ast_hash": "305a790e03c66450cb3d8034021338ca",
     "semantic_hash": ""
   },
   "site/package-lock.json": {
