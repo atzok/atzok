@@ -1,0 +1,844 @@
+{
+ "modo": "animatic",
+ "duracao_total_s": 43.45,
+ "cenas": [
+  {
+   "id": "hook",
+   "start": 0.0,
+   "end": 6.014,
+   "dur": 6.014
+  },
+  {
+   "id": "pedido",
+   "start": 6.014,
+   "end": 13.086,
+   "dur": 7.072
+  },
+  {
+   "id": "revelacao",
+   "start": 13.086,
+   "end": 22.125,
+   "dur": 9.039
+  },
+  {
+   "id": "aviso",
+   "start": 22.125,
+   "end": 34.3,
+   "dur": 12.175
+  },
+  {
+   "id": "cta",
+   "start": 34.3,
+   "end": 39.85,
+   "dur": 5.55
+  },
+  {
+   "id": "assinatura",
+   "start": 39.85,
+   "end": 43.45,
+   "dur": 3.6
+  }
+ ],
+ "palavras": [
+  {
+   "i": 0,
+   "cena": "hook",
+   "fala": 0,
+   "texto": "Você",
+   "start": 0.12,
+   "end": 0.463
+  },
+  {
+   "i": 1,
+   "cena": "hook",
+   "fala": 0,
+   "texto": "pede",
+   "start": 0.463,
+   "end": 0.806
+  },
+  {
+   "i": 2,
+   "cena": "hook",
+   "fala": 0,
+   "texto": "um",
+   "start": 0.806,
+   "end": 1.037
+  },
+  {
+   "i": 3,
+   "cena": "hook",
+   "fala": 0,
+   "texto": "app",
+   "start": 1.037,
+   "end": 1.325
+  },
+  {
+   "i": 4,
+   "cena": "hook",
+   "fala": 0,
+   "texto": "pro",
+   "start": 1.325,
+   "end": 1.612
+  },
+  {
+   "i": 5,
+   "cena": "hook",
+   "fala": 0,
+   "texto": "Claude",
+   "start": 1.612,
+   "end": 2.067
+  },
+  {
+   "i": 6,
+   "cena": "hook",
+   "fala": 0,
+   "texto": "numa",
+   "start": 2.067,
+   "end": 2.41
+  },
+  {
+   "i": 7,
+   "cena": "hook",
+   "fala": 0,
+   "texto": "frase,",
+   "start": 2.41,
+   "end": 2.81
+  },
+  {
+   "i": 8,
+   "cena": "hook",
+   "fala": 0,
+   "texto": "e",
+   "start": 2.961,
+   "end": 3.136
+  },
+  {
+   "i": 9,
+   "cena": "hook",
+   "fala": 0,
+   "texto": "ele",
+   "start": 3.136,
+   "end": 3.423
+  },
+  {
+   "i": 10,
+   "cena": "hook",
+   "fala": 0,
+   "texto": "vira",
+   "start": 3.423,
+   "end": 3.766
+  },
+  {
+   "i": 11,
+   "cena": "hook",
+   "fala": 0,
+   "texto": "um",
+   "start": 3.766,
+   "end": 3.997
+  },
+  {
+   "i": 12,
+   "cena": "hook",
+   "fala": 0,
+   "texto": "ícone",
+   "start": 3.997,
+   "end": 4.396
+  },
+  {
+   "i": 13,
+   "cena": "hook",
+   "fala": 0,
+   "texto": "no",
+   "start": 4.396,
+   "end": 4.627
+  },
+  {
+   "i": 14,
+   "cena": "hook",
+   "fala": 0,
+   "texto": "seu",
+   "start": 4.627,
+   "end": 4.915
+  },
+  {
+   "i": 15,
+   "cena": "hook",
+   "fala": 0,
+   "texto": "computador.",
+   "start": 4.915,
+   "end": 5.595
+  },
+  {
+   "i": 16,
+   "cena": "pedido",
+   "fala": 0,
+   "texto": "Tipo:",
+   "start": 6.134,
+   "end": 6.477
+  },
+  {
+   "i": 17,
+   "cena": "pedido",
+   "fala": 0,
+   "texto": "faz",
+   "start": 6.823,
+   "end": 7.11
+  },
+  {
+   "i": 18,
+   "cena": "pedido",
+   "fala": 0,
+   "texto": "um",
+   "start": 7.11,
+   "end": 7.341
+  },
+  {
+   "i": 19,
+   "cena": "pedido",
+   "fala": 0,
+   "texto": "app",
+   "start": 7.341,
+   "end": 7.628
+  },
+  {
+   "i": 20,
+   "cena": "pedido",
+   "fala": 0,
+   "texto": "que",
+   "start": 7.628,
+   "end": 7.915
+  },
+  {
+   "i": 21,
+   "cena": "pedido",
+   "fala": 0,
+   "texto": "me",
+   "start": 7.915,
+   "end": 8.146
+  },
+  {
+   "i": 22,
+   "cena": "pedido",
+   "fala": 0,
+   "texto": "lembra",
+   "start": 8.146,
+   "end": 8.602
+  },
+  {
+   "i": 23,
+   "cena": "pedido",
+   "fala": 0,
+   "texto": "de",
+   "start": 8.602,
+   "end": 8.833
+  },
+  {
+   "i": 24,
+   "cena": "pedido",
+   "fala": 0,
+   "texto": "alongar",
+   "start": 8.833,
+   "end": 9.344
+  },
+  {
+   "i": 25,
+   "cena": "pedido",
+   "fala": 0,
+   "texto": "a",
+   "start": 9.344,
+   "end": 9.519
+  },
+  {
+   "i": 26,
+   "cena": "pedido",
+   "fala": 0,
+   "texto": "cada",
+   "start": 9.519,
+   "end": 9.862
+  },
+  {
+   "i": 27,
+   "cena": "pedido",
+   "fala": 0,
+   "texto": "hora.",
+   "start": 9.862,
+   "end": 10.206
+  },
+  {
+   "i": 28,
+   "cena": "pedido",
+   "fala": 1,
+   "texto": "O",
+   "start": 10.551,
+   "end": 10.726
+  },
+  {
+   "i": 29,
+   "cena": "pedido",
+   "fala": 1,
+   "texto": "Claude",
+   "start": 10.726,
+   "end": 11.181
+  },
+  {
+   "i": 30,
+   "cena": "pedido",
+   "fala": 1,
+   "texto": "monta",
+   "start": 11.181,
+   "end": 11.581
+  },
+  {
+   "i": 31,
+   "cena": "pedido",
+   "fala": 1,
+   "texto": "ali",
+   "start": 11.581,
+   "end": 11.868
+  },
+  {
+   "i": 32,
+   "cena": "pedido",
+   "fala": 1,
+   "texto": "na",
+   "start": 11.868,
+   "end": 12.099
+  },
+  {
+   "i": 33,
+   "cena": "pedido",
+   "fala": 1,
+   "texto": "conversa.",
+   "start": 12.099,
+   "end": 12.666
+  },
+  {
+   "i": 34,
+   "cena": "revelacao",
+   "fala": 0,
+   "texto": "Aí",
+   "start": 13.206,
+   "end": 13.437
+  },
+  {
+   "i": 35,
+   "cena": "revelacao",
+   "fala": 0,
+   "texto": "você",
+   "start": 13.437,
+   "end": 13.78
+  },
+  {
+   "i": 36,
+   "cena": "revelacao",
+   "fala": 0,
+   "texto": "abre",
+   "start": 13.78,
+   "end": 14.124
+  },
+  {
+   "i": 37,
+   "cena": "revelacao",
+   "fala": 0,
+   "texto": "o",
+   "start": 14.124,
+   "end": 14.298
+  },
+  {
+   "i": 38,
+   "cena": "revelacao",
+   "fala": 0,
+   "texto": "menu",
+   "start": 14.298,
+   "end": 14.642
+  },
+  {
+   "i": 39,
+   "cena": "revelacao",
+   "fala": 0,
+   "texto": "e",
+   "start": 14.642,
+   "end": 14.817
+  },
+  {
+   "i": 40,
+   "cena": "revelacao",
+   "fala": 0,
+   "texto": "clica",
+   "start": 14.817,
+   "end": 15.216
+  },
+  {
+   "i": 41,
+   "cena": "revelacao",
+   "fala": 0,
+   "texto": "em",
+   "start": 15.216,
+   "end": 15.447
+  },
+  {
+   "i": 42,
+   "cena": "revelacao",
+   "fala": 0,
+   "texto": "instalar",
+   "start": 15.447,
+   "end": 16.015
+  },
+  {
+   "i": 43,
+   "cena": "revelacao",
+   "fala": 0,
+   "texto": "como",
+   "start": 16.015,
+   "end": 16.358
+  },
+  {
+   "i": 44,
+   "cena": "revelacao",
+   "fala": 0,
+   "texto": "app.",
+   "start": 16.358,
+   "end": 16.645
+  },
+  {
+   "i": 45,
+   "cena": "revelacao",
+   "fala": 1,
+   "texto": "Pronto:",
+   "start": 16.99,
+   "end": 17.446
+  },
+  {
+   "i": 46,
+   "cena": "revelacao",
+   "fala": 1,
+   "texto": "ele",
+   "start": 17.791,
+   "end": 18.078
+  },
+  {
+   "i": 47,
+   "cena": "revelacao",
+   "fala": 1,
+   "texto": "ganha",
+   "start": 18.078,
+   "end": 18.478
+  },
+  {
+   "i": 48,
+   "cena": "revelacao",
+   "fala": 1,
+   "texto": "ícone",
+   "start": 18.478,
+   "end": 18.877
+  },
+  {
+   "i": 49,
+   "cena": "revelacao",
+   "fala": 1,
+   "texto": "e",
+   "start": 18.877,
+   "end": 19.052
+  },
+  {
+   "i": 50,
+   "cena": "revelacao",
+   "fala": 1,
+   "texto": "janela",
+   "start": 19.052,
+   "end": 19.507
+  },
+  {
+   "i": 51,
+   "cena": "revelacao",
+   "fala": 1,
+   "texto": "própria,",
+   "start": 19.507,
+   "end": 20.019
+  },
+  {
+   "i": 52,
+   "cena": "revelacao",
+   "fala": 1,
+   "texto": "igual",
+   "start": 20.17,
+   "end": 20.57
+  },
+  {
+   "i": 53,
+   "cena": "revelacao",
+   "fala": 1,
+   "texto": "qualquer",
+   "start": 20.57,
+   "end": 21.137
+  },
+  {
+   "i": 54,
+   "cena": "revelacao",
+   "fala": 1,
+   "texto": "programa.",
+   "start": 21.137,
+   "end": 21.705
+  },
+  {
+   "i": 55,
+   "cena": "aviso",
+   "fala": 0,
+   "texto": "Funciona",
+   "start": 22.245,
+   "end": 22.812
+  },
+  {
+   "i": 56,
+   "cena": "aviso",
+   "fala": 0,
+   "texto": "até",
+   "start": 22.812,
+   "end": 23.1
+  },
+  {
+   "i": 57,
+   "cena": "aviso",
+   "fala": 0,
+   "texto": "no",
+   "start": 23.1,
+   "end": 23.331
+  },
+  {
+   "i": 58,
+   "cena": "aviso",
+   "fala": 0,
+   "texto": "plano",
+   "start": 23.331,
+   "end": 23.73
+  },
+  {
+   "i": 59,
+   "cena": "aviso",
+   "fala": 0,
+   "texto": "grátis,",
+   "start": 23.73,
+   "end": 24.185
+  },
+  {
+   "i": 60,
+   "cena": "aviso",
+   "fala": 0,
+   "texto": "no",
+   "start": 24.336,
+   "end": 24.567
+  },
+  {
+   "i": 61,
+   "cena": "aviso",
+   "fala": 0,
+   "texto": "Claude",
+   "start": 24.567,
+   "end": 25.023
+  },
+  {
+   "i": 62,
+   "cena": "aviso",
+   "fala": 0,
+   "texto": "pra",
+   "start": 25.023,
+   "end": 25.31
+  },
+  {
+   "i": 63,
+   "cena": "aviso",
+   "fala": 0,
+   "texto": "Mac",
+   "start": 25.31,
+   "end": 25.597
+  },
+  {
+   "i": 64,
+   "cena": "aviso",
+   "fala": 0,
+   "texto": "e",
+   "start": 25.597,
+   "end": 25.772
+  },
+  {
+   "i": 65,
+   "cena": "aviso",
+   "fala": 0,
+   "texto": "Windows.",
+   "start": 25.772,
+   "end": 26.284
+  },
+  {
+   "i": 66,
+   "cena": "aviso",
+   "fala": 1,
+   "texto": "Ainda",
+   "start": 26.629,
+   "end": 27.028
+  },
+  {
+   "i": 67,
+   "cena": "aviso",
+   "fala": 1,
+   "texto": "tá",
+   "start": 27.028,
+   "end": 27.259
+  },
+  {
+   "i": 68,
+   "cena": "aviso",
+   "fala": 1,
+   "texto": "em",
+   "start": 27.259,
+   "end": 27.49
+  },
+  {
+   "i": 69,
+   "cena": "aviso",
+   "fala": 1,
+   "texto": "teste,",
+   "start": 27.49,
+   "end": 27.89
+  },
+  {
+   "i": 70,
+   "cena": "aviso",
+   "fala": 1,
+   "texto": "liberando",
+   "start": 28.041,
+   "end": 28.665
+  },
+  {
+   "i": 71,
+   "cena": "aviso",
+   "fala": 1,
+   "texto": "aos",
+   "start": 28.665,
+   "end": 28.952
+  },
+  {
+   "i": 72,
+   "cena": "aviso",
+   "fala": 1,
+   "texto": "poucos.",
+   "start": 28.952,
+   "end": 29.407
+  },
+  {
+   "i": 73,
+   "cena": "aviso",
+   "fala": 2,
+   "texto": "E",
+   "start": 29.753,
+   "end": 29.928
+  },
+  {
+   "i": 74,
+   "cena": "aviso",
+   "fala": 2,
+   "texto": "uma",
+   "start": 29.928,
+   "end": 30.215
+  },
+  {
+   "i": 75,
+   "cena": "aviso",
+   "fala": 2,
+   "texto": "regra:",
+   "start": 30.215,
+   "end": 30.614
+  },
+  {
+   "i": 76,
+   "cena": "aviso",
+   "fala": 2,
+   "texto": "não",
+   "start": 30.959,
+   "end": 31.247
+  },
+  {
+   "i": 77,
+   "cena": "aviso",
+   "fala": 2,
+   "texto": "dá",
+   "start": 31.247,
+   "end": 31.478
+  },
+  {
+   "i": 78,
+   "cena": "aviso",
+   "fala": 2,
+   "texto": "acesso",
+   "start": 31.478,
+   "end": 31.933
+  },
+  {
+   "i": 79,
+   "cena": "aviso",
+   "fala": 2,
+   "texto": "total",
+   "start": 31.933,
+   "end": 32.332
+  },
+  {
+   "i": 80,
+   "cena": "aviso",
+   "fala": 2,
+   "texto": "a",
+   "start": 32.332,
+   "end": 32.507
+  },
+  {
+   "i": 81,
+   "cena": "aviso",
+   "fala": 2,
+   "texto": "app",
+   "start": 32.507,
+   "end": 32.794
+  },
+  {
+   "i": 82,
+   "cena": "aviso",
+   "fala": 2,
+   "texto": "de",
+   "start": 32.794,
+   "end": 33.025
+  },
+  {
+   "i": 83,
+   "cena": "aviso",
+   "fala": 2,
+   "texto": "outra",
+   "start": 33.025,
+   "end": 33.425
+  },
+  {
+   "i": 84,
+   "cena": "aviso",
+   "fala": 2,
+   "texto": "pessoa.",
+   "start": 33.425,
+   "end": 33.88
+  },
+  {
+   "i": 85,
+   "cena": "cta",
+   "fala": 0,
+   "texto": "Comenta",
+   "start": 34.42,
+   "end": 34.931
+  },
+  {
+   "i": 86,
+   "cena": "cta",
+   "fala": 0,
+   "texto": "APP",
+   "start": 34.931,
+   "end": 35.219
+  },
+  {
+   "i": 87,
+   "cena": "cta",
+   "fala": 0,
+   "texto": "que",
+   "start": 35.219,
+   "end": 35.506
+  },
+  {
+   "i": 88,
+   "cena": "cta",
+   "fala": 0,
+   "texto": "eu",
+   "start": 35.506,
+   "end": 35.737
+  },
+  {
+   "i": 89,
+   "cena": "cta",
+   "fala": 0,
+   "texto": "te",
+   "start": 35.737,
+   "end": 35.968
+  },
+  {
+   "i": 90,
+   "cena": "cta",
+   "fala": 0,
+   "texto": "mando",
+   "start": 35.968,
+   "end": 36.367
+  },
+  {
+   "i": 91,
+   "cena": "cta",
+   "fala": 0,
+   "texto": "o",
+   "start": 36.367,
+   "end": 36.542
+  },
+  {
+   "i": 92,
+   "cena": "cta",
+   "fala": 0,
+   "texto": "passo",
+   "start": 36.542,
+   "end": 36.941
+  },
+  {
+   "i": 93,
+   "cena": "cta",
+   "fala": 0,
+   "texto": "a",
+   "start": 36.941,
+   "end": 37.116
+  },
+  {
+   "i": 94,
+   "cena": "cta",
+   "fala": 0,
+   "texto": "passo",
+   "start": 37.116,
+   "end": 37.515
+  },
+  {
+   "i": 95,
+   "cena": "cta",
+   "fala": 0,
+   "texto": "com",
+   "start": 37.515,
+   "end": 37.803
+  },
+  {
+   "i": 96,
+   "cena": "cta",
+   "fala": 0,
+   "texto": "cinco",
+   "start": 37.803,
+   "end": 38.202
+  },
+  {
+   "i": 97,
+   "cena": "cta",
+   "fala": 0,
+   "texto": "ideias",
+   "start": 38.202,
+   "end": 38.657
+  },
+  {
+   "i": 98,
+   "cena": "cta",
+   "fala": 0,
+   "texto": "pra",
+   "start": 38.657,
+   "end": 38.945
+  },
+  {
+   "i": 99,
+   "cena": "cta",
+   "fala": 0,
+   "texto": "copiar.",
+   "start": 38.945,
+   "end": 39.4
+  }
+ ]
+}

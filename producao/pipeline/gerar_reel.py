@@ -15,6 +15,12 @@ Uso (da raiz do repositório):
   python3 producao/pipeline/gerar_reel.py <reel.json> --voz audio/agencia-voz.wav \
       --transcricao audio/transcript.json --saida <pasta-do-reel>/04-video/final --render
 
+Cenas próprias de cada reel: o reel.json pode apontar `"cenas_modulo": "cenas.py"` (caminho relativo
+ao reel.json). O módulo define `construtores(G, cfg) -> {id_da_cena: funcao(ancora) -> (corpo, css, js)}`
+(G é este módulo, com Ancora, digitar, fade_in, cena_assinatura...) e, se quiser, `assinatura(G, cfg, dur)`.
+Sem `cenas_modulo`, valem as cenas do reel AGÊNCIA (hook, time, revelacao, aprovar, cta).
+A cena final de fala precisa se chamar "cta" (a legenda muda de cor sobre o laranja).
+
 Ver producao/pipeline/README.md.
 """
 from __future__ import annotations
@@ -22,6 +28,7 @@ from __future__ import annotations
 import argparse
 import difflib
 import html
+import importlib.util
 import json
 import re
 import shutil
@@ -506,15 +513,25 @@ def escrever_projeto(cfg: dict, pal: list[dict], cenas: list[dict], total: float
 
     numerais = cfg.get("numerais", {})
     ocultas = {(c, f) for c, f in cfg.get("legenda_oculta", [])}
-    construtores = {
-        "hook": lambda a: cena_hook(a), "time": lambda a: cena_time(a),
-        "revelacao": lambda a: cena_revelacao(a), "aprovar": lambda a: cena_aprovar(a),
-        "cta": lambda a: cena_cta(a, numerais),
-    }
+    modulo = carregar_modulo_cenas(cfg)
+    if modulo:
+        construtores = modulo.construtores(sys.modules[__name__], cfg)
+        assinatura = getattr(modulo, "assinatura", None)
+    else:
+        construtores = {
+            "hook": lambda a: cena_hook(a), "time": lambda a: cena_time(a),
+            "revelacao": lambda a: cena_revelacao(a), "aprovar": lambda a: cena_aprovar(a),
+            "cta": lambda a: cena_cta(a, numerais),
+        }
+        assinatura = None
+    faltam = [c["id"] for c in cenas if c["id"] != "assinatura" and c["id"] not in construtores]
+    if faltam:
+        raise SystemExit(f"sem construtor para as cenas: {faltam}")
     hosts = []
     for c in cenas:
         if c["id"] == "assinatura":
-            corpo, css, js = cena_assinatura(c["dur"])
+            corpo, css, js = (assinatura(sys.modules[__name__], cfg, c["dur"]) if assinatura
+                              else cena_assinatura(c["dur"]))
         else:
             corpo, css, js = construtores[c["id"]](Ancora(c, pal))
         (saida / "compositions" / f"{c['id']}.html").write_text(cena_html(c["id"], corpo, css, js), encoding="utf-8")
@@ -571,6 +588,18 @@ def escrever_projeto(cfg: dict, pal: list[dict], cenas: list[dict], total: float
     }, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
 
 
+def carregar_modulo_cenas(cfg: dict):
+    """Módulo de cenas do reel (chave `cenas_modulo` do reel.json), ou None para as cenas do AGÊNCIA."""
+    rel_mod = cfg.get("cenas_modulo")
+    if not rel_mod:
+        return None
+    caminho = (Path(cfg["_pasta"]) / rel_mod).resolve()
+    spec = importlib.util.spec_from_file_location(f"cenas_{cfg['id']}", caminho)
+    mod = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(mod)
+    return mod
+
+
 def cli(saida: Path, *args: str) -> int:
     return subprocess.run(["node", str(CLI), *args], cwd=saida).returncode
 
@@ -594,6 +623,8 @@ def main() -> int:
 
     cfg = json.loads(args.reel_json.read_text(encoding="utf-8"))
     pasta_video = args.reel_json.resolve().parent
+    cfg["_pasta"] = str(pasta_video)
+    DIGITOS.update(cfg.get("digitos", {}))
     modo = "final" if args.transcricao else "animatic"
     saida = (args.saida or (pasta_video / modo)).resolve()
     pal = palavras_do_roteiro(cfg)

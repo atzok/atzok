@@ -1,0 +1,33 @@
+<template>
+  <style>
+    #root { position:absolute; inset:0; overflow:hidden; background:#F3EFE6;
+      background-image:linear-gradient(rgba(20,20,20,.06) 1px,transparent 1px),linear-gradient(90deg,rgba(20,20,20,.06) 1px,transparent 1px);background-size:72px 72px; font-family:'Inter'; color:#141414; -webkit-font-smoothing:antialiased; }
+    #root .mono { font-family:'Space Mono'; }
+    #root .wm { font-family:'Archivo Black'; letter-spacing:-.035em; line-height:.9; }
+    #root .abs { position:absolute; }
+    
+  </style>
+  <div id="root" data-composition-id="assinatura" data-width="1080" data-height="1920">
+
+    <img id="as-masc" class="abs" src="assets/caio-brilho.svg" style="left:120px;top:296px;width:408px;image-rendering:pixelated" alt="">
+    <div id="as-wm" class="abs wm" style="left:120px;top:736px;font-size:112px">IA além<br>do básico<span id="as-cur" style="display:inline-block;width:.42em;height:.7em;margin-left:.08em;background:#EB4E12"></span></div>
+    <div id="as-arroba" class="abs mono" style="left:120px;top:968px;font-size:40px">@ia.alemdobasico</div>
+    <div id="as-linha" class="abs" style="left:120px;top:1040px;width:768px;height:4px;background:#141414"></div>
+    <div id="as-cred" class="abs mono" style="left:120px;top:1066px;width:768px;font-size:28px;line-height:1.42">feito com Claude · HyperFrames<br>Whisper (sincronia)<br><span style="opacity:.7">perfil independente<br>sem vínculo com a Anthropic</span></div>
+  </div>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true });
+      tl.fromTo("#as-masc", { opacity: 0, y: 40 }, { opacity: 1, y: 0, duration: 0.45, ease: "back.out(1.8)" }, 0);
+      tl.fromTo("#as-wm", { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.4, ease: "expo.out" }, 0.150);
+      tl.fromTo("#as-arroba", { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 0.3, ease: "expo.out" }, 0.350);
+      tl.fromTo("#as-linha", { scaleX: 0, transformOrigin: "0% 50%" }, { scaleX: 1, duration: 0.4, ease: "power2.out" }, 0.4);
+      tl.fromTo("#as-cred", { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: 0.3, ease: "expo.out" }, 0.150);
+      tl.set("#as-cur", { opacity: 0 }, 1.2);
+      tl.set("#as-cur", { opacity: 1 }, 1.7);
+      tl.set("#as-cur", { opacity: 0 }, 2.2);
+      tl.set("#as-cur", { opacity: 1 }, 2.7);
+      window.__timelines["assinatura"] = tl;
+    })();
+  </script>
+</template>

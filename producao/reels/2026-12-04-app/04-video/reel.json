@@ -1,0 +1,153 @@
+{
+  "id": "app",
+  "titulo": "APP · uma frase vira um aplicativo no seu computador",
+  "fps": 30,
+  "inicio_fala_s": 0.12,
+  "fim_fala_estimado_s": 39.4,
+  "assinatura_s": 3.6,
+  "cenas_modulo": "cenas.py",
+  "numerais": {
+    "cinco": "5"
+  },
+  "legenda_oculta": [
+    [
+      "cta",
+      0
+    ]
+  ],
+  "cenas": [
+    {
+      "id": "hook",
+      "falas": [
+        "Você pede um app pro Claude numa frase, e ele vira um ícone no seu computador."
+      ]
+    },
+    {
+      "id": "pedido",
+      "falas": [
+        "Tipo: faz um app que me lembra de alongar a cada hora.",
+        "O Claude monta ali na conversa."
+      ]
+    },
+    {
+      "id": "revelacao",
+      "falas": [
+        "Aí você abre o menu e clica em instalar como app.",
+        "Pronto: ele ganha ícone e janela própria, igual qualquer programa."
+      ]
+    },
+    {
+      "id": "aviso",
+      "falas": [
+        "Funciona até no plano grátis, no Claude pra Mac e Windows.",
+        "Ainda tá em teste, liberando aos poucos.",
+        "E uma regra: não dá acesso total a app de outra pessoa."
+      ]
+    },
+    {
+      "id": "cta",
+      "falas": [
+        "Comenta APP que eu te mando o passo a passo com cinco ideias pra copiar."
+      ]
+    }
+  ],
+  "sfx": {
+    "whoosh": [
+      "pedido",
+      "revelacao",
+      "aviso",
+      "cta"
+    ],
+    "digitacao": [
+      [
+        "hook",
+        "#hk-[cd]\\d+"
+      ],
+      [
+        "pedido",
+        "#pd-c\\d+"
+      ],
+      [
+        "cta",
+        "#ct-c\\d+"
+      ]
+    ],
+    "tic": [
+      [
+        "pedido",
+        "#pd-sk\\d+",
+        0.5
+      ],
+      [
+        "revelacao",
+        "#rv-menu",
+        0.7
+      ],
+      [
+        "revelacao",
+        "#rv-it2",
+        0.8
+      ],
+      [
+        "aviso",
+        "#av-chip\\d",
+        0.7
+      ],
+      [
+        "aviso",
+        "#av-knob",
+        0.6
+      ],
+      [
+        "cta",
+        "#ct-pg\\d",
+        0.45
+      ]
+    ],
+    "plim": [
+      [
+        "hook",
+        "#hk-ico",
+        0.6
+      ],
+      [
+        "pedido",
+        "#pd-r1",
+        0.45
+      ],
+      [
+        "revelacao",
+        "#rv-ok",
+        0.6
+      ],
+      [
+        "revelacao",
+        "#rv-dico",
+        0.55
+      ],
+      [
+        "aviso",
+        "#av-gratis",
+        0.6
+      ]
+    ],
+    "pop": [
+      [
+        "aviso",
+        "#av-beta",
+        0.7
+      ],
+      [
+        "aviso",
+        "#av-nao",
+        0.8
+      ],
+      [
+        "cta",
+        "#ct-box",
+        0.5
+      ]
+    ],
+    "assinatura": 0.6
+  }
+}

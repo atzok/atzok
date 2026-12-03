@@ -7,7 +7,8 @@ Requisitos: Python 3.10+, Node 22 com Playwright (Chromium em `/opt/pw-browsers`
 |---|---|
 | `marca.py` | Tokens da marca (papel, tinta, laranja), fontes da `identidade/v2/fonts/`, fonte pixel 5×7, mascote do pacote v1 (sem redesenho), render HTML→PNG/PDF. |
 | `render_html.mjs` | Renderiza HTML em PNG ou PDF com Playwright (espera as fontes). |
-| `gerar_reel.py` | Gera o projeto HyperFrames do reel (animatic ou final) a partir do `04-video/reel.json`. |
+| `gerar_reel.py` | Gera o projeto HyperFrames do reel (animatic ou final) a partir do `04-video/reel.json`. Cenas próprias de um reel: chave `cenas_modulo` no reel.json (ex.: `reels/2026-12-04-app/04-video/cenas.py`); sem ela, valem as cenas do AGÊNCIA. |
+| `trilha_sfx.py` | Trilha ambiente original + efeitos sonoros sobre o MP4 renderizado. `python3 producao/pipeline/trilha_sfx.py <pasta animatic ou final> [--mp4 X] [--saida Y] [--sfx DIR]`. Padrão: `<id do meta.json>.mp4` → `<id>-som.mp4`; eventos na chave `sfx` do reel.json (sem ela, os do AGÊNCIA). Sem voz (animatic), não normaliza. |
 | `empacotar_agentes.py` | Monta `agencia-17-agentes.zip` e barra dado de cliente real ou nome antigo. |
 
 Outros geradores: `producao/identidade/v2/gerar_identidade.py` (identidade v2) e `producao/reels/2026-12-07-agencia/04-pecas/pdf-agencia/gerar_pdf.py` (PDF da palavra AGÊNCIA).

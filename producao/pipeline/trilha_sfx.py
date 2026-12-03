@@ -1,22 +1,49 @@
 """Trilha ambiente original + efeitos sonoros para um reel já renderizado.
 
 Uso:
-    python3 producao/pipeline/trilha_sfx.py <pasta 04-video/final>
+    python3 producao/pipeline/trilha_sfx.py <pasta 04-video/final ou animatic> [--mp4 ENTRADA] [--saida SAIDA] [--sfx PASTA]
+
+Padrões: ENTRADA = <id do meta.json>.mp4 (ex.: reel-agencia-final.mp4), SAIDA = <id>-som.mp4,
+efeitos em <pasta>/.media/audio/sfx (se não existir, usa os do reel AGÊNCIA).
+Onde cada efeito entra vem da chave "sfx" do ../reel.json; sem ela, valem os eventos do reel AGÊNCIA.
+Sem voz no MP4 (animatic), a trilha e os efeitos entram no mesmo nível relativo que teriam sob a voz,
+sem normalizar para −14 LUFS (isso só faz sentido com a voz).
 
 Lê timing.json e compositions/*.html da pasta (tempos das animações), gera:
 - assets/trilha.wav: trilha original feita aqui em código (chiptune leve, sem licença de terceiros)
 - assets/sfx-mix.wav: efeitos posicionados (tecla, tic, whoosh dos arquivos CC0 em .media/audio/sfx; "plim" 8-bit gerado aqui)
 e remonta o MP4 com voz + trilha (abaixando sob a voz) + efeitos, normalizado em −14 LUFS.
 """
-import json, re, subprocess, sys
+import argparse, json, re, subprocess, sys
 from pathlib import Path
 import numpy as np
 
 SR = 48000
-PASTA = Path(sys.argv[1]).resolve()
-MP4 = PASTA / "reel-agencia-final.mp4"
-SAIDA = PASTA / "reel-agencia-final-som.mp4"
-SFX = PASTA / ".media/audio/sfx"
+_ap = argparse.ArgumentParser()
+_ap.add_argument("pasta", type=Path)
+_ap.add_argument("--mp4", type=Path)
+_ap.add_argument("--saida", type=Path)
+_ap.add_argument("--sfx", type=Path)
+_args = _ap.parse_args()
+PASTA = _args.pasta.resolve()
+_meta = json.loads((PASTA / "meta.json").read_text()) if (PASTA / "meta.json").exists() else {"id": "reel-agencia-final"}
+MP4 = (_args.mp4 or PASTA / f"{_meta['id']}.mp4").resolve()
+SAIDA = (_args.saida or PASTA / f"{_meta['id']}-som.mp4").resolve()
+SFX = _args.sfx or PASTA / ".media/audio/sfx"
+if not SFX.exists():
+    SFX = Path(__file__).resolve().parents[1] / "reels/2026-12-07-agencia/04-video/final/.media/audio/sfx"
+
+# Eventos do reel AGÊNCIA (padrão quando o reel.json não tem a chave "sfx").
+SPEC_AGENCIA = {
+    "whoosh": ["time", "revelacao", "aprovar", "cta"],
+    "digitacao": [["hook", r"#hk-c\d+"], ["revelacao", r"#rv-c\d+"], ["cta", r"#ct-c\d+"]],
+    "tic": [["time", r"#tm-num", 0.7], ["time", r"#tm-d\d+", 0.7], ["revelacao", r"#rv-f\d+", 0.7], ["aprovar", r"#ap-selo", 0.7]],
+    "plim": [["revelacao", r"#rv-ok\d+", 0.35], ["aprovar", r"#ap-ok\d+", 0.6]],
+    "pop": [],
+    "assinatura": 0.6,
+}
+_rj = PASTA.parent / "reel.json"
+SPEC = (json.loads(_rj.read_text(encoding="utf-8")).get("sfx") if _rj.exists() else None) or SPEC_AGENCIA
 
 
 def ler(p, dur=None):
@@ -131,26 +158,39 @@ def digitacao(ts):
     pos(tecla[: int((t1 - t0) * SR)] * np.linspace(1, 0.6, int((t1 - t0) * SR))[: len(tecla)], t0, 0.9)
 
 
+def pop():
+    m = int(0.12 * SR); t = np.arange(m) / SR
+    f = 900 * np.exp(-t * 18) + 180
+    return np.sin(2 * np.pi * np.cumsum(f) / SR) * env(m, 0.002, 0.04) * 0.6
+
+
 # trocas de cena
-for c in ("time", "revelacao", "aprovar", "cta"):
+for c in SPEC["whoosh"]:
     pos(whoosh, cena[c] - 0.12, 0.8)
-# digitação
-digitacao(eventos("hook", r"#hk-c\d+")); digitacao(eventos("revelacao", r"#rv-c\d+")); digitacao(eventos("cta", r"#ct-c\d+"))
-# tics: número, bolinhas dos núcleos, arquivos da pasta, selo
-for tt in eventos("time", r"#tm-num") + eventos("time", r"#tm-d\d+") + eventos("revelacao", r"#rv-f\d+") + eventos("aprovar", r"#ap-selo"):
-    pos(tic, tt, 0.7)
-# plim: checks das etapas e dos portões, e a assinatura
-for tt in eventos("revelacao", r"#rv-ok\d+"):
-    pos(plim(), tt, 0.35)
-for tt in eventos("aprovar", r"#ap-ok\d+"):
-    pos(plim(), tt, 0.6)
-pos(plim(), cena["assinatura"] + 0.15, 0.6)
+# digitação: um trecho contínuo por grupo de caracteres
+for comp, padrao in SPEC["digitacao"]:
+    digitacao(eventos(comp, padrao))
+for comp, padrao, g in SPEC["tic"]:
+    for tt in eventos(comp, padrao):
+        pos(tic, tt, g)
+for comp, padrao, g in SPEC["plim"]:
+    for tt in eventos(comp, padrao):
+        pos(plim(), tt, g)
+for comp, padrao, g in SPEC.get("pop", []):
+    for tt in eventos(comp, padrao):
+        pos(pop(), tt, g)
+pos(plim(), cena["assinatura"] + 0.15, SPEC.get("assinatura", 0.6))
 fx = fx[: int(DUR * SR)]
 gravar(PASTA / "assets/sfx-mix.wav", fx / (np.max(np.abs(fx)) + 1e-9) * 0.9)
 
 # ---------- mix ----------
 voz = PASTA / "voz-render.wav"
-subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", str(MP4), "-vn", "-ac", "1", "-ar", str(SR), str(voz)], check=True)
+tem_voz = bool(subprocess.run(["ffprobe", "-v", "error", "-select_streams", "a", "-show_entries", "stream=index",
+                               "-of", "csv=p=0", str(MP4)], capture_output=True, text=True).stdout.strip())
+if tem_voz:
+    subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", str(MP4), "-vn", "-ac", "1", "-ar", str(SR), str(voz)], check=True)
+else:  # animatic: voz em silêncio
+    gravar(voz, np.zeros(int(DUR * SR)))
 graf = (
     "[0:a]asplit=2[v][sc];"
     "[1:a]volume=-17dB[m];[m][sc]sidechaincompress=threshold=0.03:ratio=3:attack=20:release=350[md];"
@@ -160,6 +200,12 @@ graf = (
 pre = PASTA / "mix-pre.wav"
 subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", str(voz), "-i", str(PASTA / "assets/trilha.wav"), "-i", str(PASTA / "assets/sfx-mix.wav"),
                 "-filter_complex", graf, "-map", "[mix]", str(pre)], check=True)
+if not tem_voz:
+    subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", str(MP4), "-i", str(pre), "-map", "0:v", "-map", "1:a", "-c:v", "copy",
+                    "-c:a", "aac", "-b:a", "192k", "-ar", str(SR), "-shortest", str(SAIDA)], check=True)
+    for p in (voz, pre): p.unlink()
+    print("ok (sem voz, sem normalizar)", SAIDA)
+    sys.exit(0)
 med = subprocess.run(["ffmpeg", "-i", str(pre), "-af", "loudnorm=I=-14:TP=-1.5:LRA=11:print_format=json", "-f", "null", "-"],
                      capture_output=True, text=True).stderr
 d = json.loads(med[med.rindex("{"):med.rindex("}") + 1])
