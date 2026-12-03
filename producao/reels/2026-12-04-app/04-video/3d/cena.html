@@ -19,10 +19,16 @@ canvas{position:absolute;inset:0}
 </style>
 <script type="importmap">{"imports":{"three":"./node_modules/three/build/three.module.js","three/addons/":"./node_modules/three/examples/jsm/"}}</script>
 </head><body>
+<div id="vinheta" style="position:absolute;inset:0;z-index:1;pointer-events:none;background:radial-gradient(120% 80% at 50% 45%,transparent 55%,rgba(20,20,20,.10) 100%)"></div>
 <div id="txt"></div>
 <script type="module">
 import * as THREE from 'three';
 import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
+import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
+import { EffectComposer } from 'three/addons/postprocessing/EffectComposer.js';
+import { RenderPass } from 'three/addons/postprocessing/RenderPass.js';
+import { BokehPass } from 'three/addons/postprocessing/BokehPass.js';
+import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
 
 const PAPEL = 0xF3EFE6, TINTA = 0x141414, LARANJA = 0xEB4E12, CINZA = 0xD9D3C7;
 const W = 1080, H = 1920;
@@ -31,7 +37,7 @@ const cena = Number(new URLSearchParams(location.search).get('cena') || 1);
 const renderer = new THREE.WebGLRenderer({ antialias: true, preserveDrawingBuffer: true });
 renderer.setPixelRatio(1); renderer.setSize(W, H);
 renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFSoftShadowMap;
-renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 1.05;
+renderer.toneMapping = THREE.NoToneMapping;
 renderer.outputColorSpace = THREE.SRGBColorSpace;
 document.body.appendChild(renderer.domElement);
 
@@ -40,15 +46,18 @@ const fundo = cena === 5 ? LARANJA : PAPEL;
 scene.background = new THREE.Color(fundo);
 const cam = new THREE.PerspectiveCamera(30, W / H, 0.1, 500);
 
-scene.add(new THREE.HemisphereLight(0xffffff, 0xcfc6b8, 1.6));
+const pmrem = new THREE.PMREMGenerator(renderer);
+scene.environment = pmrem.fromScene(new RoomEnvironment(), 0.04).texture; scene.environmentIntensity = 0.55;
+scene.add(new THREE.HemisphereLight(0xffffff, 0xcfc6b8, 0.9));
+const rim = new THREE.DirectionalLight(0xFFE2D2, 1.4); rim.position.set(12, 14, -24); scene.add(rim);
 const sol = new THREE.DirectionalLight(0xffffff, 2.6);
 sol.position.set(-14, 26, 22); sol.castShadow = true;
 sol.shadow.mapSize.set(2048, 2048); Object.assign(sol.shadow.camera, { left: -30, right: 30, top: 30, bottom: -30, near: 1, far: 120 });
-sol.shadow.radius = 6; scene.add(sol);
-const chao = new THREE.Mesh(new THREE.PlaneGeometry(400, 400), new THREE.ShadowMaterial({ opacity: 0.18 }));
+sol.shadow.radius = 6; sol.shadow.bias = -0.0004; sol.shadow.normalBias = 0.02; sol.shadow.mapSize.set(4096, 4096); scene.add(sol);
+const chao = new THREE.Mesh(new THREE.PlaneGeometry(400, 400), new THREE.ShadowMaterial({ opacity: 0.13 }));
 chao.rotation.x = -Math.PI / 2; chao.receiveShadow = true; scene.add(chao);
 
-const mat = (c, r = 0.55) => new THREE.MeshStandardMaterial({ color: c, roughness: r, metalness: 0 });
+const mat = (c, r = 0.5) => new THREE.MeshPhysicalMaterial({ color: c, roughness: r, metalness: 0, clearcoat: 0.35, clearcoatRoughness: 0.35 });
 const caixa = (w, h, d, c, r = 0.25) => {
   const m = new THREE.Mesh(new RoundedBoxGeometry(w, h, d, 4, Math.min(r, w / 2, h / 2, d / 2)), mat(c));
   m.castShadow = m.receiveShadow = true; return m;
@@ -126,6 +135,13 @@ function confete(n, raio, y0, seed = 3) {
     c.rotation.set(r() * 3, r() * 3, r() * 3); g.add(c); }
   return g;
 }
+function chip(txt, tipo) { // tipo: 'feito' | 'proximo' | 'depois'
+  const g = new THREE.Group();
+  const cor = tipo === 'feito' ? TINTA : tipo === 'proximo' ? LARANJA : 0xEDE8DF;
+  g.add(caixa(2.3, 0.85, 0.3, cor, 0.42));
+  const t = texto2d(txt, 40, tipo === 'depois' ? '#141414' : '#F3EFE6', "700 64px 'Space Mono'"); t.position.z = 0.17; g.add(t);
+  return g;
+}
 const T = document.getElementById('txt');
 
 async function montar() {
@@ -146,10 +162,12 @@ async function montar() {
     const g = new THREE.Group();
     const base = janela(11, 8); g.add(base);
     const card = caixa(9.4, 4.6, 0.4, 0xFFFFFF, 0.3); card.position.set(0, -0.6, 1.6); g.add(card);
-    const t1 = texto2d('60:00', 200, '#141414'); t1.position.set(-1.6, -0.2, 1.85); g.add(t1);
-    const t2 = texto2d('Hora de alongar', 56, '#141414', "800 64px Inter"); t2.position.set(-1.6, 1.15, 1.85); g.add(t2);
-    const bot = caixa(3.2, 1.1, 0.5, LARANJA, 0.5); bot.position.set(-2.6, -2.2, 3.2); g.add(bot);
-    const bon = boneco('#EB4E12', 0.38); bon.position.set(2.9, -0.4, 3.6); g.add(bon);
+    const t2 = texto2d('Próximo alongamento', 46, '#141414', "800 64px Inter"); t2.position.set(-1.7, 1.15, 1.85); g.add(t2);
+    const t1 = texto2d('15:00', 190, '#141414'); t1.position.set(-1.9, 0.0, 1.85); g.add(t1);
+    [['14:00 ✓', 'feito'], ['15:00', 'proximo'], ['16:00', 'depois']].forEach(([h, k], i) => { const c = chip(h, k); c.position.set(-3.1 + i * 2.55, -1.75, 2.4 + i * 0.5); g.add(c); });
+    const bot = caixa(3.2, 1.1, 0.5, LARANJA, 0.5); bot.position.set(-2.6, -3.5, 3.4); g.add(bot);
+    const bt = texto2d('pausar', 46, '#141414', "800 64px Inter"); bt.position.set(-2.6, -3.5, 3.68); g.add(bt);
+    const bon = boneco('#EB4E12', 0.38); bon.position.set(3.0, 0.9, 3.6); g.add(bon);
     g.rotation.set(-0.55, 0.62, 0.18); g.position.set(0, -1.3, 0); g.scale.setScalar(0.92); scene.add(g);
     chao.position.y = -8;
     cam.position.set(0, 0, 44); cam.lookAt(0, -0.6, 0);
@@ -163,10 +181,12 @@ async function montar() {
     const ic = icone(0.55); ic.position.set(3, -4.2, 1.8); ic.rotation.x = -0.2; G3.add(ic);
     const jan = janela(10, 6.6); jan.position.set(0.6, 1.6, 0.5); jan.rotation.set(-0.12, -0.28, 0.02); G3.add(jan);
     const tt = texto2d('Lembrete de alongar', 44, '#F3EFE6', "800 64px Inter"); tt.position.set(0.6, 2.75, 0.4); jan.add(tt);
-    const t1 = texto2d('59:58', 170, '#141414'); t1.position.set(-1.4, 0.4, 0.3); jan.add(t1);
-    const bon = boneco('#EB4E12', 0.34); bon.position.set(3, 0.4, 0.6); jan.add(bon);
+    const l3 = texto2d('Próximo alongamento', 40, '#141414', "800 64px Inter"); l3.position.set(-1.6, 1.45, 0.3); jan.add(l3);
+    const t1 = texto2d('15:00', 160, '#141414'); t1.position.set(-1.9, 0.25, 0.3); jan.add(t1);
+    [['14:00 ✓', 'feito'], ['15:00', 'proximo'], ['16:00', 'depois']].forEach(([h, k], i) => { const c = chip(h, k); c.position.set(-2.9 + i * 2.5, -1.75, 0.45); jan.add(c); });
+    const bon = boneco('#EB4E12', 0.34); bon.position.set(3, 0.6, 0.6); jan.add(bon);
     // feixe ícone → janela
-    const feixe = new THREE.Mesh(new THREE.CylinderGeometry(0.6, 2.4, 5, 32, 1, true), new THREE.MeshBasicMaterial({ color: LARANJA, transparent: true, opacity: 0.16, side: THREE.DoubleSide }));
+    const feixe = new THREE.Mesh(new THREE.CylinderGeometry(0.6, 2.4, 5, 32, 1, true), new THREE.MeshBasicMaterial({ color: LARANJA, transparent: true, opacity: 0.16, side: THREE.DoubleSide, depthWrite: false }));
     feixe.position.set(2.2, -1.8, 1.2); feixe.rotation.z = 0.25; G3.add(feixe);
     chao.position.y = -7.4;
     cam.position.set(-5, 7, 44); cam.lookAt(0.2, -1.6, 0);
@@ -187,8 +207,12 @@ async function montar() {
     chao.material.opacity = 0.25; chao.position.y = -11;
     cam.position.set(0, 0, 46); cam.lookAt(0, -0.2, 0);
   }
-  renderer.render(scene, cam);
-  await document.fonts.ready; renderer.render(scene, cam);
+  const alvo = window.ALVO || new THREE.Vector3(0, -0.6, 0);
+  const comp = new EffectComposer(renderer); comp.setPixelRatio(1); comp.setSize(W, H);
+  comp.addPass(new RenderPass(scene, cam));
+  comp.addPass(new BokehPass(scene, cam, { focus: cam.position.distanceTo(alvo), aperture: 0.00055, maxblur: 0.006 }));
+  comp.addPass(new OutputPass());
+  await document.fonts.ready; comp.render();
   window.PRONTO = true;
 }
 await Promise.all([document.fonts.load("64px 'Archivo Black'"), document.fonts.load("800 64px Inter"), document.fonts.load("700 64px 'Space Mono'"), document.fonts.load("64px 'Space Mono'")]);
