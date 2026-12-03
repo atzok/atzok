@@ -20,6 +20,15 @@
         ],
         "createdAt": "2026-11-21T03:46:59.344Z",
         "reason": "assistant triage: page ground is light #ece7dc, the hex is not in the source and the rendered scans do not flag it; comes from unused kit CSS"
+      },
+      {
+        "rule": "cream-palette",
+        "value": "*",
+        "files": [
+          "producao/reels/2026-12-04-app/04-video/3d/cena.html"
+        ],
+        "createdAt": "2026-12-03T21:27:25.562Z",
+        "reason": "Brand: #F3EFE6 'papel' is the profile's fixed identity color (identidade v1/v2, approved by Caio)"
       }
     ]
   }
