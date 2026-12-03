@@ -1,1 +1,5 @@
 graphify-out/cache/hook_sessions/
+# Agência de social media: material de clientes (fotos, dados pessoais) nunca vai para o Git.
+# Exceção: o Ätzøk é o próprio dono do repositório, e o material dele já vive aqui.
+trabalhos/*
+!trabalhos/atzok/

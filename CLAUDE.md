@@ -16,3 +16,7 @@ Before turning a Figma design into code, read `docs/figma-design-system-rules.md
 ## Caderno do Ätzøk
 
 `docs/ATZOK.md` is the central notebook for everything about Ätzøk (artist, releases, shows, agenda, brand, decisions). Read it at the start of any Ätzøk conversation, and whenever something new about Ätzøk comes up, update the relevant section and add a dated entry to its "Diário".
+
+## Agência de social media
+
+Este repositório tem uma agência de social media com 17 agentes em `.claude/agents/`, conduzida pela skill `agencia-social` (`.claude/skills/agencia-social/SKILL.md`). Organograma e cadeia: `docs/agencia-social.md`. Jobs ficam em `trabalhos/<cliente>/`, fora do Git, com uma exceção: `trabalhos/atzok/` é versionada, porque o Ätzøk é o dono do repositório. Cliente atual: **Ätzøk** (o próprio Caio). Todo agente que trabalhar para o Ätzøk lê antes `docs/ATZOK.md` e `trabalhos/atzok/`. Nenhum agente envia mensagem, publica ou agenda de verdade sem ordem do usuário.

@@ -1746,9 +1746,9 @@
     "semantic_hash": ""
   },
   ".impeccable/config.json": {
-    "mtime": 1796186004.5529733,
-    "seen": 1796187329.8296998,
-    "ast_hash": "e86e370e95f72fc961786694dddedace",
+    "mtime": 1796187362.6183565,
+    "seen": 1796340517.1405842,
+    "ast_hash": "2d0e0cb5dacea35f6965de935f4b2932",
     "semantic_hash": ""
   },
   "skills-lock.json": {
@@ -5520,15 +5520,15 @@
     "semantic_hash": ""
   },
   "CLAUDE.md": {
-    "mtime": 1795452773.22485,
-    "seen": 1795452788.001411,
-    "ast_hash": "69e2a97d61f25cb6dc4ed69e8eb6a345",
+    "mtime": 1796340293.5031114,
+    "seen": 1796340517.1416094,
+    "ast_hash": "46d1b7af2c4965f200fabf6f6dd34cbc",
     "semantic_hash": ""
   },
   "docs/ATZOK.md": {
-    "mtime": 1796187299.1359577,
-    "seen": 1796187329.831302,
-    "ast_hash": "d1e963b6888bd5cb8fbd5887625ba4b4",
+    "mtime": 1796340499.0551186,
+    "seen": 1796340517.1416109,
+    "ast_hash": "f3c2a5b106dda8bd89d83286b63cafa2",
     "semantic_hash": ""
   },
   "docs/figma-design-system-rules.md": {
@@ -8043,6 +8043,132 @@
     "mtime": 1796186594.7537873,
     "seen": 1796187329.8321805,
     "ast_hash": "8c1592fb21e517034a18da3f338d5f9c",
+    "semantic_hash": ""
+  },
+  ".claude/agents/analista-de-resultados.md": {
+    "mtime": 1796340293.4951112,
+    "seen": 1796340517.1411421,
+    "ast_hash": "a75efe45715b2d75be85aeee472b9788",
+    "semantic_hash": ""
+  },
+  ".claude/agents/atendimento.md": {
+    "mtime": 1796340293.4996402,
+    "seen": 1796340517.141144,
+    "ast_hash": "8c021d20e5811718f75b1b8e2b404265",
+    "semantic_hash": ""
+  },
+  ".claude/agents/compliance.md": {
+    "mtime": 1796340293.4996402,
+    "seen": 1796340517.1411457,
+    "ast_hash": "e2bfc26d383c2bb8632007b1b24c4c35",
+    "semantic_hash": ""
+  },
+  ".claude/agents/curador-de-referencias.md": {
+    "mtime": 1796340293.4996402,
+    "seen": 1796340517.1411471,
+    "ast_hash": "50d661b69c0d989d8a0ccbc3ddd75335",
+    "semantic_hash": ""
+  },
+  ".claude/agents/designer.md": {
+    "mtime": 1796340293.4996402,
+    "seen": 1796340517.1411486,
+    "ast_hash": "eee60e318f9dd473e4bafc8e94d5af88",
+    "semantic_hash": ""
+  },
+  ".claude/agents/diretor-de-arte.md": {
+    "mtime": 1796340293.4996402,
+    "seen": 1796340517.1411498,
+    "ast_hash": "45b7ea1d50671d1142d444ddd879c8ff",
+    "semantic_hash": ""
+  },
+  ".claude/agents/diretor-de-criacao.md": {
+    "mtime": 1796340293.4996402,
+    "seen": 1796340517.1411512,
+    "ast_hash": "53072f1146e8c0fddae2101dffa17cf2",
+    "semantic_hash": ""
+  },
+  ".claude/agents/editor-de-video.md": {
+    "mtime": 1796340293.4996402,
+    "seen": 1796340517.141152,
+    "ast_hash": "48d6a4de554acc380b95c80c86620881",
+    "semantic_hash": ""
+  },
+  ".claude/agents/estrategista.md": {
+    "mtime": 1796340293.4996402,
+    "seen": 1796340517.141153,
+    "ast_hash": "0e5830e5d377e51c087f3aca1f2b1ae6",
+    "semantic_hash": ""
+  },
+  ".claude/agents/gerente-de-projetos.md": {
+    "mtime": 1796340293.4996402,
+    "seen": 1796340517.1411543,
+    "ast_hash": "130654e91c0e7cd2ffce37ea3e9b0ee4",
+    "semantic_hash": ""
+  },
+  ".claude/agents/pesquisador.md": {
+    "mtime": 1796340293.500077,
+    "seen": 1796340517.141156,
+    "ast_hash": "e3bdfd0a75bd6d4edad18313167c9857",
+    "semantic_hash": ""
+  },
+  ".claude/agents/planejador-editorial.md": {
+    "mtime": 1796340293.500077,
+    "seen": 1796340517.1411574,
+    "ast_hash": "098a5dd6f27ec80bcebb8125952335f9",
+    "semantic_hash": ""
+  },
+  ".claude/agents/produtor-de-entrega.md": {
+    "mtime": 1796340293.5001833,
+    "seen": 1796340517.1411586,
+    "ast_hash": "7a205c2c6cf9e898784eed5cabfc0723",
+    "semantic_hash": ""
+  },
+  ".claude/agents/redator.md": {
+    "mtime": 1796340293.5001833,
+    "seen": 1796340517.14116,
+    "ast_hash": "f69d423c73bead3dc1308fdcdf08282a",
+    "semantic_hash": ""
+  },
+  ".claude/agents/revisor-de-design.md": {
+    "mtime": 1796340293.5001833,
+    "seen": 1796340517.141161,
+    "ast_hash": "76b96bcd9fc24c99c0c706d4ab3f1498",
+    "semantic_hash": ""
+  },
+  ".claude/agents/revisor-de-texto.md": {
+    "mtime": 1796340293.5001833,
+    "seen": 1796340517.141162,
+    "ast_hash": "2404be7a7d2664dcccdba21947f3ea26",
+    "semantic_hash": ""
+  },
+  ".claude/agents/roteirista.md": {
+    "mtime": 1796340293.5001833,
+    "seen": 1796340517.141163,
+    "ast_hash": "5473708e96a08c3050423dccc22662c8",
+    "semantic_hash": ""
+  },
+  ".claude/skills/agencia-social/SKILL.md": {
+    "mtime": 1796340293.5001833,
+    "seen": 1796340517.1411645,
+    "ast_hash": "0beddf96e7e70de56d21ec86d0798616",
+    "semantic_hash": ""
+  },
+  "docs/agencia-social.md": {
+    "mtime": 1796340293.5001833,
+    "seen": 1796340517.1416123,
+    "ast_hash": "7a22a7ad8f1326cc1656def8e51e8702",
+    "semantic_hash": ""
+  },
+  "trabalhos/atzok/00-entrada.md": {
+    "mtime": 1796340337.7951128,
+    "seen": 1796340517.1416426,
+    "ast_hash": "0b84a975eccd41ea7936d9580d1af5f1",
+    "semantic_hash": ""
+  },
+  "trabalhos/atzok/00-ficha.md": {
+    "mtime": 1796340312.611112,
+    "seen": 1796340517.141644,
+    "ast_hash": "0922b69a0ee2ee10f7f0b29d1a462319",
     "semantic_hash": ""
   },
   "site/package-lock.json": {
