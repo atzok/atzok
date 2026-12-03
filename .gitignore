@@ -9,3 +9,4 @@ producao/referencias/img/
 
 # graphify: per-session hook cache
 graphify-out/cache/hook_sessions/
+graphify-out/cache/last_query_stamp
