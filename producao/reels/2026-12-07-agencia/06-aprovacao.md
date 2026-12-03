@@ -17,3 +17,6 @@ Responsável: diretor-de-criacao · 03/12/2026 · Rodada 1
 | Montar o final com a voz (`gerar_reel.py --voz --transcricao`) e som com licença | bloqueia o reel final | editor-de-video |
 | Se a fala passar de 42 s, cortar "como numa agência de verdade" | sugestão | roteirista |
 | Subir PDF e .zip no Drive, links na DM, regra no ManyChat | bloqueia a publicação | Claude principal / Caio (após Portão 2) |
+
+## Portão 1 · Caio · 03/12/2026
+Roteiro aprovado com o **gancho A** ("Eu coloquei uma agência de social media inteira dentro do Claude."). Próximo passo: Caio grava a voz e sobe na pasta "Bruto" do Drive. Data de postagem (conflito com AGENTES em 07/12) ainda sem decisão.
