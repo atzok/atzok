@@ -44,8 +44,8 @@ Oi! Aqui está o seu PDF da AGÊNCIA, de graça: o time dos 17 agentes, a esteir
 
 Os agentes em si e o guia de instalação ficam no pacote completo: de R$ 47 por R$ 13 no lançamento. Tá tudo explicado no "Saiba mais".
 
-[Botão 1: Baixar o PDF]  → link público de 04-pecas/agencia-isca.pdf
-[Botão 2: Saiba mais]    → LINK_PAGINA_DE_VENDA
+[Botão 1: Baixar o PDF]  → https://drive.google.com/file/d/1O6VOp9o5Kxm9BNgdJUVEipuVDFA-VAlQ/view?usp=drivesdk
+[Botão 2: Saiba mais]    → https://hotmart.com/pt-br/marketplace/produtos/claude-agencia-de-social-media/Q108784742H
 ```
 Regra sugerida no ManyChat (o Caio configura): comentário que contém "AGÊNCIA" ou "AGENCIA" (com e sem acento, qualquer caixa) dispara esta DM. O .zip **não** vai mais na DM. Os links entram depois do Portão 2 e de o Caio escolher a plataforma de pagamento.
 

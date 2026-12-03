@@ -16,7 +16,7 @@ TikTok (78 de 80 caracteres):
 ```
 Claude no trabalho, além do básico. Comenta a palavra do vídeo e recebe na DM.
 ```
-Foto de perfil: `producao/identidade/v2/perfil-laranja.png` nos dois. Link na bio: o checkout da Kiwify, quando existir.
+Foto de perfil: `producao/identidade/v2/perfil-laranja.png` nos dois. Link na bio: a página do produto na Hotmart.
 
 ## Ordem (nada vai ao ar sem estes 3 passos prontos)
 1. Kiwify: produto "A Agência", R$ 13, arquivo de entrega `04-pecas/produto/agencia-17-agentes-completo.zip`. Copiar o link do checkout.
@@ -30,7 +30,7 @@ Foto de perfil: `producao/identidade/v2/perfil-laranja.png` nos dois. Link na bi
 2. Gatilho: "User comments on your Post or Reel" → escolher este reel (ou "any post" até ele existir) → "Comment contains": AGÊNCIA, AGENCIA, agência, agencia.
 3. Ligar "Reply to comment publicly" com as 3 respostas de `02-textos.md` (o ManyChat sorteia).
 4. Ação: Send Message, com o texto da DM de `02-textos.md` e 2 botões:
-   - "Baixar o PDF" → link público do Drive.
-   - "Saiba mais" → link do checkout da Kiwify.
+   - "Baixar o PDF" → link público do Drive (https://drive.google.com/file/d/1O6VOp9o5Kxm9BNgdJUVEipuVDFA-VAlQ/view?usp=drivesdk).
+   - "Saiba mais" → página do produto na Hotmart (https://hotmart.com/pt-br/marketplace/produtos/claude-agencia-de-social-media/Q108784742H).
 5. Set Live. Testar comentando de outra conta.
 TikTok: o ManyChat não responde comentários no TikTok da mesma forma; lá, a legenda pede para chamar no Instagram, ou o Caio responde à mão.

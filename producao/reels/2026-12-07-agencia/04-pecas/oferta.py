@@ -15,10 +15,10 @@ PRECO_ANTES = "R$ 47"
 PRECO_NOTA = "lançamento · pagamento único"
 
 # Placeholders. Enquanto estiverem assim, os geradores avisam no terminal.
-LINK_DE_VENDA = "LINK_DE_VENDA"                  # checkout do produto na Kiwify ou Hotmart
-LINK_PAGINA_DE_VENDA = "LINK_PAGINA_DE_VENDA"    # endereço público onde index.html ficar (ou o próprio checkout)
+LINK_DE_VENDA = "https://hotmart.com/pt-br/marketplace/produtos/claude-agencia-de-social-media/Q108784742H"                  # checkout do produto na Kiwify ou Hotmart
+LINK_PAGINA_DE_VENDA = "https://hotmart.com/pt-br/marketplace/produtos/claude-agencia-de-social-media/Q108784742H"    # endereço público onde index.html ficar (ou o próprio checkout)
 VENDEDOR = "DADOS_DO_VENDEDOR"                   # nome ou razão social + CPF/CNPJ (Decreto 7.962/2013, art. 2º)
-CONTATO = "CONTATO_DO_VENDEDOR"                  # e-mail de atendimento
+CONTATO = "Fale com a gente pela DM do Instagram @ia.alemdobasico ou pelo suporte da Hotmart"                  # e-mail de atendimento
 
 NOME_PRODUTO = "A Agência"
 SUBTITULO_PRODUTO = "17 agentes de social media para usar no Claude Code"
