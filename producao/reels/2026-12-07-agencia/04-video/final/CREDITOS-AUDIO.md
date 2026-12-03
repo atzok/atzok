@@ -1,7 +1,7 @@
 # Créditos de áudio · reel AGÊNCIA
 
 - **Voz:** Caio, gravação própria ("Agência Claude roteiro áudio 2.m4a", pasta Bruto do Drive).
-- **Trilha:** original, gerada em código por `producao/pipeline/trilha_sfx.py` (chiptune em Lá menor, 100 BPM). Sem material de terceiros.
+- **Trilha:** original, gerada em código por `producao/pipeline/trilha_sfx.py` (pad ambiente suave, acordes Lám9, Fá7M, Dó7M e Sol6). Sem material de terceiros.
 - **"Plim" 8-bit:** original, gerado pelo mesmo script.
 - **Efeitos de terceiros (todos CC0 1.0, domínio público, uso comercial livre, sem crédito obrigatório):**
   - "MECH-KEYBOARD-01.wav", newagesoup: https://freesound.org/people/newagesoup/sounds/348239 (digitação)

@@ -1,4 +1,4 @@
-"""Trilha 8-bit original + efeitos sonoros para um reel já renderizado.
+"""Trilha ambiente original + efeitos sonoros para um reel já renderizado.
 
 Uso:
     python3 producao/pipeline/trilha_sfx.py <pasta 04-video/final>
@@ -73,34 +73,36 @@ def eventos(comp, padrao):
     return sorted(out)
 
 
-# ---------- trilha ----------
-BPM = 100; b = 60 / BPM
-acordes = [(57, [69, 72, 76]), (53, [65, 69, 72]), (48, [64, 67, 72]), (55, [62, 67, 71])]  # Am F C G
+# ---------- trilha (ambiente) ----------
+# Pad suave: acordes longos (Am9, Fmaj7, Cmaj7, G6) com ataque lento, leve desafinação e um brilho alto bem baixo.
+acordes = [[45, 57, 64, 67, 71], [41, 53, 60, 64, 69], [36, 48, 55, 59, 64], [43, 55, 62, 64, 71]]
+PASSO = 5.0  # segundos por acorde
 n = int(DUR * SR) + SR
 mus = np.zeros(n)
+t_all = np.arange(n) / SR
+def pad(freqs, t0, dur):
+    m = int((dur + 2.5) * SR); tt = np.arange(m) / SR
+    e = np.minimum(1, tt / 1.8) * np.where(tt > dur, np.exp(-(tt - dur) / 1.0), 1.0)
+    x = np.zeros(m)
+    for k, f in enumerate(freqs):
+        for det in (-0.12, 0.12):
+            ff = hz(f + det * 0.1)
+            x += np.sin(2 * np.pi * ff * tt + k) * (0.7 if f < 50 else 0.35)
+    s0 = int(t0 * SR); x = x * e
+    mus[s0:s0 + m] += x[: n - s0]
 t = 0.0; i = 0
-fim_musica = cena["assinatura"] + 0.6
-while t < fim_musica:
-    raiz, arp = acordes[(i // 1) % 4]
-    for k in range(8):  # colcheias no compasso
-        tt = t + k * b / 2
-        if tt >= fim_musica: break
-        s = int(tt * SR)
-        bx = nota(hz(raiz - 12 + (12 if k % 4 == 2 else 0)), b / 2, "tri", r=0.2) * 0.55
-        ar = nota(hz(arp[k % 3] + (12 if k >= 4 else 0)), b / 2, "pulso", duty=0.125, r=0.09) * 0.16
-        hh = (np.random.default_rng(int(tt * 1000)).uniform(-1, 1, int(0.03 * SR)) * env(int(0.03 * SR), 0.001, 0.008)) * (0.10 if k % 2 else 0.04)
-        for sinal in (bx, ar):
-            mus[s:s + len(sinal)] += sinal[: n - s]
-        mus[s:s + len(hh)] += hh[: n - s]
-    t += 4 * b; i += 1
-# acorde final na assinatura
-s = int(cena["assinatura"] * SR)
-for m_ in (69, 72, 76, 81):
-    x = nota(hz(m_), 2.8, "pulso", duty=0.25, a=0.01, r=0.9) * 0.10
-    mus[s:s + len(x)] += x[: n - s]
-mus = lp(mus, 0.35)
-fi = int(0.4 * SR); mus[:fi] *= np.linspace(0, 1, fi)
-mus = mus[: int(DUR * SR)]
+while t < DUR:
+    pad(acordes[i % 4], t, PASSO); t += PASSO; i += 1
+# brilho: notas altas esparsas, bem suaves
+rng = np.random.default_rng(7)
+for tt in np.arange(1.5, DUR - 1, 2.5):
+    f = hz(rng.choice([76, 79, 81, 83, 84]))
+    m = int(3 * SR); x = np.sin(2 * np.pi * f * np.arange(m) / SR) * env(m, 0.4, 0.9) * 0.08
+    s0 = int(tt * SR); mus[s0:s0 + m] += x[: n - s0]
+mus *= 1 + 0.15 * np.sin(2 * np.pi * 0.11 * t_all)  # respiração lenta
+mus = lp(mus, 0.12)
+fi = int(1.5 * SR); mus[:fi] *= np.linspace(0, 1, fi)
+fo = int(2.0 * SR); mus = mus[: int(DUR * SR)]; mus[-fo:] *= np.linspace(1, 0, fo)
 mus /= np.max(np.abs(mus)) + 1e-9
 (PASTA / "assets").mkdir(exist_ok=True)
 gravar(PASTA / "assets/trilha.wav", mus * 0.8)
@@ -151,7 +153,7 @@ voz = PASTA / "voz-render.wav"
 subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", str(MP4), "-vn", "-ac", "1", "-ar", str(SR), str(voz)], check=True)
 graf = (
     "[0:a]asplit=2[v][sc];"
-    "[1:a]volume=-10dB[m];[m][sc]sidechaincompress=threshold=0.03:ratio=6:attack=20:release=350[md];"
+    "[1:a]volume=-17dB[m];[m][sc]sidechaincompress=threshold=0.03:ratio=3:attack=20:release=350[md];"
     "[2:a]volume=-12dB[f];"
     "[v][md][f]amix=inputs=3:normalize=0:duration=first[mix]"
 )

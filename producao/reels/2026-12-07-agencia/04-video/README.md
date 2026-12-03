@@ -38,3 +38,4 @@ Clique de tecla nas digitações, "tic" nas bolinhas, whoosh no flood do CTA, "p
 - Arquivo: `04-video/final/reel-agencia-final-som.mp4` (fora do Git), 46,4 s, −14,5 LUFS integrado, pico −1,5 dBTP.
 - Trilha original em código, abaixando sob a voz (sidechain); efeitos ~12 dB abaixo da voz. Gerado por `producao/pipeline/trilha_sfx.py <pasta final>`.
 - Licenças e origens em `04-video/final/CREDITOS-AUDIO.md`.
+- v3 (pedido do Caio): trilha trocada por música ambiente bem baixa (pad suave, ~18 dB abaixo da voz). Mesmo arquivo `reel-agencia-final-som.mp4`, −14,3 LUFS, pico −1,5 dBTP.
