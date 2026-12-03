@@ -4,7 +4,7 @@ Cada palavra precisa de PDF público e regra no ManyChat antes do reel ir ao ar.
 
 | Palavra | Reel | PDF | Regra ManyChat | Status |
 |---|---|---|---|---|
-| MÁQUINA | A Máquina (v4), qua 09/12 | A Máquina · ia.descomplicando.pdf (Drive, ainda restrito) | pendente | PDF pronto, falta liberar o link |
+| MÁQUINA | A Máquina (v4), qua 09/12 | [A Máquina · ia.descomplicando.pdf](https://drive.google.com/file/d/1nkJL4khKAHSapWigvS8A-COlacwH0nF3/view?usp=drivesdk) (público com link, 03/12) | pendente | PDF liberado; falta a regra no ManyChat |
 | AGENTES | Agentes do perfil, seg 07/12 | pendente | pendente | regravar voz com o Caio; PDF pendente |
 | DUET | ter 08/12 | pendente | pendente | gravar |
 | SEMANA | qui 10/12 | pendente | pendente | roteirizar |

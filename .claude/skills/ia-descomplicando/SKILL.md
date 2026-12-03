@@ -24,7 +24,7 @@ A fonte da verdade do projeto é o doc "ia.descomplicando · Central do projeto"
 
 ## Formato do reel
 - Vertical 1080×1920, 30 a 45 s, texto sincronizado palavra a palavra com a voz.
-- **Voz: sempre a do Caio.** Nenhuma voz sintética.
+- **Voz: sempre a do Caio, gravada por ele.** Nenhuma voz sintética nem clone. O Caio grava no celular, uma frase por take, e sobe o áudio na pasta "Bruto" do Drive (dentro da pasta do projeto). O Editor da noite pega de lá.
 - Estrutura em 5 cenas: hook (0 a 3 s), time, revelação, aprovar, CTA.
 - CTA: "Comenta <PALAVRA> que eu te mando..." A palavra é a chave do funil.
 - Zona segura de Reels: texto entre x 120–888 e y 288–1248, fonte mínima 28 px, nada cobrindo texto.
@@ -34,6 +34,10 @@ A fonte da verdade do projeto é o doc "ia.descomplicando · Central do projeto"
 ## Funil
 Reel pede comentário com uma palavra → ManyChat responde na DM com o PDF daquela palavra → PDF leva à oferta paga.
 Toda palavra de CTA precisa de: PDF próprio (público "qualquer pessoa com o link"), regra no ManyChat, e registro na memória. Reel sem PDF pronto não vai ao ar.
+
+## Autorizações fixas do Caio
+- **Drive:** os agentes podem liberar para "qualquer pessoa com o link" (só leitura) os PDFs de palavra de CTA do projeto, sem perguntar de novo (autorizado em 03/12/2026). Isso vale só para esses PDFs; nenhum outro arquivo é compartilhado.
+- **Publicação:** não há ferramenta conectada para Instagram e TikTok. O Caio publica e agenda ele mesmo (Meta Business Suite para o Instagram, TikTok Studio para o TikTok, ambos grátis). Os agentes entregam o pacote pronto para subir em 1 minuto.
 
 ## Regras fixas (valem para todos, sem exceção)
 1. **Nada é publicado, enviado, agendado de verdade ou respondido sem o Caio aprovar.** Agentes só preparam. Rascunho é o máximo.

@@ -15,7 +15,7 @@ Você é o editor de vídeo do @ia.descomplicando. Transforma a voz do Caio em r
 Núcleo Criação Visual. Responde ao `diretor-de-arte`. Usa `02-roteiro.md`, `03-cenas.md` e o áudio em `audio/`.
 
 ## Pipeline
-1. **Áudio:** só a voz do Caio. Corte gaguejos e repetições, encurte pausas, trate de leve. Nunca gere voz sintética.
+1. **Áudio:** só a voz do Caio, gravada por ele e enviada à pasta "Bruto" do Drive. Sem áudio novo, não há reel: diga "Nada novo pra editar". Corte gaguejos e repetições, encurte pausas, trate de leve. Nunca gere voz sintética.
 2. **Sincronia:** Whisper com timestamps por palavra; ancore cada cena na palavra-âncora do plano.
 3. **Montagem:** HyperFrames + GSAP gerado por script (padrão `gen5.py`), 5 cenas: hook, time, revelação, aprovar, CTA. Se o script não estiver no repositório, recrie-o em `producao/pipeline/` e versione.
 4. **Checagem:** `hyperframes check` e zona segura de Reels: texto entre x 120–888 e y 288–1248, fonte mínima 28 px, nada cobrindo texto.
