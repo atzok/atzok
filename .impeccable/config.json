@@ -25,10 +25,21 @@
         "rule": "cream-palette",
         "value": "*",
         "files": [
-          "producao/reels/2026-12-04-app/04-video/3d/cena.html"
+          "producao/reels/2026-12-04-app/04-video/3d/cena.html",
+          "producao/reels/2026-12-04-app/04-video/3d/anim.html"
         ],
         "createdAt": "2026-12-03T21:27:25.562Z",
         "reason": "Brand: #F3EFE6 'papel' is the profile's fixed identity color (identidade v1/v2, approved by Caio)"
+      },
+      {
+        "rule": "overused-font",
+        "value": "inter",
+        "files": [
+          "producao/reels/2026-12-04-app/04-video/3d/anim.html",
+          "producao/reels/2026-12-04-app/04-video/3d/cena.html"
+        ],
+        "createdAt": "2026-12-03T23:00:00.000Z",
+        "reason": "Brand: Inter is a fixed identity typeface (Archivo Black / Inter / Space Mono), approved by Caio"
       }
     ]
   }
