@@ -33,3 +33,8 @@ Clique de tecla nas digitações, "tic" nas bolinhas, whoosh no flood do CTA, "p
 - Áudio: −14,0 LUFS integrado, pico −3,6 dBTP (loudnorm em duas passadas sobre o render; o gerador sozinho saiu em −11,7 LUFS).
 - Sem trilha nem efeitos sonoros nesta versão.
 - Frames de conferência em `04-video/final/frames/`.
+
+## Final v2 com trilha e efeitos · 03/12/2026
+- Arquivo: `04-video/final/reel-agencia-final-som.mp4` (fora do Git), 46,4 s, −14,5 LUFS integrado, pico −1,5 dBTP.
+- Trilha original em código, abaixando sob a voz (sidechain); efeitos ~12 dB abaixo da voz. Gerado por `producao/pipeline/trilha_sfx.py <pasta final>`.
+- Licenças e origens em `04-video/final/CREDITOS-AUDIO.md`.

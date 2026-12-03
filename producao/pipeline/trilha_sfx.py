@@ -1,0 +1,169 @@
+"""Trilha 8-bit original + efeitos sonoros para um reel já renderizado.
+
+Uso:
+    python3 producao/pipeline/trilha_sfx.py <pasta 04-video/final>
+
+Lê timing.json e compositions/*.html da pasta (tempos das animações), gera:
+- assets/trilha.wav: trilha original feita aqui em código (chiptune leve, sem licença de terceiros)
+- assets/sfx-mix.wav: efeitos posicionados (tecla, tic, whoosh dos arquivos CC0 em .media/audio/sfx; "plim" 8-bit gerado aqui)
+e remonta o MP4 com voz + trilha (abaixando sob a voz) + efeitos, normalizado em −14 LUFS.
+"""
+import json, re, subprocess, sys
+from pathlib import Path
+import numpy as np
+
+SR = 48000
+PASTA = Path(sys.argv[1]).resolve()
+MP4 = PASTA / "reel-agencia-final.mp4"
+SAIDA = PASTA / "reel-agencia-final-som.mp4"
+SFX = PASTA / ".media/audio/sfx"
+
+
+def ler(p, dur=None):
+    cmd = ["ffmpeg", "-v", "error", "-i", str(p), "-ac", "1", "-ar", str(SR), "-f", "f32le", "-"]
+    if dur:
+        cmd[3:3] = ["-t", str(dur)]
+    return np.frombuffer(subprocess.run(cmd, capture_output=True, check=True).stdout, np.float32).copy()
+
+
+def gravar(p, x):
+    x = np.clip(x, -1, 1).astype(np.float32)
+    subprocess.run(["ffmpeg", "-v", "error", "-y", "-f", "f32le", "-ar", str(SR), "-ac", "1", "-i", "-", str(p)],
+                   input=x.tobytes(), check=True)
+
+
+def env(n, a=0.005, r=0.1):
+    t = np.arange(n) / SR
+    e = np.minimum(1, t / max(a, 1e-4)) * np.exp(-t / r)
+    return e
+
+
+def lp(x, k):  # passa-baixa de um polo
+    y = np.empty_like(x); acc = 0.0
+    for i, v in enumerate(x):
+        acc += k * (v - acc); y[i] = acc
+    return y
+
+
+def nota(f, dur, forma="pulso", duty=0.25, a=0.004, r=0.15):
+    n = int(dur * SR); t = np.arange(n) / SR
+    fase = (f * t) % 1
+    if forma == "pulso":
+        w = np.where(fase < duty, 1.0, -1.0)
+    else:  # triângulo
+        w = 4 * np.abs(fase - 0.5) - 1
+    return w * env(n, a, r)
+
+
+def hz(m):
+    return 440 * 2 ** ((m - 69) / 12)
+
+
+# ---------- tempos ----------
+tim = json.loads((PASTA / "timing.json").read_text())
+cena = {c["id"]: c["start"] for c in tim["cenas"]}
+DUR = tim["duracao_total_s"]
+
+
+def eventos(comp, padrao):
+    html = (PASTA / "compositions" / f"{comp}.html").read_text()
+    out = []
+    for m in re.finditer(r'tl\.(?:fromTo|set|to)\("' + padrao + r'"[^;]*?([0-9.]+)\);', html):
+        out.append(cena[comp] + float(m.group(1)))
+    return sorted(out)
+
+
+# ---------- trilha ----------
+BPM = 100; b = 60 / BPM
+acordes = [(57, [69, 72, 76]), (53, [65, 69, 72]), (48, [64, 67, 72]), (55, [62, 67, 71])]  # Am F C G
+n = int(DUR * SR) + SR
+mus = np.zeros(n)
+t = 0.0; i = 0
+fim_musica = cena["assinatura"] + 0.6
+while t < fim_musica:
+    raiz, arp = acordes[(i // 1) % 4]
+    for k in range(8):  # colcheias no compasso
+        tt = t + k * b / 2
+        if tt >= fim_musica: break
+        s = int(tt * SR)
+        bx = nota(hz(raiz - 12 + (12 if k % 4 == 2 else 0)), b / 2, "tri", r=0.2) * 0.55
+        ar = nota(hz(arp[k % 3] + (12 if k >= 4 else 0)), b / 2, "pulso", duty=0.125, r=0.09) * 0.16
+        hh = (np.random.default_rng(int(tt * 1000)).uniform(-1, 1, int(0.03 * SR)) * env(int(0.03 * SR), 0.001, 0.008)) * (0.10 if k % 2 else 0.04)
+        for sinal in (bx, ar):
+            mus[s:s + len(sinal)] += sinal[: n - s]
+        mus[s:s + len(hh)] += hh[: n - s]
+    t += 4 * b; i += 1
+# acorde final na assinatura
+s = int(cena["assinatura"] * SR)
+for m_ in (69, 72, 76, 81):
+    x = nota(hz(m_), 2.8, "pulso", duty=0.25, a=0.01, r=0.9) * 0.10
+    mus[s:s + len(x)] += x[: n - s]
+mus = lp(mus, 0.35)
+fi = int(0.4 * SR); mus[:fi] *= np.linspace(0, 1, fi)
+mus = mus[: int(DUR * SR)]
+mus /= np.max(np.abs(mus)) + 1e-9
+(PASTA / "assets").mkdir(exist_ok=True)
+gravar(PASTA / "assets/trilha.wav", mus * 0.8)
+
+# ---------- efeitos ----------
+fx = np.zeros(int(DUR * SR) + SR)
+
+
+def pos(x, tt, g):
+    s = int(max(0, tt) * SR); x = x[: len(fx) - s]; fx[s:s + len(x)] += x * g
+
+
+tecla = ler(SFX / "sfx_001.mp3"); tic = ler(SFX / "sfx_002.mp3")
+whoosh = ler(SFX / "sfx_003.mp3", 0.7); whoosh *= np.linspace(1, 0, len(whoosh)) ** 1.5
+
+
+def plim():
+    a = nota(hz(88), 0.09, "pulso", duty=0.5, r=0.05); b2 = nota(hz(95), 0.25, "pulso", duty=0.5, r=0.08)
+    out = np.zeros(len(a) + len(b2)); out[: len(a)] += a; out[len(a):] += b2
+    return lp(out, 0.5) * 0.5
+
+
+def digitacao(ts):
+    if not ts: return
+    t0, t1 = ts[0], ts[-1] + 0.06
+    pos(tecla[: int((t1 - t0) * SR)] * np.linspace(1, 0.6, int((t1 - t0) * SR))[: len(tecla)], t0, 0.9)
+
+
+# trocas de cena
+for c in ("time", "revelacao", "aprovar", "cta"):
+    pos(whoosh, cena[c] - 0.12, 0.8)
+# digitação
+digitacao(eventos("hook", r"#hk-c\d+")); digitacao(eventos("revelacao", r"#rv-c\d+")); digitacao(eventos("cta", r"#ct-c\d+"))
+# tics: número, bolinhas dos núcleos, arquivos da pasta, selo
+for tt in eventos("time", r"#tm-num") + eventos("time", r"#tm-d\d+") + eventos("revelacao", r"#rv-f\d+") + eventos("aprovar", r"#ap-selo"):
+    pos(tic, tt, 0.7)
+# plim: checks das etapas e dos portões, e a assinatura
+for tt in eventos("revelacao", r"#rv-ok\d+"):
+    pos(plim(), tt, 0.35)
+for tt in eventos("aprovar", r"#ap-ok\d+"):
+    pos(plim(), tt, 0.6)
+pos(plim(), cena["assinatura"] + 0.15, 0.6)
+fx = fx[: int(DUR * SR)]
+gravar(PASTA / "assets/sfx-mix.wav", fx / (np.max(np.abs(fx)) + 1e-9) * 0.9)
+
+# ---------- mix ----------
+voz = PASTA / "voz-render.wav"
+subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", str(MP4), "-vn", "-ac", "1", "-ar", str(SR), str(voz)], check=True)
+graf = (
+    "[0:a]asplit=2[v][sc];"
+    "[1:a]volume=-10dB[m];[m][sc]sidechaincompress=threshold=0.03:ratio=6:attack=20:release=350[md];"
+    "[2:a]volume=-12dB[f];"
+    "[v][md][f]amix=inputs=3:normalize=0:duration=first[mix]"
+)
+pre = PASTA / "mix-pre.wav"
+subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", str(voz), "-i", str(PASTA / "assets/trilha.wav"), "-i", str(PASTA / "assets/sfx-mix.wav"),
+                "-filter_complex", graf, "-map", "[mix]", str(pre)], check=True)
+med = subprocess.run(["ffmpeg", "-i", str(pre), "-af", "loudnorm=I=-14:TP=-1.5:LRA=11:print_format=json", "-f", "null", "-"],
+                     capture_output=True, text=True).stderr
+d = json.loads(med[med.rindex("{"):med.rindex("}") + 1])
+ln = (f"loudnorm=I=-14:TP=-1.5:LRA=11:measured_I={d['input_i']}:measured_TP={d['input_tp']}:"
+      f"measured_LRA={d['input_lra']}:measured_thresh={d['input_thresh']}:offset={d['target_offset']}:linear=true")
+subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", str(MP4), "-i", str(pre), "-map", "0:v", "-map", "1:a", "-c:v", "copy",
+                "-af", ln, "-c:a", "aac", "-b:a", "192k", "-ar", str(SR), str(SAIDA)], check=True)
+for p in (voz, pre): p.unlink()
+print("ok", SAIDA)

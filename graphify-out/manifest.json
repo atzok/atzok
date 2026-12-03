@@ -8442,9 +8442,9 @@
     "semantic_hash": ""
   },
   "producao/reels/2026-12-07-agencia/04-video/README.md": {
-    "mtime": 1796317380.6608906,
-    "seen": 1796317385.1014676,
-    "ast_hash": "a0c423ba23d77aad7483600e71ad3575",
+    "mtime": 1796324218.088655,
+    "seen": 1796324230.8311224,
+    "ast_hash": "fc4557e1ab90642e910c62ff6dc59f5c",
     "semantic_hash": ""
   },
   "producao/reels/2026-12-07-agencia/04-video/animatic/compositions/aprovar.html": {
@@ -9279,6 +9279,24 @@
     "mtime": 1796317349.6648893,
     "seen": 1796317385.101763,
     "ast_hash": "6a857c68117001eb8d58a7812228e867",
+    "semantic_hash": ""
+  },
+  "producao/pipeline/trilha_sfx.py": {
+    "mtime": 1796324201.6070411,
+    "seen": 1796324230.8290102,
+    "ast_hash": "22115193815a54054c575657b53923d6",
+    "semantic_hash": ""
+  },
+  "producao/reels/2026-12-07-agencia/04-video/final/.media/index.md": {
+    "mtime": 1796324126.0908678,
+    "seen": 1796324230.831138,
+    "ast_hash": "cfdffe6a9b8f3c8831d12aaa76918cf9",
+    "semantic_hash": ""
+  },
+  "producao/reels/2026-12-07-agencia/04-video/final/CREDITOS-AUDIO.md": {
+    "mtime": 1796324218.088655,
+    "seen": 1796324230.83114,
+    "ast_hash": "c3c8ad2a3a4bc0bef8c7145f761ccfbc",
     "semantic_hash": ""
   }
 }
