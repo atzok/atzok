@@ -385,11 +385,11 @@ def cena_cta(a: Ancora, numerais: dict) -> str:
     tc, tag = a.t("comenta"), a.t("agencia")
     n_px = M.pixel_count("AGÊNCIA")
     px = M.pixel_svg("AGÊNCIA", cel=18, cor=M.TINTA, id_prefixo="ct-x", classe_px="ct-x")
-    frase = "Comenta AGÊNCIA que eu te mando os dezessete agentes."
+    frase = "Comenta AGÊNCIA que eu te mando a agência por dentro."
     spans, js_w = [], []
     for k, tok in enumerate(frase.split()):
         disp = numerais.get(tok.lower().strip(".,"), tok.strip("."))
-        cor = f"color:{M.PAPEL};" if norm(tok) == "agencia" else ""
+        cor = f"color:{M.PAPEL};" if tok.strip(".,") == "AGÊNCIA" else ""
         spans.append(f'<span id="ct-w{k}" style="opacity:.22;{cor}">{E(disp)}</span>')
         js_w.append(f'      tl.fromTo("#ct-w{k}", {{ opacity: 0.22 }}, {{ opacity: 1, duration: 0.12 }}, {a.t(tok.strip(".,"), 1):.3f});')
     tipo, js_tipo, _ = digitar("ct-c", "AGÊNCIA", tag + 0.45, 0.07)

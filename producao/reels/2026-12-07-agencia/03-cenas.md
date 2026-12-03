@@ -33,10 +33,10 @@ Base: `02-roteiro.md`, identidade v2 (`producao/identidade/v2/`), guia do pacote
 - Três portões em linha vertical (cadeado em pixel + rótulo): `1 · briefing`, `2 · direção visual`, `3 · peças`. Cada um troca o cadeado por ✓ verde `#1F9D55` na palavra correspondente.
 - Em "revisores": selo redondo de tinta "3 REVISORES" gira 8° e para, com os três nomes em mono: texto, design, compliance.
 
-## Cena 5 · CTA (âncoras: "Comenta", "AGÊNCIA", "dezessete")
+## Cena 5 · CTA (âncoras: "Comenta", "AGÊNCIA", "dentro")
 - Flood laranja de baixo para cima em "Comenta" (0,35 s). Texto passa a ser tinta sobre laranja.
 - "AGÊNCIA" em pixel 5×7 grande (cada pixel 18 px), montando pixel a pixel em 0,5 s.
-- Frase completa em Inter 700 56 px: "Comenta AGÊNCIA que eu te mando os 17 agentes".
+- Frase completa em Inter 700 56 px: "Comenta AGÊNCIA" + "a agência por dentro".
 - Caixa de comentário (estilo genérico, sem marca de rede social) com `AGÊNCIA` digitando.
 
 ## Assinatura (3 s, sem fala)

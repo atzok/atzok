@@ -31,25 +31,25 @@
   <script>
     (function () {
       const tl = gsap.timeline({ paused: true });
-      tl.fromTo("#tm-num", { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.3, ease: "expo.out" }, 0.298);
-      (function () { const o = { v: 0 }; const el = document.querySelector("#tm-num"); tl.fromTo(o, { v: 0 }, { v: 17, duration: 0.7, ease: "power2.out", onUpdate: () => { el.textContent = Math.round(o.v); } }, 0.348); })();
-      tl.fromTo("#tm-lab", { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.35, ease: "expo.out" }, 0.598);
-      tl.fromTo("#tm-sub", { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 0.3, ease: "expo.out" }, 1.555);
-      tl.fromTo("#tm-ger", { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.3, ease: "expo.out" }, 1.605);
-      tl.fromTo(".tm-b", { opacity: 0, y: 40 }, { opacity: 1, y: 0, duration: 0.4, ease: "expo.out", stagger: 0.09 }, 1.705);
-      tl.fromTo("#tm-d01", { backgroundColor: "#F3EFE6", scale: 1 }, { backgroundColor: "#EB4E12", scale: 1.25, duration: 0.18, ease: "back.out(3)" }, 4.446);
-      tl.to("#tm-d01", { scale: 1, duration: 0.2 }, 4.646);
-      tl.fromTo("#tm-d10", { backgroundColor: "#F3EFE6", scale: 1 }, { backgroundColor: "#EB4E12", scale: 1.25, duration: 0.18, ease: "back.out(3)" }, 5.151);
-      tl.to("#tm-d10", { scale: 1, duration: 0.2 }, 5.351);
-      tl.fromTo("#tm-d12", { backgroundColor: "#F3EFE6", scale: 1 }, { backgroundColor: "#EB4E12", scale: 1.25, duration: 0.18, ease: "back.out(3)" }, 6.135);
-      tl.to("#tm-d12", { scale: 1, duration: 0.2 }, 6.335);
-      tl.fromTo("#tm-d21", { backgroundColor: "#F3EFE6", scale: 1 }, { backgroundColor: "#EB4E12", scale: 1.25, duration: 0.18, ease: "back.out(3)" }, 6.707);
-      tl.to("#tm-d21", { scale: 1, duration: 0.2 }, 6.907);
-      tl.fromTo("#tm-d31", { backgroundColor: "#F3EFE6", scale: 1 }, { backgroundColor: "#EB4E12", scale: 1.25, duration: 0.18, ease: "back.out(3)" }, 7.234);
-      tl.to("#tm-d31", { scale: 1, duration: 0.2 }, 7.434);
-      tl.fromTo("#tm-d33", { backgroundColor: "#F3EFE6", scale: 1 }, { backgroundColor: "#EB4E12", scale: 1.25, duration: 0.18, ease: "back.out(3)" }, 8.008);
-      tl.to("#tm-d33", { scale: 1, duration: 0.2 }, 8.208);
-      tl.fromTo("#tm-d00, #tm-d02, #tm-d11, #tm-d13, #tm-d20, #tm-d22, #tm-d30, #tm-d32, #tm-d40, #tm-d41", { backgroundColor: "#F3EFE6" }, { backgroundColor: "#141414", duration: 0.25, stagger: 0.03 }, 8.699);
+      tl.fromTo("#tm-num", { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.3, ease: "expo.out" }, 0.303);
+      (function () { const o = { v: 0 }; const el = document.querySelector("#tm-num"); tl.fromTo(o, { v: 0 }, { v: 17, duration: 0.7, ease: "power2.out", onUpdate: () => { el.textContent = Math.round(o.v); } }, 0.353); })();
+      tl.fromTo("#tm-lab", { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.35, ease: "expo.out" }, 0.603);
+      tl.fromTo("#tm-sub", { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 0.3, ease: "expo.out" }, 1.584);
+      tl.fromTo("#tm-ger", { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.3, ease: "expo.out" }, 1.634);
+      tl.fromTo(".tm-b", { opacity: 0, y: 40 }, { opacity: 1, y: 0, duration: 0.4, ease: "expo.out", stagger: 0.09 }, 1.734);
+      tl.fromTo("#tm-d01", { backgroundColor: "#F3EFE6", scale: 1 }, { backgroundColor: "#EB4E12", scale: 1.25, duration: 0.18, ease: "back.out(3)" }, 4.532);
+      tl.to("#tm-d01", { scale: 1, duration: 0.2 }, 4.732);
+      tl.fromTo("#tm-d10", { backgroundColor: "#F3EFE6", scale: 1 }, { backgroundColor: "#EB4E12", scale: 1.25, duration: 0.18, ease: "back.out(3)" }, 5.251);
+      tl.to("#tm-d10", { scale: 1, duration: 0.2 }, 5.451);
+      tl.fromTo("#tm-d12", { backgroundColor: "#F3EFE6", scale: 1 }, { backgroundColor: "#EB4E12", scale: 1.25, duration: 0.18, ease: "back.out(3)" }, 6.254);
+      tl.to("#tm-d12", { scale: 1, duration: 0.2 }, 6.454);
+      tl.fromTo("#tm-d21", { backgroundColor: "#F3EFE6", scale: 1 }, { backgroundColor: "#EB4E12", scale: 1.25, duration: 0.18, ease: "back.out(3)" }, 6.837);
+      tl.to("#tm-d21", { scale: 1, duration: 0.2 }, 7.037);
+      tl.fromTo("#tm-d31", { backgroundColor: "#F3EFE6", scale: 1 }, { backgroundColor: "#EB4E12", scale: 1.25, duration: 0.18, ease: "back.out(3)" }, 7.375);
+      tl.to("#tm-d31", { scale: 1, duration: 0.2 }, 7.575);
+      tl.fromTo("#tm-d33", { backgroundColor: "#F3EFE6", scale: 1 }, { backgroundColor: "#EB4E12", scale: 1.25, duration: 0.18, ease: "back.out(3)" }, 8.164);
+      tl.to("#tm-d33", { scale: 1, duration: 0.2 }, 8.364);
+      tl.fromTo("#tm-d00, #tm-d02, #tm-d11, #tm-d13, #tm-d20, #tm-d22, #tm-d30, #tm-d32, #tm-d40, #tm-d41", { backgroundColor: "#F3EFE6" }, { backgroundColor: "#141414", duration: 0.25, stagger: 0.03 }, 8.866);
       window.__timelines["time"] = tl;
     })();
   </script>

@@ -99,7 +99,8 @@ section{{padding:34px 0;border-top:2px solid {M.TINTA}}}
 .hero .masc{{width:112px;flex:none}}
 .hero .masc svg,.px svg{{display:block;width:100%;height:auto}}
 .px{{width:190px;margin-bottom:6px}}
-.preco{{display:flex;align-items:flex-end;gap:12px;margin-top:22px}}
+.de{{font-family:'Space Mono';font-size:15px;margin-top:22px}}
+.preco{{display:flex;align-items:flex-end;gap:12px;margin-top:6px}}
 .preco b{{font-family:'Archivo Black';font-weight:400;font-size:54px;line-height:.85;letter-spacing:-.04em;color:{M.LARANJA}}}
 .preco span{{font-family:'Space Mono';font-size:13px;padding-bottom:4px}}
 .botao{{display:flex;justify-content:center;align-items:center;gap:12px;margin-top:16px;background:{M.LARANJA};color:{M.TINTA};
@@ -144,7 +145,7 @@ footer .marca{{font-size:26px}}
   <h1>{O.NOME_PRODUTO}</h1>
   <p class="sub">{O.SUBTITULO_PRODUTO}, do briefing à entrega.</p>
   <div class="linha" aria-hidden="true"><div class="px">{pix}</div><div class="masc">{masc}</div></div>
-  <div class="preco"><b>{O.PRECO}</b><span>{O.PRECO_NOTA}</span></div>
+  <div class="de">de <s>{O.PRECO_ANTES}</s> por</div><div class="preco"><b>{O.PRECO}</b><span>{O.PRECO_NOTA}</span></div>
   {botao('Quero a agência')}
   <p class="nota">O pacote não inclui a assinatura do Claude. Veja os pré-requisitos abaixo.</p>
 </section>
@@ -215,7 +216,7 @@ footer .marca{{font-size:26px}}
 
 <section class="oferta">
   <div class="rot" style="opacity:.8">{O.NOME_PRODUTO} · pacote completo</div>
-  <div class="preco"><b>{O.PRECO}</b><span>{O.PRECO_NOTA}</span></div>
+  <div class="de">de <s>{O.PRECO_ANTES}</s> por</div><div class="preco"><b>{O.PRECO}</b><span>{O.PRECO_NOTA}</span></div>
   {botao('Quero a agência')}
   <p class="nota" style="opacity:.85">7 dias para desistir, como manda o CDC. Nenhum resultado é garantido: a agência organiza o trabalho, o resultado depende do uso.</p>
 </section>

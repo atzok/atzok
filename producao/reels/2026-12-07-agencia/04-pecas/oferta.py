@@ -8,9 +8,11 @@ Para trocar o preço ou plugar o link de pagamento, edite este arquivo e rode de
 Textos escritos à mão (legenda, DM, respostas em 02-textos.md) citam o preço e precisam ser trocados junto.
 """
 
-# SUPOSIÇÃO A CONFIRMAR: o Caio respondeu "$13" em 03/12/2026; tratado como reais.
+# Confirmado pelo Caio em 03/12/2026: R$ 13, pagamento único, como preço de lançamento.
+# PRECO_ANTES só pode ficar enquanto o preço cheio for mesmo R$ 47 depois do lançamento (CDC art. 37).
 PRECO = "R$ 13"
-PRECO_NOTA = "pagamento único"  # SUPOSIÇÃO A CONFIRMAR: venda avulsa, sem assinatura.
+PRECO_ANTES = "R$ 47"
+PRECO_NOTA = "lançamento · pagamento único"
 
 # Placeholders. Enquanto estiverem assim, os geradores avisam no terminal.
 LINK_DE_VENDA = "LINK_DE_VENDA"                  # checkout do produto na Kiwify ou Hotmart

@@ -41,3 +41,9 @@ Conferência:
 | Trocar o texto da cena 5 em `03-cenas.md` e no animatic | ajustar, depois da reaprovação | diretor-de-arte / editor-de-video |
 | Licença de uso "não revenda" no guia e LEIAME | sugestão | Caio decide |
 | Subir o PDF isca no Drive, DM com 2 botões, regra no ManyChat | bloqueia a publicação | Claude principal / Caio (após Portão 2) |
+
+## Decisões do Caio · 03/12/2026 (rodada 3)
+- O vídeo não fala de compra nem de preço. CTA final: "Comenta AGÊNCIA que eu te mando a agência por dentro. Com cada agente e o que ele faz." Promete só o que o PDF grátis entrega. Legenda também sem preço.
+- Preço: de R$ 47 por R$ 13, preço de lançamento, pagamento único. Condição de compliance: o preço cheio precisa passar a ser R$ 47 depois do lançamento; se não, tirar o "de R$ 47" (CDC art. 37).
+- Licença "use e edite com seus clientes, não revenda nem redistribua": aprovada.
+- Venda com CPF, plataforma Kiwify ou Hotmart (Caio cadastra). Pendentes em oferta.py: LINK_DE_VENDA, LINK_PAGINA_DE_VENDA, VENDEDOR, CONTATO.

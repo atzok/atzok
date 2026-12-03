@@ -277,7 +277,8 @@ def p_oferta():
 <li style="font-size:27px">o manual da esteira (skill <code style="font-size:23px">estudio-social</code>)</li>
 <li style="font-size:27px">o guia de instalação e uso em PDF ({n_guia} páginas)</li>
 </ul>
-<div style="display:flex;align-items:flex-end;gap:28px;margin-top:34px">
+<div class="mono" style="font-size:26px;margin-top:30px">de <s>{O.PRECO_ANTES}</s> por</div>
+<div style="display:flex;align-items:flex-end;gap:28px;margin-top:8px">
   <div style="font-family:'Archivo Black';font-size:120px;line-height:.85;letter-spacing:-.04em;color:{M.LARANJA}">{O.PRECO}</div>
   <div class="mono" style="font-size:22px;padding-bottom:8px">{O.PRECO_NOTA}</div>
 </div>
