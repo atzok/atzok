@@ -1,0 +1,351 @@
+<!doctype html>
+<html lang="pt-BR"><head><meta charset="utf-8">
+<title>APP 3D · animação</title>
+<style>
+@font-face{font-family:'Archivo Black';src:url('/producao/identidade/v2/fonts/ArchivoBlack-400.woff2')}
+@font-face{font-family:Inter;font-weight:800;src:url('/producao/identidade/v2/fonts/Inter-800.woff2')}
+@font-face{font-family:Inter;font-weight:500;src:url('/producao/identidade/v2/fonts/Inter-500.woff2')}
+@font-face{font-family:'Space Mono';src:url('/producao/identidade/v2/fonts/SpaceMono-400.woff2')}
+@font-face{font-family:'Space Mono';font-weight:700;src:url('/producao/identidade/v2/fonts/SpaceMono-700.woff2')}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1080px;height:1920px;overflow:hidden;background:#F3EFE6;color:#141414}
+canvas{position:absolute;inset:0}
+#vinheta{position:absolute;inset:0;z-index:1;pointer-events:none;background:radial-gradient(120% 80% at 50% 45%,transparent 55%,rgba(20,20,20,.10) 100%)}
+#wipe{position:absolute;inset:0;z-index:3;background:#EB4E12;clip-path:circle(0% at 50% 50%);pointer-events:none}
+.t{position:absolute;left:120px;width:768px;z-index:4}
+.rot{font-family:'Space Mono';font-size:30px;letter-spacing:.14em;text-transform:uppercase}
+.h{font-family:'Archivo Black';font-size:112px;line-height:.9;letter-spacing:-.035em;margin-top:18px}
+.h em{font-style:normal;color:#EB4E12}
+.h span,.rot{display:block}
+.leg{font-family:Inter;font-weight:800;font-size:62px;line-height:1.05}
+.leg span{display:inline-block;margin-right:.24em}
+.leg .on{color:#EB4E12}
+.mono{font-family:'Space Mono'}
+#cta-fr{font-family:Inter;font-weight:800;font-size:62px;line-height:1.05}
+#cta-fr em{font-style:normal;color:#F3EFE6}
+.wm{font-family:'Archivo Black';font-size:112px;line-height:.92;letter-spacing:-.035em}
+</style>
+<script type="importmap">{"imports":{"three":"./node_modules/three/build/three.module.js","three/addons/":"./node_modules/three/examples/jsm/"}}</script>
+</head><body>
+<div id="vinheta"></div>
+<div id="wipe"></div>
+<div id="head" class="t" style="top:300px"></div>
+<div id="leg" class="t leg" style="top:1480px"></div>
+<div id="cta" class="t" style="top:1430px;display:none"><div id="cta-fr">Comenta <em>APP</em> que eu te mando o passo a passo</div>
+  <div id="cta-sub" class="mono" style="font-size:32px;margin-top:22px">5 ideias com o prompt pronto</div></div>
+<div id="ass" style="display:none">
+  <div class="t wm" style="top:980px">IA além<br>do básico<span id="cur" style="display:inline-block;width:.42em;height:.7em;margin-left:.08em;background:#EB4E12"></span></div>
+  <div class="t mono" style="top:1222px;font-size:40px;font-weight:700">@ia.alemdobasico</div>
+  <div class="t mono" style="top:1296px;font-size:28px;line-height:1.45;border-top:3px solid #141414;padding-top:18px">feito com Claude · three.js · Whisper (sincronia)<br>perfil independente, sem vínculo com a Anthropic</div>
+</div>
+<script type="module">
+import * as THREE from 'three';
+import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
+import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
+import { EffectComposer } from 'three/addons/postprocessing/EffectComposer.js';
+import { RenderPass } from 'three/addons/postprocessing/RenderPass.js';
+import { BokehPass } from 'three/addons/postprocessing/BokehPass.js';
+import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
+
+const PAPEL = 0xF3EFE6, TINTA = 0x141414, LARANJA = 0xEB4E12;
+const W = 1080, H = 1920;
+const TIMING = new URLSearchParams(location.search).get('timing') || '../animatic/timing.json';
+const TM = await (await fetch(TIMING)).json();
+const CENA = Object.fromEntries(TM.cenas.map(c => [c.id, c]));
+const PAL = TM.palavras;
+const norm = s => s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[^a-z0-9]/g, '');
+const palavra_t = (cena, txt, n = 0) => { const l = PAL.filter(p => p.cena === cena && norm(p.texto) === norm(txt)); return (l[n] || l[0] || { start: CENA[cena].start }).start; };
+const fala_t = (cena, f) => { const l = PAL.filter(p => p.cena === cena && p.fala === f); return l.length ? l[0].start : CENA[cena].start; };
+
+// ---------- util ----------
+const cl = x => Math.max(0, Math.min(1, x));
+const seg = (t, a, b) => cl((t - a) / (b - a));
+const eo = x => 1 - Math.pow(1 - x, 3);
+const eio = x => x < .5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2;
+const back = x => { const c = 1.7, c3 = c + 1; return 1 + c3 * Math.pow(x - 1, 3) + c * Math.pow(x - 1, 2); };
+const bounce = x => { const n = 7.5625, d = 2.75; if (x < 1 / d) return n * x * x; if (x < 2 / d) return n * (x -= 1.5 / d) * x + .75; if (x < 2.5 / d) return n * (x -= 2.25 / d) * x + .9375; return n * (x -= 2.625 / d) * x + .984375; };
+const lerp = (a, b, x) => a + (b - a) * x;
+const rnd = s => () => (s = (s * 9301 + 49297) % 233280) / 233280;
+
+// ---------- three ----------
+const renderer = new THREE.WebGLRenderer({ antialias: true, preserveDrawingBuffer: true });
+renderer.setPixelRatio(1); renderer.setSize(W, H);
+renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+renderer.toneMapping = THREE.NoToneMapping; renderer.outputColorSpace = THREE.SRGBColorSpace;
+document.body.prepend(renderer.domElement);
+const scene = new THREE.Scene(); scene.background = new THREE.Color(PAPEL);
+const cam = new THREE.PerspectiveCamera(30, W / H, 0.1, 500);
+const pmrem = new THREE.PMREMGenerator(renderer);
+scene.environment = pmrem.fromScene(new RoomEnvironment(), 0.04).texture; scene.environmentIntensity = 0.55;
+scene.add(new THREE.HemisphereLight(0xffffff, 0xcfc6b8, 0.9));
+const rim = new THREE.DirectionalLight(0xFFE2D2, 1.4); rim.position.set(12, 14, -24); scene.add(rim);
+const sol = new THREE.DirectionalLight(0xffffff, 2.6); sol.position.set(-14, 26, 22); sol.castShadow = true;
+Object.assign(sol.shadow.camera, { left: -30, right: 30, top: 30, bottom: -30, near: 1, far: 120 });
+sol.shadow.mapSize.set(4096, 4096); sol.shadow.bias = -0.0004; sol.shadow.normalBias = 0.02; scene.add(sol);
+const chao = new THREE.Mesh(new THREE.PlaneGeometry(400, 400), new THREE.ShadowMaterial({ opacity: 0.13 }));
+chao.rotation.x = -Math.PI / 2; chao.receiveShadow = true; scene.add(chao);
+
+const mat = (c, r = 0.5) => new THREE.MeshPhysicalMaterial({ color: c, roughness: r, metalness: 0, clearcoat: 0.35, clearcoatRoughness: 0.35 });
+const caixa = (w, h, d, c, r = 0.25) => { const m = new THREE.Mesh(new RoundedBoxGeometry(w, h, d, 4, Math.min(r, w / 2, h / 2, d / 2)), mat(c)); m.castShadow = m.receiveShadow = true; return m; };
+
+// voxels com controle por cubo
+function voxels(px, tam = 1, prof = 1, gap = 0.04) {
+  const g = new THREE.Group(); const porCor = {}; const cubos = [];
+  px.forEach(p => (porCor[p.c] ??= []).push(p));
+  const geo = new RoundedBoxGeometry(tam - gap, tam - gap, prof, 2, 0.12 * tam);
+  let minx = 1e9, maxx = -1e9, miny = 1e9, maxy = -1e9;
+  px.forEach(p => { minx = Math.min(minx, p.x); maxx = Math.max(maxx, p.x); miny = Math.min(miny, p.y); maxy = Math.max(maxy, p.y); });
+  const cx = (minx + maxx) / 2 * tam, cy = -(miny + maxy) / 2 * tam;
+  for (const [c, lista] of Object.entries(porCor)) {
+    const im = new THREE.InstancedMesh(geo, mat(new THREE.Color(c)), lista.length);
+    im.castShadow = im.receiveShadow = true; g.add(im);
+    lista.forEach((p, i) => cubos.push({ im, i, x: p.x, y: p.y, base: new THREE.Vector3(p.x * tam - cx, -p.y * tam - cy, 0) }));
+  }
+  g.userData.cubos = cubos; g.userData.cols = maxx - minx + 1;
+  const o = new THREE.Object3D();
+  g.userData.pose = (fn) => { for (const c of cubos) { const r = fn(c); o.position.copy(c.base).add(r.d || new THREE.Vector3()); o.rotation.set(r.rx || 0, r.ry || 0, r.rz || 0); o.scale.setScalar(Math.max(0.0001, r.s ?? 1)); o.updateMatrix(); c.im.setMatrixAt(c.i, o.matrix); } cubos.forEach(c => c.im.instanceMatrix.needsUpdate = true); };
+  g.userData.pose(() => ({}));
+  return g;
+}
+const grade = (linhas, mapa) => { const px = []; linhas.forEach((l, y) => [...l].forEach((ch, x) => mapa[ch] && px.push({ x, y, c: mapa[ch] }))); return px; };
+async function caio() {
+  const s = await (await fetch('/producao/identidade/pacote-v1/mascote/caio-8bit-normal.svg')).text();
+  const px = [...s.matchAll(/<rect x="(\d+)" y="(\d+)" width="32" height="32" fill="(#[0-9A-Fa-f]{6})"/g)].map(m => ({ x: +m[1] / 32, y: +m[2] / 32, c: m[3] }));
+  return voxels(px, 0.5, 0.7);
+}
+const FONTE = {
+  A: ['01110','10001','10001','11111','10001','10001','10001'], P: ['11110','10001','10001','11110','10000','10000','10000'],
+  G: ['01111','10000','10000','10111','10001','10001','01110'], R: ['11110','10001','10001','11110','10100','10010','10001'],
+  T: ['11111','00100','00100','00100','00100','00100','00100'], I: ['111','010','010','010','010','010','111'],
+  S: ['01111','10000','10000','01110','00001','00001','11110'], 'Á': ['00010','01110','10001','11111','10001','10001','10001'],
+};
+function palavra(txt, cor) { const px = []; let x0 = 0; for (const ch of txt) { const g = FONTE[ch]; g.forEach((l, y) => [...l].forEach((b, x) => b === '1' && px.push({ x: x0 + x, y, c: cor }))); x0 += g[0].length + 1; } return voxels(px, 1, 1.4); }
+const BONECO = ['1.....1','.1.1.1.','..111..','...1...','..111..','.1...1.','1.....1'];
+const boneco = (cor, tam = 0.5) => voxels(grade(BONECO, { '1': cor }), tam, tam * 1.2);
+function icone(e = 1) { const g = new THREE.Group(); g.add(caixa(4 * e, 4 * e, 1.2 * e, LARANJA, 0.9 * e)); const b = boneco('#141414', 0.42 * e); b.position.z = 0.75 * e; g.add(b); return g; }
+function janela(w, h) {
+  const g = new THREE.Group(); g.add(caixa(w, h, 0.5, 0xFBF9F4, 0.35));
+  const bar = caixa(w, 1.1, 0.62, TINTA, 0.3); bar.position.y = h / 2 - 0.55; g.add(bar);
+  [0, 1, 2].forEach(i => { const d = caixa(0.32, 0.32, 0.3, 0x8a8a8a, 0.16); d.position.set(-w / 2 + 0.6 + i * 0.5, h / 2 - 0.55, 0.38); g.add(d); });
+  return g;
+}
+function texto2d(t, px = 64, cor = '#141414', peso = "64px 'Archivo Black'", larg = null) {
+  const c = document.createElement('canvas'); const ctx = c.getContext('2d'); const f = peso.replace('64px', px + 'px');
+  ctx.font = f; const w = Math.ceil(ctx.measureText(larg || t).width) + 40; c.width = w; c.height = Math.ceil(px * 1.3);
+  const tex = new THREE.CanvasTexture(c); tex.colorSpace = THREE.SRGBColorSpace; tex.anisotropy = 8;
+  const m = new THREE.Mesh(new THREE.PlaneGeometry(w / 100, c.height / 100), new THREE.MeshBasicMaterial({ map: tex, transparent: true, depthWrite: false }));
+  m.userData.set = (s, cursor = false) => { ctx.clearRect(0, 0, c.width, c.height); ctx.font = f; ctx.fillStyle = cor; ctx.textBaseline = 'middle';
+    const x0 = larg ? 4 : (w - ctx.measureText(s).width) / 2; ctx.fillText(s, x0, c.height / 2);
+    if (cursor) { ctx.fillStyle = '#EB4E12'; ctx.fillRect(x0 + ctx.measureText(s).width + 4, c.height * .2, px * .5, c.height * .6); } tex.needsUpdate = true; };
+  m.userData.set(t); return m;
+}
+function chip(txt, tipo) { const g = new THREE.Group(); const cor = tipo === 'feito' ? TINTA : tipo === 'proximo' ? LARANJA : 0xEDE8DF;
+  g.add(caixa(2.3, 0.85, 0.3, cor, 0.42)); const t = texto2d(txt, 40, tipo === 'depois' ? '#141414' : '#F3EFE6', "700 64px 'Space Mono'"); t.position.z = 0.17; g.add(t); return g; }
+function confete(n, raio, seed = 3) { const r = rnd(seed); const g = new THREE.Group();
+  for (let i = 0; i < n; i++) { const c = caixa(0.45, 0.45, 0.45, [LARANJA, TINTA, 0xF7C9B3][i % 3], 0.08); const a = r() * Math.PI * 2, d = raio * (0.5 + r() * 0.6);
+    c.userData.alvo = new THREE.Vector3(Math.cos(a) * d, Math.sin(a) * d * 0.9, (r() - 0.5) * 4); c.userData.rot = new THREE.Vector3(r() * 6, r() * 6, r() * 6); c.userData.atraso = r() * 0.15; g.add(c); }
+  g.userData.anim = (p) => g.children.forEach(c => { const q = eo(cl((p - c.userData.atraso) / (1 - c.userData.atraso))); c.position.copy(c.userData.alvo).multiplyScalar(q); c.position.y -= Math.max(0, p - 0.6) * 1.2; c.rotation.set(c.userData.rot.x * q, c.userData.rot.y * q, c.userData.rot.z * q); c.scale.setScalar(q > 0 ? Math.min(1, q * 3) : 0.0001); });
+  g.userData.anim(0); return g;
+}
+await Promise.all(["64px 'Archivo Black'", "800 64px Inter", "500 64px Inter", "700 64px 'Space Mono'", "64px 'Space Mono'"].map(f => document.fonts.load(f)));
+
+// ---------- cenas ----------
+const CENAS = {};
+const add = (id, g) => { g.visible = false; scene.add(g); CENAS[id].g = g; };
+
+// HOOK
+{
+  const id = 'hook', c = CENA[id]; CENAS[id] = { cam: [0, -0.6, 46], alvo: [0, -0.6, 0], chao: -9 };
+  const g = new THREE.Group();
+  const P = new THREE.Group(); P.position.set(-0.4, 2.2, 0); P.rotation.set(-0.3, 0.32, 0.04); g.add(P);
+  P.add(caixa(10, 2.2, 0.8, 0xFBF9F4, 0.7)); const bd = caixa(10.3, 2.5, 0.6, TINTA, 0.8); bd.position.z = -0.15; P.add(bd);
+  const FR = 'faz um app que me lembra de alongar';
+  const tx = texto2d(FR, 36, '#141414', "700 64px 'Space Mono'", FR + '▮'); tx.position.z = 0.42; P.add(tx);
+  const ic = icone(0.95); g.add(ic); const conf = confete(22, 4.6); conf.position.set(0.8, -2.6, 3); g.add(conf);
+  const tv = palavra_t(id, 'vira'), tic = palavra_t(id, 'icone');
+  CENAS[id].up = (t) => {
+    const u = t - c.start;
+    const pd = back(seg(u, 0, 0.55)); P.position.y = lerp(9, 2.2, pd); P.rotation.z = lerp(-0.3, 0.04, pd);
+    const n = Math.round(FR.length * seg(u, 0.5, 2.2)); tx.userData.set(FR.slice(0, n), u > 0.5);
+    const pi = seg(t, tv - 0.1, tv + 0.75); const ar = Math.sin(pi * Math.PI) * 2.2;
+    ic.position.set(lerp(-0.4, 0.8, pi), lerp(2.2, -2.6, bounce(pi)) + ar * (1 - pi), lerp(0, 3, pi));
+    ic.scale.setScalar(Math.max(0.0001, back(seg(t, tv - 0.1, tv + 0.35)) * 0.95 / 0.95));
+    ic.rotation.set(0.25, -0.55 + (1 - eo(pi)) * Math.PI * 2, 0.12);
+    const pul = Math.exp(-Math.max(0, t - tic) * 6) * (t > tic ? 1 : 0); ic.scale.multiplyScalar(1 + 0.12 * pul);
+    conf.userData.anim(seg(t, tv + 0.45, tv + 1.6));
+  };
+  CENAS[id].head = `<span class="rot">dá pra fazer hoje</span><div class="h"><span>UMA FRASE</span><span>VIRA <em>APP</em></span></div>`;
+  add(id, g);
+}
+// PEDIDO
+{
+  const id = 'pedido', c = CENA[id]; CENAS[id] = { cam: [0, 0, 44], alvo: [0, -1.2, 0], chao: -8 };
+  const g = new THREE.Group(); g.position.set(0, -1.3, 0); g.scale.setScalar(0.92);
+  const pecas = [];
+  const P = (m, x, y, z) => { m.position.set(x, y, z); m.userData.fim = m.position.clone(); g.add(m); pecas.push(m); return m; };
+  P(janela(11, 8), 0, 0, 0);
+  P(caixa(9.4, 4.6, 0.4, 0xFFFFFF, 0.3), 0, -0.6, 1.6);
+  P(texto2d('Próximo alongamento', 46, '#141414', "800 64px Inter"), -1.7, 1.15, 1.85);
+  P(texto2d('15:00', 190, '#141414'), -1.9, 0.0, 1.85);
+  [['14:00 ✓', 'feito'], ['15:00', 'proximo'], ['16:00', 'depois']].forEach(([h, k], i) => P(chip(h, k), -3.1 + i * 2.55, -1.75, 2.4 + i * 0.5));
+  P(caixa(3.2, 1.1, 0.5, LARANJA, 0.5), -2.6, -3.5, 3.4);
+  P(texto2d('pausar', 46, '#141414', "800 64px Inter"), -2.6, -3.5, 3.68);
+  P(boneco('#EB4E12', 0.38), 3.0, 0.9, 3.6);
+  const f1 = fala_t(id, 1);
+  CENAS[id].up = (t) => {
+    const u = t - c.start;
+    pecas.forEach((m, i) => { const p = back(seg(u, 0.2 + i * 0.28, 0.75 + i * 0.28)); const junta = 0;
+      m.position.copy(m.userData.fim); m.position.z = lerp(m.userData.fim.z + 7, m.userData.fim.z * (1 - 0.55 * junta), p); m.position.y += (1 - p) * 1.5;
+      m.scale.setScalar(Math.max(0.0001, p)); });
+    g.rotation.set(lerp(-0.7, -0.42, eio(seg(u, 0, c.dur))), lerp(0.85, 0.42, eio(seg(u, 0, c.dur))), lerp(0.22, 0.1, eio(seg(u, 0, c.dur))));
+  };
+  CENAS[id].heads = [[c.start, `<span class="rot">o pedido</span><div class="h" style="font-size:84px"><span>“ME LEMBRA</span><span>DE <em>ALONGAR</em>”</span></div>`],
+                     [f1, `<span class="rot">o Claude monta</span><div class="h" style="font-size:104px"><span>PEÇA POR</span><span><em>PEÇA</em></span></div>`]];
+  add(id, g);
+}
+// REVELAÇÃO
+{
+  const id = 'revelacao', c = CENA[id]; CENAS[id] = { cam: [-5, 7, 44], alvo: [0.2, -1.6, 0], chao: -7.4 };
+  const g = new THREE.Group(); g.scale.setScalar(0.72); g.position.y = -1.3;
+  const dock = caixa(17, 2.6, 2.6, 0xE7E1D6, 0.9); dock.position.set(0, -6.2, 0); g.add(dock);
+  const icd = []; [-6, -3, 0, 6].forEach((x, i) => { const q = caixa(2, 2, 1, [0xBDB6AA, 0x9F988D, 0xC9C2B6, 0xAFA89C][i], 0.45); q.position.set(x, -5.4, 1.4); dock.add(q); q.position.y += 6.2; icd.push(q); });
+  const ic = icone(0.55); g.add(ic);
+  const jan = janela(10, 6.6); g.add(jan);
+  const tt = texto2d('Lembrete de alongar', 44, '#F3EFE6', "800 64px Inter"); tt.position.set(0.6, 2.75, 0.4); jan.add(tt);
+  const l3 = texto2d('Próximo alongamento', 40, '#141414', "800 64px Inter"); l3.position.set(-1.6, 1.45, 0.3); jan.add(l3);
+  const t1 = texto2d('15:00', 160, '#141414'); t1.position.set(-1.9, 0.25, 0.3); jan.add(t1);
+  [['14:00 ✓', 'feito'], ['15:00', 'proximo'], ['16:00', 'depois']].forEach(([h, k], i) => { const q = chip(h, k); q.position.set(-2.9 + i * 2.5, -1.75, 0.45); jan.add(q); });
+  const bon = boneco('#EB4E12', 0.34); bon.position.set(3, 0.6, 0.6); jan.add(bon);
+  // menu de contexto
+  const menu = new THREE.Group(); jan.add(menu); menu.position.set(3.2, -0.6, 1.6);
+  const itens = [['Copiar', 0xFFFFFF, '#141414'], ['Compartilhar', 0xFFFFFF, '#141414'], ['Instalar como app', LARANJA, '#141414']].map(([s, cor, tc], i) => {
+    const q = new THREE.Group(); q.add(caixa(5.4, 1.1, 0.4, cor, 0.3)); const t = texto2d(s, 44, tc, "800 64px Inter"); t.position.z = 0.22; q.add(t); q.position.y = -i * 1.25; menu.add(q); return q; });
+  const menuBase = caixa(5.9, 4.2, 0.3, TINTA, 0.4); menuBase.position.set(0, -1.25, -0.25); menu.add(menuBase);
+  const cursor = voxels(grade(['1......','11.....','121....','1221...','12221..','122221.','1222211','12211..','1..21..','....21.'], { '1': '#141414', '2': '#FFFFFF' }), 0.22, 0.3); jan.add(cursor);
+  const feixe = new THREE.Mesh(new THREE.CylinderGeometry(0.6, 2.4, 5, 32, 1, true), new THREE.MeshBasicMaterial({ color: LARANJA, transparent: true, opacity: 0, side: THREE.DoubleSide, depthWrite: false }));
+  feixe.position.set(2.2, -1.8, 1.2); feixe.rotation.z = 0.25; g.add(feixe);
+  const tm = palavra_t(id, 'menu'), tcl = palavra_t(id, 'clica'), tin = palavra_t(id, 'instalar'), f1 = fala_t(id, 1);
+  CENAS[id].up = (t) => {
+    const u = t - c.start; const b = eio(seg(t, f1 - 0.1, f1 + 0.7));
+    jan.position.set(lerp(-0.6, 0.6, b), lerp(-0.6, 1.6, b), lerp(4, 0.5, b)); jan.rotation.set(lerp(-0.05, -0.12, b), lerp(-0.12, -0.28, b), 0.02);
+    jan.scale.setScalar(Math.max(0.0001, back(seg(u, 0, 0.5)) * lerp(1.05, 1, b)));
+    itens.forEach((q, i) => { const p = back(seg(t, tm - 0.05 + i * 0.09, tm + 0.35 + i * 0.09)); q.scale.setScalar(Math.max(0.0001, p * (1 - b))); });
+    menuBase.scale.setScalar(Math.max(0.0001, back(seg(t, tm - 0.1, tm + 0.3)) * (1 - b)));
+    const press = Math.sin(seg(t, tin, tin + 0.3) * Math.PI); itens[2].position.z = -0.25 * press;
+    const pc = eio(seg(t, tcl - 0.5, tin)); cursor.position.set(lerp(7.5, 4.6, pc), lerp(-5, -3.4, pc), 2.4 - 0.2 * press); cursor.scale.setScalar(Math.max(0.0001, seg(t, tcl - 0.6, tcl - 0.4) * (1 - b)));
+    dock.visible = t > f1 - 0.05; dock.position.y = lerp(-16, -6.2, eo(seg(t, f1, f1 + 0.6)));
+    const pi = seg(t, f1 + 0.35, f1 + 1.15); ic.position.set(3, lerp(6, -4.2, bounce(pi)), 1.8); ic.rotation.set(-0.2, (1 - eo(pi)) * 3, 0); ic.scale.setScalar(Math.max(0.0001, seg(pi, 0, 0.1)));
+    feixe.material.opacity = 0.16 * seg(t, f1 + 1.0, f1 + 1.5);
+  };
+  CENAS[id].heads = [[c.start, `<span class="rot">abre o menu</span><div class="h" style="font-size:96px"><span>INSTALAR</span><span>COMO <em>APP</em></span></div>`],
+                     [f1, `<span class="rot">pronto</span><div class="h" style="font-size:104px"><span>ÍCONE E</span><span><em>JANELA</em></span><span>PRÓPRIA</span></div>`]];
+  add(id, g);
+}
+// AVISO
+{
+  const id = 'aviso', c = CENA[id]; CENAS[id] = { cam: [0, 0.5, 40], alvo: [0, 0.2, 0], chao: -6 };
+  const g = new THREE.Group();
+  const gr = palavra('GRÁTIS', '#EB4E12'); const G1 = new THREE.Group(); G1.add(gr); G1.scale.setScalar(0.27); G1.position.set(-0.3, 0.2, 0); G1.rotation.set(-0.25, -0.35, -0.1); g.add(G1);
+  const conf = confete(16, 5.5, 11); conf.position.set(0, 0.2, 0); g.add(conf);
+  const barra = new THREE.Group(); g.add(barra); const cubos = [];
+  for (let i = 0; i < 10; i++) { const q = caixa(0.8, 0.8, 0.8, 0xD9D3C7, 0.2); q.position.x = (i - 4.5) * 0.95; barra.add(q); cubos.push(q); }
+  barra.position.set(0, -0.6, 0); barra.rotation.set(-0.3, -0.4, 0);
+  const cad = voxels(grade(['...TTTTT...','..T.....T..','.T.......T.','.T.......T.','.T.......T.','LLLLLLLLLLL','LLLLLLLLLLL','LLLLLPLLLLL','LLLLPPPLLLL','LLLLLPLLLLL','LLLLLPLLLLL','LLLLLLLLLLL','LLLLLLLLLLL'], { T: '#141414', L: '#EB4E12', P: '#F3EFE6' }), 0.62, 0.9);
+  g.add(cad); cad.rotation.set(-0.15, 0.4, 0.05); 
+  const f1 = fala_t(id, 1), f2 = fala_t(id, 2), tg = palavra_t(id, 'gratis'), tn = palavra_t(id, 'nao');
+  CENAS[id].shake = (t) => Math.exp(-Math.max(0, t - (tg + 0.55)) * 7) * (t > tg + 0.55 ? 1 : 0) + Math.exp(-Math.max(0, t - (tn + 0.35)) * 7) * (t > tn + 0.35 ? 1 : 0);
+  CENAS[id].up = (t) => {
+    const cols = gr.userData.cols;
+    gr.userData.pose(q => { const t0g = Math.min(tg - 0.6, c.start + 0.3); const p = seg(t, t0g + q.x / cols * 0.5, t0g + 0.6 + q.x / cols * 0.5); return { d: new THREE.Vector3(0, (1 - bounce(p)) * 14, 0), s: p > 0 ? 1 : 0 }; });
+    const sai = eio(seg(t, f1 - 0.1, f1 + 0.5)); G1.position.set(lerp(-0.3, 0.5, sai), lerp(0.2, 26, sai), 0); G1.visible = sai < 0.99; G1.rotation.z = lerp(-0.1, 0.5, sai);
+    conf.userData.anim(seg(t, tg + 0.4, tg + 1.6)); conf.position.y = lerp(0.2, 26, sai);
+    const sb = back(seg(t, f1 + 0.1, f1 + 0.6)); const fora = eio(seg(t, f2 - 0.1, f2 + 0.5));
+    barra.scale.setScalar(Math.max(0.0001, sb)); barra.position.y = lerp(-0.6, -14, fora);
+    cubos.forEach((q, i) => { const on = t > lerp(f1 + 0.5, f2 - 0.3, i / 9); q.material.color.set(on ? LARANJA : 0xD9D3C7); q.position.y = on ? 0.25 * Math.exp(-Math.max(0, t - lerp(f1 + 0.5, f2 - 0.3, i / 9)) * 8) : 0; });
+    const pc = seg(t, tn - 0.25, tn + 0.35); cad.position.set(0, lerp(14, -0.9, bounce(pc)), 0); cad.scale.setScalar(pc > 0 ? 0.7 : 0.0001);
+  };
+  CENAS[id].heads = [[c.start, `<span class="rot">até no plano</span>`],
+                     [f1, `<span class="rot">ainda em teste</span><div class="h" style="font-size:92px"><span>LIBERANDO</span><span>AOS <em>POUCOS</em></span></div>`],
+                     [f2, `<span class="rot">uma regra</span><div class="h" style="font-size:84px"><span><em>NÃO</em> DÊ ACESSO</span><span>TOTAL A APP</span><span>DE OUTRA PESSOA</span></div>`]];
+  add(id, g);
+}
+// CTA
+const CAIO = await caio();
+{
+  const id = 'cta', c = CENA[id]; CENAS[id] = { cam: [0, 0, 46], alvo: [0, -0.2, 0], chao: -11, bg: LARANJA };
+  const g = new THREE.Group();
+  const ap = palavra('APP', '#F3EFE6'); const G1 = new THREE.Group(); G1.add(ap); G1.scale.setScalar(0.5); G1.position.set(-0.4, 4.4, 0); G1.rotation.set(-0.18, 0.32, 0.04); g.add(G1);
+  const cz = CAIO.clone(); cz.userData = CAIO.userData; const CZ = new THREE.Group(); CZ.add(CAIO); CZ.scale.setScalar(0.34); CZ.position.set(-0.2, -1.8, 1); CZ.rotation.set(-0.1, -0.35, 0); g.add(CZ);
+  const r = rnd(5); const ordem = new Map(ap.userData.cubos.map(q => [q, r()]));
+  CENAS[id].up = (t) => { const u = t - c.start;
+    ap.userData.pose(q => { const p = back(seg(u, 0.15 + ordem.get(q) * 0.8, 0.45 + ordem.get(q) * 0.8)); return { d: new THREE.Vector3(0, 0, (1 - p) * 6), s: p }; });
+    const pc = back(seg(u, 0.35, 1.1)); CZ.position.y = lerp(-16, -1.8, pc) + Math.sin(u * 2.2) * 0.12; CZ.rotation.y = -0.35 + Math.sin(u * 1.3) * 0.12; };
+  add(id, g);
+}
+// ASSINATURA
+{
+  const id = 'assinatura', c = CENA[id]; CENAS[id] = { cam: [0, 0, 46], alvo: [0, 0, 0], chao: -4.5 };
+  const g = new THREE.Group(); CENAS[id].caio = g; g.position.set(-2.6, 4.6, 0); g.scale.setScalar(0.3);
+  CENAS[id].up = (t) => { const u = t - c.start; if (!g.children.length) g.add(CAIO); g.rotation.set(-0.05, -0.4 + Math.sin(u * 1.4) * 0.25, 0); g.position.y = lerp(12, 4.6, back(seg(u, 0, 0.6))); };
+  add(id, g);
+}
+const ORDEM = TM.cenas.map(c => c.id);
+
+// ---------- pós ----------
+const comp = new EffectComposer(renderer); comp.setPixelRatio(1); comp.setSize(W, H);
+comp.addPass(new RenderPass(scene, cam));
+const bokeh = new BokehPass(scene, cam, { focus: 45, aperture: 0.00055, maxblur: 0.006 }); comp.addPass(bokeh);
+comp.addPass(new OutputPass());
+
+// ---------- texto 2D ----------
+const HEAD = document.getElementById('head'), LEG = document.getElementById('leg');
+let headAtual = '';
+function cabecalho(id, t) {
+  const C = CENAS[id]; let html = C.head || '', t0 = CENA[id].start;
+  if (C.heads) for (const [ti, h] of C.heads) if (t >= ti - 0.05) { html = h; t0 = ti; }
+  if (id === 'cta' || id === 'assinatura') html = id === 'cta' ? `<span class="rot">comenta a palavra</span>` : '';
+  if (html !== headAtual) { HEAD.innerHTML = html; headAtual = html; }
+  [...HEAD.querySelectorAll('.rot, .h span')].forEach((el, i) => { const p = eo(seg(t, t0 - 0.05 + i * 0.09, t0 + 0.35 + i * 0.09)); el.style.opacity = p; el.style.transform = `translateY(${(1 - p) * 46}px)`; });
+}
+function legenda(id, t) {
+  if (id === 'cta' || id === 'assinatura') { LEG.innerHTML = ''; return; }
+  const atual = PAL.filter(p => p.cena === id && p.start <= t + 0.02).pop();
+  if (!atual) { LEG.innerHTML = ''; return; }
+  const daFala = PAL.filter(p => p.cena === id && p.fala === atual.fala); const k = daFala.indexOf(atual); const g0 = Math.floor(k / 3) * 3;
+  LEG.innerHTML = daFala.slice(g0, g0 + 3).map(p => `<span class="${p === atual ? 'on' : ''}">${p.texto}</span>`).join('');
+}
+
+// ---------- renderAt ----------
+window.renderAt = async (t) => {
+  const id = ORDEM.find(i => t >= CENA[i].start && t < CENA[i].end) || ORDEM[ORDEM.length - 1];
+  const c = CENA[id], C = CENAS[id];
+  for (const k of ORDEM) CENAS[k].g.visible = k === id;
+  scene.background.set(C.bg || PAPEL); chao.position.y = C.chao; chao.material.opacity = C.bg ? 0.25 : 0.13;
+  C.up(t);
+  // câmera: entra de longe, gira devagar, atravessa no fim
+  const u = t - c.start, dur = c.dur;
+  const alvo = new THREE.Vector3(...C.alvo), base = new THREE.Vector3(...C.cam).sub(alvo);
+  const ang = lerp(-0.1, 0.1, eio(seg(u, 0, dur)));
+  base.applyAxisAngle(new THREE.Vector3(0, 1, 0), ang);
+  const entra = 1 + 0.22 * (1 - eo(seg(u, 0, 0.45))), sai = 1 - 0.35 * Math.pow(seg(u, dur - 0.22, dur), 2) * (id === 'assinatura' ? 0 : 1);
+  base.multiplyScalar(entra * sai * lerp(1.0, 0.95, seg(u, 0, dur)));
+  cam.position.copy(alvo).add(base);
+  const sh = C.shake ? C.shake(t) * 0.35 : 0; cam.position.x += Math.sin(t * 90) * sh; cam.position.y += Math.cos(t * 77) * sh;
+  cam.lookAt(alvo);
+  bokeh.uniforms.focus.value = cam.position.distanceTo(alvo);
+  // 2D
+  cabecalho(id, t); legenda(id, t);
+  document.getElementById('cta').style.display = id === 'cta' ? 'block' : 'none';
+  if (id === 'cta') { const fr = document.getElementById('cta-fr'), sb = document.getElementById('cta-sub'); const p = eo(seg(u, 0.5, 0.9)); fr.style.opacity = p; fr.style.transform = `translateY(${(1 - p) * 40}px)`;
+    const tc = palavra_t('cta', 'cinco'); const q = back(seg(t, tc, tc + 0.35)); sb.style.opacity = cl(q); sb.style.transform = `scale(${0.8 + 0.2 * q})`; }
+  const w = document.getElementById('wipe'); const pw = id === 'cta' ? eio(seg(u, 0, 0.38)) : 0; w.style.clipPath = `circle(${pw * 120}% at 50% 55%)`; w.style.display = id === 'cta' && u < 0.4 ? 'block' : 'none';
+  document.getElementById('ass').style.display = id === 'assinatura' ? 'block' : 'none';
+  if (id === 'assinatura') { const p = eo(seg(u, 0.2, 0.6)); document.querySelectorAll('#ass .t').forEach((el, i) => { const q = eo(seg(u, 0.2 + i * 0.12, 0.6 + i * 0.12)); el.style.opacity = q; el.style.transform = `translateY(${(1 - q) * 40}px)`; });
+    document.getElementById('cur').style.opacity = Math.floor(u * 2) % 2 ? 0 : 1; }
+  document.getElementById('vinheta').style.opacity = C.bg ? 0.6 : 1;
+  comp.render();
+  return id;
+};
+window.DUR = TM.duracao_total_s;
+window.PRONTO = true;
+</script></body></html>
