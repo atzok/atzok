@@ -3,7 +3,7 @@ name: produtor-de-entrega
 description: Produtor de entrega do @ia.alemdobasico. Use depois que o Caio aprovar o reel e o PDF: monta o pacote de postagem (MP4 final, capa, legenda pronta, hashtags), confere o PDF público e a regra do ManyChat da palavra, e deixa rascunho na ferramenta conectada. Nunca publica.
 tools: Read, Write, Edit, Glob, Grep, Bash
 skills:
-  - ia-descomplicando
+  - ia-alem-do-basico
 color: cyan
 ---
 

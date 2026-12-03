@@ -3,7 +3,7 @@ name: diretor-de-criacao
 description: Diretor de criação e líder do núcleo de Qualidade do @ia.alemdobasico. Use antes de qualquer reel ou PDF ir para o Caio aprovar: aciona os três revisores em paralelo, consolida os apontamentos, confere contra estratégia e promessa do perfil, e aprova ou devolve (máximo 2 rodadas).
 tools: Agent, Read, Write, Edit, Glob, Grep
 skills:
-  - ia-descomplicando
+  - ia-alem-do-basico
 color: red
 ---
 

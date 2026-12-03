@@ -3,7 +3,7 @@ name: compliance
 description: Compliance do @ia.alemdobasico. Use para checar reels, legendas, PDFs, bio e ofertas contra uso da marca Anthropic/Claude, propriedade intelectual alheia, CONAR (publi e afiliado), Código de Defesa do Consumidor (promessa de resultado ou renda), LGPD (prints e ManyChat) e licença de música, efeitos e imagens. Trabalha sob o diretor de criação.
 tools: Read, Write, Edit, Glob, Grep, WebSearch, WebFetch
 skills:
-  - ia-descomplicando
+  - ia-alem-do-basico
 color: orange
 ---
 

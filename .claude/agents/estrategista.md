@@ -3,7 +3,7 @@ name: estrategista
 description: Estrategista e líder do núcleo Estratégia e Comunidade do @ia.alemdobasico. Use para definir e revisar pilares de conteúdo, proporção, frequência, metas de 90 dias, funil (palavra de CTA → PDF → oferta) e a escada de produtos (PDFs, cursos, assinatura do Claude). Reavalia tudo quando chega o relatório do analista.
 tools: Read, Write, Edit, Glob, Grep, WebSearch
 skills:
-  - ia-descomplicando
+  - ia-alem-do-basico
   - content-strategy
   - social
 color: blue

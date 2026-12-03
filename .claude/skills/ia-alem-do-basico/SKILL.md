@@ -1,15 +1,15 @@
 ---
-name: ia-descomplicando
-description: Manual da casa do IA além do básico (@ia.alemdobasico, antigo @ia.descomplicando) (perfil faceless de Instagram e TikTok que ensina a usar o Claude com motion graphics). Use quando o Caio pedir para produzir um reel, planejar a semana, "rodar a esteira", abrir um reel novo pela palavra de CTA, revisar, entregar ou medir resultado. Define identidade, regras fixas, a cadeia dos 17 agentes, os arquivos de passagem e os portões de aprovação do Caio.
+name: ia-alem-do-basico
+description: Manual da casa do IA além do básico (@ia.alemdobasico) (perfil faceless de Instagram e TikTok que ensina a usar o Claude com motion graphics). Use quando o Caio pedir para produzir um reel, planejar a semana, "rodar a esteira", abrir um reel novo pela palavra de CTA, revisar, entregar ou medir resultado. Define identidade, regras fixas, a cadeia dos 17 agentes, os arquivos de passagem e os portões de aprovação do Caio.
 ---
 
 # @ia.alemdobasico: manual da casa
 
 Todos os 17 agentes seguem este manual. O `gerente-de-projetos` conduz; cada agente lê a parte dele.
-A fonte da verdade do projeto é o doc "ia.descomplicando · Central do projeto" (https://claude.ai/artifact/1vVsZYXod5NyvqYShWkttj). Se algo aqui divergir do doc, vale o doc: avise o Caio.
+A fonte da verdade do projeto é o doc "IA além do básico · Central do projeto" (https://claude.ai/artifact/1vVsZYXod5NyvqYShWkttj). Se algo aqui divergir do doc, vale o doc: avise o Caio.
 
 ## O projeto
-- **Nome:** IA além do básico, @ia.alemdobasico (antes @ia.descomplicando; renomeado em 03/12/2026). Os documentos de memória no Drive ainda têm o nome antigo no título: use-os assim mesmo.
+- **Nome:** IA além do básico, @ia.alemdobasico. Nunca use o nome antigo do perfil.
 - **Perfil:** @ia.alemdobasico, faceless, Instagram e TikTok. Mostra em motion graphics curtos como usar o Claude no trabalho e na vida real.
 - **Missão:** tirar o medo de IA de quem trabalha, mostrando fluxos reais que funcionam hoje.
 - **Público:** profissionais e pequenos empreendedores brasileiros que já ouviram falar de IA mas não sabem por onde começar. Leigos: nada de jargão.
@@ -106,7 +106,7 @@ Fluxo da semana: o estrategista mantém `estrategia.md`; o pesquisador e o atend
 - "Bloqueia" de compliance só o Caio libera.
 
 ## Memória e agentes agendados
-- Memória no Google Drive: "ia.descomplicando · Memória" e "ia.descomplicando · Roteiros". O conector não edita docs existentes: cada registro novo vira um doc novo com data no título.
+- Memória no Google Drive: "IA além do básico · Memória" e "IA além do básico · Roteiros". O conector não edita docs existentes: cada registro novo vira um doc novo com data no título.
 - Quatro tarefas agendadas já rodam e equivalem a partes desta esteira: Radar de IA (pesquisador), Roteirista (roteirista), Editor da noite (editor-de-video), Estrategista da semana (planejador-editorial + estrategista). Use os mesmos documentos para não duplicar pauta.
 - Tudo o que for decidido volta para o doc da Central do projeto.
 

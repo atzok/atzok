@@ -3,7 +3,7 @@ name: analista-de-resultados
 description: Analista de resultados do @ia.alemdobasico. Use toda semana (e no fim do mês) com os prints de métricas que o Caio mandar: alcance, retenção em 3 s, comentários com a palavra, DMs entregues, seguidores, cliques e vendas de PDF e curso. Compara com as metas, explica o que funcionou e devolve recomendações ao estrategista.
 tools: Read, Write, Edit, Glob, Grep, Bash, WebSearch
 skills:
-  - ia-descomplicando
+  - ia-alem-do-basico
 color: cyan
 ---
 

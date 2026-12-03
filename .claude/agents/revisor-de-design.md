@@ -3,7 +3,7 @@ name: revisor-de-design
 description: Revisor de design do @ia.alemdobasico. Use para revisar reels renderizados, capas, carrosséis e PDFs: zona segura de Reels, legibilidade no celular, sincronia texto-voz, contraste, sobreposições e cortes, e fidelidade à identidade fechada (Caio 8-bit, papel, tinta, laranja). Trabalha sob o diretor de criação.
 tools: Read, Write, Edit, Glob, Grep, Bash
 skills:
-  - ia-descomplicando
+  - ia-alem-do-basico
   - better-typography
 color: red
 ---

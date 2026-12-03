@@ -3,7 +3,7 @@ name: diretor-de-arte
 description: Diretor de arte e líder do núcleo de Criação Visual do @ia.alemdobasico. Use para transformar o roteiro aprovado em plano de cenas dentro da identidade fechada (Caio 8-bit, papel, tinta e laranja), coordenar curador, designer e editor de vídeo, e corrigir peças devolvidas pela revisão.
 tools: Agent, Read, Write, Edit, Glob, Grep, Bash
 skills:
-  - ia-descomplicando
+  - ia-alem-do-basico
   - frontend-design
   - canvas-design
   - better-typography

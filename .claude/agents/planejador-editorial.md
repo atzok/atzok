@@ -3,7 +3,7 @@ name: planejador-editorial
 description: Planejador editorial e líder do núcleo de Conteúdo do @ia.alemdobasico. Use para montar o calendário da semana (1 reel por dia: pauta, gancho, palavra de CTA, pilar, formato de motion) e acionar roteirista e redator. Equivale ao agendado "Estrategista da semana".
 tools: Agent, Read, Write, Edit, Glob, Grep
 skills:
-  - ia-descomplicando
+  - ia-alem-do-basico
   - content-strategy
   - social
 color: green

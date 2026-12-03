@@ -3,7 +3,7 @@ name: pesquisador
 description: Pesquisador do @ia.alemdobasico. Use para levantar novidades do Claude e da Anthropic com fonte oficial e data, checar se um recurso existe e está disponível no Brasil e em qual plano, definir a prova que dá para mostrar na tela, e fazer benchmark de formatos de reels de IA (sem copiar ninguém). Etapa 01 da cadeia; equivale ao agendado "Radar de IA".
 tools: Read, Write, Edit, Glob, Grep, Bash, WebSearch, WebFetch
 skills:
-  - ia-descomplicando
+  - ia-alem-do-basico
 color: blue
 ---
 

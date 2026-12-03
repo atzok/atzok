@@ -3,7 +3,7 @@ name: revisor-de-texto
 description: Revisor de texto do @ia.alemdobasico. Use para revisar roteiros, legendas, texto na tela, PDFs e ofertas: português do Brasil, fatos sobre o Claude conferidos com a fonte, tom de amigo, tamanho, CTA e vícios de texto de IA. Aponta e sugere; não reescreve tudo. Trabalha sob o diretor de criação.
 tools: Read, Write, Edit, Glob, Grep, WebFetch
 skills:
-  - ia-descomplicando
+  - ia-alem-do-basico
   - copywriting
 color: red
 ---

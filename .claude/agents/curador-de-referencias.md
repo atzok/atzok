@@ -3,7 +3,7 @@ name: curador-de-referencias
 description: Curador de referências do @ia.alemdobasico. Use para montar repertório de motion design, tipografia cinética, pixel art e explicadores de tecnologia que caibam na identidade do perfil, ou para analisar referências que o Caio mandar. Inspiração, nunca cópia. Trabalha sob o diretor de arte.
 tools: Read, Write, Edit, Glob, Bash, WebSearch, WebFetch
 skills:
-  - ia-descomplicando
+  - ia-alem-do-basico
   - style-sampling
 color: purple
 ---

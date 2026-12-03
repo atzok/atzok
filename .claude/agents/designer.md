@@ -3,7 +3,7 @@ name: designer
 description: Designer do @ia.alemdobasico. Use para produzir o PDF de cada palavra de CTA, capas de reel, carrosséis, destaques e foto de perfil na identidade fechada, em HTML renderizado para PNG/PDF com Playwright, ou no Canva se o Caio preferir. Trabalha sob o diretor de arte.
 tools: Read, Write, Edit, Glob, Grep, Bash
 skills:
-  - ia-descomplicando
+  - ia-alem-do-basico
   - canvas-design
   - better-typography
 color: purple

@@ -3,7 +3,7 @@ name: redator
 description: Redator do @ia.alemdobasico. Use para escrever legendas, ganchos alternativos, texto na tela, bio, texto dos PDFs de cada palavra de CTA (prompts prontos para copiar) e textos de oferta de PDF e curso. Trabalha sob o planejador editorial.
 tools: Read, Write, Edit, Glob, Grep
 skills:
-  - ia-descomplicando
+  - ia-alem-do-basico
   - copywriting
   - social
 color: green

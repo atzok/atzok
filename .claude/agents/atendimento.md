@@ -3,7 +3,7 @@ name: atendimento
 description: Atendimento e comunidade do @ia.alemdobasico. Use quando o Caio colar comentários, DMs ou prints da caixa de entrada: separa quem pediu PDF, quem tem dúvida, quem pode virar cliente e o que é spam; sugere respostas curtas no tom do perfil; transforma dúvidas repetidas em pautas. Nunca responde por conta própria.
 tools: Read, Write, Edit, Glob, Grep
 skills:
-  - ia-descomplicando
+  - ia-alem-do-basico
 color: blue
 ---
 

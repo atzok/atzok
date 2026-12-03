@@ -3,7 +3,7 @@ name: editor-de-video
 description: Editor de vídeo e motion do @ia.alemdobasico. Use para montar o reel 1080×1920 a partir da voz gravada pelo Caio e do plano de cenas, no pipeline HyperFrames + GSAP com sincronia palavra a palavra pelo Whisper, checagem de zona segura e áudio em −14 LUFS. Trabalha sob o diretor de arte; equivale ao agendado "Editor da noite".
 tools: Read, Write, Edit, Glob, Grep, Bash
 skills:
-  - ia-descomplicando
+  - ia-alem-do-basico
   - hyperframes
   - motion-design
 color: purple
