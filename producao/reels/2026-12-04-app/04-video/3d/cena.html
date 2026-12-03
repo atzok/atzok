@@ -1,0 +1,197 @@
+<!doctype html>
+<html lang="pt-BR"><head><meta charset="utf-8">
+<title>APP 3D · quadros de estilo</title>
+<style>
+@font-face{font-family:'Archivo Black';src:url('/producao/identidade/v2/fonts/ArchivoBlack-400.woff2')}
+@font-face{font-family:Inter;font-weight:800;src:url('/producao/identidade/v2/fonts/Inter-800.woff2')}
+@font-face{font-family:'Space Mono';src:url('/producao/identidade/v2/fonts/SpaceMono-400.woff2')}
+@font-face{font-family:'Space Mono';font-weight:700;src:url('/producao/identidade/v2/fonts/SpaceMono-700.woff2')}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1080px;height:1920px;overflow:hidden;background:#F3EFE6;color:#141414}
+canvas{position:absolute;inset:0}
+.t{position:absolute;left:120px;width:768px;z-index:2}
+.rot{font-family:'Space Mono';font-size:30px;letter-spacing:.14em;text-transform:uppercase}
+.h{font-family:'Archivo Black';font-size:118px;line-height:.9;letter-spacing:-.035em}
+.h em{font-style:normal;color:#EB4E12}
+.leg{font-family:Inter;font-weight:800;font-size:58px;line-height:1.05}
+.leg b{color:#EB4E12}
+.escuro{color:#F3EFE6}
+</style>
+<script type="importmap">{"imports":{"three":"./node_modules/three/build/three.module.js","three/addons/":"./node_modules/three/examples/jsm/"}}</script>
+</head><body>
+<div id="txt"></div>
+<script type="module">
+import * as THREE from 'three';
+import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
+
+const PAPEL = 0xF3EFE6, TINTA = 0x141414, LARANJA = 0xEB4E12, CINZA = 0xD9D3C7;
+const W = 1080, H = 1920;
+const cena = Number(new URLSearchParams(location.search).get('cena') || 1);
+
+const renderer = new THREE.WebGLRenderer({ antialias: true, preserveDrawingBuffer: true });
+renderer.setPixelRatio(1); renderer.setSize(W, H);
+renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 1.05;
+renderer.outputColorSpace = THREE.SRGBColorSpace;
+document.body.appendChild(renderer.domElement);
+
+const scene = new THREE.Scene();
+const fundo = cena === 5 ? LARANJA : PAPEL;
+scene.background = new THREE.Color(fundo);
+const cam = new THREE.PerspectiveCamera(30, W / H, 0.1, 500);
+
+scene.add(new THREE.HemisphereLight(0xffffff, 0xcfc6b8, 1.6));
+const sol = new THREE.DirectionalLight(0xffffff, 2.6);
+sol.position.set(-14, 26, 22); sol.castShadow = true;
+sol.shadow.mapSize.set(2048, 2048); Object.assign(sol.shadow.camera, { left: -30, right: 30, top: 30, bottom: -30, near: 1, far: 120 });
+sol.shadow.radius = 6; scene.add(sol);
+const chao = new THREE.Mesh(new THREE.PlaneGeometry(400, 400), new THREE.ShadowMaterial({ opacity: 0.18 }));
+chao.rotation.x = -Math.PI / 2; chao.receiveShadow = true; scene.add(chao);
+
+const mat = (c, r = 0.55) => new THREE.MeshStandardMaterial({ color: c, roughness: r, metalness: 0 });
+const caixa = (w, h, d, c, r = 0.25) => {
+  const m = new THREE.Mesh(new RoundedBoxGeometry(w, h, d, 4, Math.min(r, w / 2, h / 2, d / 2)), mat(c));
+  m.castShadow = m.receiveShadow = true; return m;
+};
+
+// voxels a partir de uma grade {x,y,cor}
+function voxels(px, tam = 1, prof = 1, gap = 0.04) {
+  const g = new THREE.Group(); const porCor = {};
+  px.forEach(p => (porCor[p.c] ??= []).push(p));
+  const geo = new RoundedBoxGeometry(tam - gap, tam - gap, prof, 2, 0.12 * tam);
+  for (const [c, lista] of Object.entries(porCor)) {
+    const im = new THREE.InstancedMesh(geo, mat(new THREE.Color(c)), lista.length);
+    const o = new THREE.Object3D();
+    lista.forEach((p, i) => { o.position.set(p.x * tam, -p.y * tam, 0); o.updateMatrix(); im.setMatrixAt(i, o.matrix); });
+    im.castShadow = im.receiveShadow = true; g.add(im);
+  }
+  const caixaB = new THREE.Box3().setFromObject(g); const centro = caixaB.getCenter(new THREE.Vector3());
+  g.children.forEach(ch => ch.position.sub(centro));
+  return g;
+}
+
+async function caio() {
+  const s = await (await fetch('/producao/identidade/pacote-v1/mascote/caio-8bit-normal.svg')).text();
+  const px = [...s.matchAll(/<rect x="(\d+)" y="(\d+)" width="32" height="32" fill="(#[0-9A-Fa-f]{6})"/g)]
+    .map(m => ({ x: +m[1] / 32, y: +m[2] / 32, c: m[3] }));
+  return voxels(px, 0.5, 0.7);
+}
+
+const FONTE = {
+  A: ['01110','10001','10001','11111','10001','10001','10001'],
+  P: ['11110','10001','10001','11110','10000','10000','10000'],
+  G: ['01111','10000','10000','10111','10001','10001','01110'],
+  R: ['11110','10001','10001','11110','10100','10010','10001'],
+  T: ['11111','00100','00100','00100','00100','00100','00100'],
+  I: ['111','010','010','010','010','010','111'],
+  S: ['01111','10000','10000','01110','00001','00001','11110'],
+  'Á': ['00010','01110','10001','11111','10001','10001','10001'],
+};
+function palavra(txt, cor) {
+  const px = []; let x0 = 0;
+  for (const ch of txt) { const g = FONTE[ch]; g.forEach((l, y) => [...l].forEach((b, x) => b === '1' && px.push({ x: x0 + x, y, c: cor }))); x0 += g[0].length + 1; }
+  return voxels(px, 1, 1.4);
+}
+const BONECO = ['1.....1','.1.1.1.','..111..','...1...','..111..','.1...1.','1.....1'];
+function boneco(cor, tam = 0.5) {
+  const px = []; BONECO.forEach((l, y) => [...l].forEach((b, x) => b === '1' && px.push({ x, y, c: cor })));
+  return voxels(px, tam, tam * 1.2);
+}
+function icone(escala = 1) {
+  const g = new THREE.Group();
+  const base = caixa(4 * escala, 4 * escala, 1.2 * escala, LARANJA, 0.9 * escala); g.add(base);
+  const b = boneco('#141414', 0.42 * escala); b.position.z = 0.75 * escala; g.add(b);
+  return g;
+}
+function janela(w, h, titulo = true) {
+  const g = new THREE.Group();
+  const corpo = caixa(w, h, 0.5, 0xFBF9F4, 0.35); g.add(corpo);
+  if (titulo) { const bar = caixa(w, 1.1, 0.62, TINTA, 0.3); bar.position.y = h / 2 - 0.55; g.add(bar);
+    [-1, 0, 1].forEach((k, i) => { const d = caixa(0.32, 0.32, 0.3, 0x8a8a8a, 0.16); d.position.set(-w / 2 + 0.6 + i * 0.5, h / 2 - 0.55, 0.38); g.add(d); }); }
+  return g;
+}
+function texto2d(t, px = 64, cor = '#141414', peso = "64px 'Archivo Black'") {
+  const c = document.createElement('canvas'); const ctx = c.getContext('2d');
+  ctx.font = peso.replace('64px', px + 'px'); const w = Math.ceil(ctx.measureText(t).width) + 8;
+  c.width = w; c.height = Math.ceil(px * 1.3); ctx.font = peso.replace('64px', px + 'px'); ctx.fillStyle = cor; ctx.textBaseline = 'middle'; ctx.fillText(t, 4, c.height / 2);
+  const tex = new THREE.CanvasTexture(c); tex.colorSpace = THREE.SRGBColorSpace; tex.anisotropy = 8;
+  const m = new THREE.Mesh(new THREE.PlaneGeometry(w / 100, c.height / 100), new THREE.MeshBasicMaterial({ map: tex, transparent: true }));
+  return m;
+}
+function confete(n, raio, y0, seed = 3) {
+  const g = new THREE.Group(); let s = seed;
+  const r = () => (s = (s * 9301 + 49297) % 233280) / 233280;
+  for (let i = 0; i < n; i++) { const c = caixa(0.45, 0.45, 0.45, [LARANJA, TINTA, 0xF7C9B3][i % 3], 0.08);
+    const a = r() * Math.PI * 2, d = raio * (0.5 + r() * 0.6); c.position.set(Math.cos(a) * d, y0 + Math.sin(a) * d * 0.9, (r() - 0.5) * 4);
+    c.rotation.set(r() * 3, r() * 3, r() * 3); g.add(c); }
+  return g;
+}
+const T = document.getElementById('txt');
+
+async function montar() {
+  if (cena === 1) { // GANCHO: a caixa de prompt vira o ícone
+    T.innerHTML = `<div class="t" style="top:300px"><div class="rot">dá pra fazer hoje</div><div class="h" style="margin-top:18px">UMA FRASE<br>VIRA <em>APP</em></div></div>
+      <div class="t leg" style="top:1500px">Você <b>pede</b> um app</div>`;
+    const prompt = caixa(10, 2.2, 0.8, 0xFBF9F4, 0.7); prompt.position.set(-0.4, 2.2, 0); prompt.rotation.set(-0.3, 0.32, 0.04); scene.add(prompt);
+    const borda = caixa(10.3, 2.5, 0.6, TINTA, 0.8); borda.position.copy(prompt.position); borda.position.z -= 0.15; borda.rotation.copy(prompt.rotation); scene.add(borda);
+    const tx = texto2d('faz um app que me lembra de alongar', 36, '#141414', "700 64px 'Space Mono'"); tx.position.set(0, 0, 0.42); prompt.add(tx);
+    const ic = icone(0.95); ic.position.set(0.8, -2.6, 3); ic.rotation.set(0.25, -0.55, 0.12); scene.add(ic);
+    const conf = confete(22, 4.6, -1.6); scene.add(conf);
+    chao.position.y = -9;
+    cam.position.set(0, -0.6, 46); cam.lookAt(0, -0.6, 0);
+  }
+  if (cena === 2) { // MONTAGEM: vista explodida do app em camadas
+    T.innerHTML = `<div class="t" style="top:300px"><div class="rot">o Claude monta</div><div class="h" style="margin-top:18px;font-size:104px">PEÇA POR<br><em>PEÇA</em></div></div>
+      <div class="t leg" style="top:1500px">ali na <b>conversa.</b></div>`;
+    const g = new THREE.Group();
+    const base = janela(11, 8); g.add(base);
+    const card = caixa(9.4, 4.6, 0.4, 0xFFFFFF, 0.3); card.position.set(0, -0.6, 1.6); g.add(card);
+    const t1 = texto2d('60:00', 200, '#141414'); t1.position.set(-1.6, -0.2, 1.85); g.add(t1);
+    const t2 = texto2d('Hora de alongar', 56, '#141414', "800 64px Inter"); t2.position.set(-1.6, 1.15, 1.85); g.add(t2);
+    const bot = caixa(3.2, 1.1, 0.5, LARANJA, 0.5); bot.position.set(-2.6, -2.2, 3.2); g.add(bot);
+    const bon = boneco('#EB4E12', 0.38); bon.position.set(2.9, -0.4, 3.6); g.add(bon);
+    g.rotation.set(-0.55, 0.62, 0.18); g.position.set(0, -1.3, 0); g.scale.setScalar(0.92); scene.add(g);
+    chao.position.y = -8;
+    cam.position.set(0, 0, 44); cam.lookAt(0, -0.6, 0);
+  }
+  if (cena === 3) { // REVELAÇÃO: barra de apps em perspectiva, janela nasce do ícone
+    T.innerHTML = `<div class="t" style="top:300px"><div class="rot">instalar como app</div><div class="h" style="margin-top:18px;font-size:104px">ÍCONE E<br><em>JANELA</em><br>PRÓPRIA</div></div>
+      <div class="t leg" style="top:1520px"><b>igual</b> qualquer programa.</div>`;
+    const G3 = new THREE.Group(); scene.add(G3); G3.scale.setScalar(0.72); G3.position.y = -1.3;
+    const dock = caixa(17, 2.6, 2.6, 0xE7E1D6, 0.9); dock.position.set(0, -6.2, 0); G3.add(dock);
+    [-6, -3, 0, 6].forEach((x, i) => { const c = caixa(2, 2, 1, [0xBDB6AA, 0x9F988D, 0xC9C2B6, 0xAFA89C][i], 0.45); c.position.set(x, -5.4, 1.4); G3.add(c); });
+    const ic = icone(0.55); ic.position.set(3, -4.2, 1.8); ic.rotation.x = -0.2; G3.add(ic);
+    const jan = janela(10, 6.6); jan.position.set(0.6, 1.6, 0.5); jan.rotation.set(-0.12, -0.28, 0.02); G3.add(jan);
+    const tt = texto2d('Lembrete de alongar', 44, '#F3EFE6', "800 64px Inter"); tt.position.set(0.6, 2.75, 0.4); jan.add(tt);
+    const t1 = texto2d('59:58', 170, '#141414'); t1.position.set(-1.4, 0.4, 0.3); jan.add(t1);
+    const bon = boneco('#EB4E12', 0.34); bon.position.set(3, 0.4, 0.6); jan.add(bon);
+    // feixe ícone → janela
+    const feixe = new THREE.Mesh(new THREE.CylinderGeometry(0.6, 2.4, 5, 32, 1, true), new THREE.MeshBasicMaterial({ color: LARANJA, transparent: true, opacity: 0.16, side: THREE.DoubleSide }));
+    feixe.position.set(2.2, -1.8, 1.2); feixe.rotation.z = 0.25; G3.add(feixe);
+    chao.position.y = -7.4;
+    cam.position.set(-5, 7, 44); cam.lookAt(0.2, -1.6, 0);
+  }
+  if (cena === 4) { // GRÁTIS carimbado em voxels
+    T.innerHTML = `<div class="t" style="top:300px"><div class="rot">até no plano</div></div>
+      <div class="t leg" style="top:1460px">Funciona até no plano <b>grátis.</b><br><span style="font-family:'Space Mono';font-weight:400;font-size:32px">Claude pra Mac e Windows · em teste</span></div>`;
+    const p = palavra('GRÁTIS', '#EB4E12'); p.scale.setScalar(0.27); p.position.set(-0.3, 0.2, 0); p.rotation.set(-0.25, -0.35, -0.1); scene.add(p);
+    const conf = confete(16, 5.5, 0.2, 11); scene.add(conf);
+    chao.position.y = -6;
+    cam.position.set(0, 0.5, 40); cam.lookAt(0, 0.2, 0);
+  }
+  if (cena === 5) { // CTA: APP em voxels + Caio voxel no laranja
+    T.innerHTML = `<div class="t escuro" style="top:300px"><div class="rot" style="color:#141414">comenta a palavra</div></div>
+      <div class="t leg" style="top:1430px;color:#141414">Comenta <span style="color:#F3EFE6">APP</span> que eu te mando o passo a passo</div>`;
+    const p = palavra('APP', '#F3EFE6'); p.scale.setScalar(0.5); p.position.set(-0.4, 4.4, 0); p.rotation.set(-0.18, 0.32, 0.04); scene.add(p);
+    const c = await caio(); c.scale.setScalar(0.34); c.position.set(-0.2, -1.8, 1); c.rotation.set(-0.1, -0.35, 0); scene.add(c);
+    chao.material.opacity = 0.25; chao.position.y = -11;
+    cam.position.set(0, 0, 46); cam.lookAt(0, -0.2, 0);
+  }
+  renderer.render(scene, cam);
+  await document.fonts.ready; renderer.render(scene, cam);
+  window.PRONTO = true;
+}
+await Promise.all([document.fonts.load("64px 'Archivo Black'"), document.fonts.load("800 64px Inter"), document.fonts.load("700 64px 'Space Mono'"), document.fonts.load("64px 'Space Mono'")]);
+await document.fonts.ready;
+montar();
+</script></body></html>

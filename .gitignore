@@ -13,3 +13,4 @@ graphify-out/cache/last_query_stamp
 producao/**/.hyperframes/
 producao/**/.pdf-tmp/
 __pycache__/
+node_modules/
