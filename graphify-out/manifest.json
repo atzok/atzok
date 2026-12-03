@@ -6840,9 +6840,9 @@
     "semantic_hash": ""
   },
   "producao/palavras.md": {
-    "mtime": 1796314724.3549023,
-    "seen": 1796314735.4318733,
-    "ast_hash": "5126ef3caeda02bc261e80ef49934838",
+    "mtime": 1796325537.7530198,
+    "seen": 1796327534.1390007,
+    "ast_hash": "d4b0100649705834431b0280fab2154e",
     "semantic_hash": ""
   },
   "site/assets/backgrounds/check.html": {
@@ -8424,9 +8424,9 @@
     "semantic_hash": ""
   },
   "producao/reels/2026-12-07-agencia/02-textos.md": {
-    "mtime": 1796315567.001715,
-    "seen": 1796315814.7408342,
-    "ast_hash": "3681fd2dd887663e8fb1a1f90844cac4",
+    "mtime": 1796325975.904682,
+    "seen": 1796327534.1390054,
+    "ast_hash": "7cbad32c64d124b9d586a13f30837cb1",
     "semantic_hash": ""
   },
   "producao/reels/2026-12-07-agencia/03-cenas.md": {
@@ -9297,6 +9297,36 @@
     "mtime": 1796325016.366674,
     "seen": 1796325021.5563664,
     "ast_hash": "c3a45d871af23dffdfc29cb9d1693241",
+    "semantic_hash": ""
+  },
+  "producao/reels/2026-12-07-agencia/08-infografico/gerar.py": {
+    "mtime": 1796327525.7691948,
+    "seen": 1796327534.1381788,
+    "ast_hash": "b496b4f21669c4368af4f722c51f7d61",
+    "semantic_hash": ""
+  },
+  "producao/reels/2026-12-07-agencia/07-entrega/como-postar.md": {
+    "mtime": 1796325537.7571757,
+    "seen": 1796327534.139052,
+    "ast_hash": "e9052221755721338517f04f06a00bad",
+    "semantic_hash": ""
+  },
+  "producao/reels/2026-12-07-agencia/08-infografico/infografico.html": {
+    "mtime": 1796327525.7913816,
+    "seen": 1796327534.1390533,
+    "ast_hash": "65ded1efa64a480cb616975ad8502f4b",
+    "semantic_hash": ""
+  },
+  "producao/reels/2026-12-07-agencia/07-entrega/capa.png": {
+    "mtime": 1796325523.9971454,
+    "seen": 1796327534.1392932,
+    "ast_hash": "664f440fdb268fcd1c5b0521a84c801c",
+    "semantic_hash": ""
+  },
+  "producao/reels/2026-12-07-agencia/08-infografico/infografico.png": {
+    "mtime": 1796327526.1573277,
+    "seen": 1796327534.1392941,
+    "ast_hash": "27a5b12512ce670cd43b789e472fd231",
     "semantic_hash": ""
   }
 }
