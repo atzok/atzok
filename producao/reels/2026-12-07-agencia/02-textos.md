@@ -17,7 +17,10 @@ Comenta AGÊNCIA que eu te mando de graça um PDF com a agência por dentro: com
 
 Perfil independente, sem vínculo com a Anthropic.
 
-#claudecode #claude #socialmedia #agentesdeia #inteligenciaartificial
+#claude #claudecode #inteligenciaartificial #ia #socialmedia
+```
+TikTok: mesma legenda, hashtags `#claude #claudecode #ia #inteligenciaartificial #agentesdeia #socialmedia #marketingdigital`.
+```
 ```
 
 ## Gancho alternativo da legenda (para o teste B)
