@@ -1,15 +1,16 @@
 ---
 name: ia-descomplicando
-description: Manual da casa do @ia.descomplicando (perfil faceless de Instagram e TikTok que ensina a usar o Claude com motion graphics). Use quando o Caio pedir para produzir um reel, planejar a semana, "rodar a esteira", abrir um reel novo pela palavra de CTA, revisar, entregar ou medir resultado. Define identidade, regras fixas, a cadeia dos 17 agentes, os arquivos de passagem e os portões de aprovação do Caio.
+description: Manual da casa do IA além do básico (@ia.alemdobasico, antigo @ia.descomplicando) (perfil faceless de Instagram e TikTok que ensina a usar o Claude com motion graphics). Use quando o Caio pedir para produzir um reel, planejar a semana, "rodar a esteira", abrir um reel novo pela palavra de CTA, revisar, entregar ou medir resultado. Define identidade, regras fixas, a cadeia dos 17 agentes, os arquivos de passagem e os portões de aprovação do Caio.
 ---
 
-# @ia.descomplicando: manual da casa
+# @ia.alemdobasico: manual da casa
 
 Todos os 17 agentes seguem este manual. O `gerente-de-projetos` conduz; cada agente lê a parte dele.
 A fonte da verdade do projeto é o doc "ia.descomplicando · Central do projeto" (https://claude.ai/artifact/1vVsZYXod5NyvqYShWkttj). Se algo aqui divergir do doc, vale o doc: avise o Caio.
 
 ## O projeto
-- **Perfil:** @ia.descomplicando, faceless, Instagram e TikTok. Mostra em motion graphics curtos como usar o Claude no trabalho e na vida real.
+- **Nome:** IA além do básico, @ia.alemdobasico (antes @ia.descomplicando; renomeado em 03/12/2026). Os documentos de memória no Drive ainda têm o nome antigo no título: use-os assim mesmo.
+- **Perfil:** @ia.alemdobasico, faceless, Instagram e TikTok. Mostra em motion graphics curtos como usar o Claude no trabalho e na vida real.
 - **Missão:** tirar o medo de IA de quem trabalha, mostrando fluxos reais que funcionam hoje.
 - **Público:** profissionais e pequenos empreendedores brasileiros que já ouviram falar de IA mas não sabem por onde começar. Leigos: nada de jargão.
 - **Promessa:** um reel = uma coisa que você consegue fazer hoje com o Claude.
@@ -20,7 +21,7 @@ A fonte da verdade do projeto é o doc "ia.descomplicando · Central do projeto"
 - **Mascote:** o Caio em 8-bit, retrato em pixel art 32×32: boné azul-marinho, óculos escuros, bigode, jaqueta jeans clara. Variações: normal, brilho (reflexo laranja na lente), falando (boca aberta).
 - **Cores:** papel `#F3EFE6` (fundo), tinta `#141414` (texto e contornos), laranja `#EB4E12` (destaque, CTA, detalhe do boné).
 - **Cuidados:** o detalhe do boné é laranja, nunca o logo do Mustang; nada de personagens da Nintendo nem de outros IPs.
-- **Linguagem de motion:** kinetic type, caixa de prompt digitando, contador, tipografia pixel, riscos laranja à mão, flood de cor, efeitos sonoros com causa, @ia.descomplicando no final.
+- **Linguagem de motion:** kinetic type, caixa de prompt digitando, contador, tipografia pixel, riscos laranja à mão, flood de cor, efeitos sonoros com causa, @ia.alemdobasico no final.
 
 ## Formato do reel
 - Vertical 1080×1920, 30 a 45 s, texto sincronizado palavra a palavra com a voz.
