@@ -12,3 +12,7 @@ Rules:
 ## Figma designs
 
 Before turning a Figma design into code, read `docs/figma-design-system-rules.md` (brand tokens, scene format, safe areas, assets).
+
+## Agência de social media
+
+Este repositório tem uma agência de social media com 17 agentes em `.claude/agents/`, conduzida pela skill `agencia-social` (`.claude/skills/agencia-social/SKILL.md`). Organograma e cadeia: `docs/agencia-social.md`. Jobs de clientes ficam em `trabalhos/<cliente>/`, fora do Git. Nenhum agente envia mensagem ao cliente, publica ou agenda de verdade sem ordem do usuário.
