@@ -4806,105 +4806,105 @@
     "semantic_hash": ""
   },
   ".claude/agents/analista-de-resultados.md": {
-    "mtime": 1796306772.9470868,
-    "seen": 1796306793.3054695,
-    "ast_hash": "96534d52f4aa400bec3d252ada048b7d",
+    "mtime": 1796312043.880082,
+    "seen": 1796313483.3292365,
+    "ast_hash": "c5ae9d0931d96d3643be3f652f24bc63",
     "semantic_hash": ""
   },
   ".claude/agents/atendimento.md": {
-    "mtime": 1796306772.3510869,
-    "seen": 1796306793.3054712,
-    "ast_hash": "ecda75ea6efbf79e9fee9db3bc49fee8",
+    "mtime": 1796312043.8806994,
+    "seen": 1796313483.3292377,
+    "ast_hash": "beed8ec9bda29916b8f87e0e7b63098a",
     "semantic_hash": ""
   },
   ".claude/agents/compliance.md": {
-    "mtime": 1796306772.863087,
-    "seen": 1796306793.3054733,
-    "ast_hash": "ff4f9f496df90eb0c53c1bc4706581f0",
+    "mtime": 1796312043.8810506,
+    "seen": 1796313483.3292394,
+    "ast_hash": "2c5eaf68ad205ce0c16e6d8bb52c6f32",
     "semantic_hash": ""
   },
   ".claude/agents/curador-de-referencias.md": {
-    "mtime": 1796306772.6310868,
-    "seen": 1796306793.3054748,
-    "ast_hash": "fa659ea65fd721a238eede84560ee382",
+    "mtime": 1796312043.881299,
+    "seen": 1796313483.3292406,
+    "ast_hash": "96bd336ba76f51b79b4a14a8391e4ab4",
     "semantic_hash": ""
   },
   ".claude/agents/designer.md": {
-    "mtime": 1796306772.6710262,
-    "seen": 1796306793.3054767,
-    "ast_hash": "890ee672f0959932abd20b050651faae",
+    "mtime": 1796312043.8816586,
+    "seen": 1796313483.3292415,
+    "ast_hash": "00f22e5a4c452845c8bb0415567e0bd7",
     "semantic_hash": ""
   },
   ".claude/agents/diretor-de-arte.md": {
-    "mtime": 1796306772.5910869,
-    "seen": 1796306793.3054783,
-    "ast_hash": "b9711e9796b2bdd5b0e215d512a4e0b4",
+    "mtime": 1796312043.8819516,
+    "seen": 1796313483.329243,
+    "ast_hash": "96ed853a801a143797d454add8cb5b49",
     "semantic_hash": ""
   },
   ".claude/agents/diretor-de-criacao.md": {
-    "mtime": 1796306772.7470868,
-    "seen": 1796306793.30548,
-    "ast_hash": "9b0e0f2be8f9ffaff7c59f595478bdf0",
+    "mtime": 1796312043.882202,
+    "seen": 1796313483.3292441,
+    "ast_hash": "b96dc784c680be25c5e4805738412bb5",
     "semantic_hash": ""
   },
   ".claude/agents/editor-de-video.md": {
-    "mtime": 1796306772.7110868,
-    "seen": 1796306793.3054817,
-    "ast_hash": "b82003ef5ab86de4d4613074e8882d58",
+    "mtime": 1796312043.882485,
+    "seen": 1796313483.3292453,
+    "ast_hash": "cfc6d5d6f7b06d9ff050cd2d43da7d67",
     "semantic_hash": ""
   },
   ".claude/agents/estrategista.md": {
-    "mtime": 1796306772.4270868,
-    "seen": 1796306793.3054838,
-    "ast_hash": "8445a48b19188cb0e67b30a645730c61",
+    "mtime": 1796312043.8827791,
+    "seen": 1796313483.3292465,
+    "ast_hash": "97fcd7c1da7a5586d054ad96a459d989",
     "semantic_hash": ""
   },
   ".claude/agents/gerente-de-projetos.md": {
-    "mtime": 1796306772.307087,
-    "seen": 1796306793.3054903,
-    "ast_hash": "162b8c82437fd88112f8a292989dd48c",
+    "mtime": 1796312043.8831272,
+    "seen": 1796313483.3292477,
+    "ast_hash": "587be6710e62010f3aa1c0972b0cb732",
     "semantic_hash": ""
   },
   ".claude/agents/pesquisador.md": {
-    "mtime": 1796306772.3870869,
-    "seen": 1796306793.3054938,
-    "ast_hash": "4e0b10c7e1766e79aae8814c41d0451c",
+    "mtime": 1796312043.8834503,
+    "seen": 1796313483.3292487,
+    "ast_hash": "2495234469811502f407f440ecab1818",
     "semantic_hash": ""
   },
   ".claude/agents/planejador-editorial.md": {
-    "mtime": 1796306772.4710867,
-    "seen": 1796306793.3054953,
-    "ast_hash": "72b19b9fa491dd3a023a5464ed383d61",
+    "mtime": 1796312043.8837068,
+    "seen": 1796313483.32925,
+    "ast_hash": "c4a5a880b2d7649e80c04b6db1e2b397",
     "semantic_hash": ""
   },
   ".claude/agents/produtor-de-entrega.md": {
-    "mtime": 1796306772.899087,
-    "seen": 1796306793.3054972,
-    "ast_hash": "e950d03130af953b33e036e7f58905e9",
+    "mtime": 1796312043.8839319,
+    "seen": 1796313483.329251,
+    "ast_hash": "c1731ffdac8769829664c9af9ed122d0",
     "semantic_hash": ""
   },
   ".claude/agents/redator.md": {
-    "mtime": 1796306772.551087,
-    "seen": 1796306793.3054986,
-    "ast_hash": "7cc740774d5455b7f01aab1920e824d9",
+    "mtime": 1796312043.884152,
+    "seen": 1796313483.329252,
+    "ast_hash": "d223b9f2c858282e36afd00a48845206",
     "semantic_hash": ""
   },
   ".claude/agents/revisor-de-design.md": {
-    "mtime": 1796306772.827087,
-    "seen": 1796306793.3055005,
-    "ast_hash": "11876db2488a48527d722aefe1566378",
+    "mtime": 1796312043.8843703,
+    "seen": 1796313483.3292534,
+    "ast_hash": "fe5c602f3e1b879b1ba45bfb7374a112",
     "semantic_hash": ""
   },
   ".claude/agents/revisor-de-texto.md": {
-    "mtime": 1796306772.7830868,
-    "seen": 1796306793.305502,
-    "ast_hash": "551c5cfd0a9018c3e29ef644a98d90af",
+    "mtime": 1796312043.8845868,
+    "seen": 1796313483.3292544,
+    "ast_hash": "bdf4ebdc012657c026611038b51ac2e7",
     "semantic_hash": ""
   },
   ".claude/agents/roteirista.md": {
-    "mtime": 1796306772.511087,
-    "seen": 1796306793.3055036,
-    "ast_hash": "2b9c582a2cd16178c8c4f8efaffe3cf3",
+    "mtime": 1796312043.884823,
+    "seen": 1796313483.3292556,
+    "ast_hash": "e43705832bacb8757ee1db0a1f51fe62",
     "semantic_hash": ""
   },
   ".claude/skills/better-typography/SKILL.md": {
@@ -5631,12 +5631,6 @@
     "mtime": 1796305380.6013935,
     "seen": 1796306793.3057601,
     "ast_hash": "678b8830e4e87cfa888f1cdc3838fe09",
-    "semantic_hash": ""
-  },
-  ".claude/skills/ia-descomplicando/SKILL.md": {
-    "mtime": 1796306772.255087,
-    "seen": 1796306793.3057623,
-    "ast_hash": "e19c4cc7feb2271cb96e9fca30350b97",
     "semantic_hash": ""
   },
   ".claude/skills/motion-design/SKILL.md": {
@@ -6840,15 +6834,15 @@
     "semantic_hash": ""
   },
   "producao/README.md": {
-    "mtime": 1796306782.901423,
-    "seen": 1796306793.306223,
-    "ast_hash": "7df02e9595976bc8585ebdb5de7a579f",
+    "mtime": 1796312047.8386924,
+    "seen": 1796313483.329682,
+    "ast_hash": "6a0c792cb086e87eea564000e9707c89",
     "semantic_hash": ""
   },
   "producao/palavras.md": {
-    "mtime": 1796306782.8993201,
-    "seen": 1796306793.3062253,
-    "ast_hash": "2e890c03511555e61fc54867827b00ce",
+    "mtime": 1796313473.852847,
+    "seen": 1796313483.329699,
+    "ast_hash": "c22dc3f488f88e4f90c2d4d9b3aa8256",
     "semantic_hash": ""
   },
   "site/assets/backgrounds/check.html": {
@@ -8259,6 +8253,750 @@
     "mtime": 1796305380.5589554,
     "seen": 1796306793.3067305,
     "ast_hash": "e7e7597bde6612d2ac1a24d5b5590b18",
+    "semantic_hash": ""
+  },
+  "producao/identidade/v2/gerar_identidade.py": {
+    "mtime": 1796312656.540953,
+    "seen": 1796313483.328508,
+    "ast_hash": "a4f07ee93a635443d66ff151e8b2983c",
+    "semantic_hash": ""
+  },
+  "producao/pipeline/empacotar_agentes.py": {
+    "mtime": 1796313377.037056,
+    "seen": 1796313483.3285105,
+    "ast_hash": "587db70f2960140a8e9b68a057f51846",
+    "semantic_hash": ""
+  },
+  "producao/pipeline/gerar_reel.py": {
+    "mtime": 1796313251.2071187,
+    "seen": 1796313483.3285117,
+    "ast_hash": "d26cf052a84d165c9865b05ead7cc1e4",
+    "semantic_hash": ""
+  },
+  "producao/pipeline/marca.py": {
+    "mtime": 1796312633.0582397,
+    "seen": 1796313483.328513,
+    "ast_hash": "9deef0b96fcd99edbd0b545d2482fd02",
+    "semantic_hash": ""
+  },
+  "producao/pipeline/render_html.mjs": {
+    "mtime": 1796312519.599533,
+    "seen": 1796313483.3285148,
+    "ast_hash": "e270d5dec8b133525376442b115b0f9d",
+    "semantic_hash": ""
+  },
+  "producao/reels/2026-12-07-agencia/04-pecas/pdf-agencia/gerar_pdf.py": {
+    "mtime": 1796312823.534279,
+    "seen": 1796313483.328516,
+    "ast_hash": "94d5457c17915f2d5b9f8a0802fbe0be",
+    "semantic_hash": ""
+  },
+  "producao/reels/2026-12-07-agencia/04-video/animatic/hyperframes.json": {
+    "mtime": 1796313251.2576985,
+    "seen": 1796313483.3285174,
+    "ast_hash": "e24b20721fb49afebc008d5210341967",
+    "semantic_hash": ""
+  },
+  "producao/reels/2026-12-07-agencia/04-video/animatic/meta.json": {
+    "mtime": 1796313251.2579548,
+    "seen": 1796313483.3285189,
+    "ast_hash": "415bab2806453d8e0bbaeead01367667",
+    "semantic_hash": ""
+  },
+  "producao/reels/2026-12-07-agencia/04-video/animatic/timing.json": {
+    "mtime": 1796313251.2584743,
+    "seen": 1796313483.3285205,
+    "ast_hash": "4920952186c219f43f2adabdfe2038fd",
+    "semantic_hash": ""
+  },
+  "producao/reels/2026-12-07-agencia/04-video/reel.json": {
+    "mtime": 1796313209.430928,
+    "seen": 1796313483.3285224,
+    "ast_hash": "9514c81ad8577d8f210b34774ffe2c85",
+    "semantic_hash": ""
+  },
+  ".claude/skills/ia-alem-do-basico/SKILL.md": {
+    "mtime": 1796312043.8753803,
+    "seen": 1796313483.329415,
+    "ast_hash": "c395badd37ba544ebfb56d2d96e0595d",
+    "semantic_hash": ""
+  },
+  "producao/identidade/v2/README.md": {
+    "mtime": 1796313413.4425895,
+    "seen": 1796313483.3296835,
+    "ast_hash": "a49416e7af114a7b93948feb80028776",
+    "semantic_hash": ""
+  },
+  "producao/identidade/v2/fonte/assinatura-reel.html": {
+    "mtime": 1796312660.5462542,
+    "seen": 1796313483.3296847,
+    "ast_hash": "35a67540abdcff6356b24a34680bb252",
+    "semantic_hash": ""
+  },
+  "producao/identidade/v2/fonte/folha-resumo-v2.html": {
+    "mtime": 1796312661.1553407,
+    "seen": 1796313483.3296862,
+    "ast_hash": "22814190428386671e4fac97116877a6",
+    "semantic_hash": ""
+  },
+  "producao/identidade/v2/fonte/lockup-laranja.html": {
+    "mtime": 1796312658.8005867,
+    "seen": 1796313483.3296876,
+    "ast_hash": "b9dfe900e93ffd46cc5e589894d11197",
+    "semantic_hash": ""
+  },
+  "producao/identidade/v2/fonte/lockup-papel.html": {
+    "mtime": 1796312658.254648,
+    "seen": 1796313483.3296888,
+    "ast_hash": "f3e08c668c0e53b9c082748604227d86",
+    "semantic_hash": ""
+  },
+  "producao/identidade/v2/fonte/lockup-preto.html": {
+    "mtime": 1796312659.366084,
+    "seen": 1796313483.3296902,
+    "ast_hash": "bae9910e3b1b198f23c3f82a72efb7c2",
+    "semantic_hash": ""
+  },
+  "producao/identidade/v2/fonte/perfil-avaliacao.html": {
+    "mtime": 1796312659.9582734,
+    "seen": 1796313483.3296912,
+    "ast_hash": "9103cac20279e8abd11983441ea85282",
+    "semantic_hash": ""
+  },
+  "producao/identidade/v2/fonte/wordmark-claro.html": {
+    "mtime": 1796312657.1449702,
+    "seen": 1796313483.3296924,
+    "ast_hash": "a3eefefe5e6aa7a4ad46222855b8e3be",
+    "semantic_hash": ""
+  },
+  "producao/identidade/v2/fonte/wordmark-sobre-laranja.html": {
+    "mtime": 1796312657.6921558,
+    "seen": 1796313483.3296936,
+    "ast_hash": "179cfd6b9be22e5ddc3c409787e70a3e",
+    "semantic_hash": ""
+  },
+  "producao/identidade/v2/fonte/wordmark-tinta.html": {
+    "mtime": 1796312656.5700045,
+    "seen": 1796313483.3296945,
+    "ast_hash": "415f1bd74b5be8ef9ab481dafef83190",
+    "semantic_hash": ""
+  },
+  "producao/identidade/v2/fonts/OFL-ArchivoBlack.txt": {
+    "mtime": 1796312480.475307,
+    "seen": 1796313483.3296955,
+    "ast_hash": "e436803efa651b56174c705bedffe23d",
+    "semantic_hash": ""
+  },
+  "producao/identidade/v2/fonts/OFL-Inter.txt": {
+    "mtime": 1796312480.4783614,
+    "seen": 1796313483.3296964,
+    "ast_hash": "2eeb2b3ada55f38ae966db32bcb1f92a",
+    "semantic_hash": ""
+  },
+  "producao/identidade/v2/fonts/OFL-SpaceMono.txt": {
+    "mtime": 1796312480.476768,
+    "seen": 1796313483.3296978,
+    "ast_hash": "ba035df87d2bd5b808db81605321c4bf",
+    "semantic_hash": ""
+  },
+  "producao/pipeline/README.md": {
+    "mtime": 1796313393.4865887,
+    "seen": 1796313483.3297005,
+    "ast_hash": "298f31aec0dd50465634134d327ec61b",
+    "semantic_hash": ""
+  },
+  "producao/reels/2026-12-07-agencia/00-ficha.md": {
+    "mtime": 1796313469.4265916,
+    "seen": 1796313483.3297014,
+    "ast_hash": "dcfd2dfd8979775e821043995cacdd29",
+    "semantic_hash": ""
+  },
+  "producao/reels/2026-12-07-agencia/01-pauta.md": {
+    "mtime": 1796312370.9025521,
+    "seen": 1796313483.3297026,
+    "ast_hash": "5dc4f453f985b78f430e973677dc5b18",
+    "semantic_hash": ""
+  },
+  "producao/reels/2026-12-07-agencia/02-roteiro.md": {
+    "mtime": 1796313435.381621,
+    "seen": 1796313483.3297036,
+    "ast_hash": "0ca98fb31736e92832de8bc1531fce48",
+    "semantic_hash": ""
+  },
+  "producao/reels/2026-12-07-agencia/02-textos.md": {
+    "mtime": 1796312405.8985534,
+    "seen": 1796313483.3297048,
+    "ast_hash": "dc53ce82571bd1bad3d66ade330e0471",
+    "semantic_hash": ""
+  },
+  "producao/reels/2026-12-07-agencia/03-cenas.md": {
+    "mtime": 1796312432.1905544,
+    "seen": 1796313483.3297057,
+    "ast_hash": "3763c82da87322fa0a3c5c8cb75dcbd3",
+    "semantic_hash": ""
+  },
+  "producao/reels/2026-12-07-agencia/04-pecas/README.md": {
+    "mtime": 1796313407.8865893,
+    "seen": 1796313483.3297067,
+    "ast_hash": "c069db0de20146a1103167717a439287",
+    "semantic_hash": ""
+  },
+  "producao/reels/2026-12-07-agencia/04-pecas/pdf-agencia/documento.html": {
+    "mtime": 1796312828.7053115,
+    "seen": 1796313483.3297083,
+    "ast_hash": "2500711fcebb3ec7d02b66b3e9945efa",
+    "semantic_hash": ""
+  },
+  "producao/reels/2026-12-07-agencia/04-pecas/pdf-agencia/pagina-01.html": {
+    "mtime": 1796312823.559954,
+    "seen": 1796313483.3297095,
+    "ast_hash": "c2445cdbe883b2fffb6506c00ebfa46b",
+    "semantic_hash": ""
+  },
+  "producao/reels/2026-12-07-agencia/04-pecas/pdf-agencia/pagina-02.html": {
+    "mtime": 1796312824.1398365,
+    "seen": 1796313483.329711,
+    "ast_hash": "f40bd7a15a63579c71c8aedb0248abef",
+    "semantic_hash": ""
+  },
+  "producao/reels/2026-12-07-agencia/04-pecas/pdf-agencia/pagina-03.html": {
+    "mtime": 1796312824.694804,
+    "seen": 1796313483.329712,
+    "ast_hash": "bb29125f99e87f64f5ed8332a563f93e",
+    "semantic_hash": ""
+  },
+  "producao/reels/2026-12-07-agencia/04-pecas/pdf-agencia/pagina-04.html": {
+    "mtime": 1796312825.262199,
+    "seen": 1796313483.329713,
+    "ast_hash": "ca01dc4de49283835ea3155c53db8e07",
+    "semantic_hash": ""
+  },
+  "producao/reels/2026-12-07-agencia/04-pecas/pdf-agencia/pagina-05.html": {
+    "mtime": 1796312825.8508337,
+    "seen": 1796313483.329714,
+    "ast_hash": "894603d5c4761481372d4766b1bc1b91",
+    "semantic_hash": ""
+  },
+  "producao/reels/2026-12-07-agencia/04-pecas/pdf-agencia/pagina-06.html": {
+    "mtime": 1796312826.4642618,
+    "seen": 1796313483.3297153,
+    "ast_hash": "dea324152ebea12bce8866b965ccd96a",
+    "semantic_hash": ""
+  },
+  "producao/reels/2026-12-07-agencia/04-pecas/pdf-agencia/pagina-07.html": {
+    "mtime": 1796312827.0556188,
+    "seen": 1796313483.3297162,
+    "ast_hash": "4b8490824750f50c02b6f75ce0a44956",
+    "semantic_hash": ""
+  },
+  "producao/reels/2026-12-07-agencia/04-pecas/pdf-agencia/pagina-08.html": {
+    "mtime": 1796312827.5985475,
+    "seen": 1796313483.3297179,
+    "ast_hash": "822a634253213dfc9da5c8a3d71d47aa",
+    "semantic_hash": ""
+  },
+  "producao/reels/2026-12-07-agencia/04-pecas/pdf-agencia/pagina-09.html": {
+    "mtime": 1796312828.1424382,
+    "seen": 1796313483.329719,
+    "ast_hash": "b0df6d655c35dece71a24be3fc14827f",
+    "semantic_hash": ""
+  },
+  "producao/reels/2026-12-07-agencia/04-video/README.md": {
+    "mtime": 1796313399.634589,
+    "seen": 1796313483.3297203,
+    "ast_hash": "cefa21f0607c9090b97715cff5d85c11",
+    "semantic_hash": ""
+  },
+  "producao/reels/2026-12-07-agencia/04-video/animatic/compositions/aprovar.html": {
+    "mtime": 1796313251.25526,
+    "seen": 1796313483.3297215,
+    "ast_hash": "3bf7532ce727d16d0e0359bf4a4ae568",
+    "semantic_hash": ""
+  },
+  "producao/reels/2026-12-07-agencia/04-video/animatic/compositions/assinatura.html": {
+    "mtime": 1796313251.2563014,
+    "seen": 1796313483.3297224,
+    "ast_hash": "f8a68bc1051612909392bfb6b06c8c8c",
+    "semantic_hash": ""
+  },
+  "producao/reels/2026-12-07-agencia/04-video/animatic/compositions/cta.html": {
+    "mtime": 1796313251.255991,
+    "seen": 1796313483.3297234,
+    "ast_hash": "be10c8324aaefce6e97c8f7ce0451387",
+    "semantic_hash": ""
+  },
+  "producao/reels/2026-12-07-agencia/04-video/animatic/compositions/hook.html": {
+    "mtime": 1796313251.2537065,
+    "seen": 1796313483.3297243,
+    "ast_hash": "050f3217037e7ab3667893b0511c2ca3",
+    "semantic_hash": ""
+  },
+  "producao/reels/2026-12-07-agencia/04-video/animatic/compositions/legenda.html": {
+    "mtime": 1796313251.2571225,
+    "seen": 1796313483.3297255,
+    "ast_hash": "4fb6d21c32e1f9491c713b2d2b558a35",
+    "semantic_hash": ""
+  },
+  "producao/reels/2026-12-07-agencia/04-video/animatic/compositions/revelacao.html": {
+    "mtime": 1796313251.2547765,
+    "seen": 1796313483.3297267,
+    "ast_hash": "e7f636f0fb683d7598c9833d786aa39b",
+    "semantic_hash": ""
+  },
+  "producao/reels/2026-12-07-agencia/04-video/animatic/compositions/time.html": {
+    "mtime": 1796313251.254296,
+    "seen": 1796313483.329728,
+    "ast_hash": "4d748b22d01592b50206e01c2b2477fe",
+    "semantic_hash": ""
+  },
+  "producao/reels/2026-12-07-agencia/04-video/animatic/index.html": {
+    "mtime": 1796313251.2574248,
+    "seen": 1796313483.329729,
+    "ast_hash": "27038016ecbe19edc2dffc507a1b06e1",
+    "semantic_hash": ""
+  },
+  "producao/reels/2026-12-07-agencia/05-revisao.md": {
+    "mtime": 1796313454.418591,
+    "seen": 1796313483.3297305,
+    "ast_hash": "91f1a7ddf10c873f996d0dd51d7d4a7a",
+    "semantic_hash": ""
+  },
+  "producao/reels/2026-12-07-agencia/06-aprovacao.md": {
+    "mtime": 1796313459.7705913,
+    "seen": 1796313483.329732,
+    "ast_hash": "090f4dfeb5b1a4f7e9ddd78a3a398094",
+    "semantic_hash": ""
+  },
+  "producao/reels/2026-12-07-agencia/fonte-agentes-agencia/.claude/agents/analista-de-resultados.md": {
+    "mtime": 1796306012.0,
+    "seen": 1796313483.329733,
+    "ast_hash": "55eeb9c57f3e7f15053855cd9611a6ad",
+    "semantic_hash": ""
+  },
+  "producao/reels/2026-12-07-agencia/fonte-agentes-agencia/.claude/agents/atendimento.md": {
+    "mtime": 1796306012.0,
+    "seen": 1796313483.3297338,
+    "ast_hash": "0e757ed221abaae940ccdb91b39046c1",
+    "semantic_hash": ""
+  },
+  "producao/reels/2026-12-07-agencia/fonte-agentes-agencia/.claude/agents/compliance.md": {
+    "mtime": 1796306012.0,
+    "seen": 1796313483.3297353,
+    "ast_hash": "456f3d3fde7edaccdfca7fe46025da4a",
+    "semantic_hash": ""
+  },
+  "producao/reels/2026-12-07-agencia/fonte-agentes-agencia/.claude/agents/curador-de-referencias.md": {
+    "mtime": 1796312847.3861053,
+    "seen": 1796313483.3297362,
+    "ast_hash": "3da481e430c51e02083a908a53cadb45",
+    "semantic_hash": ""
+  },
+  "producao/reels/2026-12-07-agencia/fonte-agentes-agencia/.claude/agents/designer.md": {
+    "mtime": 1796312847.3866467,
+    "seen": 1796313483.3297374,
+    "ast_hash": "7781139534df44108b898a202b571709",
+    "semantic_hash": ""
+  },
+  "producao/reels/2026-12-07-agencia/fonte-agentes-agencia/.claude/agents/diretor-de-arte.md": {
+    "mtime": 1796312847.3862925,
+    "seen": 1796313483.3297384,
+    "ast_hash": "758287707a395e1a10f744fe7abb08de",
+    "semantic_hash": ""
+  },
+  "producao/reels/2026-12-07-agencia/fonte-agentes-agencia/.claude/agents/diretor-de-criacao.md": {
+    "mtime": 1796306012.0,
+    "seen": 1796313483.3297396,
+    "ast_hash": "c4103b5ec2fc9819c45bf1d0999ea29c",
+    "semantic_hash": ""
+  },
+  "producao/reels/2026-12-07-agencia/fonte-agentes-agencia/.claude/agents/editor-de-video.md": {
+    "mtime": 1796306012.0,
+    "seen": 1796313483.3297405,
+    "ast_hash": "7c2a4d3447d1510caeda297013746cab",
+    "semantic_hash": ""
+  },
+  "producao/reels/2026-12-07-agencia/fonte-agentes-agencia/.claude/agents/estrategista.md": {
+    "mtime": 1796312847.3864717,
+    "seen": 1796313483.3297415,
+    "ast_hash": "8682ea41489a1cf45b5f7de605019578",
+    "semantic_hash": ""
+  },
+  "producao/reels/2026-12-07-agencia/fonte-agentes-agencia/.claude/agents/gerente-de-projetos.md": {
+    "mtime": 1796306012.0,
+    "seen": 1796313483.329743,
+    "ast_hash": "ce97a85e8c1bce86ec6af6bbac3a99d4",
+    "semantic_hash": ""
+  },
+  "producao/reels/2026-12-07-agencia/fonte-agentes-agencia/.claude/agents/pesquisador.md": {
+    "mtime": 1796306012.0,
+    "seen": 1796313483.329744,
+    "ast_hash": "7731fe3941318dc45f388dcc827522ba",
+    "semantic_hash": ""
+  },
+  "producao/reels/2026-12-07-agencia/fonte-agentes-agencia/.claude/agents/planejador-editorial.md": {
+    "mtime": 1796306012.0,
+    "seen": 1796313483.329745,
+    "ast_hash": "b3080b15515151ddcf5f7cdc68e75b81",
+    "semantic_hash": ""
+  },
+  "producao/reels/2026-12-07-agencia/fonte-agentes-agencia/.claude/agents/produtor-de-entrega.md": {
+    "mtime": 1796306012.0,
+    "seen": 1796313483.3297462,
+    "ast_hash": "53f6fbb3d5defd7f22e7ceba93e52fb6",
+    "semantic_hash": ""
+  },
+  "producao/reels/2026-12-07-agencia/fonte-agentes-agencia/.claude/agents/redator.md": {
+    "mtime": 1796306012.0,
+    "seen": 1796313483.3297474,
+    "ast_hash": "03594ba35418ae1d8796c1c3414c0314",
+    "semantic_hash": ""
+  },
+  "producao/reels/2026-12-07-agencia/fonte-agentes-agencia/.claude/agents/revisor-de-design.md": {
+    "mtime": 1796306012.0,
+    "seen": 1796313483.3297484,
+    "ast_hash": "4232bbf4ddda74dacdb1c1e3fddfd19f",
+    "semantic_hash": ""
+  },
+  "producao/reels/2026-12-07-agencia/fonte-agentes-agencia/.claude/agents/revisor-de-texto.md": {
+    "mtime": 1796306012.0,
+    "seen": 1796313483.3297498,
+    "ast_hash": "6cc32f47699ecfcecabb07b8d2795108",
+    "semantic_hash": ""
+  },
+  "producao/reels/2026-12-07-agencia/fonte-agentes-agencia/.claude/agents/roteirista.md": {
+    "mtime": 1796306012.0,
+    "seen": 1796313483.329751,
+    "ast_hash": "dd70fa5dfa3b90440c67eea9ac96454f",
+    "semantic_hash": ""
+  },
+  "producao/reels/2026-12-07-agencia/fonte-agentes-agencia/.claude/skills/estudio-social/SKILL.md": {
+    "mtime": 1796306012.0,
+    "seen": 1796313483.329752,
+    "ast_hash": "7282438eacb879c486cb6ecc19404cc7",
+    "semantic_hash": ""
+  },
+  "producao/reels/2026-12-07-agencia/fonte-agentes-agencia/LEIAME.md": {
+    "mtime": 1796312877.0026007,
+    "seen": 1796313483.3297534,
+    "ast_hash": "eecafce942705952b668a2fb77419896",
+    "semantic_hash": ""
+  },
+  "producao/reels/2026-12-07-agencia/fonte-agentes-agencia/docs/estudio-social.md": {
+    "mtime": 1796312847.3858118,
+    "seen": 1796313483.3297546,
+    "ast_hash": "42e0cb7d8aa0387b9074eae8bd8d876c",
+    "semantic_hash": ""
+  },
+  "producao/identidade/pacote-v1/direcao-visual-v1-nome-antigo.pdf": {
+    "mtime": 1796304287.0,
+    "seen": 1796313483.3298733,
+    "ast_hash": "b27ee6e424f32703d1459e44f7cc7c07",
+    "semantic_hash": ""
+  },
+  "producao/reels/2026-12-07-agencia/04-pecas/agencia-17-agentes.pdf": {
+    "mtime": 1796312829.7985687,
+    "seen": 1796313483.3298748,
+    "ast_hash": "dde4da0f287b1bf57fa7ffbbbdbe4689",
+    "semantic_hash": ""
+  },
+  "producao/identidade/pacote-v1/guia-p1.png": {
+    "mtime": 1796304288.0,
+    "seen": 1796313483.3300354,
+    "ast_hash": "62c43e60df26a43733343a20bf95650f",
+    "semantic_hash": ""
+  },
+  "producao/identidade/pacote-v1/guia-p2.png": {
+    "mtime": 1796304288.0,
+    "seen": 1796313483.3300374,
+    "ast_hash": "9410f87b9d1a053c94d1fae30c3edc0a",
+    "semantic_hash": ""
+  },
+  "producao/identidade/pacote-v1/guia-p3.png": {
+    "mtime": 1796304288.0,
+    "seen": 1796313483.3300385,
+    "ast_hash": "ac57352526dbfbc8ed47bebbceb21dc4",
+    "semantic_hash": ""
+  },
+  "producao/identidade/pacote-v1/guia-p4.png": {
+    "mtime": 1796304288.0,
+    "seen": 1796313483.3300397,
+    "ast_hash": "7aeebc19d0dee2692d22450d55c836a9",
+    "semantic_hash": ""
+  },
+  "producao/identidade/pacote-v1/guia-p5.png": {
+    "mtime": 1796304288.0,
+    "seen": 1796313483.3300414,
+    "ast_hash": "7ec9c572b3854d60fbe5f4f254fc9b72",
+    "semantic_hash": ""
+  },
+  "producao/identidade/pacote-v1/guia-p6.png": {
+    "mtime": 1796304288.0,
+    "seen": 1796313483.3300426,
+    "ast_hash": "748c585249ab3ef92002cb1272611861",
+    "semantic_hash": ""
+  },
+  "producao/identidade/pacote-v1/mascote/caio-8bit-brilho.png": {
+    "mtime": 1796304220.0,
+    "seen": 1796313483.3300438,
+    "ast_hash": "77cd8d260f217436f6262d4a741fe713",
+    "semantic_hash": ""
+  },
+  "producao/identidade/pacote-v1/mascote/caio-8bit-brilho.svg": {
+    "mtime": 1796304213.0,
+    "seen": 1796313483.330045,
+    "ast_hash": "49c3af887d9e3dc7a02a8877075abcd2",
+    "semantic_hash": ""
+  },
+  "producao/identidade/pacote-v1/mascote/caio-8bit-falando.png": {
+    "mtime": 1796304220.0,
+    "seen": 1796313483.330046,
+    "ast_hash": "0ae4de7a321dbf1b4ae97dc23dfe26c0",
+    "semantic_hash": ""
+  },
+  "producao/identidade/pacote-v1/mascote/caio-8bit-falando.svg": {
+    "mtime": 1796304213.0,
+    "seen": 1796313483.3300471,
+    "ast_hash": "07a61cfdca469dfaefa3ef04eb88f8a2",
+    "semantic_hash": ""
+  },
+  "producao/identidade/pacote-v1/mascote/caio-8bit-normal.png": {
+    "mtime": 1796304221.0,
+    "seen": 1796313483.3300486,
+    "ast_hash": "d4a774838e6f122c19c5e96fccb45325",
+    "semantic_hash": ""
+  },
+  "producao/identidade/pacote-v1/mascote/caio-8bit-normal.svg": {
+    "mtime": 1796304213.0,
+    "seen": 1796313483.3300498,
+    "ast_hash": "c751e51bba501e6f966b721fbdb8037b",
+    "semantic_hash": ""
+  },
+  "producao/identidade/pacote-v1/perfil/perfil-laranja.png": {
+    "mtime": 1796304213.0,
+    "seen": 1796313483.3300512,
+    "ast_hash": "d0174833aae363f02c08983e9f07ed0a",
+    "semantic_hash": ""
+  },
+  "producao/identidade/pacote-v1/perfil/perfil-laranja.svg": {
+    "mtime": 1796304213.0,
+    "seen": 1796313483.3300524,
+    "ast_hash": "a6c7be0b33508895914c9d441095b387",
+    "semantic_hash": ""
+  },
+  "producao/identidade/pacote-v1/perfil/perfil-papel.png": {
+    "mtime": 1796304214.0,
+    "seen": 1796313483.3300536,
+    "ast_hash": "97272a87282d67103798ca622020dcc2",
+    "semantic_hash": ""
+  },
+  "producao/identidade/pacote-v1/perfil/perfil-papel.svg": {
+    "mtime": 1796304213.0,
+    "seen": 1796313483.330055,
+    "ast_hash": "1b70ae67d9f125a4e9a2e13c258d38ab",
+    "semantic_hash": ""
+  },
+  "producao/identidade/pacote-v1/perfil/perfil-preto.png": {
+    "mtime": 1796304214.0,
+    "seen": 1796313483.3300564,
+    "ast_hash": "500c45f2340e41b756fc162f353a7590",
+    "semantic_hash": ""
+  },
+  "producao/identidade/pacote-v1/perfil/perfil-preto.svg": {
+    "mtime": 1796304213.0,
+    "seen": 1796313483.3300574,
+    "ast_hash": "ee590b6d8903cf0370558b0ece8768ab",
+    "semantic_hash": ""
+  },
+  "producao/identidade/v2/assinatura-reel.png": {
+    "mtime": 1796312661.0865626,
+    "seen": 1796313483.3300586,
+    "ast_hash": "930440ecc1cab9035a6d2a4331d3374d",
+    "semantic_hash": ""
+  },
+  "producao/identidade/v2/folha-resumo-v2.png": {
+    "mtime": 1796312661.8585627,
+    "seen": 1796313483.3300598,
+    "ast_hash": "e67fbaee9930b530d03b1359530a9da3",
+    "semantic_hash": ""
+  },
+  "producao/identidade/v2/lockup-laranja.png": {
+    "mtime": 1796312659.3225625,
+    "seen": 1796313483.3300607,
+    "ast_hash": "ab43f52978b639db53c25dc6ad4b1cac",
+    "semantic_hash": ""
+  },
+  "producao/identidade/v2/lockup-papel.png": {
+    "mtime": 1796312658.7305624,
+    "seen": 1796313483.3300622,
+    "ast_hash": "53f0980c6ebd00674ca78fa56c902f6b",
+    "semantic_hash": ""
+  },
+  "producao/identidade/v2/lockup-preto.png": {
+    "mtime": 1796312659.8945625,
+    "seen": 1796313483.3300633,
+    "ast_hash": "ac65ca67a161d127aa81e174cfb43171",
+    "semantic_hash": ""
+  },
+  "producao/identidade/v2/perfil-avaliacao.png": {
+    "mtime": 1796312660.4745626,
+    "seen": 1796313483.3300643,
+    "ast_hash": "73863063aa31963b3ae42d2d98aace41",
+    "semantic_hash": ""
+  },
+  "producao/identidade/v2/perfil-laranja.png": {
+    "mtime": 1796312659.9545627,
+    "seen": 1796313483.3300662,
+    "ast_hash": "d0174833aae363f02c08983e9f07ed0a",
+    "semantic_hash": ""
+  },
+  "producao/identidade/v2/perfil-laranja.svg": {
+    "mtime": 1796312659.9557238,
+    "seen": 1796313483.3300674,
+    "ast_hash": "a6c7be0b33508895914c9d441095b387",
+    "semantic_hash": ""
+  },
+  "producao/identidade/v2/perfil-papel.png": {
+    "mtime": 1796312659.9561486,
+    "seen": 1796313483.3300688,
+    "ast_hash": "97272a87282d67103798ca622020dcc2",
+    "semantic_hash": ""
+  },
+  "producao/identidade/v2/perfil-papel.svg": {
+    "mtime": 1796312659.9564877,
+    "seen": 1796313483.3300698,
+    "ast_hash": "1b70ae67d9f125a4e9a2e13c258d38ab",
+    "semantic_hash": ""
+  },
+  "producao/identidade/v2/perfil-preto.png": {
+    "mtime": 1796312659.9568412,
+    "seen": 1796313483.330071,
+    "ast_hash": "500c45f2340e41b756fc162f353a7590",
+    "semantic_hash": ""
+  },
+  "producao/identidade/v2/perfil-preto.svg": {
+    "mtime": 1796312659.957144,
+    "seen": 1796313483.3300722,
+    "ast_hash": "ee590b6d8903cf0370558b0ece8768ab",
+    "semantic_hash": ""
+  },
+  "producao/identidade/v2/wordmark-claro.png": {
+    "mtime": 1796312657.6345625,
+    "seen": 1796313483.3300734,
+    "ast_hash": "fb19945fc7813558575160d9bc9e7c61",
+    "semantic_hash": ""
+  },
+  "producao/identidade/v2/wordmark-sobre-laranja.png": {
+    "mtime": 1796312658.1705625,
+    "seen": 1796313483.3300743,
+    "ast_hash": "d3697e03ec58daab586d1bd992f3c8cc",
+    "semantic_hash": ""
+  },
+  "producao/identidade/v2/wordmark-tinta.png": {
+    "mtime": 1796312657.0985625,
+    "seen": 1796313483.3300757,
+    "ast_hash": "05f91e8301e43275e744a5ac737a7c56",
+    "semantic_hash": ""
+  },
+  "producao/reels/2026-12-07-agencia/04-pecas/pdf-agencia/pagina-01.png": {
+    "mtime": 1796312824.0665684,
+    "seen": 1796313483.3300767,
+    "ast_hash": "151d58e0749c1d32d59dadb9e0ccb6d5",
+    "semantic_hash": ""
+  },
+  "producao/reels/2026-12-07-agencia/04-pecas/pdf-agencia/pagina-02.png": {
+    "mtime": 1796312824.6385684,
+    "seen": 1796313483.3300776,
+    "ast_hash": "59989717eeae260b3dab0a38a19eb369",
+    "semantic_hash": ""
+  },
+  "producao/reels/2026-12-07-agencia/04-pecas/pdf-agencia/pagina-03.png": {
+    "mtime": 1796312825.2185686,
+    "seen": 1796313483.330079,
+    "ast_hash": "49b3b9f381f0ac39ff4cb6b735944535",
+    "semantic_hash": ""
+  },
+  "producao/reels/2026-12-07-agencia/04-pecas/pdf-agencia/pagina-04.png": {
+    "mtime": 1796312825.7785685,
+    "seen": 1796313483.33008,
+    "ast_hash": "7f6cb2039dad5fe9f206a6b68a91824a",
+    "semantic_hash": ""
+  },
+  "producao/reels/2026-12-07-agencia/04-pecas/pdf-agencia/pagina-05.png": {
+    "mtime": 1796312826.4105685,
+    "seen": 1796313483.3300815,
+    "ast_hash": "99e69ae4640ffcd7cd8ba07d3237a9a9",
+    "semantic_hash": ""
+  },
+  "producao/reels/2026-12-07-agencia/04-pecas/pdf-agencia/pagina-06.png": {
+    "mtime": 1796312826.9945686,
+    "seen": 1796313483.330083,
+    "ast_hash": "4c1e90ac6b7a5fb96becbdf5316c7301",
+    "semantic_hash": ""
+  },
+  "producao/reels/2026-12-07-agencia/04-pecas/pdf-agencia/pagina-07.png": {
+    "mtime": 1796312827.5465686,
+    "seen": 1796313483.3300838,
+    "ast_hash": "09738cba088687e554d62cf64300f6c7",
+    "semantic_hash": ""
+  },
+  "producao/reels/2026-12-07-agencia/04-pecas/pdf-agencia/pagina-08.png": {
+    "mtime": 1796312828.0865686,
+    "seen": 1796313483.330085,
+    "ast_hash": "d2d64ad0ab80a37e44df25fe69bd4fa4",
+    "semantic_hash": ""
+  },
+  "producao/reels/2026-12-07-agencia/04-pecas/pdf-agencia/pagina-09.png": {
+    "mtime": 1796312828.6505685,
+    "seen": 1796313483.3300865,
+    "ast_hash": "1817d1c3fd6ff8c7840e3bc843532478",
+    "semantic_hash": ""
+  },
+  "producao/reels/2026-12-07-agencia/04-video/animatic/assets/caio-brilho.svg": {
+    "mtime": 1796313251.2517924,
+    "seen": 1796313483.3300877,
+    "ast_hash": "49c3af887d9e3dc7a02a8877075abcd2",
+    "semantic_hash": ""
+  },
+  "producao/reels/2026-12-07-agencia/04-video/animatic/assets/caio-claro.svg": {
+    "mtime": 1796313251.25319,
+    "seen": 1796313483.3300886,
+    "ast_hash": "6bef2bf31dc8a69887a24afbf38d8480",
+    "semantic_hash": ""
+  },
+  "producao/reels/2026-12-07-agencia/04-video/animatic/assets/caio-falando.svg": {
+    "mtime": 1796313251.2526662,
+    "seen": 1796313483.3300898,
+    "ast_hash": "07a61cfdca469dfaefa3ef04eb88f8a2",
+    "semantic_hash": ""
+  },
+  "producao/reels/2026-12-07-agencia/04-video/animatic/assets/caio-normal.svg": {
+    "mtime": 1796313251.2523441,
+    "seen": 1796313483.3300912,
+    "ast_hash": "c751e51bba501e6f966b721fbdb8037b",
+    "semantic_hash": ""
+  },
+  "producao/reels/2026-12-07-agencia/04-video/animatic/frames/contact-sheet.jpg": {
+    "mtime": 1796313357.6505876,
+    "seen": 1796313483.3300924,
+    "ast_hash": "9073e8ff2af60d2e52cc673befae3cba",
+    "semantic_hash": ""
+  },
+  "producao/reels/2026-12-07-agencia/04-video/animatic/frames/frame-00-at-1s.png": {
+    "mtime": 1796313357.0145874,
+    "seen": 1796313483.330094,
+    "ast_hash": "31c32f9d7f500c907fee56a6083cdd82",
+    "semantic_hash": ""
+  },
+  "producao/reels/2026-12-07-agencia/04-video/animatic/frames/frame-01-at-20.5s.png": {
+    "mtime": 1796313357.1665876,
+    "seen": 1796313483.3300955,
+    "ast_hash": "c6b1ff6e03ddc89023ed1acba5f5c6f2",
+    "semantic_hash": ""
+  },
+  "producao/reels/2026-12-07-agencia/04-video/animatic/frames/frame-02-at-37s.png": {
+    "mtime": 1796313357.3265874,
+    "seen": 1796313483.330097,
+    "ast_hash": "48b36b16adaf1c62ee01fc6a0b8525e7",
     "semantic_hash": ""
   }
 }

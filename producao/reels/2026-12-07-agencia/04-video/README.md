@@ -1,0 +1,28 @@
+# 04 · Vídeo · AGÊNCIA
+
+Responsável: editor-de-video (sob o diretor-de-arte) · 03/12/2026
+
+## O que existe
+- `reel.json`: roteiro em dados (falas por cena, numerais na tela, duração do card final).
+- `animatic/`: projeto HyperFrames gerado por `producao/pipeline/gerar_reel.py`, **sem voz**, tempos estimados.
+  - `animatic/reel-agencia-animatic.mp4` (fora do Git): 1080×1920, 30 fps, 43,7 s, sem áudio.
+  - `animatic/frames/frame-00-at-1s.png` (hook), `frame-01-at-20.5s.png` (revelação), `frame-02-at-37s.png` (CTA).
+  - `animatic/timing.json`: tempo estimado de cada palavra e cena.
+- `final/`: ainda não existe. Sai quando a voz do Caio chegar (ver `producao/pipeline/README.md`).
+
+## Tempos estimados das cenas
+| Cena | Início | Fim |
+|---|---|---|
+| hook | 0,00 | 3,91 |
+| time | 3,91 | 12,77 |
+| revelação | 12,77 | 24,40 |
+| aprovar | 24,40 | 33,75 |
+| CTA | 33,75 | 40,05 |
+| assinatura | 40,05 | 43,65 |
+
+## Conferência
+- `hyperframes check`: passou. Avisos aceitos: filme sem som (é animatic, a voz não existe ainda) e trilha de legenda densa (44 grupos num arquivo só, de propósito).
+- Zona segura, fonte mínima 28 px e contraste WCAG AA: sem apontamento.
+
+## Som (para a versão final)
+Clique de tecla nas digitações, "tic" nas bolinhas, whoosh no flood do CTA, "plim" nos ✓. Só efeitos com licença comercial; registrar origem aqui.

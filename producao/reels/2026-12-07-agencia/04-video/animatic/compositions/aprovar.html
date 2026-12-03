@@ -1,0 +1,44 @@
+<template>
+  <style>
+    #root { position:absolute; inset:0; overflow:hidden; background:#F3EFE6;
+      background-image:linear-gradient(rgba(20,20,20,.06) 1px,transparent 1px),linear-gradient(90deg,rgba(20,20,20,.06) 1px,transparent 1px);background-size:72px 72px; font-family:'Inter'; color:#141414; -webkit-font-smoothing:antialiased; }
+    #root .mono { font-family:'Space Mono'; }
+    #root .wm { font-family:'Archivo Black'; letter-spacing:-.035em; line-height:.9; }
+    #root .abs { position:absolute; }
+    
+    #root .ap-p { left:120px; width:768px; height:88px; display:flex; align-items:center; gap:26px; opacity:0; }
+    #root .ap-ic { position:relative; width:88px; height:88px; border-radius:18px; border:4px solid #141414; background:#FBF9F4; flex:none; }
+    #root .ap-ok { left:0; top:0; width:80px; height:80px; border-radius:14px; background:#1F9D55; color:#fff; font-weight:900; font-size:52px; display:flex; align-items:center; justify-content:center; opacity:0; }
+    #root .ap-t { font-weight:900; font-size:42px; }
+    
+  </style>
+  <div id="root" data-composition-id="aprovar" data-width="1080" data-height="1920">
+
+    <div id="ap-t1" class="abs wm" style="left:120px;top:300px;font-size:116px;opacity:0">NADA SAI</div>
+    <div id="ap-t2" class="abs wm" style="left:120px;top:412px;font-size:116px;opacity:0">SEM <span style="color:#EB4E12">VOCÊ</span></div>
+<div id="ap-p0" class="abs ap-p" style="top:586px"><div class="ap-ic"><div id="ap-lock0" class="abs" style="left:10px;top:6px"><svg width="64" height="72" viewBox="0 0 16 18" shape-rendering="crispEdges" fill="#141414"><rect x="4" y="0" width="8" height="2"/><rect x="2" y="2" width="2" height="6"/><rect x="12" y="2" width="2" height="6"/><rect x="0" y="8" width="16" height="10"/></svg></div><div id="ap-ok0" class="abs ap-ok">✓</div></div><div class="ap-t">Portão 1 · briefing</div></div>
+<div id="ap-p1" class="abs ap-p" style="top:690px"><div class="ap-ic"><div id="ap-lock1" class="abs" style="left:10px;top:6px"><svg width="64" height="72" viewBox="0 0 16 18" shape-rendering="crispEdges" fill="#141414"><rect x="4" y="0" width="8" height="2"/><rect x="2" y="2" width="2" height="6"/><rect x="12" y="2" width="2" height="6"/><rect x="0" y="8" width="16" height="10"/></svg></div><div id="ap-ok1" class="abs ap-ok">✓</div></div><div class="ap-t">Portão 2 · direção visual</div></div>
+<div id="ap-p2" class="abs ap-p" style="top:794px"><div class="ap-ic"><div id="ap-lock2" class="abs" style="left:10px;top:6px"><svg width="64" height="72" viewBox="0 0 16 18" shape-rendering="crispEdges" fill="#141414"><rect x="4" y="0" width="8" height="2"/><rect x="2" y="2" width="2" height="6"/><rect x="12" y="2" width="2" height="6"/><rect x="0" y="8" width="16" height="10"/></svg></div><div id="ap-ok2" class="abs ap-ok">✓</div></div><div class="ap-t">Portão 3 · peças</div></div>
+
+    <div id="ap-selo" class="abs" style="left:120px;top:916px;width:768px;height:128px;border-radius:64px;background:#141414;color:#F3EFE6;opacity:0">
+      <div class="abs wm" style="left:48px;top:20px;font-size:44px;line-height:1">3 revisores conferem</div>
+      <div class="abs mono" style="left:50px;top:74px;font-size:28px;opacity:.85">texto · design · compliance</div>
+    </div>
+  </div>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true });
+      tl.fromTo("#ap-t1", { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.35, ease: "expo.out" }, 0.482);
+      tl.fromTo("#ap-t2", { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.35, ease: "expo.out" }, 0.732);
+      tl.fromTo(".ap-p", { opacity: 0, x: -30 }, { opacity: 1, x: 0, duration: 0.35, ease: "expo.out", stagger: 0.12 }, 2.472);
+      tl.fromTo("#ap-lock0", { opacity: 1 }, { opacity: 0, duration: 0.12 }, 4.401);
+      tl.fromTo("#ap-ok0", { opacity: 0, scale: 0.3 }, { opacity: 1, scale: 1, duration: 0.25, ease: "back.out(3)" }, 4.401);
+      tl.fromTo("#ap-lock1", { opacity: 1 }, { opacity: 0, duration: 0.12 }, 5.112);
+      tl.fromTo("#ap-ok1", { opacity: 0, scale: 0.3 }, { opacity: 1, scale: 1, duration: 0.25, ease: "back.out(3)" }, 5.112);
+      tl.fromTo("#ap-lock2", { opacity: 1 }, { opacity: 0, duration: 0.12 }, 6.203);
+      tl.fromTo("#ap-ok2", { opacity: 0, scale: 0.3 }, { opacity: 1, scale: 1, duration: 0.25, ease: "back.out(3)" }, 6.203);
+      tl.fromTo("#ap-selo", { opacity: 0, rotation: -7, scale: 0.85 }, { opacity: 1, rotation: 0, scale: 1, duration: 0.45, ease: "back.out(2)" }, 7.724);
+      window.__timelines["aprovar"] = tl;
+    })();
+  </script>
+</template>

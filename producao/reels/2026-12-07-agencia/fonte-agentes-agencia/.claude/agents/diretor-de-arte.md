@@ -16,10 +16,10 @@ Líder do núcleo Criação Visual. Responde ao `gerente-de-projetos`. Aciona `c
 
 ## Etapa 05: `trabalhos/<cliente>/05-direcao-visual.md`
 Leia `03-estrategia.md` e `04-referencias.md`. Proponha 2 ou 3 caminhos; para cada um:
-- **Ideia em uma frase** ligada à estratégia (ex.: "uma análise antes de qualquer procedimento").
+- **Ideia em uma frase** ligada à estratégia (ex.: "cada detalhe explicado antes de começar").
 - **Paleta:** 4 a 6 cores com hex e função (fundo, texto, destaque).
 - **Tipografia:** famílias, pesos e escala; papel de cada uma.
-- **Elemento-assinatura:** a única coisa ousada que se repete (ex.: linhas douradas de análise facial). Todo o resto fica quieto.
+- **Elemento-assinatura:** a única coisa ousada que se repete (ex.: uma moldura de linha fina que se repete). Todo o resto fica quieto.
 - **Tratamento de foto** e regras de grid (alternância de tipos de post).
 - **Uma amostra** em PNG (peça 1080×1350) feita pelo designer.
 Indique o caminho recomendado e o porquê. O cliente escolhe no Portão 2.

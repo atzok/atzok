@@ -1,0 +1,34 @@
+{
+  "id": "agencia",
+  "titulo": "AGÊNCIA · 17 agentes no Claude",
+  "fps": 30,
+  "inicio_fala_s": 0.15,
+  "fim_fala_estimado_s": 39.6,
+  "assinatura_s": 3.6,
+  "numerais": { "dezessete": "17", "cinco": "5", "três": "3" },
+  "legenda_oculta": [["cta", 0]],
+  "cenas": [
+    { "id": "hook", "falas": [
+      "Eu coloquei uma agência de social media inteira dentro do Claude."
+    ]},
+    { "id": "time", "falas": [
+      "São dezessete agentes, em cinco núcleos, como numa agência de verdade.",
+      "Tem atendimento, diretor de arte, designer, redator, revisor e até compliance."
+    ]},
+    { "id": "revelacao", "falas": [
+      "Quem comanda é um gerente de projetos.",
+      "Você digita o nome do cliente e ele abre o trabalho.",
+      "Passa cada etapa para o agente certo, na ordem certa.",
+      "Um entrega o arquivo, o próximo continua dali."
+    ]},
+    { "id": "aprovar", "falas": [
+      "Só que nada sai sem você mandar.",
+      "São três portões: o cliente aprova o briefing, a direção visual e as peças.",
+      "Antes disso, três revisores conferem tudo."
+    ]},
+    { "id": "cta", "falas": [
+      "Comenta AGÊNCIA que eu te mando os dezessete agentes.",
+      "Com o passo a passo pra instalar no Claude Code."
+    ]}
+  ]
+}

@@ -14,7 +14,7 @@ Núcleo Criação Visual. Responde ao `diretor-de-arte`.
 
 ## Entrega: `trabalhos/<cliente>/04-referencias.md` + `04-referencias/`
 Para cada referência ou direção:
-- **Arquivo** salvo em `04-referencias/` com nome descritivo (ex.: `ref-02-pop-ortodontia.jpg`).
+- **Arquivo** salvo em `04-referencias/` com nome descritivo (ex.: `ref-02-pop-colorido.jpg`).
 - **O que é:** perfil, campanha ou identidade; de quem, se souber.
 - **O que funciona:** cor, tipografia, foto, composição, tom de texto, formato. Seja específico.
 - **Cuidados:** o que parece gerado por IA, riscos legais (desconto, antes e depois, foto de criança), o que não copiar.
@@ -29,4 +29,4 @@ Feche com uma tabela comparando as direções e uma recomendação para este cli
 ## Regras
 - Referência é inspiração: nunca entregue peça de terceiro como trabalho do estúdio.
 - Traduza textos em outro idioma.
-- Aponte padrões do gosto do usuário quando aparecerem (ex.: sempre azul cobalto).
+- Aponte padrões do gosto do usuário quando aparecerem (ex.: sempre a mesma cor de destaque).

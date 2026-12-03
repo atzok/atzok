@@ -1,0 +1,964 @@
+{
+ "modo": "animatic",
+ "duracao_total_s": 43.65,
+ "cenas": [
+  {
+   "id": "hook",
+   "start": 0.0,
+   "end": 3.908,
+   "dur": 3.908
+  },
+  {
+   "id": "time",
+   "start": 3.908,
+   "end": 12.766,
+   "dur": 8.858
+  },
+  {
+   "id": "revelacao",
+   "start": 12.766,
+   "end": 24.398,
+   "dur": 11.632
+  },
+  {
+   "id": "aprovar",
+   "start": 24.398,
+   "end": 33.752,
+   "dur": 9.354
+  },
+  {
+   "id": "cta",
+   "start": 33.752,
+   "end": 40.05,
+   "dur": 6.298
+  },
+  {
+   "id": "assinatura",
+   "start": 40.05,
+   "end": 43.65,
+   "dur": 3.6
+  }
+ ],
+ "palavras": [
+  {
+   "i": 0,
+   "cena": "hook",
+   "fala": 0,
+   "texto": "Eu",
+   "start": 0.15,
+   "end": 0.334
+  },
+  {
+   "i": 1,
+   "cena": "hook",
+   "fala": 0,
+   "texto": "coloquei",
+   "start": 0.334,
+   "end": 0.785
+  },
+  {
+   "i": 2,
+   "cena": "hook",
+   "fala": 0,
+   "texto": "uma",
+   "start": 0.785,
+   "end": 1.013
+  },
+  {
+   "i": 3,
+   "cena": "hook",
+   "fala": 0,
+   "texto": "agência",
+   "start": 1.013,
+   "end": 1.42
+  },
+  {
+   "i": 4,
+   "cena": "hook",
+   "fala": 0,
+   "texto": "de",
+   "start": 1.42,
+   "end": 1.604
+  },
+  {
+   "i": 5,
+   "cena": "hook",
+   "fala": 0,
+   "texto": "social",
+   "start": 1.604,
+   "end": 1.966
+  },
+  {
+   "i": 6,
+   "cena": "hook",
+   "fala": 0,
+   "texto": "media",
+   "start": 1.966,
+   "end": 2.284
+  },
+  {
+   "i": 7,
+   "cena": "hook",
+   "fala": 0,
+   "texto": "inteira",
+   "start": 2.284,
+   "end": 2.691
+  },
+  {
+   "i": 8,
+   "cena": "hook",
+   "fala": 0,
+   "texto": "dentro",
+   "start": 2.691,
+   "end": 3.053
+  },
+  {
+   "i": 9,
+   "cena": "hook",
+   "fala": 0,
+   "texto": "do",
+   "start": 3.053,
+   "end": 3.237
+  },
+  {
+   "i": 10,
+   "cena": "hook",
+   "fala": 0,
+   "texto": "Claude.",
+   "start": 3.237,
+   "end": 3.599
+  },
+  {
+   "i": 11,
+   "cena": "time",
+   "fala": 0,
+   "texto": "São",
+   "start": 4.028,
+   "end": 4.256
+  },
+  {
+   "i": 12,
+   "cena": "time",
+   "fala": 0,
+   "texto": "dezessete",
+   "start": 4.256,
+   "end": 4.752
+  },
+  {
+   "i": 13,
+   "cena": "time",
+   "fala": 0,
+   "texto": "agentes,",
+   "start": 4.752,
+   "end": 5.159
+  },
+  {
+   "i": 14,
+   "cena": "time",
+   "fala": 0,
+   "texto": "em",
+   "start": 5.279,
+   "end": 5.463
+  },
+  {
+   "i": 15,
+   "cena": "time",
+   "fala": 0,
+   "texto": "cinco",
+   "start": 5.463,
+   "end": 5.781
+  },
+  {
+   "i": 16,
+   "cena": "time",
+   "fala": 0,
+   "texto": "núcleos,",
+   "start": 5.781,
+   "end": 6.187
+  },
+  {
+   "i": 17,
+   "cena": "time",
+   "fala": 0,
+   "texto": "como",
+   "start": 6.308,
+   "end": 6.581
+  },
+  {
+   "i": 18,
+   "cena": "time",
+   "fala": 0,
+   "texto": "numa",
+   "start": 6.581,
+   "end": 6.853
+  },
+  {
+   "i": 19,
+   "cena": "time",
+   "fala": 0,
+   "texto": "agência",
+   "start": 6.853,
+   "end": 7.26
+  },
+  {
+   "i": 20,
+   "cena": "time",
+   "fala": 0,
+   "texto": "de",
+   "start": 7.26,
+   "end": 7.444
+  },
+  {
+   "i": 21,
+   "cena": "time",
+   "fala": 0,
+   "texto": "verdade.",
+   "start": 7.444,
+   "end": 7.851
+  },
+  {
+   "i": 22,
+   "cena": "time",
+   "fala": 1,
+   "texto": "Tem",
+   "start": 8.125,
+   "end": 8.354
+  },
+  {
+   "i": 23,
+   "cena": "time",
+   "fala": 1,
+   "texto": "atendimento,",
+   "start": 8.354,
+   "end": 8.939
+  },
+  {
+   "i": 24,
+   "cena": "time",
+   "fala": 1,
+   "texto": "diretor",
+   "start": 9.059,
+   "end": 9.466
+  },
+  {
+   "i": 25,
+   "cena": "time",
+   "fala": 1,
+   "texto": "de",
+   "start": 9.466,
+   "end": 9.65
+  },
+  {
+   "i": 26,
+   "cena": "time",
+   "fala": 1,
+   "texto": "arte,",
+   "start": 9.65,
+   "end": 9.923
+  },
+  {
+   "i": 27,
+   "cena": "time",
+   "fala": 1,
+   "texto": "designer,",
+   "start": 10.043,
+   "end": 10.494
+  },
+  {
+   "i": 28,
+   "cena": "time",
+   "fala": 1,
+   "texto": "redator,",
+   "start": 10.615,
+   "end": 11.021
+  },
+  {
+   "i": 29,
+   "cena": "time",
+   "fala": 1,
+   "texto": "revisor",
+   "start": 11.142,
+   "end": 11.548
+  },
+  {
+   "i": 30,
+   "cena": "time",
+   "fala": 1,
+   "texto": "e",
+   "start": 11.548,
+   "end": 11.688
+  },
+  {
+   "i": 31,
+   "cena": "time",
+   "fala": 1,
+   "texto": "até",
+   "start": 11.688,
+   "end": 11.916
+  },
+  {
+   "i": 32,
+   "cena": "time",
+   "fala": 1,
+   "texto": "compliance.",
+   "start": 11.916,
+   "end": 12.457
+  },
+  {
+   "i": 33,
+   "cena": "revelacao",
+   "fala": 0,
+   "texto": "Quem",
+   "start": 12.886,
+   "end": 13.159
+  },
+  {
+   "i": 34,
+   "cena": "revelacao",
+   "fala": 0,
+   "texto": "comanda",
+   "start": 13.159,
+   "end": 13.566
+  },
+  {
+   "i": 35,
+   "cena": "revelacao",
+   "fala": 0,
+   "texto": "é",
+   "start": 13.566,
+   "end": 13.705
+  },
+  {
+   "i": 36,
+   "cena": "revelacao",
+   "fala": 0,
+   "texto": "um",
+   "start": 13.705,
+   "end": 13.888
+  },
+  {
+   "i": 37,
+   "cena": "revelacao",
+   "fala": 0,
+   "texto": "gerente",
+   "start": 13.888,
+   "end": 14.295
+  },
+  {
+   "i": 38,
+   "cena": "revelacao",
+   "fala": 0,
+   "texto": "de",
+   "start": 14.295,
+   "end": 14.479
+  },
+  {
+   "i": 39,
+   "cena": "revelacao",
+   "fala": 0,
+   "texto": "projetos.",
+   "start": 14.479,
+   "end": 14.93
+  },
+  {
+   "i": 40,
+   "cena": "revelacao",
+   "fala": 1,
+   "texto": "Você",
+   "start": 15.205,
+   "end": 15.478
+  },
+  {
+   "i": 41,
+   "cena": "revelacao",
+   "fala": 1,
+   "texto": "digita",
+   "start": 15.478,
+   "end": 15.84
+  },
+  {
+   "i": 42,
+   "cena": "revelacao",
+   "fala": 1,
+   "texto": "o",
+   "start": 15.84,
+   "end": 15.979
+  },
+  {
+   "i": 43,
+   "cena": "revelacao",
+   "fala": 1,
+   "texto": "nome",
+   "start": 15.979,
+   "end": 16.252
+  },
+  {
+   "i": 44,
+   "cena": "revelacao",
+   "fala": 1,
+   "texto": "do",
+   "start": 16.252,
+   "end": 16.436
+  },
+  {
+   "i": 45,
+   "cena": "revelacao",
+   "fala": 1,
+   "texto": "cliente",
+   "start": 16.436,
+   "end": 16.843
+  },
+  {
+   "i": 46,
+   "cena": "revelacao",
+   "fala": 1,
+   "texto": "e",
+   "start": 16.843,
+   "end": 16.982
+  },
+  {
+   "i": 47,
+   "cena": "revelacao",
+   "fala": 1,
+   "texto": "ele",
+   "start": 16.982,
+   "end": 17.21
+  },
+  {
+   "i": 48,
+   "cena": "revelacao",
+   "fala": 1,
+   "texto": "abre",
+   "start": 17.21,
+   "end": 17.483
+  },
+  {
+   "i": 49,
+   "cena": "revelacao",
+   "fala": 1,
+   "texto": "o",
+   "start": 17.483,
+   "end": 17.622
+  },
+  {
+   "i": 50,
+   "cena": "revelacao",
+   "fala": 1,
+   "texto": "trabalho.",
+   "start": 17.622,
+   "end": 18.073
+  },
+  {
+   "i": 51,
+   "cena": "revelacao",
+   "fala": 2,
+   "texto": "Passa",
+   "start": 18.348,
+   "end": 18.666
+  },
+  {
+   "i": 52,
+   "cena": "revelacao",
+   "fala": 2,
+   "texto": "cada",
+   "start": 18.666,
+   "end": 18.939
+  },
+  {
+   "i": 53,
+   "cena": "revelacao",
+   "fala": 2,
+   "texto": "etapa",
+   "start": 18.939,
+   "end": 19.256
+  },
+  {
+   "i": 54,
+   "cena": "revelacao",
+   "fala": 2,
+   "texto": "para",
+   "start": 19.256,
+   "end": 19.529
+  },
+  {
+   "i": 55,
+   "cena": "revelacao",
+   "fala": 2,
+   "texto": "o",
+   "start": 19.529,
+   "end": 19.668
+  },
+  {
+   "i": 56,
+   "cena": "revelacao",
+   "fala": 2,
+   "texto": "agente",
+   "start": 19.668,
+   "end": 20.03
+  },
+  {
+   "i": 57,
+   "cena": "revelacao",
+   "fala": 2,
+   "texto": "certo,",
+   "start": 20.03,
+   "end": 20.348
+  },
+  {
+   "i": 58,
+   "cena": "revelacao",
+   "fala": 2,
+   "texto": "na",
+   "start": 20.468,
+   "end": 20.652
+  },
+  {
+   "i": 59,
+   "cena": "revelacao",
+   "fala": 2,
+   "texto": "ordem",
+   "start": 20.652,
+   "end": 20.969
+  },
+  {
+   "i": 60,
+   "cena": "revelacao",
+   "fala": 2,
+   "texto": "certa.",
+   "start": 20.969,
+   "end": 21.287
+  },
+  {
+   "i": 61,
+   "cena": "revelacao",
+   "fala": 3,
+   "texto": "Um",
+   "start": 21.562,
+   "end": 21.745
+  },
+  {
+   "i": 62,
+   "cena": "revelacao",
+   "fala": 3,
+   "texto": "entrega",
+   "start": 21.745,
+   "end": 22.152
+  },
+  {
+   "i": 63,
+   "cena": "revelacao",
+   "fala": 3,
+   "texto": "o",
+   "start": 22.152,
+   "end": 22.291
+  },
+  {
+   "i": 64,
+   "cena": "revelacao",
+   "fala": 3,
+   "texto": "arquivo,",
+   "start": 22.291,
+   "end": 22.698
+  },
+  {
+   "i": 65,
+   "cena": "revelacao",
+   "fala": 3,
+   "texto": "o",
+   "start": 22.818,
+   "end": 22.957
+  },
+  {
+   "i": 66,
+   "cena": "revelacao",
+   "fala": 3,
+   "texto": "próximo",
+   "start": 22.957,
+   "end": 23.364
+  },
+  {
+   "i": 67,
+   "cena": "revelacao",
+   "fala": 3,
+   "texto": "continua",
+   "start": 23.364,
+   "end": 23.816
+  },
+  {
+   "i": 68,
+   "cena": "revelacao",
+   "fala": 3,
+   "texto": "dali.",
+   "start": 23.816,
+   "end": 24.088
+  },
+  {
+   "i": 69,
+   "cena": "aprovar",
+   "fala": 0,
+   "texto": "Só",
+   "start": 24.518,
+   "end": 24.701
+  },
+  {
+   "i": 70,
+   "cena": "aprovar",
+   "fala": 0,
+   "texto": "que",
+   "start": 24.701,
+   "end": 24.93
+  },
+  {
+   "i": 71,
+   "cena": "aprovar",
+   "fala": 0,
+   "texto": "nada",
+   "start": 24.93,
+   "end": 25.203
+  },
+  {
+   "i": 72,
+   "cena": "aprovar",
+   "fala": 0,
+   "texto": "sai",
+   "start": 25.203,
+   "end": 25.431
+  },
+  {
+   "i": 73,
+   "cena": "aprovar",
+   "fala": 0,
+   "texto": "sem",
+   "start": 25.431,
+   "end": 25.659
+  },
+  {
+   "i": 74,
+   "cena": "aprovar",
+   "fala": 0,
+   "texto": "você",
+   "start": 25.659,
+   "end": 25.932
+  },
+  {
+   "i": 75,
+   "cena": "aprovar",
+   "fala": 0,
+   "texto": "mandar.",
+   "start": 25.932,
+   "end": 26.294
+  },
+  {
+   "i": 76,
+   "cena": "aprovar",
+   "fala": 1,
+   "texto": "São",
+   "start": 26.569,
+   "end": 26.797
+  },
+  {
+   "i": 77,
+   "cena": "aprovar",
+   "fala": 1,
+   "texto": "três",
+   "start": 26.797,
+   "end": 27.07
+  },
+  {
+   "i": 78,
+   "cena": "aprovar",
+   "fala": 1,
+   "texto": "portões:",
+   "start": 27.07,
+   "end": 27.477
+  },
+  {
+   "i": 79,
+   "cena": "aprovar",
+   "fala": 1,
+   "texto": "o",
+   "start": 27.752,
+   "end": 27.891
+  },
+  {
+   "i": 80,
+   "cena": "aprovar",
+   "fala": 1,
+   "texto": "cliente",
+   "start": 27.891,
+   "end": 28.298
+  },
+  {
+   "i": 81,
+   "cena": "aprovar",
+   "fala": 1,
+   "texto": "aprova",
+   "start": 28.298,
+   "end": 28.66
+  },
+  {
+   "i": 82,
+   "cena": "aprovar",
+   "fala": 1,
+   "texto": "o",
+   "start": 28.66,
+   "end": 28.799
+  },
+  {
+   "i": 83,
+   "cena": "aprovar",
+   "fala": 1,
+   "texto": "briefing,",
+   "start": 28.799,
+   "end": 29.25
+  },
+  {
+   "i": 84,
+   "cena": "aprovar",
+   "fala": 1,
+   "texto": "a",
+   "start": 29.371,
+   "end": 29.51
+  },
+  {
+   "i": 85,
+   "cena": "aprovar",
+   "fala": 1,
+   "texto": "direção",
+   "start": 29.51,
+   "end": 29.916
+  },
+  {
+   "i": 86,
+   "cena": "aprovar",
+   "fala": 1,
+   "texto": "visual",
+   "start": 29.916,
+   "end": 30.279
+  },
+  {
+   "i": 87,
+   "cena": "aprovar",
+   "fala": 1,
+   "texto": "e",
+   "start": 30.279,
+   "end": 30.418
+  },
+  {
+   "i": 88,
+   "cena": "aprovar",
+   "fala": 1,
+   "texto": "as",
+   "start": 30.418,
+   "end": 30.601
+  },
+  {
+   "i": 89,
+   "cena": "aprovar",
+   "fala": 1,
+   "texto": "peças.",
+   "start": 30.601,
+   "end": 30.919
+  },
+  {
+   "i": 90,
+   "cena": "aprovar",
+   "fala": 2,
+   "texto": "Antes",
+   "start": 31.194,
+   "end": 31.511
+  },
+  {
+   "i": 91,
+   "cena": "aprovar",
+   "fala": 2,
+   "texto": "disso,",
+   "start": 31.511,
+   "end": 31.829
+  },
+  {
+   "i": 92,
+   "cena": "aprovar",
+   "fala": 2,
+   "texto": "três",
+   "start": 31.949,
+   "end": 32.222
+  },
+  {
+   "i": 93,
+   "cena": "aprovar",
+   "fala": 2,
+   "texto": "revisores",
+   "start": 32.222,
+   "end": 32.718
+  },
+  {
+   "i": 94,
+   "cena": "aprovar",
+   "fala": 2,
+   "texto": "conferem",
+   "start": 32.718,
+   "end": 33.169
+  },
+  {
+   "i": 95,
+   "cena": "aprovar",
+   "fala": 2,
+   "texto": "tudo.",
+   "start": 33.169,
+   "end": 33.442
+  },
+  {
+   "i": 96,
+   "cena": "cta",
+   "fala": 0,
+   "texto": "Comenta",
+   "start": 33.872,
+   "end": 34.278
+  },
+  {
+   "i": 97,
+   "cena": "cta",
+   "fala": 0,
+   "texto": "AGÊNCIA",
+   "start": 34.278,
+   "end": 34.685
+  },
+  {
+   "i": 98,
+   "cena": "cta",
+   "fala": 0,
+   "texto": "que",
+   "start": 34.685,
+   "end": 34.914
+  },
+  {
+   "i": 99,
+   "cena": "cta",
+   "fala": 0,
+   "texto": "eu",
+   "start": 34.914,
+   "end": 35.097
+  },
+  {
+   "i": 100,
+   "cena": "cta",
+   "fala": 0,
+   "texto": "te",
+   "start": 35.097,
+   "end": 35.281
+  },
+  {
+   "i": 101,
+   "cena": "cta",
+   "fala": 0,
+   "texto": "mando",
+   "start": 35.281,
+   "end": 35.599
+  },
+  {
+   "i": 102,
+   "cena": "cta",
+   "fala": 0,
+   "texto": "os",
+   "start": 35.599,
+   "end": 35.782
+  },
+  {
+   "i": 103,
+   "cena": "cta",
+   "fala": 0,
+   "texto": "dezessete",
+   "start": 35.782,
+   "end": 36.278
+  },
+  {
+   "i": 104,
+   "cena": "cta",
+   "fala": 0,
+   "texto": "agentes.",
+   "start": 36.278,
+   "end": 36.685
+  },
+  {
+   "i": 105,
+   "cena": "cta",
+   "fala": 1,
+   "texto": "Com",
+   "start": 36.96,
+   "end": 37.188
+  },
+  {
+   "i": 106,
+   "cena": "cta",
+   "fala": 1,
+   "texto": "o",
+   "start": 37.188,
+   "end": 37.327
+  },
+  {
+   "i": 107,
+   "cena": "cta",
+   "fala": 1,
+   "texto": "passo",
+   "start": 37.327,
+   "end": 37.645
+  },
+  {
+   "i": 108,
+   "cena": "cta",
+   "fala": 1,
+   "texto": "a",
+   "start": 37.645,
+   "end": 37.784
+  },
+  {
+   "i": 109,
+   "cena": "cta",
+   "fala": 1,
+   "texto": "passo",
+   "start": 37.784,
+   "end": 38.101
+  },
+  {
+   "i": 110,
+   "cena": "cta",
+   "fala": 1,
+   "texto": "pra",
+   "start": 38.101,
+   "end": 38.33
+  },
+  {
+   "i": 111,
+   "cena": "cta",
+   "fala": 1,
+   "texto": "instalar",
+   "start": 38.33,
+   "end": 38.781
+  },
+  {
+   "i": 112,
+   "cena": "cta",
+   "fala": 1,
+   "texto": "no",
+   "start": 38.781,
+   "end": 38.965
+  },
+  {
+   "i": 113,
+   "cena": "cta",
+   "fala": 1,
+   "texto": "Claude",
+   "start": 38.965,
+   "end": 39.327
+  },
+  {
+   "i": 114,
+   "cena": "cta",
+   "fala": 1,
+   "texto": "Code.",
+   "start": 39.327,
+   "end": 39.6
+  }
+ ]
+}

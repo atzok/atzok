@@ -1,0 +1,56 @@
+<template>
+  <style>
+    #root { position:absolute; inset:0; overflow:hidden; background:#F3EFE6;
+      background-image:linear-gradient(rgba(20,20,20,.06) 1px,transparent 1px),linear-gradient(90deg,rgba(20,20,20,.06) 1px,transparent 1px);background-size:72px 72px; font-family:'Inter'; color:#141414; -webkit-font-smoothing:antialiased; }
+    #root .mono { font-family:'Space Mono'; }
+    #root .wm { font-family:'Archivo Black'; letter-spacing:-.035em; line-height:.9; }
+    #root .abs { position:absolute; }
+    
+    #root .tm-b { height:112px; border:3px solid #141414; border-radius:18px; background:#FBF9F4; opacity:0; }
+    #root .tm-n { position:absolute; left:20px; top:12px; font-weight:900; font-size:32px; }
+    #root .tm-dots { position:absolute; left:22px; bottom:16px; display:flex; gap:16px; }
+    #root .tm-dot { width:30px; height:30px; border-radius:50%; border:3px solid #141414; background:#F3EFE6; }
+    
+  </style>
+  <div id="root" data-composition-id="time" data-width="1080" data-height="1920">
+
+    <div id="tm-num" class="abs wm" style="left:124px;top:318px;font-size:268px;opacity:0">0</div>
+    <div id="tm-lab" class="abs wm" style="left:560px;top:352px;font-size:76px;opacity:0">agentes</div>
+    <div id="tm-sub" class="abs mono" style="left:564px;top:452px;font-size:34px;opacity:0">em 5 núcleos</div>
+    <div id="tm-ger" class="abs" style="left:120px;top:590px;width:768px;height:62px;border-radius:31px;background:#141414;opacity:0">
+      <div class="abs" style="left:22px;top:17px;width:28px;height:28px;border-radius:50%;background:#EB4E12"></div>
+      <div class="abs mono" style="left:66px;top:9px;font-size:30px;color:#F3EFE6">+ gerente de projetos no topo</div>
+    </div>
+<div id="tm-b0" class="abs tm-b" style="left:120px;top:676px;width:378px"><div class="tm-n">Estratégia</div><div class="tm-dots"><div id="tm-d00" class="tm-dot" style="box-shadow:0 0 0 4px #FBF9F4,0 0 0 7px #141414;"></div><div id="tm-d01" class="tm-dot" style=""></div><div id="tm-d02" class="tm-dot" style=""></div></div></div>
+<div id="tm-b1" class="abs tm-b" style="left:510px;top:676px;width:378px"><div class="tm-n">Criação visual</div><div class="tm-dots"><div id="tm-d10" class="tm-dot" style="box-shadow:0 0 0 4px #FBF9F4,0 0 0 7px #141414;"></div><div id="tm-d11" class="tm-dot" style=""></div><div id="tm-d12" class="tm-dot" style=""></div><div id="tm-d13" class="tm-dot" style=""></div></div></div>
+<div id="tm-b2" class="abs tm-b" style="left:120px;top:806px;width:378px"><div class="tm-n">Conteúdo</div><div class="tm-dots"><div id="tm-d20" class="tm-dot" style="box-shadow:0 0 0 4px #FBF9F4,0 0 0 7px #141414;"></div><div id="tm-d21" class="tm-dot" style=""></div><div id="tm-d22" class="tm-dot" style=""></div></div></div>
+<div id="tm-b3" class="abs tm-b" style="left:510px;top:806px;width:378px"><div class="tm-n">Qualidade</div><div class="tm-dots"><div id="tm-d30" class="tm-dot" style="box-shadow:0 0 0 4px #FBF9F4,0 0 0 7px #141414;"></div><div id="tm-d31" class="tm-dot" style=""></div><div id="tm-d32" class="tm-dot" style=""></div><div id="tm-d33" class="tm-dot" style=""></div></div></div>
+<div id="tm-b4" class="abs tm-b" style="left:120px;top:936px;width:768px"><div class="tm-n">Entrega</div><div class="tm-dots"><div id="tm-d40" class="tm-dot" style=""></div><div id="tm-d41" class="tm-dot" style=""></div></div></div>
+
+  </div>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true });
+      tl.fromTo("#tm-num", { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.3, ease: "expo.out" }, 0.298);
+      (function () { const o = { v: 0 }; const el = document.querySelector("#tm-num"); tl.fromTo(o, { v: 0 }, { v: 17, duration: 0.7, ease: "power2.out", onUpdate: () => { el.textContent = Math.round(o.v); } }, 0.348); })();
+      tl.fromTo("#tm-lab", { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.35, ease: "expo.out" }, 0.598);
+      tl.fromTo("#tm-sub", { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 0.3, ease: "expo.out" }, 1.555);
+      tl.fromTo("#tm-ger", { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.3, ease: "expo.out" }, 1.605);
+      tl.fromTo(".tm-b", { opacity: 0, y: 40 }, { opacity: 1, y: 0, duration: 0.4, ease: "expo.out", stagger: 0.09 }, 1.705);
+      tl.fromTo("#tm-d01", { backgroundColor: "#F3EFE6", scale: 1 }, { backgroundColor: "#EB4E12", scale: 1.25, duration: 0.18, ease: "back.out(3)" }, 4.446);
+      tl.to("#tm-d01", { scale: 1, duration: 0.2 }, 4.646);
+      tl.fromTo("#tm-d10", { backgroundColor: "#F3EFE6", scale: 1 }, { backgroundColor: "#EB4E12", scale: 1.25, duration: 0.18, ease: "back.out(3)" }, 5.151);
+      tl.to("#tm-d10", { scale: 1, duration: 0.2 }, 5.351);
+      tl.fromTo("#tm-d12", { backgroundColor: "#F3EFE6", scale: 1 }, { backgroundColor: "#EB4E12", scale: 1.25, duration: 0.18, ease: "back.out(3)" }, 6.135);
+      tl.to("#tm-d12", { scale: 1, duration: 0.2 }, 6.335);
+      tl.fromTo("#tm-d21", { backgroundColor: "#F3EFE6", scale: 1 }, { backgroundColor: "#EB4E12", scale: 1.25, duration: 0.18, ease: "back.out(3)" }, 6.707);
+      tl.to("#tm-d21", { scale: 1, duration: 0.2 }, 6.907);
+      tl.fromTo("#tm-d31", { backgroundColor: "#F3EFE6", scale: 1 }, { backgroundColor: "#EB4E12", scale: 1.25, duration: 0.18, ease: "back.out(3)" }, 7.234);
+      tl.to("#tm-d31", { scale: 1, duration: 0.2 }, 7.434);
+      tl.fromTo("#tm-d33", { backgroundColor: "#F3EFE6", scale: 1 }, { backgroundColor: "#EB4E12", scale: 1.25, duration: 0.18, ease: "back.out(3)" }, 8.008);
+      tl.to("#tm-d33", { scale: 1, duration: 0.2 }, 8.208);
+      tl.fromTo("#tm-d00, #tm-d02, #tm-d11, #tm-d13, #tm-d20, #tm-d22, #tm-d30, #tm-d32, #tm-d40, #tm-d41", { backgroundColor: "#F3EFE6" }, { backgroundColor: "#141414", duration: 0.25, stagger: 0.03 }, 8.699);
+      window.__timelines["time"] = tl;
+    })();
+  </script>
+</template>
