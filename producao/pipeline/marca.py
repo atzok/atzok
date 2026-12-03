@@ -182,5 +182,10 @@ def render_png(html: Path, png: Path, w: int, h: int, transparente: bool = False
     subprocess.run(cmd, check=True, env=_node_env())
 
 
+def render_png_inteira(html: Path, png: Path, w: int) -> None:
+    """Página inteira (com rolagem) numa largura fixa, ex.: 390 px de celular."""
+    subprocess.run(["node", str(RENDER), "pngfull", str(html), str(png), str(w)], check=True, env=_node_env())
+
+
 def render_pdf(html: Path, pdf: Path, w: int, h: int) -> None:
     subprocess.run(["node", str(RENDER), "pdf", str(html), str(pdf), str(w), str(h)], check=True, env=_node_env())

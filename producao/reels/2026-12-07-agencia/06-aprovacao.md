@@ -8,7 +8,8 @@ Responsável: diretor-de-criacao · 03/12/2026 · Rodada 1
 ## Conferência com a estratégia
 - Primeiro post explica o que o perfil faz (Claude no trabalho, por dentro) e já entrega algo usável: sim.
 - Um reel = uma coisa que dá para fazer hoje: o PDF ensina a instalar e usar no mesmo dia.
-- Funil: palavra AGÊNCIA → DM com PDF + .zip → PDF leva a seguir o perfil. Sem oferta paga neste post (decisão do Caio, se quiser incluir).
+- Funil (rodada 1, substituído): palavra AGÊNCIA → DM com PDF + .zip → seguir o perfil.
+- Funil (rodada 2, decisão do Caio em 03/12): palavra AGÊNCIA → DM com PDF isca grátis + botão "Saiba mais" → página de venda → checkout (R$ 13, a confirmar) → .zip com os agentes e o guia.
 
 ## Ajustes em aberto
 | Item | Gravidade | Responsável |
@@ -20,3 +21,23 @@ Responsável: diretor-de-criacao · 03/12/2026 · Rodada 1
 
 ## Portão 1 · Caio · 03/12/2026
 Roteiro aprovado com o **gancho A** ("Eu coloquei uma agência de social media inteira dentro do Claude."). Próximo passo: Caio grava a voz e sobe na pasta "Bruto" do Drive. Data de postagem (conflito com AGENTES em 07/12) ainda sem decisão.
+
+## Rodada 2 · 03/12/2026 · isca grátis + venda
+**Portão 1:** continua aprovado com o gancho A. **Pendente:** reaprovação só do CTA (frases 11 e 12), porque o aprovado prometia de graça o que agora é pago.
+
+Veredito: **aprovado com ressalvas** para o Caio decidir. PDF isca, guia, .zip pago e página de venda conferidos internamente (`05-revisao.md`, rodada 2) e esperando o Portão 2.
+
+Conferência:
+- A isca entrega algo útil sozinha (o time, a esteira, um exemplo) e não traz os agentes nem a instalação (o gerador trava se trouxer).
+- O reel continua cumprindo a promessa do perfil? Em parte: mostra uma coisa real feita com o Claude, mas o "fazer hoje" agora depende de comprar o pacote. Decisão de estratégia do Caio, registrada aqui.
+- Honestidade: CTA proposto diz "comprar"; legenda e DM dizem o preço; página diz que a assinatura do Claude não vem junto.
+
+| Item | Gravidade | Responsável |
+|---|---|---|
+| Reaprovar o CTA (proposta A ou B em `02-roteiro.md`) | bloqueia o reel | Caio |
+| Confirmar o preço (R$ 13?) e se é pagamento único | bloqueia a venda | Caio |
+| Escolher plataforma, cadastrar produto, preencher `LINK_DE_VENDA`, `LINK_PAGINA_DE_VENDA`, `VENDEDOR`, `CONTATO` em `oferta.py` e gerar de novo | bloqueia a publicação | Caio (cadastro) + designer (regerar) |
+| Gravar a voz (frases 1 a 10 aprovadas + 11 e 12 novas) | bloqueia o reel final | Caio |
+| Trocar o texto da cena 5 em `03-cenas.md` e no animatic | ajustar, depois da reaprovação | diretor-de-arte / editor-de-video |
+| Licença de uso "não revenda" no guia e LEIAME | sugestão | Caio decide |
+| Subir o PDF isca no Drive, DM com 2 botões, regra no ManyChat | bloqueia a publicação | Claude principal / Caio (após Portão 2) |

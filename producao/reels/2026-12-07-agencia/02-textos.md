@@ -1,6 +1,9 @@
 # 02 · Textos · AGÊNCIA
 
-Responsável: redator (sob o planejador-editorial) · 03/12/2026
+Responsável: redator (sob o planejador-editorial) · rodada 2 · 03/12/2026
+Modelo "isca grátis + venda" (decisão do Caio, 03/12): quem comenta AGÊNCIA recebe de graça o PDF `agencia-isca.pdf`; os agentes e o guia de instalação são o pacote pago.
+Preço usado: **R$ 13** (suposição a confirmar: o Caio respondeu "$13"). Se mudar, trocar aqui à mão e em `04-pecas/oferta.py`.
+Nesta rodada o gerente fez o papel do redator (sem ferramenta de subagente).
 
 ## Legenda (Instagram e TikTok)
 ```
@@ -10,9 +13,11 @@ São 17 agentes. Tem gerente de projetos, atendimento, estrategista, diretor de 
 
 E nada sai sem você mandar. O cliente aprova o briefing, a direção visual e as peças.
 
-Comenta AGÊNCIA que eu te mando os 17 agentes e o passo a passo para instalar no Claude Code.
+Comenta AGÊNCIA que eu te mando de graça um PDF com a agência por dentro: como o time trabalha e um exemplo do que ele entrega.
 
-Perfil independente, sem vínculo com a Anthropic. Para usar, você precisa do Claude Code, que vem nos planos pagos do Claude.
+Quer os 17 agentes no seu Claude Code? Eles estão no pacote completo, com o guia de instalação, por R$ 13. O link está no PDF.
+
+Perfil independente, sem vínculo com a Anthropic. Para usar os agentes, você precisa do Claude Code, que vem nos planos pagos do Claude.
 
 #claudecode #claude #socialmedia #agentesdeia #inteligenciaartificial
 ```
@@ -29,24 +34,36 @@ Essa agência de social media inteira cabe numa pasta do seu computador.
 | 2 Time | 17 agentes · 5 núcleos · cargos em mono |
 | 3 Revelação | /estudio-social Clínica Exemplo · gerente de projetos · arquivos da pasta do job |
 | 4 Aprovar | 3 portões do cliente · briefing · direção visual · peças · 3 revisores |
-| 5 CTA | Comenta AGÊNCIA que eu te mando os 17 agentes |
+| 5 CTA | **novo, aguardando reaprovação:** Comenta AGÊNCIA · PDF grátis · agentes completos no link (antes: "Comenta AGÊNCIA que eu te mando os 17 agentes", não vale mais) |
 | Assinatura | IA além do básico · @ia.alemdobasico · Claude · HyperFrames · Whisper (sincronia) |
 
 ## Mensagem da DM (ManyChat, palavra AGÊNCIA)
 ```
-Oi! Aqui está o material da AGÊNCIA.
-No PDF tem o time dos 17 agentes, como um passa o trabalho para o outro e o passo a passo para instalar no Claude Code.
-O .zip tem os arquivos dos agentes, prontos para colocar no seu projeto.
+Oi! Aqui está o seu PDF da AGÊNCIA, de graça: o time dos 17 agentes, a esteira com os 3 portões e um exemplo do que ela entrega.
 
-[Botão 1: Baixar o PDF]
-[Botão 2: Baixar os agentes (.zip)]
+Os agentes em si e o guia de instalação ficam no pacote completo, por R$ 13. Tá tudo explicado no "Saiba mais".
+
+[Botão 1: Baixar o PDF]  → link público de 04-pecas/agencia-isca.pdf
+[Botão 2: Saiba mais]    → LINK_PAGINA_DE_VENDA
 ```
-Regra sugerida no ManyChat (o Caio configura): comentário que contém "AGÊNCIA" ou "AGENCIA" (com e sem acento, qualquer caixa) dispara esta DM. Os dois links entram depois que o Caio aprovar e o Claude principal subir os arquivos no Drive.
+Regra sugerida no ManyChat (o Caio configura): comentário que contém "AGÊNCIA" ou "AGENCIA" (com e sem acento, qualquer caixa) dispara esta DM. O .zip **não** vai mais na DM. Os links entram depois do Portão 2 e de o Caio escolher a plataforma de pagamento.
 
 ## Respostas públicas ao comentário (escolher uma por vez, variar)
 1. Mandei na sua DM. Se não aparecer, olha em solicitações de mensagem.
-2. Tá na DM: o PDF e os arquivos dos 17 agentes.
-3. Enviado! O passo a passo da instalação está no PDF.
+2. Tá na DM: o PDF com a agência por dentro.
+3. Enviado! No PDF tem o link do pacote completo, se quiser os agentes.
 
-## Texto do PDF
-O texto do PDF foi escrito direto nas páginas: `04-pecas/pdf-agencia/pagina-*.html` (fonte) e `04-pecas/agencia-17-agentes.pdf` (final).
+Resposta pronta para quem perguntar "é de graça?":
+```
+O PDF é grátis. Os 17 agentes com o guia de instalação são um pacote pago, R$ 13, e o link está no PDF.
+```
+Resposta pronta para quem perguntar "precisa pagar o Claude?":
+```
+Precisa do Claude Code, que vem nos planos pagos do Claude. Os preços estão em claude.com/pricing.
+```
+
+## Texto do PDF isca, do guia e da página de venda
+Escritos direto nos geradores, que leem preço e links de `04-pecas/oferta.py`:
+- PDF isca: `04-pecas/pdf-agencia/gerar_pdf.py` (páginas em `pdf-agencia/isca/`).
+- Guia do produto: mesmo gerador (páginas em `pdf-agencia/guia/`).
+- Página de venda: `04-pecas/pagina-de-venda/gerar_pagina.py`.

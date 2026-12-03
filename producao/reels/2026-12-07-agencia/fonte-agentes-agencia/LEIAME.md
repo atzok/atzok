@@ -15,7 +15,7 @@ Você precisa do Claude Code instalado e logado. Ele vem nos planos pagos do Cla
 1. Descompacte este .zip.
 2. Coloque a pasta `.claude/` (e, se quiser, `docs/` e `.gitignore`) na raiz da pasta do seu projeto, por exemplo `minha-agencia/`. Ou use a própria pasta `agencia-17-agentes/` como projeto. A pasta `.claude/` começa com ponto e pode ficar oculta: no Mac, Cmd+Shift+. no Finder; no Windows, Exibir › Itens ocultos.
 3. Abra o terminal nessa pasta e rode `claude`.
-4. Chame a agência: `/estudio-social Nome do Cliente`. Ou um agente só: digite `@`, escolha o agente na lista e peça (ex.: `@pesquisador diagnostique o perfil da Clínica Exemplo`).
+4. Chame a agência: `/estudio-social Nome do Cliente`. Ou um agente só: digite `@`, escolha o agente na lista e peça. Escrevendo à mão, use `@agent-` + o nome (ex.: `@agent-pesquisador diagnostique o perfil da Clínica Exemplo`).
 
 ## Bom saber
 - Os agentes vêm afinados para saúde, estética e negócio local. Para outro nicho, edite os arquivos `.md`: é texto comum.

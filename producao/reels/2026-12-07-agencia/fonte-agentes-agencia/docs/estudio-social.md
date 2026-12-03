@@ -110,5 +110,5 @@ Skills de plugin (Canva, `design:*`, `stop-slop`, `dataviz`, Socialinsider, Post
 
 ## Como usar
 - **Job completo:** "/estudio-social Clínica Exemplo" ou "abra um job para a Clínica Exemplo com estes prints". O gerente cria a pasta, conduz as etapas e para em cada portão com a mensagem pronta para o cliente.
-- **Uma etapa só:** chame o agente pelo nome, por exemplo "use o pesquisador para diagnosticar a clínica X" ou "@revisor-de-design revise as peças em trabalhos/x/08-pecas".
+- **Uma etapa só:** chame o agente pelo nome, por exemplo "use o pesquisador para diagnosticar a clínica X" ou "@agent-revisor-de-design revise as peças em trabalhos/x/08-pecas".
 - **Regra de ouro:** nenhum agente envia mensagem ao cliente, publica ou agenda de verdade sem a sua ordem. Agendamentos ficam como rascunho.

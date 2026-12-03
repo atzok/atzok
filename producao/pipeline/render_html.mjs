@@ -2,6 +2,7 @@
 // Uso:
 //   node render_html.mjs png <entrada.html> <saida.png> <largura> <altura> [--transparente]
 //   node render_html.mjs pdf <documento.html> <saida.pdf> <largura> <altura>
+//   node render_html.mjs pngfull <entrada.html> <saida.png> <largura>   (página inteira, rolagem incluída)
 // Espera document.fonts.ready antes de capturar.
 import { createRequire } from "node:module";
 import { pathToFileURL } from "node:url";
@@ -27,6 +28,14 @@ try {
     await page.evaluate(() => document.fonts.ready);
     await page.waitForTimeout(150);
     await page.screenshot({ path: saida, omitBackground: flag === "--transparente", clip: { x: 0, y: 0, width: +w, height: +h } });
+    console.log("png", saida);
+  } else if (modo === "pngfull") {
+    const [entrada, saida, w] = args;
+    const page = await browser.newPage({ viewport: { width: +w, height: 844 }, deviceScaleFactor: 1 });
+    await page.goto(url(entrada), { waitUntil: "load" });
+    await page.evaluate(() => document.fonts.ready);
+    await page.waitForTimeout(150);
+    await page.screenshot({ path: saida, fullPage: true });
     console.log("png", saida);
   } else if (modo === "pdf") {
     // Uma página HTML com várias <section class="pagina"> e @page { size: Wpx Hpx; margin: 0 }.

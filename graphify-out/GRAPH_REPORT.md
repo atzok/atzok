@@ -1,17 +1,17 @@
 # Graph Report - atzok  (2026-12-03)
 
 ## Corpus Check
-- 1105 files · ~1,294,567 words
+- 1107 files · ~1,327,598 words
 - Verdict: corpus is large enough that graph structure adds value.
-- Unclassified: 131 file(s) not represented in the graph (top: .ttf 54, .csv 37, (none) 19)
+- Unclassified: 140 file(s) not represented in the graph (top: .ttf 54, .csv 37, .woff2 22)
 
 ## Summary
-- 8822 nodes · 12290 edges · 715 communities (655 shown, 60 thin omitted)
-- Extraction: 97% EXTRACTED · 3% INFERRED · 0% AMBIGUOUS · INFERRED: 319 edges (avg confidence: 0.86)
+- 8858 nodes · 12345 edges · 707 communities (647 shown, 60 thin omitted)
+- Extraction: 97% EXTRACTED · 3% INFERRED · 0% AMBIGUOUS · INFERRED: 324 edges (avg confidence: 0.86)
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `67e981d7`
+- Built from commit: `bdfa7d51`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
@@ -21,10 +21,10 @@
 - sloplint.mjs
 - design_system.py
 - validate_data.py
-- sys
+- empacotar_agentes.py
 - DesignSystemGenerator
-- pathlib
-- preview.py
+- sys
+- layout/check.mjs
 - heygen.mjs
 - manifest.mjs
 - .claude/skills/remotion-best-practices/remotion-markup/REFERENCE.md
@@ -54,7 +54,7 @@
 - ui.js
 - Structures to Avoid
 - capture.mjs
-- .claude/skills/remotion-best-practices/remotion-markup/compositions.md
+- gerar_pagina.py
 - macrostructures.md
 - getAttr
 - loop
@@ -69,13 +69,13 @@
 - ref_react
 - parseColor
 - .agents/skills/remotion-best-practices/remotion-captions/REFERENCE.md
-- MapTiler maps in Remotion
+- .claude/skills/remotion-best-practices/remotion-markup/remotion-maps/REFERENCE.md
 - backgrounds/check.mjs
 - shader
 - Placeholder material
 - .agents/skills/remotion-best-practices/remotion-interactivity/REFERENCE.md
 - system.js
-- ref_node_url
+- build-index.mjs
 - Short-Form Video: Hooks, Scripts & Strategy
 - rng
 - mount
@@ -99,8 +99,8 @@
 - Typography
 - State & Feedback Patterns
 - gerar_reel.py
-- recipe-store.mjs
-- grainCSS
+- picture.mjs
+- color
 - Blocks
 - dither.mjs
 - sloplint-render.mjs
@@ -157,7 +157,7 @@
 - Standalone HyperFrames Slideshow Harness
 - Data viz: charts that read as set, not generated
 - install.mjs
-- color
+- rng
 - deal.mjs
 - Media operations: agent guidance
 - 4. The gates
@@ -190,7 +190,7 @@
 - Component quality bar
 - locate.mjs
 - .agents/skills/remotion-best-practices/remotion-interactivity/timeline-structure.md
-- outline
+- Color correction
 - compilerOptions
 - compilerOptions
 - compilerOptions
@@ -211,7 +211,7 @@
 - Anatomy
 - Flow branches
 - Scroll choreography: the one earned pattern
-- imagegen.mjs
+- windows-exe-search.test.mjs
 - checkTailwind
 - Flow
 - marca.py
@@ -326,7 +326,7 @@
 - The Hook System
 - The look
 - Steps
-- AuthenticationTests
+- gemini-auth_test.py
 - .agents/skills/remotion-best-practices/remotion-maps/REFERENCE.md
 - MapTiler maps in Remotion
 - Audio Visualization in Remotion
@@ -353,7 +353,7 @@
 - Stop Slop
 - gerar_identidade.py
 - Using audio in Remotion
-- wait-bgm.mjs
+- .render
 - scripts
 - HyperFrames CLI
 - Films from a source: measured facts
@@ -450,7 +450,7 @@
 - Export formats
 - Writing a theme file
 - tailwind-fail/Hero.tsx
-- .claude/skills/remotion-best-practices/remotion-maps/REFERENCE.md
+- bake-basemap.mjs
 - CesiumJS — 3D flyovers in Remotion
 - Using Three.js and React Three Fiber in Remotion
 - Using `<HtmlInCanvas>` in Remotion
@@ -464,7 +464,7 @@
 - skills/remotion-markup/remotion-maps/REFERENCE.md
 - bakeDraw
 - skills/remotion-markup/timing.md
-- TestThresholdGate
+- contrast
 - silk-folds/effect.js
 - Prioritizing Content Ideas
 - Clarity & Message-Market Fit
@@ -530,7 +530,7 @@
 - Moving Map Render Stability
 - Changelog
 - TokenCliTest
-- Background music (BGM)
+- CesiumJS — 3D flyovers in Remotion
 - test_skill_script_paths.py
 - Platform Comparison
 - Integration with Marketing Skills
@@ -639,7 +639,7 @@
 - CLAUDE.md
 - Estúdio de social media: a cadeia completa
 - photo-chapters/moment.js
-- chat/fragment.js
+- aurora-curtains/effect.js
 - 02 · Textos · AGÊNCIA
 - beats.md
 - conventions.md
@@ -663,18 +663,17 @@
 - walk
 - paths
 - edge-glow/effect.js
-- transcript-cut.test.mjs
-- .claude/skills/remotion-best-practices/remotion-markup/remotion-maps/REFERENCE.md
-- CesiumJS — 3D flyovers in Remotion
+- Remotion Maps
+- Moving Map Render Stability
+- Moving Map Render Stability
 - Reel: do roteiro ao MP4
 - Before Starting
 - Output Formats
 - Platform Specs
-- Per-Platform Notes
-- Content Repurposing System
-- Remotion Maps
-- Moving Map Render Stability
-- Moving Map Render Stability
+- caustics/effect.js
+- TestStackFlagWithDesignSystem
+- render_html.mjs
+- skills/remotion-markup/measuring-dom-nodes.md
 - 01 · Pauta e prova · AGÊNCIA
 - 02 · Roteiro · AGÊNCIA
 - 04 · Peças · AGÊNCIA
@@ -701,14 +700,7 @@
 - fonte-agentes-agencia/.claude/agents/revisor-de-design.md
 - fonte-agentes-agencia/.claude/agents/revisor-de-texto.md
 - fonte-agentes-agencia/.claude/agents/roteirista.md
-- Analytics & Optimization
-- Engagement Strategy
-- Scheduling Best Practices
-- .claude/skills/remotion-best-practices/remotion-markup/images.md
-- Video matting
 - fonte-agentes-agencia/.claude/agents/estrategista.md
-- Content Ideas by Situation
-- Content Pillars Framework
 - v2/README.md
 
 ## God Nodes (most connected - your core abstractions)
@@ -724,73 +716,73 @@
 10. `The Templates` - 34 edges
 
 ## Surprising Connections (you probably didn't know these)
-- `Custom effects` --references--> `resolve()`  [INFERRED]
-  .agents/skills/remotion-best-practices/remotion-markup/effects.md → .claude/skills/ui-ux-pro-max/scripts/tests/test_skill_script_paths.py
+- `Available effects` --references--> `outline()`  [INFERRED]
+  .agents/skills/remotion-best-practices/remotion-markup/effects.md → site/assets/diagrams/diagram.js
+- `Available effects` --references--> `outline()`  [INFERRED]
+  .agents/skills/remotion-best-practices/remotion-markup/REFERENCE.md → site/assets/diagrams/diagram.js
 - `Available effects` --references--> `outline()`  [INFERRED]
   .claude/skills/remotion-best-practices/remotion-markup/effects.md → site/assets/diagrams/diagram.js
 - `Available effects` --references--> `outline()`  [INFERRED]
+  .claude/skills/remotion-best-practices/remotion-markup/REFERENCE.md → site/assets/diagrams/diagram.js
+- `Available effects` --references--> `outline()`  [INFERRED]
   .claude/skills/remotion-markup/effects.md → site/assets/diagrams/diagram.js
-- `Available effects` --references--> `contrast()`  [INFERRED]
-  .agents/skills/remotion-best-practices/remotion-markup/effects.md → .claude/skills/hallmark/scripts/sloplint-render.mjs
-- `Available effects` --references--> `contrast()`  [INFERRED]
-  .agents/skills/remotion-best-practices/remotion-markup/REFERENCE.md → .claude/skills/hallmark/scripts/sloplint-render.mjs
 
 ## Import Cycles
 - None detected.
 
-## Communities (715 total, 60 thin omitted)
+## Communities (707 total, 60 thin omitted)
 
 ### Community 0 - "ref_node_fs"
 Cohesion: 0.04
-Nodes (36): CLI_MEDIA_USE, SKILLS, skillScripts(), guards, here, readdirTree(), scripts(), skillsRoot (+28 more)
+Nodes (49): isMainModule(), CLI_MEDIA_USE, SKILLS, skillScripts(), LOCATE, invocation(), isBelowFloor(), isExactRelease() (+41 more)
 
 ### Community 1 - "core.py"
 Cohesion: 0.04
-Nodes (31): BM25, _contains_phrase(), detect_domain(), _domain_keywords(), _exact_match_diagnostic(), _exact_row_identity(), _file_signature(), _get_bm25() (+23 more)
+Nodes (30): BM25, _contains_phrase(), detect_domain(), _domain_keywords(), _exact_match_diagnostic(), _exact_row_identity(), _file_signature(), _get_bm25() (+22 more)
 
 ### Community 2 - "sloplint.mjs"
 Cohesion: 0.03
 Nodes (82): ANSWERED, APP_SKIP, args, braceEnd(), BUILD_DIRS, check25(), check62(), check76() (+74 more)
 
 ### Community 3 - "design_system.py"
-Cohesion: 0.05
-Nodes (23): build_design_tokens(), _css_font_family(), _detect_page_type(), _flatten_tokens(), format_page_override_md(), format_tokens_css(), format_tokens_dtcg(), generate_design_system() (+15 more)
+Cohesion: 0.03
+Nodes (46): build_design_tokens(), _button_outline_text_color(), _contrast_ratio(), _css_font_family(), _derive_dark_palette(), _detect_page_type(), _flatten_tokens(), format_master_md() (+38 more)
 
 ### Community 4 - "validate_data.py"
-Cohesion: 0.06
-Nodes (44): read_rows(), TestAccessibilityGuidance, TestChartsTypographyAndIcons, TestCurrentReactGuidance, TestSemanticColors, TestGeneratedCatalogContract, _catalog_date(), _check_app_interface_contract() (+36 more)
+Cohesion: 0.05
+Nodes (48): authenticate(), _object_without_duplicates(), parse_decision_rules(), _validate_action(), read_rows(), TestAccessibilityGuidance, TestChartsTypographyAndIcons, TestCurrentReactGuidance (+40 more)
 
-### Community 5 - "sys"
-Cohesion: 0.07
-Nodes (17): compute_band_edges(), compute_fft_bands(), decode_audio(), extract(), main(), generate_bgm(), main(), parse_args() (+9 more)
+### Community 5 - "empacotar_agentes.py"
+Cohesion: 0.32
+Nodes (6): escrever_zip(), leiame_produto(), main(), texto_do_html(), varrer(), varrer_texto()
 
 ### Community 6 - "DesignSystemGenerator"
 Cohesion: 0.05
-Nodes (15): DesignSystemGenerator, _resolve_dial(), apply_decision_rules(), _object_without_duplicates(), parse_decision_rules(), _validate_action(), TestReasoningMatch, read_rows() (+7 more)
+Nodes (12): DesignSystemGenerator, _resolve_dial(), apply_decision_rules(), TestReasoningMatch, read_rows(), split_values(), style_identities(), TestLandingAndStackContract (+4 more)
 
-### Community 7 - "pathlib"
-Cohesion: 0.04
-Nodes (15): authenticate(), CatalogSummaryLineEndingsTest, _load_generator(), TestStackFlagWithDesignSystem, _node_available(), TestFormErrorHandling, ux_rows(), TestFixtureValidation (+7 more)
+### Community 7 - "sys"
+Cohesion: 0.06
+Nodes (17): compute_band_edges(), compute_fft_bands(), decode_audio(), extract(), main(), _comparable(), _contains(), _expand_home() (+9 more)
 
-### Community 8 - "preview.py"
-Cohesion: 0.04
-Nodes (28): _button_outline_text_color(), _contrast_ratio(), _derive_dark_palette(), format_master_md(), _palette_is_dark(), _relative_luminance(), _select_palette_for_mode(), _attr() (+20 more)
+### Community 8 - "layout/check.mjs"
+Cohesion: 0.09
+Nodes (19): args, child, chrome, defaultProfile(), guard, here, { heroes }, kill() (+11 more)
 
 ### Community 9 - "heygen.mjs"
-Cohesion: 0.07
-Nodes (52): Cloned voices — `scripts/heygen-voice.mjs`, argv, die(), dur, output, positional, clone(), list() (+44 more)
+Cohesion: 0.06
+Nodes (52): argv, die(), dur, output, positional, clone(), list(), main() (+44 more)
 
 ### Community 10 - "manifest.mjs"
-Cohesion: 0.13
-Nodes (33): cell(), formatDims(), formatDur(), generateIndexContent(), pad(), regenerateIndex(), allocateId(), appendRecord() (+25 more)
+Cohesion: 0.09
+Nodes (56): cell(), formatDims(), formatDur(), generateIndexContent(), pad(), regenerateIndex(), allocateId(), appendRecord() (+48 more)
 
 ### Community 11 - ".claude/skills/remotion-best-practices/remotion-markup/REFERENCE.md"
 Cohesion: 0.04
-Nodes (41): Measuring DOM nodes in Remotion, Measuring element dimensions, Color picker, 3D content, Advanced Images, Advanced sequencing, Arabic and right-to-left text, Assets (+33 more)
+Nodes (49): FFmpeg in Remotion, Trimming videos, Dynamic image paths, Getting image dimensions, Sizing and positioning, Measuring DOM nodes in Remotion, Measuring element dimensions, Color picker (+41 more)
 
 ### Community 12 - "dotted-globe/effect.js"
-Cohesion: 0.06
-Nodes (72): BAYER4, fallbackCSS(), hash2(), makeNoise(), mountAscii(), buildAtlas(), draw(), layout() (+64 more)
+Cohesion: 0.08
+Nodes (55): CITIES, earthSampler(), easeInOut(), easeOut(), fib(), hueIn(), LAKES, LAND (+47 more)
 
 ### Community 13 - "media-record.mjs"
 Cohesion: 0.07
@@ -802,7 +794,7 @@ Nodes (44): args, AS_JSON, BY_BASE, CANON, catalogFaces, clean, exemplarDir, exp
 
 ### Community 15 - "fx.js"
 Cohesion: 0.07
-Nodes (46): BASE_UNIFORMS, CALM_SPOTS, clamp(), compose(), cssToHex(), DEFAULT_PALETTE, enforceBudget(), FOCAL (+38 more)
+Nodes (47): BASE_UNIFORMS, CALM_SPOTS, clamp(), compose(), cssToHex(), DEFAULT_PALETTE, enforceBudget(), FOCAL (+39 more)
 
 ### Community 16 - "received-env.mjs"
 Cohesion: 0.08
@@ -814,7 +806,7 @@ Nodes (51): addLog(), ADJUST, args, ASK, BASE_CUSTOM, buildIndex(), check(), con
 
 ### Community 18 - "search"
 Cohesion: 0.06
-Nodes (9): _normalize_rtl_level(), _rtl_row_filter(), search(), _style_search_destination(), TestSearchDomains, TestImeGuidance, TestMapGuidance, RtlFilterTest (+1 more)
+Nodes (10): _normalize_rtl_level(), _rtl_row_filter(), search(), _style_search_destination(), TestSearchDomains, TestImeGuidance, TestMapGuidance, RtlFilterTest (+2 more)
 
 ### Community 19 - "Ad Creative"
 Cohesion: 0.08
@@ -822,47 +814,47 @@ Nodes (26): 1. Break into sub-tasks, 2. Generate in waves, 3. Quality filter, Ad
 
 ### Community 20 - "audio.mjs"
 Cohesion: 0.05
-Nodes (37): anomalies, argv, bgmFields, bgmModeOverride, HERE, hyperframesDir, langOverride, lyriaRecipe (+29 more)
+Nodes (39): anomalies, argv, bgmFields, bgmModeOverride, HERE, hyperframesDir, langOverride, lyriaRecipe (+31 more)
 
 ### Community 21 - ".agents/skills/remotion-best-practices/remotion-markup/REFERENCE.md"
 Cohesion: 0.04
 Nodes (41): Measuring DOM nodes in Remotion, Measuring element dimensions, Color picker, 3D content, Advanced Images, Advanced sequencing, Arabic and right-to-left text, Assets (+33 more)
 
 ### Community 22 - "test_design_system_mode.py"
-Cohesion: 0.07
-Nodes (15): ansi_ljust(), _filter_anti_patterns_for_mode(), format_ascii_box(), add_wrapped(), wrap_text(), format_markdown(), hex_to_ansi(), _mode_support_labels() (+7 more)
+Cohesion: 0.05
+Nodes (21): ansi_ljust(), _filter_anti_patterns_for_mode(), format_ascii_box(), add_wrapped(), wrap_text(), format_markdown(), hex_to_ansi(), _mode_support_labels() (+13 more)
 
 ### Community 23 - "tts.mjs"
-Cohesion: 0.08
-Nodes (34): GEMINI_TTS_MODEL, GEMINI_TTS_MODELS, pcmToWav(), synthesizeGemini(), withCause(), noteProjectElevenLabsKey(), elevenlabsAvailable(), ffmpegDurationFallback() (+26 more)
+Cohesion: 0.07
+Nodes (39): geminiAuth(), geminiConfigured(), noteProjectElevenLabsKey(), noteProjectProviderKey(), defaultProbe(), pythonCommand(), pythonInvocation(), resolvePythonCommand() (+31 more)
 
 ### Community 24 - "remotion-markup/SKILL.md"
 Cohesion: 0.04
-Nodes (43): Cropping, Measuring DOM nodes in Remotion, Measuring element dimensions, Color picker, 3D content, Advanced Images, Advanced sequencing, Arabic and right-to-left text (+35 more)
+Nodes (41): Cropping, Color picker, 3D content, Advanced Images, Advanced sequencing, Arabic and right-to-left text, Assets, Audio visualization (+33 more)
 
 ### Community 25 - "bgm.mjs"
-Cohesion: 0.10
-Nodes (25): BGM_PY_DEPS, generateBgmDetached(), LYRIA_PY_DEPS, lyriaKey(), musicgenScript(), pipInstall(), pyOk(), r3() (+17 more)
+Cohesion: 0.13
+Nodes (21): Background music (BGM), Driving it from the request, Failure modes, HeyGen retrieval (default), Local generation (fallback) — Lyria → MusicGen, Lyria knobs (direct recipe use), Mood inference (the generate prompt), BGM_PY_DEPS (+13 more)
 
 ### Community 26 - "wait-bgm.mjs"
-Cohesion: 0.12
-Nodes (20): die(), launchingCliInvocation(), resolveNpxCliPath(), resolveNpxInvocation(), mergeTokensToWords(), isControlCode(), terminalLines(), terminalText() (+12 more)
+Cohesion: 0.07
+Nodes (30): die(), argv, audioMetaPath, base, die(), hyperframesDir, intervalMs, outPath (+22 more)
 
 ### Community 27 - "search_stack"
-Cohesion: 0.09
-Nodes (6): _exact_stack_identifier(), search_stack(), _rows(), TestNativeDesktopStackFreshness, _rows(), TestWebStackFreshness
+Cohesion: 0.07
+Nodes (8): _exact_stack_identifier(), search_stack(), TestDiagnosticsContracts, _rows(), TestNativeDesktopStackFreshness, TestTextLayoutRetrieval, _rows(), TestWebStackFreshness
 
 ### Community 28 - "Lambda rendering on AWS"
 Cohesion: 0.05
 Nodes (38): Archive size and `.hyperframesignore`, Authentication, cloud — HeyGen-hosted rendering (zero-infra), Fire-and-forget and webhooks, Managing renders, Render options, Safe retries, Templates and variables (+30 more)
 
 ### Community 29 - "Using audio in Remotion"
-Cohesion: 0.09
-Nodes (20): Matching dimensions of a video, Return value, Setting a default outName, Setting duration based on a video, Setting duration based on multiple videos, Transforming props, Using calculateMetadata, Getting video dimensions (+12 more)
+Cohesion: 0.07
+Nodes (25): Matching dimensions of a video, Return value, Setting a default outName, Setting duration based on a video, Setting duration based on multiple videos, Transforming props, Using calculateMetadata, Getting audio duration (+17 more)
 
 ### Community 30 - "audio-carve.mjs"
-Cohesion: 0.06
-Nodes (55): attrOf(), carveSources(), decode(), DEFAULT_STRENGTH, detectTracks(), escapeAttr(), fail(), groupSourceRefusal() (+47 more)
+Cohesion: 0.11
+Nodes (37): attrOf(), carveSources(), decode(), DEFAULT_STRENGTH, detectTracks(), escapeAttr(), fail(), groupSourceRefusal() (+29 more)
 
 ### Community 31 - "report"
 Cohesion: 0.08
@@ -873,8 +865,8 @@ Cohesion: 0.12
 Nodes (35): baseSelector(), check11Lift(), check12(), check15Fade(), check23(), check24a(), check40_41(), check55() (+27 more)
 
 ### Community 33 - "Diagram"
-Cohesion: 0.10
-Nodes (12): axesOf(), clamp(), Diagram, ease(), geo(), kindOf(), kindOther(), Program() (+4 more)
+Cohesion: 0.13
+Nodes (8): axesOf(), Diagram, geo(), kindOf(), kindOther(), normalise(), Program(), s()
 
 ### Community 34 - "duotone-grade/effect.js"
 Cohesion: 0.13
@@ -889,12 +881,12 @@ Cohesion: 0.05
 Nodes (33): Before/After Examples, Example 1: Throat-Clearing + Binary Contrast, Example 2: Filler + Unnecessary Reassurance, Example 3: Business Jargon Stack, Example 4: Dramatic Fragmentation, Example 5: Rhetorical Setup, Adverbs, Business Jargon (+25 more)
 
 ### Community 37 - "capture.mjs"
-Cohesion: 0.05
-Nodes (29): argv, chrome, CHROMES, globalRoot(), HERE, isUrl, made, out (+21 more)
-
-### Community 38 - ".claude/skills/remotion-best-practices/remotion-markup/compositions.md"
 Cohesion: 0.10
-Nodes (17): Adding the Basic Captions element, Displaying captions alongside video content, Displaying captions in Remotion, Prerequisites, White-space preservation, Default Props and scaffold metadata, Dynamic duration, width, and height, Folders (+9 more)
+Nodes (16): argv, chrome, CHROMES, globalRoot(), HERE, isUrl, made, out (+8 more)
+
+### Community 38 - "gerar_pagina.py"
+Cohesion: 0.17
+Nodes (8): CatalogSummaryLineEndingsTest, _load_generator(), _node_available(), botao(), copiar_fontes(), fluido(), html(), main()
 
 ### Community 39 - "macrostructures.md"
 Cohesion: 0.06
@@ -905,8 +897,8 @@ Cohesion: 0.11
 Nodes (37): accentedHeads(), accentedWordInHero(), ancestorMap(), capsRatio(), check28(), check3(), check30(), check33() (+29 more)
 
 ### Community 41 - "loop"
-Cohesion: 0.10
-Nodes (17): init(), init(), init(), init(), init(), init(), secs(), init() (+9 more)
+Cohesion: 0.09
+Nodes (19): init(), words(), init(), init(), init(), init(), init(), init() (+11 more)
 
 ### Community 42 - "Voice & Audio Generation"
 Cohesion: 0.06
@@ -929,12 +921,12 @@ Cohesion: 0.12
 Nodes (19): RemotionRoot(), TitleCard(), AnimatedNumber(), Props, Props, StatCard(), Props, UnderlinedText() (+11 more)
 
 ### Community 47 - "Social Content"
-Cohesion: 0.25
-Nodes (8): Batching Strategy (2-3 hours weekly), Content Calendar Structure, Platform Quick Reference, Related Skills, Reverse Engineering Viral Content, Social Content, Task-Specific Questions, Weekly Planning Template
+Cohesion: 0.06
+Nodes (32): Analytics & Optimization, Batching Strategy (2-3 hours weekly), Blog Post → Social Content, Building Relationships, Content Calendar Structure, Content Ideas by Situation, Content Pillars Framework, Content Repurposing System (+24 more)
 
 ### Community 48 - "diagram.js"
 Cohesion: 0.09
-Nodes (27): api, auto(), CAPS, cleanName(), fallbackList(), h(), iconCache, iconMeta (+19 more)
+Nodes (33): api, auto(), CAPS, cleanName(), fallbackList(), h(), iconCache, iconMeta (+25 more)
 
 ### Community 49 - ".agents/skills/remotion-best-practices/remotion-markup/compositions.md"
 Cohesion: 0.07
@@ -949,20 +941,20 @@ Cohesion: 0.10
 Nodes (34): bannedGradient(), check1(), check2(), check29Glow(), check37(), check48(), check65(), check7() (+26 more)
 
 ### Community 52 - ".agents/skills/remotion-best-practices/remotion-captions/REFERENCE.md"
-Cohesion: 0.07
-Nodes (24): Adding the Basic Captions element, Displaying captions alongside video content, Displaying captions in Remotion, Prerequisites, White-space preservation, Importing .srt subtitles into Remotion, Prerequisites, Reading an .srt file (+16 more)
+Cohesion: 0.10
+Nodes (18): Adding the Basic Captions element, Displaying captions alongside video content, Displaying captions in Remotion, Prerequisites, White-space preservation, Importing .srt subtitles into Remotion, Prerequisites, Reading an .srt file (+10 more)
 
-### Community 53 - "MapTiler maps in Remotion"
-Cohesion: 0.22
-Nodes (9): Choose the source for each map element, Files, Hybrid, Keep it minmal, MapTiler maps in Remotion, MapTiler SDK (`@maptiler/sdk`), MapTiler vector, Motion stability (+1 more)
+### Community 53 - ".claude/skills/remotion-best-practices/remotion-markup/remotion-maps/REFERENCE.md"
+Cohesion: 0.07
+Nodes (25): [CesiumJS](techniques/cesium/TECHNIQUE.md), [Mapbox](techniques/mapbox/TECHNIQUE.md), [MapLibre](techniques/maplibre/TECHNIQUE.md), [MapTiler](techniques/maptiler/TECHNIQUE.md), Remotion Maps, [Static map](techniques/static-map/TECHNIQUE.md), Build the flight, Camera behavior (+17 more)
 
 ### Community 54 - "backgrounds/check.mjs"
 Cohesion: 0.08
 Nodes (21): allIds, args, boxIds, by, child, defaultProfile(), fails, guard (+13 more)
 
 ### Community 55 - "shader"
-Cohesion: 0.10
-Nodes (36): mount(), params, tones(), uniforms(), violet(), fallback(), mount(), params (+28 more)
+Cohesion: 0.14
+Nodes (26): lit(), mount(), params, tones(), uniforms(), compile(), fallbackCSS(), HAS_WEBGL() (+18 more)
 
 ### Community 56 - "Placeholder material"
 Cohesion: 0.07
@@ -976,9 +968,9 @@ Nodes (22): Effects should be inline too, Animate using `interpolate()`, Choose 
 Cohesion: 0.14
 Nodes (26): actionbar(), DAY_NAMES, DAYS, daySet(), faq(), forms(), glowOnHover(), GROUNDS (+18 more)
 
-### Community 59 - "ref_node_url"
-Cohesion: 0.11
-Nodes (22): isMainModule(), invocation(), isBelowFloor(), isExactRelease(), isOutside(), isPluginBundle(), manifests, npmFolder() (+14 more)
+### Community 59 - "build-index.mjs"
+Cohesion: 0.22
+Nodes (7): fragments, index, LAST, names, ORDER, prev, UI
 
 ### Community 60 - "Short-Form Video: Hooks, Scripts & Strategy"
 Cohesion: 0.08
@@ -1057,8 +1049,8 @@ Cohesion: 0.12
 Nodes (15): clamp(), ease, inCard(), phone(), reduced(), scrub(), still(), stillWhy() (+7 more)
 
 ### Community 79 - "Social Listening & Engagement Triage"
-Cohesion: 0.11
-Nodes (18): Bluesky (free, public API), Comment Quality Tiers, Common Workflows, Contents, "Find people complaining about [competitor]", "Find target-account posts I missed", "Give me my top 10 posts to comment on today", Hacker News (Algolia search) (+10 more)
+Cohesion: 0.08
+Nodes (24): Bluesky, Bluesky (free, public API), Comment Quality Tiers, Common Workflows, Contents, "Find people complaining about [competitor]", "Find target-account posts I missed", "Give me my top 10 posts to comment on today" (+16 more)
 
 ### Community 80 - "Typography"
 Cohesion: 0.08
@@ -1072,33 +1064,33 @@ Nodes (23): Button Press, Checkmark Success, Confirmation Badge, Corporate, Disa
 Cohesion: 0.13
 Nodes (24): alinhar(), Ancora, cadeado(), carregar_transcricao(), cena_aprovar(), cena_assinatura(), cena_cta(), cena_hook() (+16 more)
 
-### Community 83 - "recipe-store.mjs"
-Cohesion: 0.17
-Nodes (23): writeStatus(), replaceFile(), BRIEF_CONTENT_KEYS, briefWorkflow(), FRAME_CONTENT_KEYS, frameTitle(), freezeRecipe(), FRONTMATTER_CONTENT_KEYS (+15 more)
+### Community 83 - "picture.mjs"
+Cohesion: 0.14
+Nodes (11): chrome, CHROMES, cssPath, HERE, out, page, roots, [slug, pageArg, yArg] (+3 more)
 
-### Community 84 - "grainCSS"
-Cohesion: 0.17
-Nodes (19): at(), L(), mount(), params, tones(), uniforms(), mount(), params (+11 more)
+### Community 84 - "color"
+Cohesion: 0.20
+Nodes (16): color, aim(), fits(), mount(), params, tones(), uniforms(), warm() (+8 more)
 
 ### Community 85 - "Blocks"
 Cohesion: 0.09
 Nodes (21): Available items, Blocks, Branding + 3D UI (2), Code Animations (9), Code snippets (24), Components, Item manifest fields, Liquid Glass (7) (+13 more)
 
 ### Community 86 - "dither.mjs"
-Cohesion: 0.18
+Cohesion: 0.16
 Nodes (19): frameRateNumber(), IMAGE_EXTENSIONS, OUTPUT_IMAGE_EXTENSIONS, probe(), processImage(), processVideo(), run(), temporaryOutput() (+11 more)
 
 ### Community 87 - "sloplint-render.mjs"
-Cohesion: 0.18
-Nodes (21): CHROMES, contrast(), focusRing(), frames(), hideStyles(), inventory(), isUrl(), lineBreaks() (+13 more)
+Cohesion: 0.19
+Nodes (20): CHROMES, focusRing(), frames(), hideStyles(), inventory(), isUrl(), lineBreaks(), observe() (+12 more)
 
 ### Community 88 - "Platform Specs Reference"
 Cohesion: 0.09
 Nodes (21): Carousel Ad, Character Counting Tips, Display Ads, Google Ads, In-Feed Ads, Lead Ads (Instant Form), LinkedIn Ads, Message Ad (InMail) (+13 more)
 
 ### Community 89 - "prefs-store.mjs"
-Cohesion: 0.20
-Nodes (19): withFileLock(), globalMediaDir(), mediaHome(), dedupe(), emptyFile(), isRecord(), mergedPreferences(), PREFERENCE_KEYS (+11 more)
+Cohesion: 0.19
+Nodes (19): withFileLock(), dedupe(), emptyFile(), isRecord(), mergedPreferences(), PREFERENCE_KEYS, preferenceKeyFor(), projectPrefsPath() (+11 more)
 
 ### Community 90 - "Listening Sources — Template"
 Cohesion: 0.09
@@ -1161,8 +1153,8 @@ Cohesion: 0.15
 Nodes (14): bearing(), CesiumFlythrough(), setCamera(), settle(), tilesAreLoaded(), CesiumFlythroughProps, clamp(), FlyoverMode (+6 more)
 
 ### Community 105 - "telemetry.mjs"
-Cohesion: 0.22
-Nodes (17): anonymousId(), __anonymousIdForTest(), heygenAccount(), heygenUserId(), identifyAccount(), isTestOrCiContext(), legacyMediaAnonId(), optedOut() (+9 more)
+Cohesion: 0.19
+Nodes (19): globalMediaDir(), mediaHome(), anonymousId(), __anonymousIdForTest(), heygenAccount(), heygenUserId(), identifyAccount(), isTestOrCiContext() (+11 more)
 
 ### Community 106 - ".agents/skills/remotion-best-practices/remotion-saas/REFERENCE.md"
 Cohesion: 0.11
@@ -1177,8 +1169,8 @@ Cohesion: 0.10
 Nodes (20): Contents, Contrarian Hooks, Curiosity Hooks, Hook Formulas, Instagram Templates, LinkedIn Post Templates, Post Format Templates, Social Proof Hooks (+12 more)
 
 ### Community 109 - ".claude/skills/remotion-best-practices/remotion-interactivity/REFERENCE.md"
-Cohesion: 0.10
-Nodes (16): Effects should be inline too, Animate using `interpolate()`, Choose schema fields, Effects should be inline too, Give interactive elements a descriptive name, Keep all CSS styles inline, Keep composition metadata inline, Keep SVG paths editable with `Interactive.Path` (+8 more)
+Cohesion: 0.08
+Nodes (19): Effects should be inline too, Animate using `interpolate()`, Choose schema fields, Effects should be inline too, Give interactive elements a descriptive name, Keep all CSS styles inline, Keep composition metadata inline, Keep SVG paths editable with `Interactive.Path` (+11 more)
 
 ### Community 110 - ".claude/skills/remotion-best-practices/remotion-saas/REFERENCE.md"
 Cohesion: 0.11
@@ -1277,8 +1269,8 @@ Cohesion: 0.12
 Nodes (17): Additional Formulas, Audience-Focused, Benefits Section, Contents, Copy Frameworks Reference, Core Sections, Differentiation-Focused, Headline Formulas (+9 more)
 
 ### Community 134 - "Text To Speech"
-Cohesion: 0.12
-Nodes (15): Available routes, ffmpeg requirement, Gemini narration, HeyGen word-timestamp shape, Long scripts, Multilingual (Kokoro voice prefix → language), Narrating a HyperFrames docs video, Self-contained HeyGen (no CLI) — `scripts/heygen-tts.mjs` (+7 more)
+Cohesion: 0.11
+Nodes (16): Available routes, Cloned voices — `scripts/heygen-voice.mjs`, ffmpeg requirement, Gemini narration, HeyGen word-timestamp shape, Long scripts, Multilingual (Kokoro voice prefix → language), Narrating a HyperFrames docs video (+8 more)
 
 ### Community 135 - "cutlist.mjs"
 Cohesion: 0.25
@@ -1304,9 +1296,9 @@ Nodes (14): Dark discipline (the rules that change), Dark mode: parity, never in
 Cohesion: 0.13
 Nodes (14): args, copyDir(), DRY, explicit, FLAGS, has(), HERE, HOME (+6 more)
 
-### Community 141 - "color"
-Cohesion: 0.24
-Nodes (13): fallback(), mount(), params, tones(), uniforms(), color, aim(), fits() (+5 more)
+### Community 141 - "rng"
+Cohesion: 0.11
+Nodes (31): BAYER4, fallbackCSS(), hash2(), makeNoise(), mountAscii(), buildAtlas(), draw(), layout() (+23 more)
 
 ### Community 142 - "deal.mjs"
 Cohesion: 0.15
@@ -1333,16 +1325,16 @@ Cohesion: 0.12
 Nodes (15): 1. Lead with the Hero, 2. Spatial Origin Consistency, 3. Counter-Motion, Attention Direction, Choreography, Common Recipes, Coordinated Entry Rules, Dashboard Load (+7 more)
 
 ### Community 148 - ".claude/skills/remotion-best-practices/remotion-captions/REFERENCE.md"
-Cohesion: 0.13
-Nodes (13): Importing .srt subtitles into Remotion, Prerequisites, Reading an .srt file, Using imported captions, Displaying captions, Generating captions, Importing captions, Post-creation (+5 more)
+Cohesion: 0.07
+Nodes (24): Adding the Basic Captions element, Displaying captions alongside video content, Displaying captions in Remotion, Prerequisites, White-space preservation, Importing .srt subtitles into Remotion, Prerequisites, Reading an .srt file (+16 more)
 
 ### Community 149 - ".claude/skills/remotion-best-practices/remotion-markup/remotion-maps/techniques/mapbox/TECHNIQUE.md"
-Cohesion: 0.20
-Nodes (9): Animated flight route example, Basic map example, Camera guidance, Core rules, Lines, Markers and labels, Prerequisites, Rendering (+1 more)
+Cohesion: 0.12
+Nodes (14): Moving Map Render Stability, Plate sizing and sharpness, Required pattern: fixed map plate, Symptom and cause, Verification, Animated flight route example, Basic map example, Camera guidance (+6 more)
 
 ### Community 150 - ".claude/skills/remotion-best-practices/remotion-markup/remotion-maps/techniques/maplibre/TECHNIQUE.md"
-Cohesion: 0.20
-Nodes (9): Animated flight route example, Basic map example, Camera guidance, Core rules, Lines, Markers and labels, Prerequisites, Rendering (+1 more)
+Cohesion: 0.12
+Nodes (14): Moving Map Render Stability, Plate sizing and sharpness, Required pattern: fixed map plate, Symptom and cause, Verification, Animated flight route example, Basic map example, Camera guidance (+6 more)
 
 ### Community 151 - "iOS-Native Reveal Video Ads (iMessage, ChatGPT, Apple Notes, AirDrop)"
 Cohesion: 0.13
@@ -1381,8 +1373,8 @@ Cohesion: 0.13
 Nodes (14): 10. Exaggeration, 11. Solid Drawing, 12. Appeal, 1. Squash and Stretch, 2. Anticipation, 3. Staging, 4. Straight Ahead vs. Pose to Pose, 5. Follow Through and Overlapping Action (+6 more)
 
 ### Community 160 - ".claude/skills/remotion-best-practices/remotion-create/REFERENCE.md"
-Cohesion: 0.13
-Nodes (11): Designing a video, Empty folder, Follow-up, Interactivity Best Practices, Is this a multi-scene video?, Is this a timeline of clips?, Non-empty folder, Open the preview before building the video (+3 more)
+Cohesion: 0.09
+Nodes (17): Designing a video, Empty folder, Follow-up, Interactivity Best Practices, Is this a multi-scene video?, Is this a timeline of clips?, Non-empty folder, Open the preview before building the video (+9 more)
 
 ### Community 161 - "skills/remotion-markup/compositions.md"
 Cohesion: 0.13
@@ -1425,16 +1417,16 @@ Cohesion: 0.15
 Nodes (12): Calibration, Checklist, Component quality bar, Duplicates, which one survives, Fatal, cut the item, Fixable, keep and repair, How an audit runs, Mechanical first pass (+4 more)
 
 ### Community 172 - "locate.mjs"
-Cohesion: 0.09
-Nodes (11): CENTER, COUNTRIES, framesDir, MARGIN, N, [cmd, ...rest], FONT_FILES, fontOption() (+3 more)
+Cohesion: 0.17
+Nodes (6): [cmd, ...rest], FONT_FILES, fontOption(), gridFilters(), opt, pos
 
 ### Community 173 - ".agents/skills/remotion-best-practices/remotion-interactivity/timeline-structure.md"
-Cohesion: 0.17
-Nodes (10): Choose how items share time, Complete example, Editable timeline structure, Give substantial groups their own timelines, Connected compositions, Create the connection, Extract an existing group, Make the component independent of its parent (+2 more)
-
-### Community 174 - "outline"
 Cohesion: 0.10
-Nodes (23): Color correction, Levels and Curves, LUTs and combining effects, Primary adjustments, See also, Studio workflow, Supported format and limitations, Available effects (+15 more)
+Nodes (17): Choose how items share time, Complete example, Editable timeline structure, Give substantial groups their own timelines, Connected compositions, Create the connection, Extract an existing group, Make the component independent of its parent (+9 more)
+
+### Community 174 - "Color correction"
+Cohesion: 0.18
+Nodes (9): Color correction, Levels and Curves, LUTs and combining effects, Primary adjustments, See also, Studio workflow, Supported format and limitations, Available effects (+1 more)
 
 ### Community 175 - "compilerOptions"
 Cohesion: 0.15
@@ -1497,8 +1489,8 @@ Cohesion: 0.17
 Nodes (12): Decision Checklist, Draft → Review → Publish Cycle, Editorial Workflows, Headless CMS Guide, Headless vs Traditional CMS, Implementation Checklist, Preview APIs, Relevant Integration Guides (+4 more)
 
 ### Community 190 - "lint_source.py"
-Cohesion: 0.12
-Nodes (7): _find_matching_paren(), Finding, lint_file(), main(), _regex_matcher(), Rule, _use_effect_with_deps()
+Cohesion: 0.09
+Nodes (10): generate_bgm(), main(), parse_args(), _find_matching_paren(), Finding, lint_file(), main(), _regex_matcher() (+2 more)
 
 ### Community 191 - "Patterns that work with caveats"
 Cohesion: 0.17
@@ -1516,9 +1508,9 @@ Nodes (12): App screens, Comp before build (signal 9), Component scope, Edit-tim
 Cohesion: 0.17
 Nodes (9): 14 · Narrative Workflow, 16 · Feature Stack, 1 · Pinned chapter: steps reveal while the section is pinned, 2 · Scrub-linked headline: one display element, clip wipe, 3 · Progress spine: `scroll(root)` scaling a 2px rule, 4 · Sticky diptych: a two-pane pin, Budget, JS fallback (optional, shared) (+1 more)
 
-### Community 195 - "imagegen.mjs"
-Cohesion: 0.17
-Nodes (7): args, hash, n, prompt, stem, steps, [w, h]
+### Community 195 - "windows-exe-search.test.mjs"
+Cohesion: 0.08
+Nodes (14): guards, here, readdirTree(), scripts(), skillsRoot, png, script, args (+6 more)
 
 ### Community 196 - "checkTailwind"
 Cohesion: 0.23
@@ -1530,7 +1522,7 @@ Nodes (12): 0. Pre-flight, 1. Ask once, 2. Shape, 3. Direction, 4. Load, 5. The 
 
 ### Community 198 - "marca.py"
 Cohesion: 0.13
-Nodes (10): font_face_css(), _glifo(), mascote_claro_svg(), mascote_svg(), _node_env(), pixel_count(), pixel_svg(), rel() (+2 more)
+Nodes (11): font_face_css(), _glifo(), mascote_claro_svg(), mascote_svg(), _node_env(), pixel_count(), pixel_svg(), rel() (+3 more)
 
 ### Community 199 - "motion-design/SKILL.md"
 Cohesion: 0.20
@@ -1569,8 +1561,8 @@ Cohesion: 0.18
 Nodes (10): Adopt existing projects, Cross-project reuse, Examples, Flags, How it works, Reading the inventory, Resolve — command, flags, reuse, adopt, inventory, Reuse before you resolve (+2 more)
 
 ### Community 208 - "Delaying, trimming"
-Cohesion: 0.18
-Nodes (9): Choose the timing boundary, Delaying, trimming, `durationInFrames`, Fallback, `from`, `loop`, Order of operations, `playbackRate` (+1 more)
+Cohesion: 0.22
+Nodes (8): Delaying, trimming, `durationInFrames`, Fallback, `from`, `loop`, Order of operations, `playbackRate`, `trimBefore`
 
 ### Community 209 - "Sequencing translation: Sequence, Series, Composition root"
 Cohesion: 0.18
@@ -1817,8 +1809,8 @@ Cohesion: 0.18
 Nodes (9): Animate words, not letters, Arabic and right-to-left text, Fonts, Per-letter animation, if it is needed, Set the base direction, Google Fonts with @remotion/google-fonts, Prerequisites, Using fonts in Remotion (+1 more)
 
 ### Community 271 - "init"
-Cohesion: 0.18
-Nodes (5): init(), init(), reset(), init(), POINTER_SVG
+Cohesion: 0.17
+Nodes (6): init(), init(), done(), reset(), init(), POINTER_SVG
 
 ### Community 272 - "halftone-screen/effect.js"
 Cohesion: 0.38
@@ -1917,8 +1909,8 @@ Cohesion: 0.20
 Nodes (9): Delaying, Looping, Pitch, Prerequisites, Sizing and Position, Speed, Trimming, Using videos in Remotion (+1 more)
 
 ### Community 296 - "Adaptive Silence Detection"
-Cohesion: 0.20
-Nodes (8): FFmpeg in Remotion, Trimming videos, Adaptive Silence Detection, Identifying leading and trailing silence, Interpreting the output, Step 1: Measure loudness with `loudnorm`, Step 2: Detect silences using adaptive threshold, Using with Remotion's `<Video>` component
+Cohesion: 0.33
+Nodes (6): Adaptive Silence Detection, Identifying leading and trailing silence, Interpreting the output, Step 1: Measure loudness with `loudnorm`, Step 2: Detect silences using adaptive threshold, Using with Remotion's `<Video>` component
 
 ### Community 297 - "3D Flyover — architecture reference"
 Cohesion: 0.20
@@ -1949,12 +1941,12 @@ Cohesion: 0.20
 Nodes (9): 1. Provider initialization, 2. The camera path — structure & generation, 3. Camera animation per frame (position, heading, pitch, bank), 3D Flyover — architecture reference, 4. The feel — proven water-wars values, 5. The complete component, 6. Render, City (+1 more)
 
 ### Community 304 - "skills/remotion-markup/remotion-maps/techniques/mapbox/TECHNIQUE.md"
-Cohesion: 0.12
-Nodes (14): Moving Map Render Stability, Plate sizing and sharpness, Required pattern: fixed map plate, Symptom and cause, Verification, Animated flight route example, Basic map example, Camera guidance (+6 more)
+Cohesion: 0.20
+Nodes (9): Animated flight route example, Basic map example, Camera guidance, Core rules, Lines, Markers and labels, Prerequisites, Rendering (+1 more)
 
 ### Community 305 - "skills/remotion-markup/remotion-maps/techniques/maplibre/TECHNIQUE.md"
-Cohesion: 0.12
-Nodes (14): Moving Map Render Stability, Plate sizing and sharpness, Required pattern: fixed map plate, Symptom and cause, Verification, Animated flight route example, Basic map example, Camera guidance (+6 more)
+Cohesion: 0.20
+Nodes (9): Animated flight route example, Basic map example, Camera guidance, Core rules, Lines, Markers and labels, Prerequisites, Rendering (+1 more)
 
 ### Community 306 - "gradient-mesh/effect.js"
 Cohesion: 0.33
@@ -1975,6 +1967,10 @@ Nodes (8): From a brand, From a reference, Make it re-brandable, Presets, The lo
 ### Community 311 - "Steps"
 Cohesion: 0.22
 Nodes (8): 1. Install the component, 2. Read the snippet, 3. Wire into your composition, 4. Lint and preview, 5. Customize, Scenario, Steps, Worked Example: Adding a Component
+
+### Community 312 - "gemini-auth_test.py"
+Cohesion: 0.07
+Nodes (4): AuthenticationTests, TestFixtureValidation, TestMetricMath, TestThresholdGate
 
 ### Community 313 - ".agents/skills/remotion-best-practices/remotion-maps/REFERENCE.md"
 Cohesion: 0.22
@@ -2077,12 +2073,12 @@ Cohesion: 0.22
 Nodes (13): assinatura(), assinatura_html(), base_css(), escreve(), folha_resumo(), perfis(), com_nome(), disco() (+5 more)
 
 ### Community 339 - "Using audio in Remotion"
-Cohesion: 0.12
-Nodes (15): Delaying, Importing Audio, Looping, Muting, Pitch, Prerequisites, Speed, Trimming (+7 more)
+Cohesion: 0.20
+Nodes (10): Delaying, Importing Audio, Looping, Muting, Pitch, Prerequisites, Speed, Trimming (+2 more)
 
-### Community 340 - "wait-bgm.mjs"
-Cohesion: 0.12
-Nodes (10): argv, audioMetaPath, base, die(), hyperframesDir, intervalMs, outPath, started (+2 more)
+### Community 340 - ".render"
+Cohesion: 0.21
+Nodes (4): clamp(), ease(), spread(), unease()
 
 ### Community 341 - "scripts"
 Cohesion: 0.22
@@ -2345,8 +2341,8 @@ Cohesion: 0.29
 Nodes (7): Failure Modes, Step 1: Read the Three Signals, Step 2: Turn Signals into Evidence-Ranked Concepts, Step 3: Branch on Account State, Step 4: The Roadmap Artifact, Step 5: The Monthly Creative Retro, The Creative Strategy Loop
 
 ### Community 406 - "gerar_pdf.py"
-Cohesion: 0.23
-Nodes (13): doc(), fluido(), main(), p1(), p2(), p3(), p4(), p5() (+5 more)
+Cohesion: 0.09
+Nodes (6): css(), doc(), fluido(), gerar(), main(), rod()
 
 ### Community 407 - "Static Ad Template Library"
 Cohesion: 0.29
@@ -2468,9 +2464,9 @@ Nodes (6): Contradictions to avoid, The body, in order, 3,000 to 8,000 bytes, Th
 Cohesion: 0.33
 Nodes (3): badge, Hero(), HeroProps
 
-### Community 437 - ".claude/skills/remotion-best-practices/remotion-maps/REFERENCE.md"
-Cohesion: 0.29
-Nodes (3): Build, Overlays and Interactivity, Static map
+### Community 437 - "bake-basemap.mjs"
+Cohesion: 0.18
+Nodes (5): CENTER, COUNTRIES, framesDir, MARGIN, N
 
 ### Community 438 - "CesiumJS — 3D flyovers in Remotion"
 Cohesion: 0.29
@@ -2513,8 +2509,8 @@ Cohesion: 0.29
 Nodes (6): Best practices, Checking text overflow, Fitting text to a width, Measuring text dimensions, Measuring text in Remotion, Prerequisites
 
 ### Community 448 - "skills/remotion-markup/remotion-maps/REFERENCE.md"
-Cohesion: 0.10
-Nodes (16): [CesiumJS](techniques/cesium/TECHNIQUE.md), [Mapbox](techniques/mapbox/TECHNIQUE.md), [MapLibre](techniques/maplibre/TECHNIQUE.md), [MapTiler](techniques/maptiler/TECHNIQUE.md), Remotion Maps, [Static map](techniques/static-map/TECHNIQUE.md), Build the flight, Camera behavior (+8 more)
+Cohesion: 0.29
+Nodes (3): Build, Overlays and Interactivity, Static map
 
 ### Community 449 - "bakeDraw"
 Cohesion: 0.22
@@ -2523,6 +2519,10 @@ Nodes (14): bakeDpr(), bakeDraw(), bakeOne(), grounds(), groundSpec(), liveOn(),
 ### Community 450 - "skills/remotion-markup/timing.md"
 Cohesion: 0.29
 Nodes (6): Animating scale, Bézier easing, Multiple keyframes, Posterization, Spring easing, Studio-editable animation patterns
+
+### Community 451 - "contrast"
+Cohesion: 0.29
+Nodes (7): Available effects, Visual and pixel effects, contrast(), Available effects, Visual and pixel effects, Available effects, Visual and pixel effects
 
 ### Community 452 - "silk-folds/effect.js"
 Cohesion: 0.52
@@ -2701,7 +2701,7 @@ Cohesion: 0.33
 Nodes (6): Domain to trio, when the prompt names no shape, How to pick, Macrostructures, SaaS section deck: deal it, do not sequence it, The 21 macrostructures, index, The fingerprint: six axes
 
 ### Community 496 - "Remotion Maps"
-Cohesion: 0.33
+Cohesion: 0.22
 Nodes (6): [CesiumJS](techniques/cesium/TECHNIQUE.md), [Mapbox](techniques/mapbox/TECHNIQUE.md), [MapLibre](techniques/maplibre/TECHNIQUE.md), [MapTiler](techniques/maptiler/TECHNIQUE.md), Remotion Maps, [Static map](techniques/static-map/TECHNIQUE.md)
 
 ### Community 497 - "Moving Map Render Stability"
@@ -2780,13 +2780,13 @@ Nodes (5): Moving Map Render Stability, Plate sizing and sharpness, Required pat
 Cohesion: 0.33
 Nodes (5): 2025-01-12, 2026-01-12, 2026-01-13, Added, Changelog
 
-### Community 517 - "Background music (BGM)"
-Cohesion: 0.22
-Nodes (8): Background music (BGM), Driving it from the request, Failure modes, HeyGen retrieval (default), Local generation (fallback) — Lyria → MusicGen, Lyria knobs (direct recipe use), Mood inference (the generate prompt), inferBgmPrompt()
+### Community 517 - "CesiumJS — 3D flyovers in Remotion"
+Cohesion: 0.29
+Nodes (7): Build the flight, Camera behavior, CesiumJS — 3D flyovers in Remotion, Credentials, Files, Mechanics, Modes
 
 ### Community 518 - "test_skill_script_paths.py"
-Cohesion: 0.28
-Nodes (5): Custom effects, Custom effects, resolve(), shipped_invocations(), SkillScriptPathsTest
+Cohesion: 0.24
+Nodes (6): Custom effects, Custom effects, Custom effects, resolve(), shipped_invocations(), SkillScriptPathsTest
 
 ### Community 519 - "Platform Comparison"
 Cohesion: 0.40
@@ -3164,9 +3164,13 @@ Nodes (3): Compose the result, Generate the layers, Video matting
 Cohesion: 0.22
 Nodes (8): Cadeia e arquivos de passagem, Como iniciar, Estúdio de social media: a cadeia completa, Hierarquia, Modelo do `00-ficha.md`, Portões com o cliente, Regras da casa (valem para todos), Regras de revisão
 
+### Community 628 - "aurora-curtains/effect.js"
+Cohesion: 0.52
+Nodes (6): at(), L(), mount(), params, tones(), uniforms()
+
 ### Community 629 - "02 · Textos · AGÊNCIA"
 Cohesion: 0.25
-Nodes (7): 02 · Textos · AGÊNCIA, Gancho alternativo da legenda (para o teste B), Legenda (Instagram e TikTok), Mensagem da DM (ManyChat, palavra AGÊNCIA), Respostas públicas ao comentário (escolher uma por vez, variar), Texto do PDF, Texto na tela (cena a cena)
+Nodes (7): 02 · Textos · AGÊNCIA, Gancho alternativo da legenda (para o teste B), Legenda (Instagram e TikTok), Mensagem da DM (ManyChat, palavra AGÊNCIA), Respostas públicas ao comentário (escolher uma por vez, variar), Texto do PDF isca, do guia e da página de venda, Texto na tela (cena a cena)
 
 ### Community 666 - "paths"
 Cohesion: 0.25
@@ -3176,17 +3180,17 @@ Nodes (7): media, autoProxy, paths, assets, blocks, components, $schema
 Cohesion: 0.46
 Nodes (7): clearOfViolet(), crossesViolet(), mount(), neighbour(), params, tones(), uniforms()
 
-### Community 668 - "transcript-cut.test.mjs"
-Cohesion: 0.38
-Nodes (4): cutVideo(), fixture(), run(), SCRIPT
+### Community 668 - "Remotion Maps"
+Cohesion: 0.33
+Nodes (6): [CesiumJS](techniques/cesium/TECHNIQUE.md), [Mapbox](techniques/mapbox/TECHNIQUE.md), [MapLibre](techniques/maplibre/TECHNIQUE.md), [MapTiler](techniques/maptiler/TECHNIQUE.md), Remotion Maps, [Static map](techniques/static-map/TECHNIQUE.md)
 
-### Community 669 - ".claude/skills/remotion-best-practices/remotion-markup/remotion-maps/REFERENCE.md"
-Cohesion: 0.29
-Nodes (3): Build, Overlays and Interactivity, Static map
+### Community 669 - "Moving Map Render Stability"
+Cohesion: 0.33
+Nodes (5): Moving Map Render Stability, Plate sizing and sharpness, Required pattern: fixed map plate, Symptom and cause, Verification
 
-### Community 670 - "CesiumJS — 3D flyovers in Remotion"
-Cohesion: 0.29
-Nodes (7): Build the flight, Camera behavior, CesiumJS — 3D flyovers in Remotion, Credentials, Files, Mechanics, Modes
+### Community 670 - "Moving Map Render Stability"
+Cohesion: 0.33
+Nodes (5): Moving Map Render Stability, Plate sizing and sharpness, Required pattern: fixed map plate, Symptom and cause, Verification
 
 ### Community 671 - "Reel: do roteiro ao MP4"
 Cohesion: 0.29
@@ -3204,37 +3208,21 @@ Nodes (6): Bulk CSV Output, Creative Review Page (client / stakeholder approval)
 Cohesion: 0.33
 Nodes (6): Google Ads (Responsive Search Ads), LinkedIn Ads, Meta Ads (Facebook/Instagram), Platform Specs, TikTok Ads, Twitter/X Ads
 
-### Community 675 - "Per-Platform Notes"
-Cohesion: 0.33
-Nodes (6): Bluesky, Hacker News, LinkedIn, Per-Platform Notes, Reddit, Twitter/X
-
-### Community 676 - "Content Repurposing System"
-Cohesion: 0.33
-Nodes (6): Blog Post → Social Content, Content Repurposing System, Newsletter → Social Content, Podcast / Video → Social Content, Repurposing Workflow, Webinar / Live Event → Social Content
-
-### Community 677 - "Remotion Maps"
-Cohesion: 0.33
-Nodes (6): [CesiumJS](techniques/cesium/TECHNIQUE.md), [Mapbox](techniques/mapbox/TECHNIQUE.md), [MapLibre](techniques/maplibre/TECHNIQUE.md), [MapTiler](techniques/maptiler/TECHNIQUE.md), Remotion Maps, [Static map](techniques/static-map/TECHNIQUE.md)
-
-### Community 678 - "Moving Map Render Stability"
-Cohesion: 0.33
-Nodes (5): Moving Map Render Stability, Plate sizing and sharpness, Required pattern: fixed map plate, Symptom and cause, Verification
-
-### Community 679 - "Moving Map Render Stability"
-Cohesion: 0.33
-Nodes (5): Moving Map Render Stability, Plate sizing and sharpness, Required pattern: fixed map plate, Symptom and cause, Verification
+### Community 675 - "caustics/effect.js"
+Cohesion: 0.60
+Nodes (5): mount(), params, tones(), uniforms(), violet()
 
 ### Community 680 - "01 · Pauta e prova · AGÊNCIA"
 Cohesion: 0.33
 Nodes (5): 01 · Pauta e prova · AGÊNCIA, A pauta, Fatos usados no reel e no PDF (todos conferidos em fonte oficial em 03/12/2026), Fora do reel e do PDF (não verificado ou desnecessário), O que mostrar na tela
 
 ### Community 681 - "02 · Roteiro · AGÊNCIA"
-Cohesion: 0.33
-Nodes (5): 02 · Roteiro · AGÊNCIA, Ganchos A/B (primeira frase; o resto do roteiro não muda), Guia de gravação (para o Caio), Tabela de cenas (tempos estimados; o gerador troca pelos tempos da voz real), Texto para gravar (uma frase por linha, uma frase por take)
+Cohesion: 0.29
+Nodes (6): 02 · Roteiro · AGÊNCIA, CTA novo · AGUARDANDO REAPROVAÇÃO DO CAIO (03/12/2026), Ganchos A/B (primeira frase; o resto do roteiro não muda), Guia de gravação (para o Caio), Tabela de cenas (tempos estimados; o gerador troca pelos tempos da voz real), Texto para gravar (uma frase por linha, uma frase por take)
 
 ### Community 682 - "04 · Peças · AGÊNCIA"
-Cohesion: 0.33
-Nodes (5): 04 · Peças · AGÊNCIA, Fontes e imagens, Limpeza do .zip (dados de cliente e gosto pessoal), Não feito (de propósito), Páginas do PDF
+Cohesion: 0.20
+Nodes (9): 04 · Peças · AGÊNCIA, Conteúdo do .zip pago, Fontes e imagens, Gerar tudo de novo, Limpeza dos agentes (rodada 1, segue valendo), Não feito (de propósito), O que vai para quem, Plugar o pagamento (quando o Caio escolher a plataforma) (+1 more)
 
 ### Community 683 - "04 · Vídeo · AGÊNCIA"
 Cohesion: 0.33
@@ -3261,12 +3249,12 @@ Cohesion: 0.40
 Nodes (4): Decisões e histórico, Portões, Reel AGÊNCIA · Os 17 agentes: uma agência de social media dentro do Claude, Status
 
 ### Community 689 - "05 · Revisão · AGÊNCIA"
-Cohesion: 0.40
-Nodes (4): 05 · Revisão · AGÊNCIA, Compliance, Revisão de design, Revisão de texto
+Cohesion: 0.22
+Nodes (8): 05 · Revisão · AGÊNCIA, Compliance, Compliance, Revisão de design, Revisão de design, Revisão de texto, Revisão de texto, Rodada 2 · 03/12/2026 · modelo "isca grátis + venda"
 
 ### Community 690 - "06 · Aprovação interna · AGÊNCIA"
-Cohesion: 0.40
-Nodes (4): 06 · Aprovação interna · AGÊNCIA, Ajustes em aberto, Conferência com a estratégia, Veredito
+Cohesion: 0.29
+Nodes (6): 06 · Aprovação interna · AGÊNCIA, Ajustes em aberto, Conferência com a estratégia, Portão 1 · Caio · 03/12/2026, Rodada 2 · 03/12/2026 · isca grátis + venda, Veredito
 
 ### Community 691 - "fonte-agentes-agencia/.claude/agents/analista-de-resultados.md"
 Cohesion: 0.40
@@ -3328,37 +3316,9 @@ Nodes (4): Entrega: sua seção em `trabalhos/<cliente>/09-revisao.md`, O que ve
 Cohesion: 0.40
 Nodes (4): Entrega: `trabalhos/<cliente>/07-roteiros.md`, Posição, Regras, Stories
 
-### Community 706 - "Analytics & Optimization"
-Cohesion: 0.50
-Nodes (4): Analytics & Optimization, Metrics That Matter, Optimization Actions, Weekly Review
-
-### Community 707 - "Engagement Strategy"
-Cohesion: 0.50
-Nodes (4): Building Relationships, Daily Engagement Routine (30 min), Engagement Strategy, Quality Comments
-
-### Community 708 - "Scheduling Best Practices"
-Cohesion: 0.50
-Nodes (4): Publishing From Your Agent, Queue Management, Scheduling Best Practices, When to Schedule vs. Post Live
-
-### Community 709 - ".claude/skills/remotion-best-practices/remotion-markup/images.md"
-Cohesion: 0.50
-Nodes (3): Dynamic image paths, Getting image dimensions, Sizing and positioning
-
-### Community 710 - "Video matting"
-Cohesion: 0.50
-Nodes (3): Compose the result, Generate the layers, Video matting
-
 ### Community 711 - "fonte-agentes-agencia/.claude/agents/estrategista.md"
 Cohesion: 0.50
 Nodes (3): Entrega: `trabalhos/<cliente>/03-estrategia.md`, Posição, Regras
-
-### Community 712 - "Content Ideas by Situation"
-Cohesion: 0.67
-Nodes (3): Content Ideas by Situation, When You're Starting Out, When You're Stuck
-
-### Community 713 - "Content Pillars Framework"
-Cohesion: 0.67
-Nodes (3): Content Pillars Framework, Example for a SaaS Founder, Pillar Development Questions
 
 ## Knowledge Gaps
 - **60 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
@@ -3366,17 +3326,17 @@ Nodes (3): Content Pillars Framework, Example for a SaaS Founder, Pillar Develop
 ## Suggested Questions
 _Questions this graph is uniquely positioned to answer:_
 
-- **Why does `contrast()` connect `sloplint-render.mjs` to `Color correction`, `outline`, `test_skill_script_paths.py`?**
-  _High betweenness centrality (0.116) - this node is a cross-community bridge._
+- **Why does `contrast()` connect `contrast` to `test_skill_script_paths.py`, `Color correction`, `Color correction`, `sloplint-render.mjs`?**
+  _High betweenness centrality (0.113) - this node is a cross-community bridge._
 - **Are the 2 inferred relationships involving `shader()` (e.g. with `fx.js` and `draw()`) actually correct?**
   _`shader()` has 2 INFERRED edges - model-reasoned connections that need verification._
 - **Should `ref_node_fs` be split into smaller, more focused modules?**
-  _Cohesion score 0.03717948717948718 - nodes in this community are weakly interconnected._
-- **Why does `resolve()` connect `test_skill_script_paths.py` to `outline`?**
-  _High betweenness centrality (0.079) - this node is a cross-community bridge._
+  _Cohesion score 0.03650586701434159 - nodes in this community are weakly interconnected._
+- **Why does `outline()` connect `diagram.js` to `contrast`, `Color correction`, `Color correction`, `test_skill_script_paths.py`, `.render`?**
+  _High betweenness centrality (0.061) - this node is a cross-community bridge._
 - **Should `core.py` be split into smaller, more focused modules?**
-  _Cohesion score 0.041274817136886105 - nodes in this community are weakly interconnected._
-- **Why does `outline()` connect `outline` to `diagram.js`, `Diagram`, `Color correction`, `test_skill_script_paths.py`?**
-  _High betweenness centrality (0.065) - this node is a cross-community bridge._
+  _Cohesion score 0.04341736694677871 - nodes in this community are weakly interconnected._
 - **Should `sloplint.mjs` be split into smaller, more focused modules?**
   _Cohesion score 0.031007751937984496 - nodes in this community are weakly interconnected._
+- **Should `design_system.py` be split into smaller, more focused modules?**
+  _Cohesion score 0.029871266091738534 - nodes in this community are weakly interconnected._
