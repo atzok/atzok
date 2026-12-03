@@ -8400,9 +8400,9 @@
     "semantic_hash": ""
   },
   "producao/pipeline/README.md": {
-    "mtime": 1796313393.4865887,
-    "seen": 1796313483.3297005,
-    "ast_hash": "298f31aec0dd50465634134d327ec61b",
+    "mtime": 1796317380.6648905,
+    "seen": 1796317385.1014361,
+    "ast_hash": "c8b552f12559e17109ece36d7d53e0b6",
     "semantic_hash": ""
   },
   "producao/reels/2026-12-07-agencia/00-ficha.md": {
@@ -8442,9 +8442,9 @@
     "semantic_hash": ""
   },
   "producao/reels/2026-12-07-agencia/04-video/README.md": {
-    "mtime": 1796313399.634589,
-    "seen": 1796313483.3297203,
-    "ast_hash": "cefa21f0607c9090b97715cff5d85c11",
+    "mtime": 1796317380.6608906,
+    "seen": 1796317385.1014676,
+    "ast_hash": "a0c423ba23d77aad7483600e71ad3575",
     "semantic_hash": ""
   },
   "producao/reels/2026-12-07-agencia/04-video/animatic/compositions/aprovar.html": {
@@ -9165,6 +9165,120 @@
     "mtime": 1796315580.8894615,
     "seen": 1796315814.7412047,
     "ast_hash": "7313646c42a404b19eb9aa903e1dd034",
+    "semantic_hash": ""
+  },
+  "producao/reels/2026-12-07-agencia/04-video/final/hyperframes.json": {
+    "mtime": 1796317243.377473,
+    "seen": 1796317385.1005814,
+    "ast_hash": "e24b20721fb49afebc008d5210341967",
+    "semantic_hash": ""
+  },
+  "producao/reels/2026-12-07-agencia/04-video/final/meta.json": {
+    "mtime": 1796317243.377528,
+    "seen": 1796317385.1005833,
+    "ast_hash": "3011320c259e15832d7b3be20cd30129",
+    "semantic_hash": ""
+  },
+  "producao/reels/2026-12-07-agencia/04-video/final/timing.json": {
+    "mtime": 1796317243.3777392,
+    "seen": 1796317385.100586,
+    "ast_hash": "7cc6e3599bdc6e748368322c50ac95e7",
+    "semantic_hash": ""
+  },
+  "producao/reels/2026-12-07-agencia/04-video/final/compositions/aprovar.html": {
+    "mtime": 1796317243.3766842,
+    "seen": 1796317385.101478,
+    "ast_hash": "52a3cf7a1100b61b45c82086c02701ad",
+    "semantic_hash": ""
+  },
+  "producao/reels/2026-12-07-agencia/04-video/final/compositions/assinatura.html": {
+    "mtime": 1796317243.3770278,
+    "seen": 1796317385.101479,
+    "ast_hash": "f8a68bc1051612909392bfb6b06c8c8c",
+    "semantic_hash": ""
+  },
+  "producao/reels/2026-12-07-agencia/04-video/final/compositions/cta.html": {
+    "mtime": 1796317243.376975,
+    "seen": 1796317385.1014802,
+    "ast_hash": "4558600b3b1dadf2948a3720878d9cef",
+    "semantic_hash": ""
+  },
+  "producao/reels/2026-12-07-agencia/04-video/final/compositions/hook.html": {
+    "mtime": 1796317243.376252,
+    "seen": 1796317385.101481,
+    "ast_hash": "7c0f3d1708180d2ff821154b0695d141",
+    "semantic_hash": ""
+  },
+  "producao/reels/2026-12-07-agencia/04-video/final/compositions/legenda.html": {
+    "mtime": 1796317243.3773344,
+    "seen": 1796317385.101482,
+    "ast_hash": "a777b4cb4926494f4dfecbc1ef31f814",
+    "semantic_hash": ""
+  },
+  "producao/reels/2026-12-07-agencia/04-video/final/compositions/revelacao.html": {
+    "mtime": 1796317243.3765495,
+    "seen": 1796317385.1014833,
+    "ast_hash": "c5b419ef56e660834366d67ab615aca6",
+    "semantic_hash": ""
+  },
+  "producao/reels/2026-12-07-agencia/04-video/final/compositions/time.html": {
+    "mtime": 1796317243.3764088,
+    "seen": 1796317385.101484,
+    "ast_hash": "9c617eb2089c53a09dbadecc4e2de6a4",
+    "semantic_hash": ""
+  },
+  "producao/reels/2026-12-07-agencia/04-video/final/index.html": {
+    "mtime": 1796317243.3774033,
+    "seen": 1796317385.1014848,
+    "ast_hash": "0d2a54db1e7cc030ba828db71bb306fa",
+    "semantic_hash": ""
+  },
+  "producao/reels/2026-12-07-agencia/04-video/final/assets/caio-brilho.svg": {
+    "mtime": 1796317243.3688855,
+    "seen": 1796317385.1017573,
+    "ast_hash": "49c3af887d9e3dc7a02a8877075abcd2",
+    "semantic_hash": ""
+  },
+  "producao/reels/2026-12-07-agencia/04-video/final/assets/caio-claro.svg": {
+    "mtime": 1796317243.3760378,
+    "seen": 1796317385.1017585,
+    "ast_hash": "6bef2bf31dc8a69887a24afbf38d8480",
+    "semantic_hash": ""
+  },
+  "producao/reels/2026-12-07-agencia/04-video/final/assets/caio-falando.svg": {
+    "mtime": 1796317243.3750434,
+    "seen": 1796317385.1017594,
+    "ast_hash": "07a61cfdca469dfaefa3ef04eb88f8a2",
+    "semantic_hash": ""
+  },
+  "producao/reels/2026-12-07-agencia/04-video/final/assets/caio-normal.svg": {
+    "mtime": 1796317243.374399,
+    "seen": 1796317385.1017601,
+    "ast_hash": "c751e51bba501e6f966b721fbdb8037b",
+    "semantic_hash": ""
+  },
+  "producao/reels/2026-12-07-agencia/04-video/final/frames/contact-sheet.jpg": {
+    "mtime": 1796317350.0208895,
+    "seen": 1796317385.101761,
+    "ast_hash": "eb29bbf569a03c93ca0d38fdfe231782",
+    "semantic_hash": ""
+  },
+  "producao/reels/2026-12-07-agencia/04-video/final/frames/frame-00-at-1s.png": {
+    "mtime": 1796317349.3768895,
+    "seen": 1796317385.1017618,
+    "ast_hash": "1bed1ddbb3c2de5499dc5514c4d494fa",
+    "semantic_hash": ""
+  },
+  "producao/reels/2026-12-07-agencia/04-video/final/frames/frame-01-at-20.5s.png": {
+    "mtime": 1796317349.5168893,
+    "seen": 1796317385.1017623,
+    "ast_hash": "bdc770a0d2ac2d06b169f06ef4bfba46",
+    "semantic_hash": ""
+  },
+  "producao/reels/2026-12-07-agencia/04-video/final/frames/frame-02-at-40s.png": {
+    "mtime": 1796317349.6648893,
+    "seen": 1796317385.101763,
+    "ast_hash": "6a857c68117001eb8d58a7812228e867",
     "semantic_hash": ""
   }
 }

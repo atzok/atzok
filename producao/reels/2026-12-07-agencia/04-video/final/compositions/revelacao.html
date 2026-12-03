@@ -1,0 +1,89 @@
+<template>
+  <style>
+    #root { position:absolute; inset:0; overflow:hidden; background:#F3EFE6;
+      background-image:linear-gradient(rgba(20,20,20,.06) 1px,transparent 1px),linear-gradient(90deg,rgba(20,20,20,.06) 1px,transparent 1px);background-size:72px 72px; font-family:'Inter'; color:#141414; -webkit-font-smoothing:antialiased; }
+    #root .mono { font-family:'Space Mono'; }
+    #root .wm { font-family:'Archivo Black'; letter-spacing:-.035em; line-height:.9; }
+    #root .abs { position:absolute; }
+    
+    #root .rv-f { left:24px; width:620px; height:54px; display:flex; align-items:center; gap:16px; opacity:0; }
+    #root .rv-ok { margin-left:auto; width:36px; text-align:center; font-weight:900; font-size:32px; color:#1F9D55; opacity:0; }
+    
+  </style>
+  <div id="root" data-composition-id="revelacao" data-width="1080" data-height="1920">
+
+    <div id="rv-ger" class="abs" style="left:120px;top:300px;width:768px;height:124px;border-radius:22px;background:#141414;opacity:0">
+      <img class="abs" src="assets/caio-claro.svg" style="left:22px;top:12px;width:100px;image-rendering:pixelated" alt="">
+      <div class="abs mono" style="left:140px;top:20px;font-size:36px;color:#F3EFE6;font-weight:700">gerente-de-projetos</div>
+      <div class="abs" style="left:140px;top:72px;font-size:28px;color:#F3EFE6;opacity:.75">conduz a esteira</div>
+    </div>
+    <div id="rv-box" class="abs" style="left:120px;top:452px;width:768px;height:104px;border:4px solid #141414;border-radius:20px;background:#FBF9F4;opacity:0">
+      <div class="abs mono" style="left:26px;top:28px;font-size:34px;white-space:nowrap"><span style="color:#EB4E12">&gt;</span> <span id="rv-c0" style="display:none">/</span><span id="rv-c1" style="display:none">e</span><span id="rv-c2" style="display:none">s</span><span id="rv-c3" style="display:none">t</span><span id="rv-c4" style="display:none">u</span><span id="rv-c5" style="display:none">d</span><span id="rv-c6" style="display:none">i</span><span id="rv-c7" style="display:none">o</span><span id="rv-c8" style="display:none">-</span><span id="rv-c9" style="display:none">s</span><span id="rv-c10" style="display:none">o</span><span id="rv-c11" style="display:none">c</span><span id="rv-c12" style="display:none">i</span><span id="rv-c13" style="display:none">a</span><span id="rv-c14" style="display:none">l</span><span id="rv-c15" style="display:none">&nbsp;</span><span id="rv-c16" style="display:none">C</span><span id="rv-c17" style="display:none">l</span><span id="rv-c18" style="display:none">í</span><span id="rv-c19" style="display:none">n</span><span id="rv-c20" style="display:none">i</span><span id="rv-c21" style="display:none">c</span><span id="rv-c22" style="display:none">a</span><span id="rv-c23" style="display:none">&nbsp;</span><span id="rv-c24" style="display:none">E</span><span id="rv-c25" style="display:none">x</span><span id="rv-c26" style="display:none">e</span><span id="rv-c27" style="display:none">m</span><span id="rv-c28" style="display:none">p</span><span id="rv-c29" style="display:none">l</span><span id="rv-c30" style="display:none">o</span><span style="display:inline-block;width:18px;height:34px;background:#EB4E12;vertical-align:-5px;margin-left:3px"></span></div>
+    </div>
+    <div id="rv-pasta" class="abs" style="left:120px;top:584px;width:768px;height:456px;border:3px solid #141414;border-radius:20px;background:#FBF9F4;opacity:0">
+      <div class="abs" style="left:24px;top:24px;width:44px;height:32px;border-radius:5px;background:#EB4E12"></div>
+      <div class="abs mono" style="left:84px;top:18px;font-size:30px;font-weight:700">trabalhos/clinica-exemplo/</div>
+      <div id="rv-hl" class="abs" style="left:10px;top:80px;width:742px;height:54px;border-radius:12px;background:rgba(235,78,18,.16);opacity:0"></div>
+<div id="rv-f0" class="abs rv-f" style="top:84px"><span class="mono" style="font-size:32px">00-ficha.md</span><span id="rv-ok0" class="rv-ok">✓</span></div>
+<div id="rv-f1" class="abs rv-f" style="top:142px"><span class="mono" style="font-size:32px">01-briefing.md</span><span id="rv-ok1" class="rv-ok">✓</span></div>
+<div id="rv-f2" class="abs rv-f" style="top:200px"><span class="mono" style="font-size:32px">03-estrategia.md</span><span id="rv-ok2" class="rv-ok">✓</span></div>
+<div id="rv-f3" class="abs rv-f" style="top:258px"><span class="mono" style="font-size:32px">05-direcao-visual.md</span><span id="rv-ok3" class="rv-ok">✓</span></div>
+<div id="rv-f4" class="abs rv-f" style="top:316px"><span class="mono" style="font-size:32px">07-textos.md</span><span id="rv-ok4" class="rv-ok">✓</span></div>
+<div id="rv-f5" class="abs rv-f" style="top:374px"><span class="mono" style="font-size:32px">09-revisao.md</span><span id="rv-ok5" class="rv-ok">✓</span></div>
+    </div>
+  </div>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true });
+      tl.fromTo("#rv-ger", { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.38, ease: "expo.out" }, 1.070);
+      tl.fromTo("#rv-box", { opacity: 0, y: 24 }, { opacity: 1, y: 0, duration: 0.3, ease: "expo.out" }, 2.820);
+      tl.set("#rv-c0", { display: "inline" }, 3.120);
+      tl.set("#rv-c1", { display: "inline" }, 3.165);
+      tl.set("#rv-c2", { display: "inline" }, 3.210);
+      tl.set("#rv-c3", { display: "inline" }, 3.255);
+      tl.set("#rv-c4", { display: "inline" }, 3.300);
+      tl.set("#rv-c5", { display: "inline" }, 3.345);
+      tl.set("#rv-c6", { display: "inline" }, 3.390);
+      tl.set("#rv-c7", { display: "inline" }, 3.435);
+      tl.set("#rv-c8", { display: "inline" }, 3.480);
+      tl.set("#rv-c9", { display: "inline" }, 3.525);
+      tl.set("#rv-c10", { display: "inline" }, 3.570);
+      tl.set("#rv-c11", { display: "inline" }, 3.615);
+      tl.set("#rv-c12", { display: "inline" }, 3.660);
+      tl.set("#rv-c13", { display: "inline" }, 3.705);
+      tl.set("#rv-c14", { display: "inline" }, 3.750);
+      tl.set("#rv-c15", { display: "inline" }, 3.795);
+      tl.set("#rv-c16", { display: "inline" }, 3.840);
+      tl.set("#rv-c17", { display: "inline" }, 3.885);
+      tl.set("#rv-c18", { display: "inline" }, 3.930);
+      tl.set("#rv-c19", { display: "inline" }, 3.975);
+      tl.set("#rv-c20", { display: "inline" }, 4.020);
+      tl.set("#rv-c21", { display: "inline" }, 4.065);
+      tl.set("#rv-c22", { display: "inline" }, 4.110);
+      tl.set("#rv-c23", { display: "inline" }, 4.155);
+      tl.set("#rv-c24", { display: "inline" }, 4.200);
+      tl.set("#rv-c25", { display: "inline" }, 4.245);
+      tl.set("#rv-c26", { display: "inline" }, 4.290);
+      tl.set("#rv-c27", { display: "inline" }, 4.335);
+      tl.set("#rv-c28", { display: "inline" }, 4.380);
+      tl.set("#rv-c29", { display: "inline" }, 4.425);
+      tl.set("#rv-c30", { display: "inline" }, 4.470);
+      tl.fromTo("#rv-pasta", { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.35, ease: "expo.out" }, 6.360);
+      tl.fromTo("#rv-f0", { opacity: 0, x: -24 }, { opacity: 1, x: 0, duration: 0.25, ease: "expo.out" }, 6.660);
+      tl.fromTo("#rv-ok0", { opacity: 0, scale: 0.4 }, { opacity: 1, scale: 1, duration: 0.2, ease: "back.out(3)" }, 9.170);
+      tl.fromTo("#rv-f1", { opacity: 0, x: -24 }, { opacity: 1, x: 0, duration: 0.25, ease: "expo.out" }, 6.960);
+      tl.fromTo("#rv-ok1", { opacity: 0, scale: 0.4 }, { opacity: 1, scale: 1, duration: 0.2, ease: "back.out(3)" }, 9.653);
+      tl.fromTo("#rv-f2", { opacity: 0, x: -24 }, { opacity: 1, x: 0, duration: 0.25, ease: "expo.out" }, 7.260);
+      tl.fromTo("#rv-ok2", { opacity: 0, scale: 0.4 }, { opacity: 1, scale: 1, duration: 0.2, ease: "back.out(3)" }, 10.137);
+      tl.fromTo("#rv-f3", { opacity: 0, x: -24 }, { opacity: 1, x: 0, duration: 0.25, ease: "expo.out" }, 7.560);
+      tl.fromTo("#rv-ok3", { opacity: 0, scale: 0.4 }, { opacity: 1, scale: 1, duration: 0.2, ease: "back.out(3)" }, 10.620);
+      tl.fromTo("#rv-f4", { opacity: 0, x: -24 }, { opacity: 1, x: 0, duration: 0.25, ease: "expo.out" }, 7.860);
+      tl.fromTo("#rv-ok4", { opacity: 0, scale: 0.4 }, { opacity: 1, scale: 1, duration: 0.2, ease: "back.out(3)" }, 11.103);
+      tl.fromTo("#rv-f5", { opacity: 0, x: -24 }, { opacity: 1, x: 0, duration: 0.25, ease: "expo.out" }, 8.160);
+      tl.fromTo("#rv-ok5", { opacity: 0, scale: 0.4 }, { opacity: 1, scale: 1, duration: 0.2, ease: "back.out(3)" }, 11.587);
+      tl.fromTo("#rv-hl", { opacity: 0, y: 0 }, { opacity: 1, duration: 0.15 }, 9.050);
+      tl.fromTo("#rv-hl", { y: 0 }, { y: 290, duration: 2.417, ease: "steps(5)", immediateRender: false }, 9.292);
+      window.__timelines["revelacao"] = tl;
+    })();
+  </script>
+</template>

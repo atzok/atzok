@@ -1,0 +1,51 @@
+<template>
+  <style>
+    #root { position:absolute; inset:0; overflow:hidden; background:#F3EFE6;
+      background-image:linear-gradient(rgba(20,20,20,.06) 1px,transparent 1px),linear-gradient(90deg,rgba(20,20,20,.06) 1px,transparent 1px);background-size:72px 72px; font-family:'Inter'; color:#141414; -webkit-font-smoothing:antialiased; }
+    #root .mono { font-family:'Space Mono'; }
+    #root .wm { font-family:'Archivo Black'; letter-spacing:-.035em; line-height:.9; }
+    #root .abs { position:absolute; }
+    
+  </style>
+  <div id="root" data-composition-id="hook" data-width="1080" data-height="1920">
+
+    <div id="hk-rot" class="abs mono" style="left:120px;top:300px;font-size:28px;letter-spacing:.14em;opacity:.75">PRIMEIRO POST</div>
+    <img id="hk-masc" class="abs" src="assets/caio-brilho.svg" style="left:708px;top:292px;width:180px;image-rendering:pixelated" alt="">
+    <div id="hk-t1" class="abs wm" style="left:120px;top:356px;font-size:124px">UMA</div>
+    <div id="hk-t2" class="abs wm" style="left:120px;top:486px;font-size:124px">AGÊNCIA</div>
+    <div id="hk-t3" class="abs wm" style="left:120px;top:616px;font-size:124px">INTEIRA</div>
+    <svg id="hk-risco" class="abs" style="left:112px;top:736px" width="600" height="44" viewBox="0 0 600 44">
+      <path id="hk-risco-p" d="M8 30 C 140 12, 330 8, 590 22" fill="none" stroke="#EB4E12" stroke-width="12" stroke-linecap="round" stroke-dasharray="620" stroke-dashoffset="620"/>
+    </svg>
+    <div id="hk-box" class="abs" style="left:120px;top:812px;width:768px;height:124px;border:4px solid #141414;border-radius:20px;background:#FBF9F4;opacity:0">
+      <div class="abs mono" style="left:30px;top:34px;font-size:42px;white-space:nowrap"><span id="hk-c0" style="display:none">d</span><span id="hk-c1" style="display:none">e</span><span id="hk-c2" style="display:none">n</span><span id="hk-c3" style="display:none">t</span><span id="hk-c4" style="display:none">r</span><span id="hk-c5" style="display:none">o</span><span id="hk-c6" style="display:none">&nbsp;</span><span id="hk-c7" style="display:none">d</span><span id="hk-c8" style="display:none">o</span><span id="hk-c9" style="display:none">&nbsp;</span><span id="hk-c10" style="display:none">C</span><span id="hk-c11" style="display:none">l</span><span id="hk-c12" style="display:none">a</span><span id="hk-c13" style="display:none">u</span><span id="hk-c14" style="display:none">d</span><span id="hk-c15" style="display:none">e</span><span id="hk-cur" style="display:inline-block;width:22px;height:40px;background:#EB4E12;vertical-align:-6px;margin-left:4px"></span></div>
+      <div class="abs" style="right:22px;top:24px;width:68px;height:68px;border-radius:50%;background:#141414"></div>
+    </div>
+  </div>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true });
+      tl.fromTo("#hk-t1, #hk-t2, #hk-t3", { scale: 1.04, transformOrigin: "0% 50%" }, { scale: 1, duration: 0.5, ease: "expo.out", stagger: 0.05 }, 0);
+      tl.fromTo("#hk-masc", { y: 18 }, { y: 0, duration: 0.45, ease: "back.out(2)" }, 0);
+      tl.fromTo("#hk-risco-p", { strokeDashoffset: 620 }, { strokeDashoffset: 0, duration: 0.42, ease: "power2.out" }, 2.020);
+      tl.fromTo("#hk-box", { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.32, ease: "expo.out" }, 2.590);
+      tl.set("#hk-c0", { display: "inline" }, 2.870);
+      tl.set("#hk-c1", { display: "inline" }, 2.905);
+      tl.set("#hk-c2", { display: "inline" }, 2.940);
+      tl.set("#hk-c3", { display: "inline" }, 2.975);
+      tl.set("#hk-c4", { display: "inline" }, 3.010);
+      tl.set("#hk-c5", { display: "inline" }, 3.045);
+      tl.set("#hk-c6", { display: "inline" }, 3.080);
+      tl.set("#hk-c7", { display: "inline" }, 3.115);
+      tl.set("#hk-c8", { display: "inline" }, 3.150);
+      tl.set("#hk-c9", { display: "inline" }, 3.185);
+      tl.set("#hk-c10", { display: "inline" }, 3.220);
+      tl.set("#hk-c11", { display: "inline" }, 3.255);
+      tl.set("#hk-c12", { display: "inline" }, 3.290);
+      tl.set("#hk-c13", { display: "inline" }, 3.325);
+      tl.set("#hk-c14", { display: "inline" }, 3.360);
+      tl.set("#hk-c15", { display: "inline" }, 3.395);
+      window.__timelines["hook"] = tl;
+    })();
+  </script>
+</template>

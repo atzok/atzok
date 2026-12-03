@@ -47,3 +47,5 @@ Mude as falas no `reel.json` (uma frase por item) e gere de novo. Se trocar uma 
 
 ### Regras que o gerador já segue
 1080×1920, 30 fps; texto entre x 120–888 e y 288–1248; nada lido abaixo de 28 px; legenda em grupos de até 3 palavras; @ia.alemdobasico e créditos (Claude, HyperFrames, Whisper) no card final; sem marca da Anthropic.
+
+> Atenção (03/12/2026): no reel AGÊNCIA o render saiu em −11,7 LUFS. Depois do render, meça e normalize o mix final em duas passadas (loudnorm com `measured_*` e `linear=true`, vídeo em `-c:v copy`) até dar −14 LUFS.

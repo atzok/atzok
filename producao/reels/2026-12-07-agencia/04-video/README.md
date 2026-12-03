@@ -26,3 +26,10 @@ Responsável: editor-de-video (sob o diretor-de-arte) · 03/12/2026
 
 ## Som (para a versão final)
 Clique de tecla nas digitações, "tic" nas bolinhas, whoosh no flood do CTA, "plim" nos ✓. Só efeitos com licença comercial; registrar origem aqui.
+
+## Final v1 · 03/12/2026
+- Voz: "Agência Claude roteiro áudio 2.m4a" (Drive, pasta Bruto), take único do Caio. Tratamento: highpass 80 Hz, pausas acima de 0,25 s encurtadas (−35 dB), atempo 1,08 para caber no tempo.
+- Arquivo: `04-video/final/reel-agencia-final.mp4` (fora do Git), 1080×1920, 30 fps, 46,4 s (42,5 s de fala + assinatura).
+- Áudio: −14,0 LUFS integrado, pico −3,6 dBTP (loudnorm em duas passadas sobre o render; o gerador sozinho saiu em −11,7 LUFS).
+- Sem trilha nem efeitos sonoros nesta versão.
+- Frames de conferência em `04-video/final/frames/`.
