@@ -1,0 +1,8 @@
+# @ia.descomplicando: mídia pesada e brutos fora do Git
+producao/**/*.mp4
+producao/**/*.mov
+producao/**/*.wav
+producao/**/*.mp3
+producao/**/*.m4a
+producao/**/audio/
+producao/referencias/img/
