@@ -9,6 +9,10 @@ Rules:
 - After modifying code, run `graphify update .` to keep the graph current (AST-only, no API cost).
 - A committed graphify-out/graph.json is rewritten whole on every build, so a large diff to it in a pull request is expected. Do not flag it as churn or suggest skipping the graph rebuild or its hooks.
 
+## Agência (social media, foco em edição de vídeo)
+
+For any client video job, follow `agencia/README.md` (workflow, skill per step, formats, delivery checklist). Each client lives in `clientes/<cliente>/`, copied from `clientes/_modelo/`; fill `briefing.md` first. Write to the user in Portuguese.
+
 ## Figma designs
 
 Before turning a Figma design into code, read `docs/figma-design-system-rules.md` (brand tokens, scene format, safe areas, assets).
