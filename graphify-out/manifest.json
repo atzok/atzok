@@ -8152,5 +8152,17 @@
     "seen": 1796436225.0781274,
     "ast_hash": "e7e7597bde6612d2ac1a24d5b5590b18",
     "semantic_hash": ""
+  },
+  "clientes/salao-corte-curto/decupagem.md": {
+    "mtime": 1796438745.0793736,
+    "seen": 1796439125.8817835,
+    "ast_hash": "f33a50887412bc9f6499f4b563225ad8",
+    "semantic_hash": ""
+  },
+  "clientes/salao-corte-curto/edl.txt": {
+    "mtime": 1796438861.2368455,
+    "seen": 1796439125.8817856,
+    "ast_hash": "6d3e98f43b8f0f145f0fad2be8c25517",
+    "semantic_hash": ""
   }
 }
