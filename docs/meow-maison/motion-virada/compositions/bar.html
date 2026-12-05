@@ -1,0 +1,51 @@
+<template>
+<style>
+@font-face{font-family:'Anton';src:url('assets/fonts/anton.woff2') format('woff2');font-weight:400}
+@font-face{font-family:'Barlow Condensed';src:url('assets/fonts/barlow-500.woff2') format('woff2');font-weight:500}
+@font-face{font-family:'Barlow Condensed';src:url('assets/fonts/barlow-700.woff2') format('woff2');font-weight:700}
+#root{position:absolute;inset:0;overflow:hidden;background:#0D0A0A;font-family:'Barlow Condensed',sans-serif;color:#FFF0D7}
+.cam{position:absolute;left:0;top:0;width:1920px;height:1080px;transform-origin:50% 50%}
+.bg{position:absolute;left:0;top:0;width:1920px;height:1080px;object-fit:cover}
+.abs{position:absolute}
+.d{font-family:'Anton',sans-serif;font-weight:400;line-height:.9;font-variant-numeric:tabular-nums}
+.b7{font-weight:700} .b5{font-weight:500}
+.w{display:inline-block}
+.dip{position:absolute;inset:0;background:#0D0A0A}
+</style>
+<div id="root" data-composition-id="bar" data-width="1920" data-height="1080" data-layout-allow-overlap data-layout-allow-overflow>
+
+<div class="cam" id="bar-cam"><img class="bg" src="assets/photos/bares2.jpg" alt="Bar do Meow iluminado"></div>
+<div class="abs" style="inset:0;background:linear-gradient(180deg, rgba(13,10,10,0.72) 0%, rgba(13,10,10,0.81) 55%, rgba(13,10,10,0.9) 100%)"></div>
+<div id="bar-t" class="abs" style="left:128px;top:110px;width:900px"><p class="d" style="font-size:110px"><span class="w">Staff</span> <span class="w">sobre</span> <span class="w">vendas</span></p><p class="b5" style="font-size:36px;color:#CDB9A8;margin-top:14px"><span class="w">o</span> <span class="w">gasto</span> <span class="w">subiu</span> <span class="w">só</span> <span class="w">2%,</span> <span class="w">as</span> <span class="w">vendas</span> <span class="w">72%</span></p></div>
+<p id="bm0" class="abs b7" style="left:128px;top:330px;width:80px;font-size:32px;color:#CDB9A8">Mar</p><div id="bb0" class="abs" style="left:220px;top:336px;width:640px;height:36px;background:#E3242B;transform-origin:0% 50%"></div><p id="bv0" class="abs d" style="left:876px;top:328px;width:140px;font-size:40px;color:#FFF0D7">20,2%</p><p id="bm1" class="abs b7" style="left:128px;top:402px;width:80px;font-size:32px;color:#CDB9A8">Abr</p><div id="bb1" class="abs" style="left:220px;top:408px;width:506px;height:36px;background:rgba(255,240,215,0.55);transform-origin:0% 50%"></div><p id="bv1" class="abs d" style="left:742px;top:400px;width:140px;font-size:40px;color:#FFF0D7">16,0%</p><p id="bm2" class="abs b7" style="left:128px;top:474px;width:80px;font-size:32px;color:#CDB9A8">Mai</p><div id="bb2" class="abs" style="left:220px;top:480px;width:304px;height:36px;background:rgba(255,240,215,0.55);transform-origin:0% 50%"></div><p id="bv2" class="abs d" style="left:540px;top:472px;width:140px;font-size:40px;color:#FFF0D7">9,6%</p><p id="bm3" class="abs b7" style="left:128px;top:546px;width:80px;font-size:32px;color:#CDB9A8">Jun</p><div id="bb3" class="abs" style="left:220px;top:552px;width:443px;height:36px;background:rgba(255,240,215,0.55);transform-origin:0% 50%"></div><p id="bv3" class="abs d" style="left:679px;top:544px;width:140px;font-size:40px;color:#FFF0D7">14,0%</p><p id="bm4" class="abs b7" style="left:128px;top:618px;width:80px;font-size:32px;color:#CDB9A8">Jul</p><div id="bb4" class="abs" style="left:220px;top:624px;width:383px;height:36px;background:rgba(255,240,215,0.55);transform-origin:0% 50%"></div><p id="bv4" class="abs d" style="left:619px;top:616px;width:140px;font-size:40px;color:#FFF0D7">12,1%</p><p id="bm5" class="abs b7" style="left:128px;top:690px;width:80px;font-size:32px;color:#CDB9A8">Ago</p><div id="bb5" class="abs" style="left:220px;top:696px;width:285px;height:36px;background:rgba(255,240,215,0.55);transform-origin:0% 50%"></div><p id="bv5" class="abs d" style="left:521px;top:688px;width:140px;font-size:40px;color:#FFF0D7">9,0%</p><p id="bm6" class="abs b7" style="left:128px;top:762px;width:80px;font-size:32px;color:#CDB9A8">Set</p><div id="bb6" class="abs" style="left:220px;top:768px;width:351px;height:36px;background:rgba(255,240,215,0.55);transform-origin:0% 50%"></div><p id="bv6" class="abs d" style="left:587px;top:760px;width:140px;font-size:40px;color:#FFF0D7">11,1%</p><p id="bm7" class="abs b7" style="left:128px;top:834px;width:80px;font-size:32px;color:#CDB9A8">Out</p><div id="bb7" class="abs" style="left:220px;top:840px;width:380px;height:36px;background:#FFF0D7;transform-origin:0% 50%"></div><p id="bv7" class="abs d" style="left:616px;top:832px;width:140px;font-size:40px;color:#FFF0D7">12,0%</p>
+<div id="bar-a" class="abs" style="left:1140px;top:300px;width:652px"><p class="d" style="font-size:170px;color:#E3242B;white-space:nowrap">R$ 8,33</p><p class="b7" style="font-size:46px;line-height:1.1;margin-top:20px"><span class="w">vendidos</span> <span class="w">por</span> <span class="w">R$</span> <span class="w">1</span> <span class="w">de</span> <span class="w">staff</span> <span class="w">em</span> <span class="w">outubro.</span> <span class="w">Em</span> <span class="w">março,</span> <span class="w">R$</span> <span class="w">4,96.</span></p></div>
+<div id="bar-b" class="abs" style="left:1140px;top:300px;width:652px"><p class="d" style="font-size:150px;color:#FFF0D7;white-space:nowrap">R$ 290 mil</p><p class="b7" style="font-size:46px;line-height:1.1;margin-top:20px"><span class="w">a</span> <span class="w">menos</span> <span class="w">de</span> <span class="w">staff,</span> <span class="w">de</span> <span class="w">abril</span> <span class="w">a</span> <span class="w">outubro</span></p></div>
+<div id="bar-c" class="abs" style="left:1140px;top:300px;width:652px"><p class="d" style="font-size:170px;color:#E3242B;white-space:nowrap">R$ 1,0 mi</p><p class="b7" style="font-size:46px;line-height:1.1;margin-top:20px"><span class="w">a</span> <span class="w">mais</span> <span class="w">em</span> <span class="w">vendas</span> <span class="w">no</span> <span class="w">mesmo</span> <span class="w">período</span></p></div>
+<p id="bar-f" class="abs b5" style="left:1140px;top:900px;width:652px;font-size:30px;color:#CDB9A8"><span class="w">Vendas</span> <span class="w">e</span> <span class="w">staff,</span> <span class="w">não</span> <span class="w">lucro</span></p>
+
+<div id="bar-dip" class="dip"></div>
+</div>
+<script>
+
+const tl = gsap.timeline({ paused: true });
+function inW(sel,t,st){ tl.fromTo(document.querySelectorAll(sel+' .w'),{opacity:0,filter:'blur(8px)'},{opacity:1,filter:'blur(0px)',duration:0.18,ease:'power4.out',stagger:st||0.07},t); }
+function inB(sel,t){ tl.fromTo(sel,{opacity:0,filter:'blur(12px)'},{opacity:1,filter:'blur(0px)',duration:0.26,ease:'power4.out'},t); }
+function out(sel,t){ tl.fromTo(sel,{opacity:1,filter:'blur(0px)'},{opacity:0,filter:'blur(8px)',duration:0.2,ease:'power2.in',immediateRender:false},t); }
+function cnt(sel,a,b,t,d,fmt,ir){ const el=document.querySelector(sel); const o={v:a}; tl.fromTo(o,{v:a},{v:b,duration:d,ease:'power3.out',immediateRender:ir!==false,onUpdate:()=>{el.textContent=fmt(o.v);}},t); }
+const I=v=>Math.round(v).toString(); const D1=v=>v.toFixed(1).replace('.',',');
+function dipIn(){ tl.fromTo('#bar-dip',{opacity:1},{opacity:0,duration:0.45,ease:'power2.out'},0); }
+function dipOut(t){ tl.fromTo('#bar-dip',{opacity:0},{opacity:1,duration:0.3,ease:'power3.in',immediateRender:false},t); }
+
+
+dipIn();
+tl.fromTo('#bar-cam',{scale:1.0},{scale:1.12,duration:20,ease:'power1.inOut'},0);
+inW('#bar-t',0.3);
+for(let i=0;i<8;i++){ const t=1.0+i*0.14; inB('#bm'+i,t); tl.fromTo('#bb'+i,{scaleX:0},{scaleX:1,duration:0.6,ease:'expo.out'},t); inB('#bv'+i,t+0.3); }
+inB('#bar-a',9.0); cnt('#bar-a p',4.96,8.33,9.0,1.4,v=>'R$ '+v.toFixed(2).replace('.',',')); inW('#bar-a',9.3); out('#bar-a',12.6);
+inB('#bar-b',13.0); inW('#bar-b',13.2); out('#bar-b',15.8);
+inB('#bar-c',16.2); inW('#bar-c',16.4); inW('#bar-f',17.0,0.04);
+dipOut(19.6);
+
+window.__timelines["bar"] = tl;
+</script>
+</template>

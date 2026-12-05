@@ -1,0 +1,13 @@
+- grave: Bass impact hit — logo/hero snap, headline slam. Trigger on the visual landing; decay carries into the next shot (J-cut). | 2.1 | bundled
+- whoosh1: Fast whoosh, bamboo swoosh through air, version 2 | 0.5 | "Fast whoosh, bamboo swoosh through air, version 2" by zapsplat.com is marked with CC0 1.0. To view the terms, visit https://creativecommons.org/publicdomain/zero/1.0/.
+- whoosh2: Deep Whoosh #6 | 4.1 | "Deep Whoosh #6" by Kinoton is marked with CC0 1.0. To view the terms, visit https://creativecommons.org/publicdomain/zero/1.0/.
+- pop: low thump.wav | 1.7 | "low thump.wav" by tim.kahn is licensed under CC BY 4.0. To view a copy of this license, visit https://creativecommons.org/licenses/by/4.0/.
+- copo: Wine glass clink deeper.wav | 2.3 | "Wine glass clink deeper.wav" by lmr9 is marked with CC0 1.0. To view the terms, visit https://creativecommons.org/publicdomain/zero/1.0/.
+- impacto: 2 Impact Wet | 2 | "2 Impact Wet" by original_sound is licensed under CC BY 3.0. To view a copy of this license, visit https://creativecommons.org/licenses/by/3.0/.
+- boom: Cinematic Boom Impact Warning | 4.8 | "Cinematic Boom Impact Warning" by EminYILDIRIM is licensed under CC BY 4.0. To view a copy of this license, visit https://creativecommons.org/licenses/by/4.0/.
+- portao: "Gate_Squeak_01.wav" by Koops is licensed under CC BY 4.0 (freesound.org/people/Koops/sounds/17871)
+- rua: highway, distance, car, traffic, night, ambience, engine, trucks, freeway, road | 12.7 | "highway, distance, car, traffic, night, ambience, engine, trucks, freeway, road" by FALL-E is marked with CC0 1.0. To view the terms, visit https://creativecommons.org/publicdomain/zero/1.0/.
+- neon1: Electric Buzz Shock | 2.5 | "Electric Buzz Shock" by visualasylum is licensed under CC BY 4.0. To view a copy of this license, visit https://creativecommons.org/licenses/by/4.0/.
+- neon2: Light Switch Click On and Off | 4.1 | "Light Switch Click On and Off" by SomeoneCool15 is marked with CC0 1.0. To view the terms, visit https://creativecommons.org/publicdomain/zero/1.0/.
+- tick: Clock ticking | 5.9 | "Clock ticking" by olver is marked with CC0 1.0. To view the terms, visit https://creativecommons.org/publicdomain/zero/1.0/.
+- riser10 (biblioteca HyperFrames): riser | None | bundled

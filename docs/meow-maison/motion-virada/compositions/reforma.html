@@ -1,0 +1,51 @@
+<template>
+<style>
+@font-face{font-family:'Anton';src:url('assets/fonts/anton.woff2') format('woff2');font-weight:400}
+@font-face{font-family:'Barlow Condensed';src:url('assets/fonts/barlow-500.woff2') format('woff2');font-weight:500}
+@font-face{font-family:'Barlow Condensed';src:url('assets/fonts/barlow-700.woff2') format('woff2');font-weight:700}
+#root{position:absolute;inset:0;overflow:hidden;background:#0D0A0A;font-family:'Barlow Condensed',sans-serif;color:#FFF0D7}
+.cam{position:absolute;left:0;top:0;width:1920px;height:1080px;transform-origin:50% 50%}
+.bg{position:absolute;left:0;top:0;width:1920px;height:1080px;object-fit:cover}
+.abs{position:absolute}
+.d{font-family:'Anton',sans-serif;font-weight:400;line-height:.9;font-variant-numeric:tabular-nums}
+.b7{font-weight:700} .b5{font-weight:500}
+.w{display:inline-block}
+.dip{position:absolute;inset:0;background:#0D0A0A}
+</style>
+<div id="root" data-composition-id="reforma" data-width="1920" data-height="1080" data-layout-allow-overlap data-layout-allow-overflow>
+
+<div id="ref-strip" class="abs" style="left:0;top:0;width:5340px;height:1080px"><img class="abs" src="assets/photos/fachada3.jpg" alt="Ambiente reformado do Meow" style="left:0px;top:0;width:1068px;height:1080px;object-fit:cover"><img class="abs" src="assets/photos/ambientes1.jpg" alt="Ambiente reformado do Meow" style="left:1068px;top:0;width:1068px;height:1080px;object-fit:cover"><img class="abs" src="assets/photos/bares1.jpg" alt="Ambiente reformado do Meow" style="left:2136px;top:0;width:1068px;height:1080px;object-fit:cover"><img class="abs" src="assets/photos/ambientes2.jpg" alt="Ambiente reformado do Meow" style="left:3204px;top:0;width:1068px;height:1080px;object-fit:cover"><img class="abs" src="assets/photos/luz3.jpg" alt="Ambiente reformado do Meow" style="left:4272px;top:0;width:1068px;height:1080px;object-fit:cover"></div>
+<div class="abs" style="inset:0;background:linear-gradient(90deg, rgba(13,10,10,0.92) 0%, rgba(13,10,10,0.7) 38%, rgba(13,10,10,0.1) 70%, rgba(13,10,10,0) 100%)"></div>
+<div id="ref-a" class="abs" style="left:128px;top:300px;width:1150px"><p id="ref-a-n" class="d" style="font-size:180px;color:#FFF0D7;white-space:nowrap">A reforma</p><p class="b7" style="font-size:48px;line-height:1.1;margin-top:24px;width:820px"><span class="w">Fachada,</span> <span class="w">iluminação</span> <span class="w">e</span> <span class="w">decoração,</span> <span class="w">pronta</span> <span class="w">em</span> <span class="w">setembro</span></p></div>
+<div id="ref-b" class="abs" style="left:128px;top:300px;width:1150px"><p id="ref-b-n" class="d" style="font-size:200px;color:#FFF0D7;white-space:nowrap">R$ 90 mil</p><p class="b7" style="font-size:48px;line-height:1.1;margin-top:24px;width:820px"><span class="w">investidos</span> <span class="w">na</span> <span class="w">casa</span></p></div>
+<div id="ref-c" class="abs" style="left:128px;top:300px;width:1150px"><p id="ref-c-n" class="d" style="font-size:200px;color:#E3242B;white-space:nowrap">+13%</p><p class="b7" style="font-size:48px;line-height:1.1;margin-top:24px;width:820px"><span class="w">de</span> <span class="w">público</span> <span class="w">por</span> <span class="w">evento:</span> <span class="w">374</span> <span class="w">antes,</span> <span class="w">421</span> <span class="w">depois</span></p></div>
+<div id="ref-d" class="abs" style="left:128px;top:300px;width:1150px"><p id="ref-d-n" class="d" style="font-size:200px;color:#E3242B;white-space:nowrap">+17%</p><p class="b7" style="font-size:48px;line-height:1.1;margin-top:24px;width:820px"><span class="w">em</span> <span class="w">vendas</span> <span class="w">por</span> <span class="w">evento:</span> <span class="w">R$</span> <span class="w">37,5</span> <span class="w">mil</span> <span class="w">antes,</span> <span class="w">R$</span> <span class="w">44</span> <span class="w">mil</span> <span class="w">depois</span></p></div>
+<div id="ref-e" class="abs" style="left:128px;top:300px;width:1150px"><p id="ref-e-n" class="d" style="font-size:200px;color:#E3242B;white-space:nowrap">R$ 170 mil</p><p class="b7" style="font-size:48px;line-height:1.1;margin-top:24px;width:820px"><span class="w">a</span> <span class="w">mais</span> <span class="w">em</span> <span class="w">vendas</span> <span class="w">em</span> <span class="w">dois</span> <span class="w">meses</span></p></div>
+<p id="ref-f" class="abs b5" style="left:128px;top:900px;width:900px;font-size:30px;color:#CDB9A8"><span class="w">Estimativa</span> <span class="w">sobre</span> <span class="w">a</span> <span class="w">média</span> <span class="w">de</span> <span class="w">maio</span> <span class="w">a</span> <span class="w">agosto</span></p>
+
+<div id="reforma-dip" class="dip"></div>
+</div>
+<script>
+
+const tl = gsap.timeline({ paused: true });
+function inW(sel,t,st){ tl.fromTo(document.querySelectorAll(sel+' .w'),{opacity:0,filter:'blur(8px)'},{opacity:1,filter:'blur(0px)',duration:0.18,ease:'power4.out',stagger:st||0.07},t); }
+function inB(sel,t){ tl.fromTo(sel,{opacity:0,filter:'blur(12px)'},{opacity:1,filter:'blur(0px)',duration:0.26,ease:'power4.out'},t); }
+function out(sel,t){ tl.fromTo(sel,{opacity:1,filter:'blur(0px)'},{opacity:0,filter:'blur(8px)',duration:0.2,ease:'power2.in',immediateRender:false},t); }
+function cnt(sel,a,b,t,d,fmt,ir){ const el=document.querySelector(sel); const o={v:a}; tl.fromTo(o,{v:a},{v:b,duration:d,ease:'power3.out',immediateRender:ir!==false,onUpdate:()=>{el.textContent=fmt(o.v);}},t); }
+const I=v=>Math.round(v).toString(); const D1=v=>v.toFixed(1).replace('.',',');
+function dipIn(){ tl.fromTo('#reforma-dip',{opacity:1},{opacity:0,duration:0.45,ease:'power2.out'},0); }
+function dipOut(t){ tl.fromTo('#reforma-dip',{opacity:0},{opacity:1,duration:0.3,ease:'power3.in',immediateRender:false},t); }
+
+
+dipIn();
+tl.fromTo('#ref-strip',{x:200},{x:-(5*1068-1920)-120,duration:22,ease:'power1.inOut'},0);
+inB('#ref-a-n',0.4); inW('#ref-a',0.7); out('#ref-a',3.7);
+inB('#ref-b-n',4.2); inW('#ref-b',4.4); out('#ref-b',7.5);
+inB('#ref-c-n',8.0); cnt('#ref-c-n',0,13,8.0,1.2,v=>'+'+Math.round(v)+'%'); inW('#ref-c',8.2); out('#ref-c',11.3);
+inB('#ref-d-n',11.8); cnt('#ref-d-n',0,17,11.8,1.2,v=>'+'+Math.round(v)+'%'); inW('#ref-d',12.0); out('#ref-d',15.1);
+inB('#ref-e-n',15.6); inW('#ref-e',15.8); inW('#ref-f',16.6,0.04); out('#ref-e',20.4); out('#ref-f',20.4);
+dipOut(21.6);
+
+window.__timelines["reforma"] = tl;
+</script>
+</template>

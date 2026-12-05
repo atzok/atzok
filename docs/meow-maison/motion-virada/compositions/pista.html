@@ -1,0 +1,66 @@
+<template>
+<style>
+@font-face{font-family:'Anton';src:url('assets/fonts/anton.woff2') format('woff2');font-weight:400}
+@font-face{font-family:'Barlow Condensed';src:url('assets/fonts/barlow-500.woff2') format('woff2');font-weight:500}
+@font-face{font-family:'Barlow Condensed';src:url('assets/fonts/barlow-700.woff2') format('woff2');font-weight:700}
+#root{position:absolute;inset:0;overflow:hidden;background:#0D0A0A;font-family:'Barlow Condensed',sans-serif;color:#FFF0D7}
+.cam{position:absolute;left:0;top:0;width:1920px;height:1080px;transform-origin:50% 50%}
+.bg{position:absolute;left:0;top:0;width:1920px;height:1080px;object-fit:cover}
+.abs{position:absolute}
+.d{font-family:'Anton',sans-serif;font-weight:400;line-height:.9;font-variant-numeric:tabular-nums}
+.b7{font-weight:700} .b5{font-weight:500}
+.w{display:inline-block}
+.dip{position:absolute;inset:0;background:#0D0A0A}
+</style>
+<div id="root" data-composition-id="pista" data-width="1920" data-height="1080" data-layout-allow-overlap data-layout-allow-overflow>
+
+<div class="cam" id="pista-cam"><img class="bg" src="assets/photos/luz2.jpg" alt="Pista com LED vermelho"></div>
+<div class="abs" style="inset:0;background:linear-gradient(90deg, rgba(13,10,10,0.92) 0%, rgba(13,10,10,0.7) 38%, rgba(13,10,10,0.1) 70%, rgba(13,10,10,0) 100%)"></div>
+<div class="abs" style="right:0;top:0;width:1000px;height:1080px;background:rgba(13,10,10,0.55)"></div>
+<p id="pista-t" class="abs d" style="left:128px;top:110px;width:860px;font-size:96px;white-space:nowrap"><span class="w">Ocupação</span> <span class="w">da</span> <span class="w">casa</span></p>
+<p id="pista-n" class="abs d" style="left:128px;top:330px;width:800px;font-size:300px;color:#E3242B">0%</p>
+<p id="pista-c1" class="abs b7" style="left:128px;top:640px;width:760px;font-size:50px;line-height:1.1"><span class="w">Março:</span> <span class="w">metade</span> <span class="w">da</span> <span class="w">casa</span></p>
+<p id="pista-c2" class="abs b7" style="left:128px;top:640px;width:760px;font-size:50px;line-height:1.1"><span class="w">Outubro:</span> <span class="w">432</span> <span class="w">de</span> <span class="w">600</span> <span class="w">lugares</span></p>
+<p id="pista-c3" class="abs b7" style="left:128px;top:640px;width:760px;font-size:50px;line-height:1.1;color:#83B8FA"><span class="w">Agosto,</span> <span class="w">o</span> <span class="w">pico:</span> <span class="w">81%</span></p>
+<p id="pista-c4" class="abs b7" style="left:128px;top:640px;width:760px;font-size:50px;line-height:1.1"><span class="w">Novembro:</span> <span class="w">63%,</span> <span class="w">com</span> <span class="w">menos</span> <span class="w">datas</span> <span class="w">no</span> <span class="w">calendário</span></p>
+<p id="pista-f" class="abs b5" style="left:128px;top:860px;width:760px;font-size:32px;color:#CDB9A8"><span class="w">Cada</span> <span class="w">ponto</span> <span class="w">de</span> <span class="w">ocupação</span> <span class="w">vale</span> <span class="w">cerca</span> <span class="w">de</span> <span class="w">R$</span> <span class="w">8</span> <span class="w">mil</span> <span class="w">em</span> <span class="w">vendas</span> <span class="w">por</span> <span class="w">mês</span></p>
+<canvas id="pista-cv" class="abs" width="780" height="520" style="left:1012px;top:280px;width:780px;height:520px"></canvas>
+<p class="abs b5" style="left:1012px;top:820px;width:780px;font-size:30px;color:#CDB9A8"><span class="w">600</span> <span class="w">lugares</span></p>
+
+<div id="pista-dip" class="dip"></div>
+</div>
+<script>
+
+const tl = gsap.timeline({ paused: true });
+function inW(sel,t,st){ tl.fromTo(document.querySelectorAll(sel+' .w'),{opacity:0,filter:'blur(8px)'},{opacity:1,filter:'blur(0px)',duration:0.18,ease:'power4.out',stagger:st||0.07},t); }
+function inB(sel,t){ tl.fromTo(sel,{opacity:0,filter:'blur(12px)'},{opacity:1,filter:'blur(0px)',duration:0.26,ease:'power4.out'},t); }
+function out(sel,t){ tl.fromTo(sel,{opacity:1,filter:'blur(0px)'},{opacity:0,filter:'blur(8px)',duration:0.2,ease:'power2.in',immediateRender:false},t); }
+function cnt(sel,a,b,t,d,fmt,ir){ const el=document.querySelector(sel); const o={v:a}; tl.fromTo(o,{v:a},{v:b,duration:d,ease:'power3.out',immediateRender:ir!==false,onUpdate:()=>{el.textContent=fmt(o.v);}},t); }
+const I=v=>Math.round(v).toString(); const D1=v=>v.toFixed(1).replace('.',',');
+function dipIn(){ tl.fromTo('#pista-dip',{opacity:1},{opacity:0,duration:0.45,ease:'power2.out'},0); }
+function dipOut(t){ tl.fromTo('#pista-dip',{opacity:0},{opacity:1,duration:0.3,ease:'power3.in',immediateRender:false},t); }
+
+
+dipIn();
+tl.fromTo('#pista-cam',{scale:1.0,x:0},{scale:1.1,x:-40,duration:16,ease:'power1.inOut'},0);
+const cv=document.getElementById('pista-cv'), cx=cv.getContext('2d'); const p={f:0,a:0};
+function draw(){ cx.clearRect(0,0,780,520); const f=Math.round(p.f), a=Math.round(p.a);
+ for(let k=0;k<600;k++){ const col=k%30, row=19-Math.floor(k/30); const x=13+col*26, y=13+row*26;
+  cx.beginPath(); cx.arc(x,y,8.5,0,Math.PI*2);
+  cx.fillStyle = k<f ? '#E3242B' : (k<f+a ? '#83B8FA' : 'rgba(255,240,215,0.13)'); cx.fill(); } }
+draw();
+inW('#pista-t',0.3);
+inB('#pista-n',1.0);
+tl.fromTo(p,{f:0},{f:300,duration:1.6,ease:'power2.inOut',onUpdate:draw},1.0); cnt('#pista-n',0,50,1.0,1.6,v=>Math.round(v)+'%');
+inW('#pista-c1',1.6); out('#pista-c1',3.7);
+tl.fromTo(p,{f:300},{f:432,duration:1.8,ease:'power2.inOut',immediateRender:false,onUpdate:draw},4.0); cnt('#pista-n',50,72,4.0,1.8,v=>Math.round(v)+'%',false);
+inW('#pista-c2',4.5); out('#pista-c2',6.8);
+tl.fromTo(p,{a:0},{a:54,duration:0.9,ease:'power2.out',immediateRender:false,onUpdate:draw},7.0);
+inW('#pista-c3',7.2); out('#pista-c3',9.6);
+tl.fromTo(p,{f:432,a:54},{f:378,a:0,duration:1.2,ease:'power2.inOut',immediateRender:false,onUpdate:draw},10.0); cnt('#pista-n',72,63,10.0,1.2,v=>Math.round(v)+'%',false);
+inW('#pista-c4',10.3); inW('#pista-f',12.2,0.04);
+dipOut(15.6);
+
+window.__timelines["pista"] = tl;
+</script>
+</template>

@@ -1,0 +1,50 @@
+<template>
+<style>
+@font-face{font-family:'Anton';src:url('assets/fonts/anton.woff2') format('woff2');font-weight:400}
+@font-face{font-family:'Barlow Condensed';src:url('assets/fonts/barlow-500.woff2') format('woff2');font-weight:500}
+@font-face{font-family:'Barlow Condensed';src:url('assets/fonts/barlow-700.woff2') format('woff2');font-weight:700}
+#root{position:absolute;inset:0;overflow:hidden;background:#0D0A0A;font-family:'Barlow Condensed',sans-serif;color:#FFF0D7}
+.cam{position:absolute;left:0;top:0;width:1920px;height:1080px;transform-origin:50% 50%}
+.bg{position:absolute;left:0;top:0;width:1920px;height:1080px;object-fit:cover}
+.abs{position:absolute}
+.d{font-family:'Anton',sans-serif;font-weight:400;line-height:.9;font-variant-numeric:tabular-nums}
+.b7{font-weight:700} .b5{font-weight:500}
+.w{display:inline-block}
+.dip{position:absolute;inset:0;background:#0D0A0A}
+</style>
+<div id="root" data-composition-id="telha" data-width="1920" data-height="1080" data-layout-allow-overlap data-layout-allow-overflow>
+
+<div class="cam" id="telha-cam"><img class="abs" src="assets/gato.jpg" alt="Gato preto com contorno vermelho atrás do alambrado" style="left:948px;top:0;width:972px;height:1080px;object-fit:cover"></div>
+<div class="abs" style="left:948px;top:0;width:400px;height:1080px;background:linear-gradient(90deg,#0D0A0A 0%,rgba(13,10,10,0) 100%)"></div>
+<p id="tel-t" class="abs d" style="left:128px;top:110px;width:800px;font-size:130px"><span class="w">A</span> <span class="w">proposta</span></p>
+<div id="tel-a" class="abs" style="left:128px;top:330px;width:820px;border-top:5px solid #E3242B;padding-top:20px"><p class="d" style="font-size:72px"><span class="w">Reajuste</span> <span class="w">salarial</span></p><p class="b7" style="font-size:38px;line-height:1.15;margin-top:12px;color:#CDB9A8"><span class="w">alinhado</span> <span class="w">a</span> <span class="w">uma</span> <span class="w">casa</span> <span class="w">que</span> <span class="w">passou</span> <span class="w">de</span> <span class="w">R$</span> <span class="w">600</span> <span class="w">mil</span> <span class="w">por</span> <span class="w">mês</span></p></div>
+<div id="tel-b" class="abs" style="left:128px;top:540px;width:820px;border-top:5px solid #E3242B;padding-top:20px"><p class="d" style="font-size:72px"><span class="w">Premiação</span> <span class="w">de</span> <span class="w">fim</span> <span class="w">de</span> <span class="w">ano</span></p><p class="b7" style="font-size:38px;line-height:1.15;margin-top:12px;color:#CDB9A8"><span class="w">ligada</span> <span class="w">a</span> <span class="w">ocupação,</span> <span class="w">venda</span> <span class="w">por</span> <span class="w">evento,</span> <span class="w">cortesias</span> <span class="w">e</span> <span class="w">margem</span></p></div>
+<div id="tel-c" class="abs" style="left:128px;top:750px;width:820px;border-top:5px solid #83B8FA;padding-top:20px"><p class="d" style="font-size:72px"><span class="w">Metas</span> <span class="w">de</span> <span class="w">dezembro</span></p><p class="b7" style="font-size:38px;line-height:1.15;margin-top:12px;color:#CDB9A8"><span class="w">80%</span> <span class="w">de</span> <span class="w">ocupação</span> <span class="w">e</span> <span class="w">ticket</span> <span class="w">acima</span> <span class="w">de</span> <span class="w">R$</span> <span class="w">105</span></p></div>
+<div id="tel-end" class="abs" style="inset:0" data-hold><div class="cam" id="tel-endcam"><img class="bg" src="assets/capa.jpg" alt="Gato preto, logo MEOW e a frase À noite, a telha vira palco"></div></div>
+
+<div id="telha-dip" class="dip"></div>
+</div>
+<script>
+
+const tl = gsap.timeline({ paused: true });
+function inW(sel,t,st){ tl.fromTo(document.querySelectorAll(sel+' .w'),{opacity:0,filter:'blur(8px)'},{opacity:1,filter:'blur(0px)',duration:0.18,ease:'power4.out',stagger:st||0.07},t); }
+function inB(sel,t){ tl.fromTo(sel,{opacity:0,filter:'blur(12px)'},{opacity:1,filter:'blur(0px)',duration:0.26,ease:'power4.out'},t); }
+function out(sel,t){ tl.fromTo(sel,{opacity:1,filter:'blur(0px)'},{opacity:0,filter:'blur(8px)',duration:0.2,ease:'power2.in',immediateRender:false},t); }
+function cnt(sel,a,b,t,d,fmt,ir){ const el=document.querySelector(sel); const o={v:a}; tl.fromTo(o,{v:a},{v:b,duration:d,ease:'power3.out',immediateRender:ir!==false,onUpdate:()=>{el.textContent=fmt(o.v);}},t); }
+const I=v=>Math.round(v).toString(); const D1=v=>v.toFixed(1).replace('.',',');
+function dipIn(){ tl.fromTo('#telha-dip',{opacity:1},{opacity:0,duration:0.45,ease:'power2.out'},0); }
+function dipOut(t){ tl.fromTo('#telha-dip',{opacity:0},{opacity:1,duration:0.3,ease:'power3.in',immediateRender:false},t); }
+
+
+dipIn();
+tl.fromTo('#telha-cam',{scale:1.06},{scale:1.0,duration:12,ease:'power2.out'},0);
+inW('#tel-t',0.4);
+inB('#tel-a',1.8); inW('#tel-a',2.0);
+inB('#tel-b',4.4); inW('#tel-b',4.6);
+inB('#tel-c',7.0); inW('#tel-c',7.2);
+tl.fromTo('#tel-end',{opacity:0},{opacity:1,duration:0.5,ease:'power2.inOut'},12.2);
+tl.fromTo('#tel-endcam',{scale:1.18},{scale:1.0,duration:2.4,ease:'expo.out'},12.2);
+
+window.__timelines["telha"] = tl;
+</script>
+</template>

@@ -1,0 +1,51 @@
+<template>
+<style>
+@font-face{font-family:'Anton';src:url('assets/fonts/anton.woff2') format('woff2');font-weight:400}
+@font-face{font-family:'Barlow Condensed';src:url('assets/fonts/barlow-500.woff2') format('woff2');font-weight:500}
+@font-face{font-family:'Barlow Condensed';src:url('assets/fonts/barlow-700.woff2') format('woff2');font-weight:700}
+#root{position:absolute;inset:0;overflow:hidden;background:#0D0A0A;font-family:'Barlow Condensed',sans-serif;color:#FFF0D7}
+.cam{position:absolute;left:0;top:0;width:1920px;height:1080px;transform-origin:50% 50%}
+.bg{position:absolute;left:0;top:0;width:1920px;height:1080px;object-fit:cover}
+.abs{position:absolute}
+.d{font-family:'Anton',sans-serif;font-weight:400;line-height:.9;font-variant-numeric:tabular-nums}
+.b7{font-weight:700} .b5{font-weight:500}
+.w{display:inline-block}
+.dip{position:absolute;inset:0;background:#0D0A0A}
+</style>
+<div id="root" data-composition-id="rua" data-width="1920" data-height="1080" data-layout-allow-overlap data-layout-allow-overflow>
+
+<div class="cam" id="rua-cam"><img class="bg" src="assets/photos/fachada1.jpg" alt="Fachada do Meow com letreiro"></div>
+<div class="abs" style="inset:0;background:linear-gradient(90deg, rgba(13,10,10,0.92) 0%, rgba(13,10,10,0.7) 38%, rgba(13,10,10,0.1) 70%, rgba(13,10,10,0) 100%)"></div>
+<div id="rua-hook" class="abs" style="left:128px;top:560px;width:1500px">
+ <p id="rua-num" class="d" style="font-size:250px;color:#E3242B">R$ 4,21 mi</p>
+ <p id="rua-sub" class="b7" style="font-size:52px;margin-top:22px"><span class="w">vendidos</span> <span class="w">de</span> <span class="w">março</span> <span class="w">a</span> <span class="w">novembro</span> <span class="w">de</span> <span class="w">2026</span></p>
+</div>
+<p id="rua-l1" class="abs b7" style="left:128px;top:600px;width:1100px;font-size:72px;line-height:1.05"><span class="w">Em</span> <span class="w">março,</span> <span class="w">a</span> <span class="w">casa</span> <span class="w">vendia</span> <span class="w">R$</span> <span class="w">351</span> <span class="w">mil</span> <span class="w">por</span> <span class="w">mês.</span></p>
+<p id="rua-l2" class="abs b7" style="left:128px;top:640px;width:1100px;font-size:72px;line-height:1.05"><span class="w">Esta</span> <span class="w">é</span> <span class="w">a</span> <span class="w">virada.</span></p>
+
+<div id="rua-dip" class="dip"></div>
+</div>
+<script>
+
+const tl = gsap.timeline({ paused: true });
+function inW(sel,t,st){ tl.fromTo(document.querySelectorAll(sel+' .w'),{opacity:0,filter:'blur(8px)'},{opacity:1,filter:'blur(0px)',duration:0.18,ease:'power4.out',stagger:st||0.07},t); }
+function inB(sel,t){ tl.fromTo(sel,{opacity:0,filter:'blur(12px)'},{opacity:1,filter:'blur(0px)',duration:0.26,ease:'power4.out'},t); }
+function out(sel,t){ tl.fromTo(sel,{opacity:1,filter:'blur(0px)'},{opacity:0,filter:'blur(8px)',duration:0.2,ease:'power2.in',immediateRender:false},t); }
+function cnt(sel,a,b,t,d,fmt,ir){ const el=document.querySelector(sel); const o={v:a}; tl.fromTo(o,{v:a},{v:b,duration:d,ease:'power3.out',immediateRender:ir!==false,onUpdate:()=>{el.textContent=fmt(o.v);}},t); }
+const I=v=>Math.round(v).toString(); const D1=v=>v.toFixed(1).replace('.',',');
+function dipIn(){ tl.fromTo('#rua-dip',{opacity:1},{opacity:0,duration:0.45,ease:'power2.out'},0); }
+function dipOut(t){ tl.fromTo('#rua-dip',{opacity:0},{opacity:1,duration:0.3,ease:'power3.in',immediateRender:false},t); }
+
+
+tl.fromTo('#rua-cam',{scale:1.0,x:0},{scale:1.14,x:-60,duration:10.3,ease:'power1.inOut'},0);
+tl.set('#rua-dip',{opacity:0},0);
+inW('#rua-sub',0.35,0.05);
+out('#rua-hook',3.7);
+inW('#rua-l1',4.2); out('#rua-l1',7.6);
+inW('#rua-l2',8.0); out('#rua-l2',10.2);
+tl.to('#rua-cam',{scale:1.9,duration:0.6,ease:'power3.in'},10.3);
+dipOut(10.62);
+
+window.__timelines["rua"] = tl;
+</script>
+</template>
