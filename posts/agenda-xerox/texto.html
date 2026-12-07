@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8" />
+<title>Agenda xerox · texto</title>
+<style>
+  @font-face { font-family: "RHD"; font-weight: 300 900; src: url("red-hat-display-latin.woff2") format("woff2"); unicode-range: U+0000-00FF, U+2013-2014; }
+  @font-face { font-family: "RHD"; font-weight: 300 900; src: url("red-hat-display-latin-ext.woff2") format("woff2"); unicode-range: U+0100-024F; }
+  :root { --tinta: #1f1a1c; }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html, body { width: 1080px; height: 1920px; background: transparent; }
+  body { position: relative; font-family: RHD; color: var(--tinta); }
+  .a { position: absolute; }
+  .titulo { left: 0; right: 0; top: 992px; text-align: center; font-weight: 900; font-size: 196px; letter-spacing: -0.045em; line-height: 0.82; }
+  .sub { left: 0; right: 0; top: 1168px; text-align: center; font-weight: 800; font-size: 28px; letter-spacing: 0.3em; }
+  .datas { left: 84px; right: 84px; top: 1232px; }
+  .linha { display: grid; grid-template-columns: 172px 1fr auto; align-items: baseline; gap: 18px; height: 74px; padding-top: 12px; border-top: 5px solid var(--tinta); text-transform: uppercase; }
+  .linha:last-child { border-bottom: 5px solid var(--tinta); }
+  .linha b { font-weight: 900; font-size: 54px; letter-spacing: -0.03em; line-height: 1; }
+  .linha span { font-weight: 800; font-size: 36px; letter-spacing: -0.01em; line-height: 1; white-space: nowrap; }
+  .linha i { font-style: normal; font-weight: 700; font-size: 24px; letter-spacing: 0.06em; text-align: right; }
+  .foi { color: #8f877d; }
+  .aberta { left: 84px; right: 84px; top: 1714px; height: 84px; display: flex; align-items: center; justify-content: center; gap: 22px; font-weight: 900; font-size: 44px; letter-spacing: -0.02em; text-transform: uppercase; }
+  .rodape { left: 84px; right: 84px; top: 1826px; display: flex; justify-content: space-between; font-weight: 800; font-size: 25px; letter-spacing: 0.16em; }
+</style>
+</head>
+<body>
+  <div class="a titulo">AGENDA</div>
+  <div class="a sub">DEZEMBRO · JANEIRO</div>
+  <div class="a datas" id="datas">
+    <div class="linha foi" id="ferve"><b>05.12</b><span>Ferve</span><i>São Paulo</i></div>
+    <div class="linha"><b>09.12</b><span>Rádio Veneno</span><i>Live</i></div>
+    <div class="linha"><b>09.12</b><span>Luci Bar</span><i>Long set</i></div>
+    <div class="linha"><b>18.12</b><span>Lhama Takeover · Carmem</span><i>Hanky Panky</i></div>
+    <div class="linha" id="up"><b>27.12</b><span>Universo Paralello</span><i>Chillout · BA</i></div>
+    <div class="linha"><b>11.01</b><span>Festa no Barco</span><i>Lhama</i></div>
+  </div>
+  <div class="a aberta" id="aberta"><span>Agenda aberta</span><span>Bahia 02—14.01</span></div>
+  <div class="a rodape"><span>BOOKING · LHAMA BOOKINGS</span><span>@_ATZOK</span></div>
+</body>
+</html>
