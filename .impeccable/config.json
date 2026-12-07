@@ -45,6 +45,15 @@
         ],
         "createdAt": "2026-12-02T04:56:02.617Z",
         "reason": "assistant triage: index.html carries no styles; the CSS is imported by src/main.js (Vite), which the file scan cannot see. Rendered page: section titles 64-232px (.gigante) over 17-20px body, a 10x step, checked in screenshots at 1440 and 390"
+      },
+      {
+        "rule": "cramped-padding",
+        "value": "*",
+        "files": [
+          "posts/agenda-xerox/texto.html"
+        ],
+        "createdAt": "2026-12-07T16:59:00.138Z",
+        "reason": "assistant triage: texto.html is only the type layer of a poster; the rows are a ruled list (top rules only, no side borders), text sits 12px under each rule and 8px over the next on uppercase type; the colored boxes are drawn later in desenha.py with their own inset. Checked in the rendered 1080x1920 preview"
       }
     ]
   }
