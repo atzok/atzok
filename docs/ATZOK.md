@@ -91,18 +91,18 @@ Textos do Caio (2026-12-01), usados no press kit:
 
 Lista do press kit 2026 (revisada pelo Caio em 2026-12-01): VOODOOHOP, Mamba Negra, Veludo Festival, Casa Torta, Galpão Quina, Virada Cultural, Universo Paralelo, Metanol FM, Caldo, SP na Rua, Caracol Bar. Saíram da lista: Na Manteiga e Luci Bar.
 
-## Agenda (atualizada em 2026-11-30)
+## Agenda (atualizada em 2026-12-07)
 
 | Data | Evento | Formato |
 |---|---|---|
-| 5 dez | Ferve | |
+| 5 dez | Ferve (já foi; nas peças, fica riscada) | |
 | 9 dez | Rádio Veneno Live | |
-| 9 dez | Luci Bar | Long set |
+| 12 dez | Luci Bar | Long set (mudou de 9 para 12 dez, aviso do Caio em 2026-12-07) |
 | 18 dez | Lhama Takeover no Carmem | Hanky Panky |
 | 27 dez | Universo Paralelo | Chillout Stage |
 | 11 jan | Festa no Barco, Lhama Bookings | |
 
-**Agenda aberta no sul da Bahia de 2 a 14 de janeiro.**
+**Agenda aberta na Bahia de 2 a 14 de janeiro** (o Caio pediu sem "sul").
 
 Saíram da agenda anterior: 4 dez (Hanky Panky, local a anunciar) e "11 jan Bahia, local a anunciar" (virou a Festa no Barco).
 
@@ -304,3 +304,4 @@ Estilo aprovado para posts (v2): foto real, cards brancos, caixa alta condensada
 - Agenda xerox: o Caio amou a ideia da A ("templo do som") mas achou que ainda não chegou lá. A v2 (`opcao_a2.py`, `agenda-xerox-a2.png`) aproxima das refs: desenho inteiro tremido como feito à mão, raios em chama que esfarelam em pontilhado, mais massa de preto (lateral do pedestal, monte pontilhado no chão, sombras), grão em "minhocas" brancas, mar em faixas grossas, íris com raios, porta escura com luz salmão e o título AGENDA com tinta de xerox (a lista continua limpa para ler).
 - Agenda xerox v2 aprovada ("amei a v2") e animada em loop de 40 s, minimalista (skill motion-design): o olho do falante olha devagar para os lados e pisca 3 vezes, as palmeiras balançam ~1° em tempos diferentes, os raios oscilam 3,5°, o mar corre devagar; texto, logo e pedestal parados. Feito em camadas extraídas do próprio desenho (mesma textura da estática): `posts/agenda-xerox/templo.py` + `anima.py`. Arquivos: `agenda-xerox-loop.mp4` (1080×1920, 13,9 MB, fora do Git) e `agenda-xerox-loop-previa.mp4` (720p, 3 MB).
 - Agenda animada v2 (o Caio pediu "menos duro, movimentos um pouco mais rápidos"): palmeiras vergam (base firme, topo solto, folhas tremendo) em 5 s em vez de girar inteiras; olhadas rápidas (0,35 s) e 5 piscadas; raios oscilam em 10 s e respiram; mar no dobro da velocidade com ondas subindo e descendo; falante pulsa de leve a 120 BPM. Mesmo arquivo: `agenda-xerox-loop.mp4` e `-previa.mp4`.
+- Luci Bar mudou de 9.12 para 12.12 (aviso do Caio). Atualizado na agenda xerox (estática e loop), no site e no caderno.
