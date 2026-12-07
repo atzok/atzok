@@ -34,7 +34,9 @@ class Tela:
         self.NF = _ruido(2.6, sementes[0])
         self.NF2 = _ruido(4.6, sementes[1])
         self.NM = _ruido(14, sementes[2])
+        self.NB = _ruido(7.5, sementes[0] + 50)   # manchas brancas gordas (minhocas das refs)
         self.qB = {}  # cache de quantis
+        self.titulo_aspero = False
         self.img = np.empty((H, W, 3), np.float32)
         self.img[:] = PAPEL
         self.yy, self.xx = np.mgrid[0:H, 0:W].astype(np.float32)
@@ -73,6 +75,24 @@ class Tela:
             self.img[d & (self.NF < self._q(self.NF, pretos))] = TINTA
         return d
 
+    def minhocas(self, d, quanto=0.12, cor=PAPEL):
+        """pontinhos brancos gordos e irregulares dentro da área d"""
+        lim = self._q(self.NB, 1 - quanto)
+        self.img[d & (self.NB + 0.35 * self.NF > lim + 0.1)] = cor
+
+    def entorta(self, y_ate, amp=9.0, amp_fino=2.2, semente=90):
+        """treme tudo acima de y_ate como desenho à mão (deslocamento suave)"""
+        rg = np.random.default_rng(semente)
+        def campo(esc, n):
+            c = rg.random((int(H / esc) + 3, int(W / esc) + 3)).astype(np.float32) - 0.5
+            return cv2.resize(c, (W, H), interpolation=cv2.INTER_CUBIC) * n
+        dx = campo(160, amp * 2) + campo(22, amp_fino * 2)
+        dy = campo(160, amp * 2) + campo(22, amp_fino * 2)
+        mx = (self.xx + dx).astype(np.float32)
+        my = (self.yy + dy).astype(np.float32)
+        torto = cv2.remap(self.img, mx, my, cv2.INTER_NEAREST, borderMode=cv2.BORDER_REPLICATE)
+        self.img[:y_ate] = torto[:y_ate]
+
     def sombra(self, dentro, g, forca=1.0):
         self.img[dentro & (g * forca + 0.22 * self.NF > 0.62)] = TINTA
 
@@ -97,7 +117,14 @@ class Tela:
         txt = np.array(Image.open("texto.png").convert("RGBA")).astype(np.float32)
         alfa = (txt[:, :, 3] > 100).astype(np.uint8) * 255
         mt = self.aspero(alfa, 0.9, 0.18)
-        self.img[mt] = txt[:, :, :3][mt]
+        if self.titulo_aspero:  # o título grande ganha borda e miolo de xerox; a lista fica limpa
+            faixa = np.zeros_like(mt); faixa[int(980 * S):int(1180 * S)] = True
+            tit = self.aspero(alfa, 2.2, 1.0) & faixa
+            mt = (mt & ~faixa) | tit
+            self.img[mt] = np.where(faixa[mt][:, None], np.array(TINTA, np.float32), txt[:, :, :3][mt])
+            self.minhocas(tit, 0.07)
+        else:
+            self.img[mt] = txt[:, :, :3][mt]
         x, y, w, h = [v * S for v in cx["ferve"]]
         ym = y + h * 0.56
         xs = np.linspace(x - 20, x + w + 20, 60)
