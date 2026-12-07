@@ -30,16 +30,21 @@ def _ruido(escala, semente):
 
 
 class Tela:
-    def __init__(self, sementes=(1, 2, 3)):
-        self.NF = _ruido(2.6, sementes[0])
-        self.NF2 = _ruido(4.6, sementes[1])
-        self.NM = _ruido(14, sementes[2])
-        self.NB = _ruido(7.5, sementes[0] + 50)   # manchas brancas gordas (minhocas das refs)
-        self.qB = {}  # cache de quantis
+    def __init__(self, sementes=(1, 2, 3), fundo=PAPEL, base=None):
+        """base: outra Tela cujo grão é reaproveitado (mesma textura, sem recalcular)"""
+        if base is not None:
+            self.NF, self.NF2, self.NM, self.NB = base.NF, base.NF2, base.NM, base.NB
+            self.qB, self.yy, self.xx = base.qB, base.yy, base.xx
+        else:
+            self.NF = _ruido(2.6, sementes[0])
+            self.NF2 = _ruido(4.6, sementes[1])
+            self.NM = _ruido(14, sementes[2])
+            self.NB = _ruido(7.5, sementes[0] + 50)   # manchas brancas gordas (minhocas das refs)
+            self.qB = {}  # cache de quantis
+            self.yy, self.xx = np.mgrid[0:H, 0:W].astype(np.float32)
         self.titulo_aspero = False
         self.img = np.empty((H, W, 3), np.float32)
-        self.img[:] = PAPEL
-        self.yy, self.xx = np.mgrid[0:H, 0:W].astype(np.float32)
+        self.img[:] = fundo
 
     @staticmethod
     def nova():
