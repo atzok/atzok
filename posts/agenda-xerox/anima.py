@@ -1,9 +1,10 @@
 """Agenda xerox (templo do som v2) em loop de 40 s, 1080x1920, 30 fps, sem som.
 
 Movimento mínimo (skill motion-design: calma, curvas em seno, regra do terço):
-- principal: o olho olha devagar para os lados e pisca 3 vezes;
-- secundário: palmeiras balançam ~1°, cada uma num tempo; raios oscilam alguns graus;
-- ambiente: o mar corre devagar (2 comprimentos de onda em 40 s, fecha o loop);
+- principal: o olho dá olhadas rápidas (0,35 s) para os lados e pisca 5 vezes;
+- secundário: palmeiras vergam (base firme, topo solto, folhas tremendo) em 5 s; raios oscilam em 10 s e respiram;
+  o falante pulsa de leve a 120 BPM (80 batidas em 40 s);
+- ambiente: o mar corre (4 comprimentos de onda em 40 s) e as ondas sobem e descem;
 - parado: logo, título, lista, pedestal.
 Uso: python3 anima.py [saida.mp4] [--quadros N]
 """
@@ -94,7 +95,8 @@ def suave(x):
 
 def olhar(t):
     """deslocamento da íris em px (1x): centro, esquerda, centro, direita, centro"""
-    k = [(0, 0), (4.0, 0), (4.8, -15), (10.5, -15), (11.4, 0), (16.0, 0), (16.9, 14), (25.5, 14), (26.5, 0), (31.0, 0), (31.6, -6), (35.0, -6), (35.8, 0), (40.0, 0)]
+    k = [(0, 0), (2.6, 0), (2.95, -15), (6.0, -15), (6.35, 3), (6.7, 0), (9.8, 0), (10.15, 14), (14.6, 14), (14.95, -8), (17.5, -8), (17.85, 0),
+         (22.4, 0), (22.75, -15), (25.6, -15), (25.95, 10), (29.8, 10), (30.15, 0), (33.2, 0), (33.5, 6), (36.2, 6), (36.55, 0), (40.0, 0)]
     for (ta, va), (tb, vb) in zip(k, k[1:]):
         if ta <= t <= tb:
             return va + (vb - va) * suave((t - ta) / (tb - ta)) if tb > ta else vb
@@ -104,14 +106,14 @@ def olhar(t):
 def piscada(t):
     """0 aberto … 1 fechado; fecha rápido (0,12 s), segura, abre devagar (0,24 s)"""
     p = 0.0
-    for tb in (7.2, 20.6, 33.4):
+    for tb in (4.6, 12.1, 20.3, 27.7, 35.0):
         d = t - tb
-        if 0 <= d < 0.12:
-            p = max(p, (d / 0.12) ** 2)
-        elif 0.12 <= d < 0.18:
+        if 0 <= d < 0.08:
+            p = max(p, (d / 0.08) ** 2)
+        elif 0.08 <= d < 0.12:
             p = 1.0
-        elif 0.18 <= d < 0.42:
-            p = max(p, 1 - suave((d - 0.18) / 0.24))
+        elif 0.12 <= d < 0.3:
+            p = max(p, 1 - suave((d - 0.12) / 0.18))
     return p
 
 
@@ -121,12 +123,40 @@ def gira(pm, al, ang, centro):
             cv2.warpAffine(al, M, (w1, h1), flags=cv2.INTER_LINEAR))
 
 
+def escala(pm, al, s):
+    M = cv2.getRotationMatrix2D((cx, cy), 0, s)
+    return (cv2.warpAffine(pm, M, (w1, h1), flags=cv2.INTER_LINEAR),
+            cv2.warpAffine(al, M, (w1, h1), flags=cv2.INTER_LINEAR))
+
+
+def verga(pm, al, t, base, fase, espelho):
+    """a palmeira curva: base firme, topo vai mais longe; folhas tremem um pouco"""
+    bx, by = base
+    alt = by - 430
+    h = np.clip((by - yy1) / alt, 0, 1.25)
+    a = 15 * np.sin(2 * np.pi * t / 5 + fase) + 4 * np.sin(2 * np.pi * t / 2.5 + fase * 1.7)
+    copa = np.clip((560 - yy1) / 130, 0, 1)
+    treme = 2.6 * np.sin(2 * np.pi * t / 1.25 + xx1 / 55 + fase) * copa
+    dx = a * h ** 1.7 + treme
+    dy = -np.abs(a) * 0.06 * h ** 2
+    mx, my = (xx1 - dx).astype(np.float32), (yy1 - dy).astype(np.float32)
+    return (cv2.remap(pm, mx, my, cv2.INTER_LINEAR, borderMode=cv2.BORDER_CONSTANT, borderValue=0),
+            cv2.remap(al, mx, my, cv2.INTER_LINEAR, borderMode=cv2.BORDER_CONSTANT, borderValue=0))
+
+
+def pulso(t):
+    """grave a 120 BPM: 80 batidas exatas em 40 s"""
+    f = (t * 2.0) % 1.0
+    return 1 + 0.013 * np.exp(-f * 7)
+
+
 def mar(t):
     m = np.zeros((h1, w1), np.uint8)
-    desl = 280 * 2 * t / DUR
+    desl = 280 * 4 * t / DUR
     xs = np.arange(-20, w1 + 20, 6, dtype=np.float32)
-    for y0 in range(800, 966, 15):
-        ys = y0 + 5.5 * np.sin(2 * np.pi * (xs + desl) / 280)
+    for linha, y0 in enumerate(range(800, 966, 15)):
+        amp = 5.5 * (1 + 0.3 * np.sin(2 * np.pi * t / 5 + linha * 0.55))
+        ys = y0 + amp * np.sin(2 * np.pi * (xs + desl) / 280 + linha * 0.35)
         cv2.polylines(m, [np.stack([xs, ys], 1).astype(np.int32)], False, 255, 7)
     f = cv2.GaussianBlur(m.astype(np.float32) / 255, (0, 0), 0.8)
     return (f + 0.07 * NM1 + 0.03 * NF1) > 0.5
@@ -135,26 +165,32 @@ def mar(t):
 def quadro(t):
     img = fundo.copy()
     img[mar(t)] = TINTA
-    img = sobre(img, *gira(*RAIOS, 3.5 * np.sin(2 * np.pi * t / DUR), (cx, cy)))
-    be = (T.BASE_PALMEIRA[0] / S, T.BASE_PALMEIRA[1] / S)
-    bd = ((W - T.BASE_PALMEIRA[0]) / S, T.BASE_PALMEIRA[1] / S)
-    img = sobre(img, *gira(*PALM_E, 1.1 * np.sin(2 * np.pi * t / 10), be))
-    img = sobre(img, *gira(*PALM_D, 1.1 * np.sin(2 * np.pi * t / 10 + 1.9), bd))
-    img = sobre(img, *FALANTE)
+    ang = 3.0 * np.sin(2 * np.pi * t / 10)
+    M = cv2.getRotationMatrix2D((cx, cy), ang, 1 + 0.022 * np.sin(2 * np.pi * t / 5))
+    img = sobre(img, cv2.warpAffine(RAIOS[0], M, (w1, h1)), cv2.warpAffine(RAIOS[1], M, (w1, h1)))
+    by = T.BASE_PALMEIRA[1] / S
+    img = sobre(img, *verga(*PALM_E, t, (T.BASE_PALMEIRA[0] / S, by), 0.0, False))
+    img = sobre(img, *verga(*PALM_D, t, ((W - T.BASE_PALMEIRA[0]) / S, by), 2.1, True))
+    s = pulso(t)
+    am = escala(AMENDOA, AMENDOA, s)[1] if s != 1 else AMENDOA
+    img = sobre(img, *escala(*FALANTE, s))
     dx = olhar(t)
-    M = np.float32([[1, 0, dx], [0, 1, 0]])
+    M = cv2.getRotationMatrix2D((cx, cy), 0, s); M[0, 2] += dx * s
     ip = cv2.warpAffine(IRIS[0], M, (w1, h1), flags=cv2.INTER_LINEAR)
     ia = cv2.warpAffine(IRIS[1], M, (w1, h1), flags=cv2.INTER_LINEAR)
-    img = sobre(img, ip * AMENDOA[..., None], ia * AMENDOA)
+    img = sobre(img, ip * am[..., None], ia * am)
     p = piscada(t)
     if p > 0.001:
-        lid = np.interp(xx1[0], XO, CIMA + p * (BAIXO - CIMA + 4), left=0, right=0)
-        cob = (yy1 < lid[None, :]).astype(np.float32) * AMENDOA
-        img = sobre(img, FECHADO[0] * cob[..., None], FECHADO[1] * cob)
+        xo = cx + (XO - cx) * s
+        yl = cy + (CIMA + p * (BAIXO - CIMA + 4) - cy) * s
+        lid = np.interp(xx1[0], xo, yl, left=0, right=0)
+        cob = (yy1 < lid[None, :]).astype(np.float32) * am
+        fp, fa = escala(*FECHADO, s)
+        img = sobre(img, fp * cob[..., None], fa * cob)
         borda = np.zeros((h1, w1), np.uint8)
-        pts = np.stack([XO, CIMA + p * (BAIXO - CIMA + 4)], 1).astype(np.int32)
+        pts = np.stack([xo, yl], 1).astype(np.int32)
         cv2.polylines(borda, [pts[8:-8]], False, 255, 6)
-        img[(borda > 0) & (AMENDOA > 0.3)] = TINTA
+        img[(borda > 0) & (am > 0.3)] = TINTA
     img = sobre(img, *FRENTE)
     return np.clip(img, 0, 255).astype(np.uint8)
 
@@ -163,7 +199,7 @@ if __name__ == "__main__":
     saida = sys.argv[1] if len(sys.argv) > 1 and not sys.argv[1].startswith("--") else "agenda-xerox-loop.mp4"
     n = int(sys.argv[sys.argv.index("--quadros") + 1]) if "--quadros" in sys.argv else int(FPS * DUR)
     if "--provas" in sys.argv:  # quadros soltos para conferir
-        for tt in (0, 4.6, 7.32, 12, 18, 25, 33.5):
+        for tt in (0, 1.25, 2.5, 3.75, 4.66, 6.2):
             Image.fromarray(quadro(tt)).save(f"prova-{tt:05.2f}.png")
         sys.exit()
     print("renderizando", n, "quadros", flush=True)
