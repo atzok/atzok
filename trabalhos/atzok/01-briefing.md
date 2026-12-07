@@ -157,6 +157,7 @@ Ninguém começa do zero. Antes de propor, olhar o que já existe.
 | Visualizer do "beat sinistrão" | `videos/sinistrao/` |
 | Carrosséis "Rumo ao UP" v2 (4 posts de 6 cards: foto real, card branco, caixa alta com tarja vermelha, rabiscos) | `posts/rumo-ao-up/out-v2/` |
 | Site v2 (feito, esperando a opinião dele) | `site/` |
+| Agenda dez/jan em estilo xerox/riso, "templo do som" (estática e loop animado de 40 s). Amada pelo Caio em 2026-12-07 | `posts/agenda-xerox/` |
 
 **Reprovado: não repetir**
 - RAIO-X com disco e cobra andando, frases demais nos painéis, grão, textura "rusty", manchas. O layout do L4 foi aprovado com grão; pela regra nova o grão sai **(a confirmar)**.
