@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="pt-BR"><head><meta charset="utf-8"><title>Catálogo A/B · prévias</title>
+<link rel="stylesheet" href="../../identidade/v3/marca.css">
+<style>
+html,body{width:1080px;height:1920px;overflow:hidden;position:relative}
+.abs{position:absolute}
+.regua{position:absolute;left:120px;right:120px;top:1300px;display:flex;gap:10px}
+.regua i{flex:1;height:26px;border:3px solid currentColor}
+.regua i.ok{background:currentColor}
+.regua i.at{background:currentColor;transform:scaleY(1.7)}
+.ind{position:absolute;left:120px;right:120px;top:420px;columns:2;column-gap:44px}
+.ind div{break-inside:avoid;display:flex;gap:16px;border-top:2px solid currentColor;padding:12px 0 14px;font-family:'Big Shoulders Display';font-weight:900;text-transform:uppercase;font-size:44px;line-height:1}
+.ind b{font-family:'IBM Plex Mono';font-weight:700;font-size:24px;padding-top:6px;width:38px}
+.grade{position:absolute;left:120px;right:120px;top:420px;display:grid;grid-template-columns:repeat(5,1fr);gap:12px}
+.grade div{aspect-ratio:9/12;background:var(--tinta);color:#fff;display:grid;place-items:center;text-align:center;padding:4px;font-family:'Big Shoulders Display';font-weight:900;font-size:30px;text-transform:uppercase;position:relative;overflow:hidden}
+.grade div:nth-child(3n+2){background:#fff;color:var(--azul)}
+.grade small{position:absolute;left:10px;top:8px;font-family:'IBM Plex Mono';font-size:18px;font-weight:700}
+.botao{display:inline-flex;align-items:center;gap:20px;background:#fff;color:var(--azul);font-family:'IBM Plex Mono';font-weight:700;font-size:48px;padding:24px 44px}
+</style></head><body>
+<script>
+const q = new URLSearchParams(location.search), v = q.get('v'), p = q.get('p');
+const AG = ['Gerente de projetos','Pesquisador','Estrategista','Planejador','Roteirista','Redator','Diretor de arte','Curador','Designer','Editor de vídeo','Diretor de criação','Revisor de texto','Revisor de design','Compliance','Entrega','Atendimento','Analista'];
+const AN = ['Carimbo','Máscara','Fio','Número','Tema','Tarja','Dobra','Pilha','Letreiro','Corte seco','Recorte','Edição extra','Riscado','Coluna','Selo'];
+const regua = (n, at) => `<div class="regua">${Array.from({length: n}, (_, i) => `<i class="${i < at ? 'ok' : i === at ? 'at' : ''}"></i>`).join('')}</div>`;
+const fio = (e, d) => `<div class="abs fio-duplo mono-rotulo" style="left:120px;right:120px;top:288px"><span>${e}</span><span>${d}</span></div>`;
+const legenda = t => `<div class="abs legenda" style="left:120px;right:192px;top:1440px">${t}</div>`;
+const H = {
+  'A-cat': ['azul', fio('17 agentes · 1 por segundo', '12 / 17') +
+    `<div class="abs manchete" data-fit style="left:112px;right:120px;top:400px;font-size:300px;line-height:1"><div>Revisor</div><div>de <span class="bloco">texto</span></div></div>
+     <div class="abs mono" data-after style="left:120px;right:192px;font-size:50px;line-height:1.25">fato conferido,<br>sem exagero.</div>` + regua(17, 11) + legenda('<b>Revisor</b> de texto.')],
+  'A-virada': ['branco', fio('bastidor', 'de graça') +
+    `<div class="abs manchete" data-fit style="left:112px;right:120px;top:400px;font-size:220px;line-height:1"><div>Eu abro</div><div>a minha</div><div><span class="bloco">agência</span></div><div>pra você</div></div>
+     <div class="abs" data-after style="left:120px"><span class="botao" style="background:var(--azul);color:#fff">Seguir&nbsp;→</span></div>` + legenda('abrir a minha <b>agência</b>')],
+  'A-grade': ['azul', fio('Índice · a agência', '17 agentes') +
+    `<div class="ind">${AG.map((a, i) => `<div><b>${String(i + 1).padStart(2, '0')}</b>${a}</div>`).join('')}</div>
+     <div class="abs mono" style="left:120px;right:192px;top:1480px;font-size:40px">comenta <span class="bloco" style="font-family:'IBM Plex Mono'">AGÊNCIA</span></div>`],
+  'B-cat': ['azul', fio('15 animações de manchete', '01 / 15') +
+    `<div class="abs" style="left:120px;top:480px;transform:rotate(-6deg)"><div style="border:14px solid #fff;padding:10px 40px 22px;font-family:'Big Shoulders Display';font-weight:900;font-size:180px;line-height:1;text-transform:uppercase">Aprovado</div></div>
+     <div class="abs manchete" style="left:112px;top:960px;font-size:150px">Nº 01 <span class="bloco">Carimbo</span></div>` + regua(15, 0) + legenda('<b>Carimbo.</b>')],
+  'B-virada': ['branco', fio('prompts', 'de graça') +
+    `<div class="abs manchete" data-fit style="left:112px;right:120px;top:400px;font-size:220px;line-height:1"><div>Eu te dou</div><div>o <span class="bloco">prompt</span></div><div>de cada uma</div></div>
+     <div class="abs" data-after style="left:120px"><span class="botao" style="background:var(--azul);color:#fff">Seguir&nbsp;→</span></div>` + legenda('o <b>prompt</b> de')],
+  'B-grade': ['azul', fio('15 animações', 'salva') +
+    `<div class="grade">${AN.map((a, i) => `<div><small>${String(i + 1).padStart(2, '0')}</small>${a}</div>`).join('')}</div>
+     <div class="abs mono" style="left:120px;right:192px;top:1600px;font-size:40px">comenta <span class="bloco" style="font-family:'IBM Plex Mono'">MANCHETE</span></div>`],
+};
+const [tema, html] = H[`${v}-${p}`]; document.body.className = 'tema-' + tema; document.body.innerHTML = html;
+document.fonts.ready.then(() => {
+  document.querySelectorAll('[data-fit]').forEach(m => { [...m.children].forEach(c => { c.style.whiteSpace = 'nowrap'; c.style.width = 'max-content'; });
+    let fs = parseFloat(m.style.fontSize); while (Math.max(...[...m.children].map(c => c.offsetWidth)) > 848 && fs > 60) { fs -= 4; m.style.fontSize = fs + 'px'; }
+    const a = m.parentElement.querySelector('[data-after]'); if (a) a.style.top = (m.offsetTop + m.offsetHeight + 50) + 'px'; });
+  window.PRONTO = true; });
+</script></body></html>
