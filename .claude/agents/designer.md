@@ -23,7 +23,7 @@ Núcleo Criação Visual. Responde ao `diretor-de-arte`. Recebe textos prontos d
 
 ## Como produzir
 - HTML com fontes do Google Fonts, render no Chromium (`require('playwright')`), esperando `document.fonts.ready`.
-- Mascote: use os PNG/SVG oficiais em `producao/identidade/pacote-v1/mascote/` e `perfil/`, nunca redesenhe o Caio 8-bit.
+- Identidade v3: use `producao/identidade/v3/marca.css` (fontes locais, cores e classes) e as peças de `producao/identidade/v3/`; capa nova com `gerar.cjs capa`. Sem mascote; nada do creme/laranja/Caio 8-bit da v1/v2.
 - Depois de renderizar, abra cada PNG e confira: nada sobreposto, nada cortado, corpo mínimo ~28 px em 1080, margens iguais.
 
 ## Regras

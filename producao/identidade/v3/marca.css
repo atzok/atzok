@@ -1,0 +1,36 @@
+/* Identidade v3 · IA além do básico · "Manchete" */
+@font-face{font-family:'Big Shoulders Display';font-weight:800;src:url('fonts/BigShouldersDisplay-800.woff2') format('woff2')}
+@font-face{font-family:'Big Shoulders Display';font-weight:900;src:url('fonts/BigShouldersDisplay-900.woff2') format('woff2')}
+@font-face{font-family:'IBM Plex Mono';font-weight:500;src:url('fonts/IBMPlexMono-500.woff2') format('woff2')}
+@font-face{font-family:'IBM Plex Mono';font-weight:500;font-style:italic;src:url('fonts/IBMPlexMono-500i.woff2') format('woff2')}
+@font-face{font-family:'IBM Plex Mono';font-weight:700;src:url('fonts/IBMPlexMono-700.woff2') format('woff2')}
+
+:root{
+  --azul:#2236FF;   /* cor da marca: fundo principal */
+  --branco:#FFFFFF; /* texto sobre azul; fundo do tema invertido */
+  --tinta:#0A0B1A;  /* quase preto azulado: tema noite, código, terminal */
+  --fundo:var(--azul); --texto:var(--branco); --destaque-fundo:var(--branco); --destaque-texto:var(--azul);
+}
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:var(--fundo);color:var(--texto);font-family:'IBM Plex Mono',monospace;font-weight:500}
+.tema-azul{--fundo:var(--azul);--texto:var(--branco);--destaque-fundo:var(--branco);--destaque-texto:var(--azul)}
+.tema-branco{--fundo:var(--branco);--texto:var(--azul);--destaque-fundo:var(--azul);--destaque-texto:var(--branco)}
+.tema-noite{--fundo:var(--tinta);--texto:var(--branco);--destaque-fundo:var(--azul);--destaque-texto:var(--branco)}
+.tema-transparente{background:transparent;--texto:var(--branco)}
+
+/* manchete: Big Shoulders 900, caixa alta, entrelinha curta */
+.manchete{font-family:'Big Shoulders Display';font-weight:900;text-transform:uppercase;line-height:.9;letter-spacing:-.01em}
+/* bloco: a palavra-chave vira um bloco de cor (uma por frase) */
+.bloco{background:var(--destaque-fundo);color:var(--destaque-texto);padding:0 .08em;display:inline-block;line-height:.86;margin:.02em 0}
+/* marca: IA com "+" */
+.marca-ia{font-family:'Big Shoulders Display';font-weight:900;line-height:.78}
+.marca-ia sup{font-size:.5em;vertical-align:.62em;line-height:0}
+/* texto de apoio e rótulos */
+.mono{font-family:'IBM Plex Mono';font-weight:700}
+.mono-rotulo{font-family:'IBM Plex Mono';font-weight:700;font-size:30px;letter-spacing:.08em;text-transform:uppercase}
+/* fios de jornal */
+.fio{height:2px;background:var(--texto)}
+.fio-duplo{border-top:6px solid var(--texto);border-bottom:2px solid var(--texto);padding:14px 0;display:flex;justify-content:space-between}
+/* legenda falada: mono 700, palavra atual em bloco */
+.legenda{font-family:'IBM Plex Mono';font-weight:700;font-size:56px;line-height:1.15}
+.legenda b{background:var(--destaque-fundo);color:var(--destaque-texto);padding:0 .15em}

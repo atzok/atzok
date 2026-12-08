@@ -17,11 +17,13 @@ A fonte da verdade do projeto é o doc "IA além do básico · Central do projet
 - **Objetivos:** viralizar, levar gente a assinar o Claude e vender PDFs e cursos próprios.
 - **Posicionamento:** perfil independente. Sem logo da Anthropic, sem se passar pela marca. A bio leva aviso de perfil não oficial.
 
-## Identidade (fechada; não propor outra)
-- **Mascote:** o Caio em 8-bit, retrato em pixel art 32×32: boné azul-marinho, óculos escuros, bigode, jaqueta jeans clara. Variações: normal, brilho (reflexo laranja na lente), falando (boca aberta).
-- **Cores:** papel `#F3EFE6` (fundo), tinta `#141414` (texto e contornos), laranja `#EB4E12` (destaque, CTA, detalhe do boné).
-- **Cuidados:** o detalhe do boné é laranja, nunca o logo do Mustang; nada de personagens da Nintendo nem de outros IPs.
-- **Linguagem de motion:** kinetic type, caixa de prompt digitando, contador, tipografia pixel, riscos laranja à mão, flood de cor, efeitos sonoros com causa, @ia.alemdobasico no final.
+## Identidade v3 "Manchete" (fechada desde 08/12/2026; não propor outra)
+Guia completo: `producao/identidade/v3/README.md`; tokens e classes: `producao/identidade/v3/marca.css`; peças: `node producao/identidade/v3/gerar.cjs`.
+- **Ideia:** cada reel é uma manchete. Tipografia condensada gigante, fios de jornal, número de série, uma palavra-chave em bloco.
+- **Cores (só 3):** azul `#2236FF` (fundo principal), branco `#FFFFFF`, tinta `#0A0B1A` (tema noite: código e telas). Temas: azul, branco (invertido), noite.
+- **Tipos:** Big Shoulders Display 900 em CAIXA ALTA (manchetes) e IBM Plex Mono 700/500 (rótulos, legenda falada, apoio).
+- **Marca:** "IA+" (avatar `perfil-so-marca.png`). Sem mascote: o Caio 8-bit, o creme e o laranja da v1/v2 estão aposentados (posts antigos ficam como estão).
+- **Linguagem de motion:** palavras entrando por máscara em corte seco, bloco que carimba, troca de tema no tempo da fala, fios que se desenham, contador no fio do topo, layouts variados (manchete, invertido, número, tela, dobra, selo), efeitos sonoros com causa, assinatura IA+ com @ia.alemdobasico no final.
 
 ## Formato do reel
 - Vertical 1080×1920, 30 a 45 s, texto sincronizado palavra a palavra com a voz.

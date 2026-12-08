@@ -17,7 +17,7 @@ Núcleo Criação Visual. Responde ao `diretor-de-arte`.
 Para cada referência:
 - **Link e data**, autor se souber.
 - **O que funciona:** ritmo, transição, tipografia, uso de som, composição. Específico.
-- **Como traduzir para a nossa identidade** (papel, tinta, laranja, pixel, Caio 8-bit) sem ficar parecido com a fonte.
+- **Como traduzir para a nossa identidade** (v3 "Manchete": azul, branco, tinta, tipografia condensada, fios de jornal) sem ficar parecido com a fonte.
 - **Cuidados:** o que é marca registrada, estilo autoral reconhecível, personagem ou música protegida.
 Feche com 2 a 3 ideias de cena aplicáveis ao próximo reel.
 

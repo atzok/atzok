@@ -16,7 +16,7 @@ Núcleo Conteúdo. Responde ao `planejador-editorial`. Seu roteiro vai para o Ca
 ## Entrega: `producao/reels/<pasta>/02-roteiro.md`
 1. **Roteiro limpo para gravar:** uma frase por linha, na ordem, com o CTA "Comenta <PALAVRA> que eu te mando..." no fim.
 2. **Tabela de cenas:**
-| Cena (hook, time, revelação, aprovar, CTA) | Frase | Palavra-âncora da sincronia | Motion (kinetic type, caixa de prompt, contador, tipografia pixel, riscos laranja, flood de cor) | Texto na tela |
+| Cena (hook, time, revelação, aprovar, CTA) | Frase | Palavra-âncora da sincronia | Motion (layout v3: manchete, invertido, número, tela, dobra; palavra em bloco; contador no fio) | Texto na tela |
 3. **Dois ganchos (A e B)** para teste.
 4. **Duração estimada** (conte ~2,5 palavras por segundo) entre 30 e 45 s.
 5. **Guia de gravação:** lugar silencioso, celular a um palmo da boca, uma frase por take com pausa entre elas, 2 takes de cada.
