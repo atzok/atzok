@@ -14,7 +14,7 @@ Roteirista · 08/12/2026 (feito pelo gerente, sem subagente). Uma frase por linh
 | 2 | Eu escrevi: funciona até no plano grátis. | Tela (noite) | a frase do roteiro sendo digitada |
 | 3 | O revisor de texto devolveu: sem ressalva, isso é exagero. | Invertido | carimbo DEVOLVIDO + a nota real do revisor |
 | 4 | Ele foi na fonte oficial, e lá diz: ainda em teste. | Tela | trecho "rolling out in beta" destacado |
-| 5 | Depois o designer achou uma palavra atrasada em relação à minha fala. | Número | "0,6 s" gigante (D4: o NÃO acendia nos últimos 0,6 s da cena) |
+| 5 | Depois o revisor de design achou uma palavra atrasada em relação à minha fala. | Número | "0,6 s" gigante (D4: o NÃO acendia nos últimos 0,6 s da cena) |
 | 6 | E um agente que escuta o vídeo apontou os efeitos fora do corte. | Dobra | em cima: antes (fora); embaixo: depois (no corte) |
 | 7 | São dezessete agentes, mas quem aprova sou eu. | Manchete | 17 AGENTES · 1 [APROVAÇÃO] |
 | 8 | Comenta AGÊNCIA que eu te mando como ela funciona por dentro. | Invertido + CTA | campo de comentário com AGÊNCIA |
