@@ -1,0 +1,10 @@
+{"cenas": [
+ {"id": "s1", "fala": "Minha agência de IA barrou o meu próprio vídeo."},
+ {"id": "s2", "fala": "Eu escrevi: funciona até no plano grátis."},
+ {"id": "s3", "fala": "O revisor de texto devolveu: sem ressalva, isso é exagero."},
+ {"id": "s4", "fala": "Ele foi na fonte oficial, e lá diz: ainda em teste."},
+ {"id": "s5", "fala": "Depois o revisor de design achou uma palavra atrasada em relação à minha fala."},
+ {"id": "s6", "fala": "E um agente que escuta o vídeo apontou os efeitos fora do corte."},
+ {"id": "s7", "fala": "São dezessete agentes, mas quem aprova sou eu."},
+ {"id": "s8", "fala": "Comenta AGÊNCIA que eu te mando como ela funciona por dentro."}
+], "assinatura_s": 3.4}

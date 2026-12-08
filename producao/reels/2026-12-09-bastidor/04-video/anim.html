@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="pt-BR"><head><meta charset="utf-8"><title>BASTIDOR · animação</title>
+<link rel="stylesheet" href="/producao/identidade/v3/marca.css">
+<style>
+html,body{width:1080px;height:1920px;overflow:hidden}
+.cena{position:absolute;inset:0;display:none;background:var(--fundo);color:var(--texto)}
+.abs{position:absolute}
+.lin{display:block;overflow:hidden;padding-top:.14em;margin-top:-.14em}
+.lin>span{display:inline-block;will-change:transform;white-space:nowrap}
+.fio-duplo{transform-origin:left}
+.painel{background:#151733;border:2px solid #2A2E66;border-radius:18px;overflow:hidden}
+.painel .barra{height:64px;background:#1C1F45;display:flex;align-items:center;gap:12px;padding:0 24px;font-size:26px;color:#9AA3FF}
+.painel .barra i{width:16px;height:16px;border-radius:50%;background:#3A3F80;display:inline-block}
+.cod{font-family:'IBM Plex Mono';font-weight:500;color:#fff}
+.cursor{display:inline-block;width:.5em;height:1em;background:var(--azul);vertical-align:-.12em;margin-left:.06em}
+.carimbo{border:12px solid var(--azul);color:var(--azul);font-family:'Big Shoulders Display';font-weight:900;font-size:170px;line-height:1;padding:10px 34px 18px;text-transform:uppercase}
+.nota{background:var(--azul);color:#fff;padding:34px 38px;font-family:'IBM Plex Mono';font-weight:700;font-size:38px;line-height:1.35}
+.nota small{display:block;font-size:26px;font-weight:500;opacity:.8;margin-bottom:14px;letter-spacing:.06em;text-transform:uppercase}
+.campo{border:6px solid var(--azul);border-radius:999px;padding:22px 40px;display:flex;justify-content:space-between;align-items:center;font-family:'Big Shoulders Display';font-weight:900;font-size:120px;color:var(--azul);line-height:1}
+.envia{width:96px;height:96px;border-radius:50%;background:var(--azul);color:#fff;display:grid;place-items:center;font-family:'IBM Plex Mono';font-weight:700;font-size:56px}
+#leg{position:absolute;left:120px;right:192px;top:1440px;z-index:5}
+#leg span{display:inline-block;margin-right:.32em}
+.trilho{position:absolute;left:120px;right:120px;height:150px}
+.trilho .linha{position:absolute;left:0;right:0;top:74px;height:2px;background:currentColor;opacity:.35}
+.trilho .corte{position:absolute;top:0;width:4px;height:150px;background:currentColor}
+.trilho .fx{position:absolute;top:47px;width:56px;height:56px;border-radius:50%}
+</style></head><body>
+<div id="raiz"></div>
+<div id="leg" class="legenda"></div>
+<script type="module">
+const TIMING = new URLSearchParams(location.search).get('timing') || 'timing.json';
+const TM = await (await fetch(TIMING)).json();
+const C = Object.fromEntries(TM.cenas.map(c => [c.id, c])), P = TM.palavras;
+const norm = s => s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[^a-z0-9]/g, '');
+const pw = (cena, txt, n = 0) => { const l = P.filter(p => p.cena === cena && norm(p.texto) === norm(txt)); return (l[n] || l[0] || { start: C[cena].start }).start; };
+const cl = x => Math.max(0, Math.min(1, x)), seg = (t, a, b) => cl((t - a) / (b - a)), eo = x => 1 - Math.pow(1 - x, 3);
+const lerp = (a, b, x) => a + (b - a) * x;
+
+// ---------- cenas ----------
+const H = (linhas, tam, top, extra = '') => `<div class="abs manchete" data-man style="left:112px;right:120px;top:${top}px;font-size:${tam}px;${extra}">${linhas.map(l => `<span class="lin"><span>${l}</span></span>`).join('')}</div>`;
+const FIO = (esq, dir) => `<div class="abs fio-duplo mono-rotulo" data-fio style="left:120px;right:120px;top:288px"><span>${esq}</span><span>${dir}</span></div>`;
+const CENAS = {
+  s1: ['azul', FIO('Bastidor', 'Nº 04 · agência') + H(['Minha', 'agência', 'de IA', 'barrou', 'o meu', '<span class="bloco" data-b>vídeo</span>'], 172, 390)],
+  s2: ['noite', FIO('Eu escrevi', '02-roteiro.md') + `<div class="abs painel" style="left:120px;right:120px;top:420px;height:560px"><div class="barra"><i></i><i></i><i></i>&nbsp; roteiro · frase 6</div>
+      <div class="cod" style="padding:50px 44px;font-size:64px;line-height:1.25" id="s2t"></div></div>`],
+  s3: ['branco', FIO('Revisão', 'texto · T2') + `<div class="abs" id="s3c" style="left:120px;top:420px"><div class="carimbo">Devolvido</div></div>
+      <div class="abs nota" id="s3n" style="left:120px;right:120px;top:760px"><small>revisor-de-texto</small>"Funciona até no plano grátis" sem ressalva seria exagero.</div>`],
+  s4: ['noite', FIO('Fonte oficial', 'conferido 03/12') + `<div class="abs painel" id="s4p" style="left:120px;right:120px;top:420px;height:330px"><div class="barra"><i></i><i></i><i></i>&nbsp; claude.com/changelog</div>
+      <div class="cod" style="padding:40px 44px;font-size:42px;line-height:1.35;color:#C9CEFF">/install-claude-artifacts-as-apps<br>status: <span class="bloco" id="s4b" style="font-family:'IBM Plex Mono'">beta</span></div></div>`
+      + H(['Ainda em', '<span class="bloco" data-b>teste</span>'], 250, 840, 'line-height:1.04')],
+  s5: ['azul', FIO('Revisão', 'design · D4') + `<div class="abs manchete" id="s5n" style="left:96px;top:380px;font-size:640px;line-height:.82;white-space:nowrap">0,6s</div>
+      <div class="abs mono" id="s5a" style="left:120px;right:192px;top:980px;font-size:46px;line-height:1.3">o "NÃO" acendia atrasado.<br><span class="bloco" style="font-family:'IBM Plex Mono'">agora entra na palavra.</span></div>`],
+  s6: ['azul', FIO('Escuta', 'efeitos × cortes') + `
+      <div class="abs" style="left:0;right:0;top:400px;height:470px;color:#fff"><div class="abs mono-rotulo" style="left:120px;top:20px">antes</div><div class="trilho" style="top:120px" id="tA"></div></div>
+      <div class="abs" id="s6b" style="left:0;right:0;top:880px;height:470px;background:#fff;color:var(--azul)"><div class="abs mono-rotulo" style="left:120px;top:30px">depois</div><div class="trilho" style="top:130px" id="tB"></div></div>`],
+  s7: ['azul', FIO('Quem manda', 'portões') + H(['17 agentes', '1 <span class="bloco" data-b>aprovação</span>'], 230, 420, 'line-height:1.04')
+      + `<div class="abs mono" id="s7a" data-depois style="left:120px;right:192px;top:1010px;font-size:46px">nada vai ao ar sem o Caio aprovar.</div>`],
+  s8: ['branco', FIO('Comenta a palavra', 'DM') + H(['Comenta'], 230, 400) + `<div class="abs campo" id="s8c" style="left:120px;right:120px;top:700px"><span id="s8t"></span><span class="envia">↑</span></div>
+      <div class="abs mono" id="s8a" style="left:120px;right:192px;top:940px;font-size:46px;line-height:1.3">e eu te mando como ela funciona por dentro.</div>`],
+  assinatura: ['azul', `<div class="abs" data-sel style="left:120px;top:420px"><div class="marca-ia" style="font-size:420px">IA<sup>+</sup></div></div>
+      ${H(['Além do', 'básico'], 170, 800)}
+      <div class="abs fio-duplo mono" data-fio style="left:120px;right:192px;top:1140px;font-size:40px;letter-spacing:0"><span>@ia.alemdobasico</span><span>siga →</span></div>
+      <div class="abs mono" data-sel style="left:120px;right:192px;top:1250px;font-size:28px;line-height:1.5">feito com Claude · voz criada com IA<br>perfil independente, sem vínculo com a Anthropic</div>`],
+};
+const raiz = document.getElementById('raiz'), EL = {};
+for (const [id, [tema, html]] of Object.entries(CENAS)) { const d = document.createElement('div'); d.className = 'cena tema-' + tema; d.innerHTML = html; raiz.appendChild(d); EL[id] = d; }
+// trilhos de efeitos (s6)
+const cortes = [0.12, 0.38, 0.64, 0.88];
+const trilho = (el, off) => { el.innerHTML = '<div class="linha"></div>' + cortes.map(x => `<div class="corte" style="left:${x * 100}%"></div>`).join('') + cortes.map((x, i) => `<div class="fx" style="left:calc(${(x + off[i]) * 100}% - 26px)"></div>`).join(''); };
+trilho(document.getElementById('tA'), [0.07, -0.06, 0.09, -0.05]); trilho(document.getElementById('tB'), [0, 0, 0, 0]);
+document.querySelectorAll('#tA .fx').forEach(e => e.style.background = '#fff'); document.querySelectorAll('#tB .fx').forEach(e => e.style.background = 'var(--azul)');
+await document.fonts.ready;
+// manchetes: cada linha cabe na largura (sem quebrar) e o que vem depois desce junto
+for (const id of Object.keys(EL)) { EL[id].style.display = 'block';
+  EL[id].querySelectorAll('[data-man],#s5n').forEach(m => { const w = m.id === 's5n' ? 864 : m.clientWidth; let fs = parseFloat(m.style.fontSize);
+    const larg = () => Math.max(...[...m.querySelectorAll('.lin>span')].map(x => x.scrollWidth), m.id === 's5n' ? m.scrollWidth : 0);
+    while (larg() > w && fs > 60) { fs -= 4; m.style.fontSize = fs + 'px'; } });
+  EL[id].querySelectorAll('[data-depois]').forEach(d => { const m = EL[id].querySelector('[data-man]'); d.style.top = (m.offsetTop + m.offsetHeight + 40) + 'px'; });
+  EL[id].style.display = 'none'; }
+
+// ---------- animação ----------
+const ORD = TM.cenas.map(c => c.id);
+const entra = (raizC, u) => {
+  raizC.querySelectorAll('[data-fio]').forEach(f => { f.style.transform = `scaleX(${eo(seg(u, 0, 0.3))})`; f.style.opacity = seg(u, 0, 0.05); });
+  raizC.querySelectorAll('[data-man] .lin>span').forEach((s, i) => { const p = eo(seg(u, 0.05 + i * 0.09, 0.32 + i * 0.09)); s.style.transform = `translateY(${(1 - p) * 105}%)`; });
+};
+const carimba = (el, t0, t) => { if (!el) return; const p = seg(t, t0, t0 + 0.13); el.style.transform = t < t0 ? 'scale(1)' : `scale(${lerp(1.12, 1, eo(p))})`;
+  el.style.background = t < t0 ? 'transparent' : ''; el.style.color = t < t0 ? 'inherit' : ''; };
+const S = {
+  s1(t) { carimba(EL.s1.querySelector('[data-b]'), pw('s1', 'video'), t); },
+  s2(t) { const FR = 'Funciona até no plano grátis.'; const t0 = pw('s2', 'funciona') - 0.1, t1 = P.filter(p => p.cena === 's2').pop().end;
+    const n = Math.round(FR.length * seg(t, t0, t1)); document.getElementById('s2t').innerHTML = FR.slice(0, n) + '<span class="cursor"></span>'; },
+  s3(t) { const td = pw('s3', 'devolveu'); const c = document.getElementById('s3c'); const p = seg(t, td - 0.05, td + 0.12);
+    c.style.opacity = p > 0 ? 1 : 0; c.style.transform = `rotate(-6deg) scale(${lerp(1.6, 1, eo(p))})`;
+    const n = document.getElementById('s3n'); const q = eo(seg(t, pw('s3', 'sem') - 0.1, pw('s3', 'sem') + 0.2)); n.style.opacity = q; n.style.transform = `translateY(${(1 - q) * 60}px)`; },
+  s4(t) { const pp = document.getElementById('s4p'); const q = eo(seg(t, C.s4.start, C.s4.start + 0.3)); pp.style.opacity = q; pp.style.transform = `translateY(${(1 - q) * 50}px)`;
+    carimba(document.getElementById('s4b'), pw('s4', 'oficial'), t);
+    const ta = pw('s4', 'ainda'); EL.s4.querySelectorAll('[data-man] .lin>span').forEach((s, i) => { const p = eo(seg(t, ta - 0.05 + i * 0.1, ta + 0.22 + i * 0.1)); s.style.transform = `translateY(${(1 - p) * 105}%)`; });
+    carimba(EL.s4.querySelector('[data-b]'), pw('s4', 'teste'), t); return true; },
+  s5(t) { const n = document.getElementById('s5n'); const u = t - C.s5.start; const p = eo(seg(u, 0, 0.35)); n.style.transform = `translateX(${(1 - p) * 700}px)`;
+    const a = document.getElementById('s5a'); const q = eo(seg(t, pw('s5', 'atrasada') - 0.1, pw('s5', 'atrasada') + 0.2)); a.style.opacity = q; a.style.transform = `translateY(${(1 - q) * 40}px)`; },
+  s6(t) { const tb = pw('s6', 'efeitos') - 0.15; const b = document.getElementById('s6b'); const p = eo(seg(t, tb, tb + 0.3)); b.style.clipPath = `inset(0 ${100 - p * 100}% 0 0)`;
+    document.querySelectorAll('#tA .fx').forEach((e, i) => { const q = seg(t, C.s6.start + 0.3 + i * 0.25, C.s6.start + 0.45 + i * 0.25); e.style.transform = `scale(${eo(q)})`; });
+    document.querySelectorAll('#tB .fx').forEach((e, i) => { const q = seg(t, tb + 0.4 + i * 0.18, tb + 0.55 + i * 0.18); e.style.transform = `scale(${eo(q)})`; }); },
+  s7(t) { carimba(EL.s7.querySelector('[data-b]'), pw('s7', 'eu'), t); const a = document.getElementById('s7a'); const q = eo(seg(t, pw('s7', 'eu') + 0.1, pw('s7', 'eu') + 0.4)); a.style.opacity = q; },
+  s8(t) { const W = 'AGÊNCIA'; const ta = pw('s8', 'agencia') - 0.05; const n = Math.round(W.length * seg(t, ta, ta + 0.45)); document.getElementById('s8t').innerHTML = W.slice(0, n) + (n < W.length ? '<span class="cursor" style="background:var(--azul)"></span>' : '');
+    const c = document.getElementById('s8c'); const q = eo(seg(t, C.s8.start + 0.15, C.s8.start + 0.45)); c.style.opacity = q; c.style.transform = `scaleX(${lerp(0.7, 1, q)})`; c.style.transformOrigin = 'left';
+    const a = document.getElementById('s8a'); const r = eo(seg(t, pw('s8', 'mando') - 0.1, pw('s8', 'mando') + 0.2)); a.style.opacity = r; },
+  assinatura(t) { const u = t - C.assinatura.start; EL.assinatura.querySelectorAll('[data-sel]').forEach((e, i) => { const q = eo(seg(u, i * 0.25, 0.35 + i * 0.25)); e.style.opacity = q; e.style.transform = `translateY(${(1 - q) * 40}px)`; }); },
+};
+const LEG = document.getElementById('leg');
+function legenda(id, t) {
+  if (id === 's8' || id === 'assinatura') { LEG.innerHTML = ''; return; }
+  const at = P.filter(p => p.cena === id && p.start <= t + 0.02).pop(); if (!at) { LEG.innerHTML = ''; return; }
+  const d = P.filter(p => p.cena === id); const k = d.indexOf(at), g = Math.floor(k / 3) * 3;
+  LEG.innerHTML = d.slice(g, g + 3).map(p => p === at ? `<b>${p.texto}</b>` : `<span>${p.texto}</span>`).join(' ');
+  LEG.className = 'legenda'; LEG.style.setProperty('--destaque-fundo', EL[id].classList.contains('tema-branco') ? 'var(--azul)' : (EL[id].classList.contains('tema-noite') ? 'var(--azul)' : '#fff'));
+  LEG.style.setProperty('--destaque-texto', EL[id].classList.contains('tema-azul') ? 'var(--azul)' : '#fff');
+  LEG.style.color = EL[id].classList.contains('tema-branco') ? 'var(--azul)' : '#fff';
+}
+window.renderAt = (t) => {
+  const id = ORD.find(i => t >= C[i].start && t < C[i].end) || ORD[ORD.length - 1];
+  for (const k of ORD) EL[k].style.display = k === id ? 'block' : 'none';
+  const u = t - C[id].start;
+  if (!(id === 's4')) entra(EL[id], u); else EL.s4.querySelectorAll('[data-fio]').forEach(f => { f.style.transform = `scaleX(${eo(seg(u, 0, 0.3))})`; });
+  S[id](t); legenda(id, t);
+  return id;
+};
+window.DUR = TM.duracao_total_s; window.PRONTO = true;
+</script></body></html>

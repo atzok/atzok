@@ -21,7 +21,7 @@ body{background:var(--fundo);color:var(--texto);font-family:'IBM Plex Mono',mono
 /* manchete: Big Shoulders 900, caixa alta, entrelinha curta */
 .manchete{font-family:'Big Shoulders Display';font-weight:900;text-transform:uppercase;line-height:.9;letter-spacing:-.01em}
 /* bloco: a palavra-chave vira um bloco de cor (uma por frase) */
-.bloco{background:var(--destaque-fundo);color:var(--destaque-texto);padding:0 .08em;display:inline-block;line-height:.86;margin:.02em 0}
+.bloco{background:var(--destaque-fundo);color:var(--destaque-texto);padding:.12em .08em 0;display:inline-block;line-height:.86;margin:-.1em 0 .02em}
 /* marca: IA com "+" */
 .marca-ia{font-family:'Big Shoulders Display';font-weight:900;line-height:.78}
 .marca-ia sup{font-size:.5em;vertical-align:.62em;line-height:0}
