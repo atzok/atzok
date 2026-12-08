@@ -1,0 +1,24 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; background: #000; }
+    #dh-sol { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; object-fit: cover; }
+    #dh-shade { position: absolute; inset: 0; background: radial-gradient(ellipse 70% 45% at 50% 45%, rgba(0,0,0,.45) 0%, rgba(0,0,0,.15) 70%); }
+    #dh-num { position: absolute; left: 0; width: 1080px; top: 600px; text-align: center; font-family: Montserrat, sans-serif; font-weight: 900; font-size: 168px; line-height: 1; white-space: nowrap; color: #FFD400; text-shadow: 0 10px 50px rgba(0,0,0,.75); }
+    #dh-sub { position: absolute; left: 0; width: 1080px; top: 800px; text-align: center; font-family: Montserrat, sans-serif; font-weight: 900; font-size: 58px; line-height: 1.1; color: #fff; text-shadow: 0 4px 24px rgba(0,0,0,.85); }
+  </style>
+  <div id="root" data-composition-id="duas-horas" data-width="1080" data-height="1920">
+    <video id="dh-sol" class="clip" src="assets/video/sdo-sol.mp4" muted playsinline data-start="0" data-duration="3.5" data-track-index="1"></video>
+    <div id="dh-shade" class="clip" data-start="0" data-duration="3.5" data-track-index="2"></div>
+    <div id="dh-num" class="clip" data-start="0.38" data-duration="3.12" data-track-index="3">2 HORAS</div>
+    <div id="dh-sub" class="clip" data-start="1.45" data-duration="2.05" data-track-index="4">SÓ COM A ENERGIA<br />DO SOL</div>
+  </div>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true });
+      tl.fromTo("#dh-sol", { scale: 1.0 }, { scale: 1.1, duration: 3.5, ease: "none" }, 0);
+      tl.fromTo("#dh-num", { opacity: 0, scale: 1.35 }, { opacity: 1, scale: 1, duration: 0.22, ease: "power3.out" }, 0.38);
+      tl.fromTo("#dh-sub", { opacity: 0, y: 24 }, { opacity: 1, y: 0, duration: 0.35, ease: "power3.out" }, 1.45);
+      window.__timelines["duas-horas"] = tl;
+    })();
+  </script>
+</template>

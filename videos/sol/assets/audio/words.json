@@ -1,0 +1,782 @@
+[
+{
+"text": "Em",
+"start": 0.0,
+"end": 0.163,
+"id": "w0"
+},
+{
+"text": "1859,",
+"start": 0.255,
+"end": 1.753,
+"id": "w1"
+},
+{
+"text": "uma",
+"start": 1.927,
+"end": 2.078,
+"id": "w2"
+},
+{
+"text": "explosão",
+"start": 2.101,
+"end": 2.577,
+"id": "w3"
+},
+{
+"text": "no",
+"start": 2.612,
+"end": 2.694,
+"id": "w4"
+},
+{
+"text": "Sol",
+"start": 2.763,
+"end": 3.007,
+"id": "w5"
+},
+{
+"text": "acendeu",
+"start": 3.065,
+"end": 3.471,
+"id": "w6"
+},
+{
+"text": "o",
+"start": 3.506,
+"end": 3.529,
+"id": "w7"
+},
+{
+"text": "céu",
+"start": 3.576,
+"end": 3.808,
+"id": "w8"
+},
+{
+"text": "de",
+"start": 3.866,
+"end": 3.947,
+"id": "w9"
+},
+{
+"text": "quase",
+"start": 4.017,
+"end": 4.354,
+"id": "w10"
+},
+{
+"text": "todo",
+"start": 4.435,
+"end": 4.725,
+"id": "w11"
+},
+{
+"text": "o",
+"start": 4.748,
+"end": 4.772,
+"id": "w12"
+},
+{
+"text": "planeta.",
+"start": 4.807,
+"end": 5.503,
+"id": "w13"
+},
+{
+"text": "Primeiro",
+"start": 5.619,
+"end": 6.014,
+"id": "w14"
+},
+{
+"text": "de",
+"start": 6.06,
+"end": 6.13,
+"id": "w15"
+},
+{
+"text": "setembro,",
+"start": 6.177,
+"end": 6.769,
+"id": "w16"
+},
+{
+"text": "Inglaterra.",
+"start": 6.815,
+"end": 7.721,
+"id": "w17"
+},
+{
+"text": "O",
+"start": 7.895,
+"end": 7.964,
+"id": "w18"
+},
+{
+"text": "astrônomo",
+"start": 8.057,
+"end": 8.638,
+"id": "w19"
+},
+{
+"text": "Richard",
+"start": 8.719,
+"end": 9.044,
+"id": "w20"
+},
+{
+"text": "Carrington",
+"start": 9.102,
+"end": 9.59,
+"id": "w21"
+},
+{
+"text": "desenhava",
+"start": 9.648,
+"end": 10.205,
+"id": "w22"
+},
+{
+"text": "as",
+"start": 10.228,
+"end": 10.298,
+"id": "w23"
+},
+{
+"text": "manchas",
+"start": 10.379,
+"end": 10.693,
+"id": "w24"
+},
+{
+"text": "do",
+"start": 10.751,
+"end": 10.832,
+"id": "w25"
+},
+{
+"text": "Sol",
+"start": 10.89,
+"end": 11.169,
+"id": "w26"
+},
+{
+"text": "quando",
+"start": 11.238,
+"end": 11.447,
+"id": "w27"
+},
+{
+"text": "viu",
+"start": 11.505,
+"end": 11.645,
+"id": "w28"
+},
+{
+"text": "dois",
+"start": 11.714,
+"end": 11.97,
+"id": "w29"
+},
+{
+"text": "clarões",
+"start": 12.016,
+"end": 12.399,
+"id": "w30"
+},
+{
+"text": "brancos",
+"start": 12.469,
+"end": 12.887,
+"id": "w31"
+},
+{
+"text": "explodirem",
+"start": 12.957,
+"end": 13.549,
+"id": "w32"
+},
+{
+"text": "sobre",
+"start": 13.607,
+"end": 13.874,
+"id": "w33"
+},
+{
+"text": "elas.",
+"start": 13.909,
+"end": 14.408,
+"id": "w34"
+},
+{
+"text": "Duraram",
+"start": 14.617,
+"end": 15.023,
+"id": "w35"
+},
+{
+"text": "cinco",
+"start": 15.093,
+"end": 15.383,
+"id": "w36"
+},
+{
+"text": "minutos.",
+"start": 15.43,
+"end": 16.126,
+"id": "w37"
+},
+{
+"text": "Foi",
+"start": 16.37,
+"end": 16.556,
+"id": "w38"
+},
+{
+"text": "a",
+"start": 16.591,
+"end": 16.614,
+"id": "w39"
+},
+{
+"text": "primeira",
+"start": 16.66,
+"end": 17.078,
+"id": "w40"
+},
+{
+"text": "erupção",
+"start": 17.113,
+"end": 17.578,
+"id": "w41"
+},
+{
+"text": "solar",
+"start": 17.612,
+"end": 18.019,
+"id": "w42"
+},
+{
+"text": "já",
+"start": 18.135,
+"end": 18.379,
+"id": "w43"
+},
+{
+"text": "registrada.",
+"start": 18.425,
+"end": 19.249,
+"id": "w44"
+},
+{
+"text": "Menos",
+"start": 19.458,
+"end": 19.772,
+"id": "w45"
+},
+{
+"text": "de",
+"start": 19.818,
+"end": 19.865,
+"id": "w46"
+},
+{
+"text": "um",
+"start": 19.911,
+"end": 19.981,
+"id": "w47"
+},
+{
+"text": "dia",
+"start": 20.027,
+"end": 20.201,
+"id": "w48"
+},
+{
+"text": "depois,",
+"start": 20.248,
+"end": 20.898,
+"id": "w49"
+},
+{
+"text": "auroras",
+"start": 21.014,
+"end": 21.479,
+"id": "w50"
+},
+{
+"text": "apareceram",
+"start": 21.537,
+"end": 22.129,
+"id": "w51"
+},
+{
+"text": "até",
+"start": 22.187,
+"end": 22.361,
+"id": "w52"
+},
+{
+"text": "em",
+"start": 22.384,
+"end": 22.454,
+"id": "w53"
+},
+{
+"text": "Cuba",
+"start": 22.535,
+"end": 22.953,
+"id": "w54"
+},
+{
+"text": "e",
+"start": 23.034,
+"end": 23.15,
+"id": "w55"
+},
+{
+"text": "no",
+"start": 23.208,
+"end": 23.29,
+"id": "w56"
+},
+{
+"text": "Havaí.",
+"start": 23.348,
+"end": 23.917,
+"id": "w57"
+},
+{
+"text": "Nas",
+"start": 24.242,
+"end": 24.474,
+"id": "w58"
+},
+{
+"text": "Montanhas",
+"start": 24.532,
+"end": 24.985,
+"id": "w59"
+},
+{
+"text": "Rochosas,",
+"start": 25.031,
+"end": 25.856,
+"id": "w60"
+},
+{
+"text": "mineiros",
+"start": 25.948,
+"end": 26.424,
+"id": "w61"
+},
+{
+"text": "acordaram",
+"start": 26.494,
+"end": 27.075,
+"id": "w62"
+},
+{
+"text": "de",
+"start": 27.121,
+"end": 27.179,
+"id": "w63"
+},
+{
+"text": "madrugada",
+"start": 27.226,
+"end": 27.922,
+"id": "w64"
+},
+{
+"text": "e",
+"start": 28.05,
+"end": 28.166,
+"id": "w65"
+},
+{
+"text": "começaram",
+"start": 28.224,
+"end": 28.793,
+"id": "w66"
+},
+{
+"text": "a",
+"start": 28.851,
+"end": 28.874,
+"id": "w67"
+},
+{
+"text": "preparar",
+"start": 28.909,
+"end": 29.35,
+"id": "w68"
+},
+{
+"text": "o",
+"start": 29.385,
+"end": 29.408,
+"id": "w69"
+},
+{
+"text": "café",
+"start": 29.443,
+"end": 29.71,
+"id": "w70"
+},
+{
+"text": "da",
+"start": 29.756,
+"end": 29.826,
+"id": "w71"
+},
+{
+"text": "manhã,",
+"start": 29.873,
+"end": 30.372,
+"id": "w72"
+},
+{
+"text": "achando",
+"start": 30.523,
+"end": 30.987,
+"id": "w73"
+},
+{
+"text": "que",
+"start": 31.034,
+"end": 31.103,
+"id": "w74"
+},
+{
+"text": "já",
+"start": 31.161,
+"end": 31.254,
+"id": "w75"
+},
+{
+"text": "tinha",
+"start": 31.312,
+"end": 31.545,
+"id": "w76"
+},
+{
+"text": "amanhecido.",
+"start": 31.568,
+"end": 32.404,
+"id": "w77"
+},
+{
+"text": "Agora,",
+"start": 32.613,
+"end": 33.193,
+"id": "w78"
+},
+{
+"text": "a",
+"start": 33.344,
+"end": 33.414,
+"id": "w79"
+},
+{
+"text": "parte",
+"start": 33.483,
+"end": 33.774,
+"id": "w80"
+},
+{
+"text": "que",
+"start": 33.832,
+"end": 33.913,
+"id": "w81"
+},
+{
+"text": "quase",
+"start": 34.029,
+"end": 34.366,
+"id": "w82"
+},
+{
+"text": "ninguém",
+"start": 34.412,
+"end": 34.691,
+"id": "w83"
+},
+{
+"text": "sabe.",
+"start": 34.772,
+"end": 35.283,
+"id": "w84"
+},
+{
+"text": "Os",
+"start": 35.724,
+"end": 35.91,
+"id": "w85"
+},
+{
+"text": "fios",
+"start": 35.98,
+"end": 36.2,
+"id": "w86"
+},
+{
+"text": "do",
+"start": 36.247,
+"end": 36.305,
+"id": "w87"
+},
+{
+"text": "telégrafo",
+"start": 36.363,
+"end": 36.943,
+"id": "w88"
+},
+{
+"text": "soltaram",
+"start": 36.99,
+"end": 37.431,
+"id": "w89"
+},
+{
+"text": "faíscas",
+"start": 37.501,
+"end": 38.093,
+"id": "w90"
+},
+{
+"text": "e",
+"start": 38.151,
+"end": 38.174,
+"id": "w91"
+},
+{
+"text": "deram",
+"start": 38.232,
+"end": 38.464,
+"id": "w92"
+},
+{
+"text": "choque",
+"start": 38.534,
+"end": 38.882,
+"id": "w93"
+},
+{
+"text": "nos",
+"start": 38.929,
+"end": 39.045,
+"id": "w94"
+},
+{
+"text": "operadores.",
+"start": 39.103,
+"end": 39.939,
+"id": "w95"
+},
+{
+"text": "Entre",
+"start": 40.264,
+"end": 40.612,
+"id": "w96"
+},
+{
+"text": "Boston",
+"start": 40.682,
+"end": 41.088,
+"id": "w97"
+},
+{
+"text": "e",
+"start": 41.134,
+"end": 41.169,
+"id": "w98"
+},
+{
+"text": "Portland,",
+"start": 41.227,
+"end": 41.843,
+"id": "w99"
+},
+{
+"text": "eles",
+"start": 41.994,
+"end": 42.284,
+"id": "w100"
+},
+{
+"text": "desligaram",
+"start": 42.342,
+"end": 42.957,
+"id": "w101"
+},
+{
+"text": "as",
+"start": 43.015,
+"end": 43.073,
+"id": "w102"
+},
+{
+"text": "baterias...",
+"start": 43.131,
+"end": 44.002,
+"id": "w103"
+},
+{
+"text": "e",
+"start": 44.211,
+"end": 44.327,
+"id": "w104"
+},
+{
+"text": "continuaram",
+"start": 44.385,
+"end": 44.931,
+"id": "w105"
+},
+{
+"text": "mandando",
+"start": 44.966,
+"end": 45.326,
+"id": "w106"
+},
+{
+"text": "mensagens.",
+"start": 45.361,
+"end": 46.22,
+"id": "w107"
+},
+{
+"text": "Por",
+"start": 46.603,
+"end": 46.789,
+"id": "w108"
+},
+{
+"text": "duas",
+"start": 46.859,
+"end": 47.16,
+"id": "w109"
+},
+{
+"text": "horas,",
+"start": 47.218,
+"end": 47.718,
+"id": "w110"
+},
+{
+"text": "a",
+"start": 47.834,
+"end": 47.892,
+"id": "w111"
+},
+{
+"text": "energia",
+"start": 47.95,
+"end": 48.414,
+"id": "w112"
+},
+{
+"text": "veio",
+"start": 48.472,
+"end": 48.658,
+"id": "w113"
+},
+{
+"text": "do",
+"start": 48.693,
+"end": 48.774,
+"id": "w114"
+},
+{
+"text": "próprio",
+"start": 48.855,
+"end": 49.262,
+"id": "w115"
+},
+{
+"text": "Sol.",
+"start": 49.32,
+"end": 49.761,
+"id": "w116"
+},
+{
+"text": "Quer",
+"start": 50.086,
+"end": 50.272,
+"id": "w117"
+},
+{
+"text": "a",
+"start": 50.33,
+"end": 50.353,
+"id": "w118"
+},
+{
+"text": "parte",
+"start": 50.423,
+"end": 50.759,
+"id": "w119"
+},
+{
+"text": "dois,",
+"start": 50.818,
+"end": 51.386,
+"id": "w120"
+},
+{
+"text": "com",
+"start": 51.561,
+"end": 51.723,
+"id": "w121"
+},
+{
+"text": "o",
+"start": 51.77,
+"end": 51.793,
+"id": "w122"
+},
+{
+"text": "que",
+"start": 51.828,
+"end": 51.909,
+"id": "w123"
+},
+{
+"text": "aconteceria",
+"start": 51.932,
+"end": 52.524,
+"id": "w124"
+},
+{
+"text": "se",
+"start": 52.571,
+"end": 52.64,
+"id": "w125"
+},
+{
+"text": "fosse",
+"start": 52.698,
+"end": 52.942,
+"id": "w126"
+},
+{
+"text": "hoje?",
+"start": 52.989,
+"end": 53.465,
+"id": "w127"
+},
+{
+"text": "Comenta:",
+"start": 53.848,
+"end": 54.533,
+"id": "w128"
+},
+{
+"text": "Sol.",
+"start": 54.858,
+"end": 55.496,
+"id": "w129"
+}
+]

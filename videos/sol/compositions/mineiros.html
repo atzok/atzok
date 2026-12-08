@@ -1,0 +1,48 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; background: #07080c; }
+    #mn-wrap { position: absolute; inset: 0; overflow: hidden; }
+    #mn-img { position: absolute; left: -1300px; top: -190px; width: 2828px; height: 2300px; }
+    #mn-sky { position: absolute; left: 0; top: 0; width: 1080px; height: 1100px; overflow: hidden; mix-blend-mode: screen;
+      -webkit-mask-image: linear-gradient(to bottom, #000 0%, #000 45%, transparent 100%); mask-image: linear-gradient(to bottom, #000 0%, #000 45%, transparent 100%); }
+    #mn-sky img { position: absolute; left: -700px; top: -40px; width: 2400px; height: 1583px; }
+    #mn-tr-wrap { position: absolute; inset: 0; overflow: hidden; }
+    #mn-tr { position: absolute; left: -1050px; top: -120px; width: 3180px; height: 2098px; }
+    .lbl { position: absolute; left: 120px; top: 330px; padding-left: 24px; }
+    .lbl i { position: absolute; left: 0; top: 6px; bottom: 6px; width: 7px; background: #FFD400; transform-origin: 50% 0; }
+    .lbl b { display: block; font-family: Oswald, sans-serif; font-weight: 600; font-size: 50px; letter-spacing: 0.04em; color: #fff; line-height: 1.05; text-shadow: 0 2px 10px rgba(0,0,0,.7); }
+    .lbl span { display: block; font-family: Oswald, sans-serif; font-weight: 500; font-size: 28px; letter-spacing: 0.15em; color: rgba(255,255,255,.8); text-shadow: 0 2px 8px rgba(0,0,0,.7); }
+    #mn-clock { position: absolute; left: 0; width: 1080px; top: 520px; text-align: center; }
+    #mn-clock span { display: inline-block; padding: 12px 26px; background: rgba(11,10,9,.8); border: 2px solid #FFD400; font-family: Montserrat, sans-serif; font-weight: 900; font-size: 64px; color: #fff; letter-spacing: .02em; }
+  </style>
+  <div data-hf-id="hf-5t3l" id="root" data-composition-id="mineiros" data-width="1080" data-height="1920">
+    <div data-hf-id="hf-q9v1" id="mn-wrap" class="clip" data-start="0" data-duration="6.4" data-track-index="1">
+      <img data-color-grading="{&quot;preset&quot;:null,&quot;intensity&quot;:1,&quot;adjust&quot;:{&quot;exposure&quot;:-1.3,&quot;contrast&quot;:0.15,&quot;highlights&quot;:0,&quot;shadows&quot;:0,&quot;whites&quot;:0,&quot;blacks&quot;:0,&quot;temperature&quot;:-0.5,&quot;tint&quot;:0,&quot;vibrance&quot;:0,&quot;saturation&quot;:-0.35},&quot;details&quot;:{&quot;vignette&quot;:0.4,&quot;vignetteMidpoint&quot;:0.5,&quot;vignetteRoundness&quot;:0,&quot;vignetteFeather&quot;:0.65,&quot;grain&quot;:0,&quot;grainSize&quot;:0.25,&quot;grainRoughness&quot;:0.5},&quot;effects&quot;:{&quot;blur&quot;:0,&quot;pixelate&quot;:0,&quot;chromaBleed&quot;:0,&quot;tapeDamage&quot;:0,&quot;tapeTracking&quot;:0,&quot;tapeNoise&quot;:1,&quot;tapeSpeed&quot;:0.5,&quot;filmArtifacts&quot;:0,&quot;halftone&quot;:0,&quot;halftoneSize&quot;:0,&quot;twoInkPrint&quot;:0,&quot;twoInkPrintSize&quot;:0,&quot;ascii&quot;:0,&quot;asciiSize&quot;:0.06578947368421052,&quot;asciiInvert&quot;:0,&quot;asciiStyle&quot;:0,&quot;asciiColor&quot;:1,&quot;asciiRotation&quot;:0,&quot;dither&quot;:0,&quot;ditherSize&quot;:0,&quot;bloom&quot;:0,&quot;bloomRadius&quot;:8,&quot;monoScreen&quot;:0,&quot;monoScreenSize&quot;:0,&quot;monoScreenAngle&quot;:0,&quot;monoScreenSpread&quot;:0,&quot;monoScreenShape&quot;:0,&quot;monoScreenInvert&quot;:0,&quot;scanlines&quot;:0,&quot;scanlineCount&quot;:0,&quot;scanlineSoftness&quot;:0,&quot;chromaticAberration&quot;:0,&quot;chromaticAngle&quot;:0,&quot;crtCurvature&quot;:0,&quot;digitalGlitch&quot;:0,&quot;digitalGlitchColorSplit&quot;:0,&quot;digitalGlitchLineTear&quot;:0,&quot;digitalGlitchPixelate&quot;:0,&quot;digitalGlitchBlockAmount&quot;:0,&quot;digitalGlitchBlockDisplacement&quot;:0,&quot;digitalGlitchBlockOpacity&quot;:0,&quot;digitalGlitchSpeed&quot;:0,&quot;engraving&quot;:0,&quot;engravingSpacing&quot;:0.4117647058823529,&quot;engravingMinThickness&quot;:0.2,&quot;engravingMaxThickness&quot;:0.4571428571428572,&quot;engravingAngle&quot;:0.25,&quot;engravingContrast&quot;:0.4666666666666667,&quot;engravingSharpness&quot;:0.59,&quot;engravingWave&quot;:0.2,&quot;engravingWaveFrequency&quot;:0.2222222222222222,&quot;crosshatch&quot;:0,&quot;crosshatchSpacing&quot;:0.28,&quot;crosshatchThickness&quot;:0.25,&quot;crosshatchAngle&quot;:0.25,&quot;crosshatchContrast&quot;:0.3333333333333333,&quot;crosshatchEdges&quot;:0.5,&quot;crosshatchLineWeight&quot;:0,&quot;crosshatchWave&quot;:0.33,&quot;crosshatchWaveFrequency&quot;:0.2222222222222222,&quot;kuwahara&quot;:0,&quot;kuwaharaRadius&quot;:0.14285714285714285,&quot;kuwaharaSharpness&quot;:0.3125,&quot;kuwaharaSaturation&quot;:0.5},&quot;lut&quot;:null,&quot;colorSpace&quot;:&quot;rec709&quot;}" data-hf-id="hf-3cxn" id="mn-img" class="paint" src="assets/img/mineiros.jpg" alt="Miners in the Sierras, Charles Nahl">
+      <div data-hf-id="hf-1kz0" id="mn-sky"><img data-hf-id="hf-oh47" id="mn-sky-img" src="assets/img/aurora-trouvelot.jpg" alt=""></div>
+    </div>
+    <div data-hf-id="hf-19ch" id="mn-lbl" class="lbl clip" data-start="0" data-duration="6.4" data-track-index="3">
+      <i data-hf-id="hf-d0hw" id="mn-bar"></i><b data-hf-id="hf-7wru">MONTANHAS ROCHOSAS</b><span data-hf-id="hf-3yje">EUA · MADRUGADA DE 2 DE SETEMBRO</span>
+    </div>
+    <div data-hf-id="hf-b4kf" id="mn-clock" class="clip" data-start="2.9" data-duration="3.5" data-track-index="4"><span data-hf-id="hf-pyuy" id="mn-clock-t">1H DA MANHÃ</span></div>
+    <div data-hf-id="hf-2iyj" id="mn-tr-wrap" class="clip" data-start="6.3" data-duration="2.05" data-track-index="2">
+      <img data-color-grading="{&quot;preset&quot;:null,&quot;intensity&quot;:1,&quot;adjust&quot;:{&quot;exposure&quot;:0,&quot;contrast&quot;:0.08,&quot;highlights&quot;:0,&quot;shadows&quot;:0,&quot;whites&quot;:0,&quot;blacks&quot;:0,&quot;temperature&quot;:0.06,&quot;tint&quot;:0,&quot;vibrance&quot;:0,&quot;saturation&quot;:0},&quot;details&quot;:{&quot;vignette&quot;:0.3,&quot;vignetteMidpoint&quot;:0.5,&quot;vignetteRoundness&quot;:0,&quot;vignetteFeather&quot;:0.65,&quot;grain&quot;:0,&quot;grainSize&quot;:0.25,&quot;grainRoughness&quot;:0.5},&quot;effects&quot;:{&quot;blur&quot;:0,&quot;pixelate&quot;:0,&quot;chromaBleed&quot;:0,&quot;tapeDamage&quot;:0,&quot;tapeTracking&quot;:0,&quot;tapeNoise&quot;:1,&quot;tapeSpeed&quot;:0.5,&quot;filmArtifacts&quot;:0,&quot;halftone&quot;:0,&quot;halftoneSize&quot;:0,&quot;twoInkPrint&quot;:0,&quot;twoInkPrintSize&quot;:0,&quot;ascii&quot;:0,&quot;asciiSize&quot;:0.06578947368421052,&quot;asciiInvert&quot;:0,&quot;asciiStyle&quot;:0,&quot;asciiColor&quot;:1,&quot;asciiRotation&quot;:0,&quot;dither&quot;:0,&quot;ditherSize&quot;:0,&quot;bloom&quot;:0,&quot;bloomRadius&quot;:8,&quot;monoScreen&quot;:0,&quot;monoScreenSize&quot;:0,&quot;monoScreenAngle&quot;:0,&quot;monoScreenSpread&quot;:0,&quot;monoScreenShape&quot;:0,&quot;monoScreenInvert&quot;:0,&quot;scanlines&quot;:0,&quot;scanlineCount&quot;:0,&quot;scanlineSoftness&quot;:0,&quot;chromaticAberration&quot;:0,&quot;chromaticAngle&quot;:0,&quot;crtCurvature&quot;:0,&quot;digitalGlitch&quot;:0,&quot;digitalGlitchColorSplit&quot;:0,&quot;digitalGlitchLineTear&quot;:0,&quot;digitalGlitchPixelate&quot;:0,&quot;digitalGlitchBlockAmount&quot;:0,&quot;digitalGlitchBlockDisplacement&quot;:0,&quot;digitalGlitchBlockOpacity&quot;:0,&quot;digitalGlitchSpeed&quot;:0,&quot;engraving&quot;:0,&quot;engravingSpacing&quot;:0.4117647058823529,&quot;engravingMinThickness&quot;:0.2,&quot;engravingMaxThickness&quot;:0.4571428571428572,&quot;engravingAngle&quot;:0.25,&quot;engravingContrast&quot;:0.4666666666666667,&quot;engravingSharpness&quot;:0.59,&quot;engravingWave&quot;:0.2,&quot;engravingWaveFrequency&quot;:0.2222222222222222,&quot;crosshatch&quot;:0,&quot;crosshatchSpacing&quot;:0.28,&quot;crosshatchThickness&quot;:0.25,&quot;crosshatchAngle&quot;:0.25,&quot;crosshatchContrast&quot;:0.3333333333333333,&quot;crosshatchEdges&quot;:0.5,&quot;crosshatchLineWeight&quot;:0,&quot;crosshatchWave&quot;:0.33,&quot;crosshatchWaveFrequency&quot;:0.2222222222222222,&quot;kuwahara&quot;:0,&quot;kuwaharaRadius&quot;:0.14285714285714285,&quot;kuwaharaSharpness&quot;:0.3125,&quot;kuwaharaSaturation&quot;:0.5},&quot;lut&quot;:null,&quot;colorSpace&quot;:&quot;rec709&quot;}" data-hf-id="hf-1dhk" id="mn-tr" class="paint" src="assets/img/aurora-trouvelot.jpg" alt="Aurora Borealis, Trouvelot, 1872">
+    </div>
+  </div>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true });
+      // pintura: pan lento da direita para a esquerda (2.5D: céu e chão em velocidades diferentes)
+      tl.fromTo("#mn-img", { x: 0, scale: 1.0 }, { x: 260, scale: 1.06, duration: 6.4, ease: "none" }, 0);
+      tl.fromTo("#mn-sky-img", { x: 0 }, { x: 110, duration: 6.4, ease: "none" }, 0);
+      tl.fromTo("#mn-sky", { opacity: 0.35 }, { opacity: 0.95, duration: 3.2, ease: "power1.in" }, 1.0);
+      tl.fromTo("#mn-bar", { scaleY: 0 }, { scaleY: 1, duration: 0.3, ease: "power3.out" }, 0.1);
+      tl.fromTo("#mn-lbl b, #mn-lbl span", { opacity: 0, x: -14 }, { opacity: 1, x: 0, duration: 0.3, stagger: 0.1, ease: "power3.out" }, 0.15);
+      tl.fromTo("#mn-clock span", { opacity: 0, scale: 0.85 }, { opacity: 1, scale: 1, duration: 0.3, ease: "back.out(2)" }, 2.95);
+      tl.to("#mn-clock span", { opacity: 0, duration: 0.2 }, 6.1);
+      // "achando que já tinha amanhecido": céu de Trouvelot clareia
+      tl.fromTo("#mn-tr-wrap", { opacity: 0 }, { opacity: 1, duration: 0.25 }, 6.3);
+      tl.fromTo("#mn-tr", { scale: 1.0, y: 0 }, { scale: 1.1, y: -60, duration: 2.05, ease: "none" }, 6.3);
+      window.__timelines["mineiros"] = tl;
+    })();
+  </script>
+</template>

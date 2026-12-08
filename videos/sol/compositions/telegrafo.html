@@ -1,0 +1,60 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; background: #0b0a09; }
+    #tg-cam { position: absolute; inset: 0; }
+    #tg-wrap { position: absolute; inset: 0; overflow: hidden; }
+    #tg-bg { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; }
+    #tg-card { position: absolute; left: 50px; top: 640px; width: 980px; padding: 14px; background: #d9ceb6; box-shadow: 0 30px 80px rgba(0,0,0,.75); }
+    #tg-img { display: block; width: 952px; height: auto; }
+    #tg-dark { position: absolute; inset: 0; background: radial-gradient(ellipse 90% 70% at 50% 45%, rgba(0,0,0,0) 40%, rgba(0,0,0,.55) 100%); }
+    #tg-sparks { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; overflow: visible; }
+    #tg-sparks line { stroke: #fff3b0; stroke-linecap: round; }
+    #tg-flash { position: absolute; inset: 0; background: #e8f0ff; opacity: 0; mix-blend-mode: screen; }
+    .lbl { position: absolute; left: 120px; top: 330px; padding-left: 24px; }
+    .lbl i { position: absolute; left: 0; top: 6px; bottom: 6px; width: 7px; background: #FFD400; transform-origin: 50% 0; }
+    .lbl b { display: block; font-family: Oswald, sans-serif; font-weight: 600; font-size: 50px; letter-spacing: 0.04em; color: #fff; line-height: 1.05; text-shadow: 0 2px 10px rgba(0,0,0,.7); }
+    .lbl span { display: block; font-family: Oswald, sans-serif; font-weight: 500; font-size: 28px; letter-spacing: 0.15em; color: rgba(255,255,255,.8); text-shadow: 0 2px 8px rgba(0,0,0,.7); }
+  </style>
+  <div data-hf-id="hf-b97i" id="root" data-composition-id="telegrafo" data-width="1080" data-height="1920">
+    <div data-hf-id="hf-kfn4" id="tg-cam" class="clip" data-start="0" data-duration="4.55" data-track-index="1">
+      <div data-hf-id="hf-5ki7" id="tg-wrap"><img id="tg-bg" src="assets/img/telegrafo-fundo.jpg" alt=""><div id="tg-card"><img data-color-grading="{&quot;preset&quot;:null,&quot;intensity&quot;:1,&quot;adjust&quot;:{&quot;exposure&quot;:0,&quot;contrast&quot;:0.12,&quot;highlights&quot;:0,&quot;shadows&quot;:0,&quot;whites&quot;:0,&quot;blacks&quot;:0,&quot;temperature&quot;:0.12,&quot;tint&quot;:0,&quot;vibrance&quot;:0,&quot;saturation&quot;:0},&quot;details&quot;:{&quot;vignette&quot;:0.2,&quot;vignetteMidpoint&quot;:0.5,&quot;vignetteRoundness&quot;:0,&quot;vignetteFeather&quot;:0.65,&quot;grain&quot;:0,&quot;grainSize&quot;:0.25,&quot;grainRoughness&quot;:0.5},&quot;effects&quot;:{&quot;blur&quot;:0,&quot;pixelate&quot;:0,&quot;chromaBleed&quot;:0,&quot;tapeDamage&quot;:0,&quot;tapeTracking&quot;:0,&quot;tapeNoise&quot;:1,&quot;tapeSpeed&quot;:0.5,&quot;filmArtifacts&quot;:0,&quot;halftone&quot;:0,&quot;halftoneSize&quot;:0,&quot;twoInkPrint&quot;:0,&quot;twoInkPrintSize&quot;:0,&quot;ascii&quot;:0,&quot;asciiSize&quot;:0.06578947368421052,&quot;asciiInvert&quot;:0,&quot;asciiStyle&quot;:0,&quot;asciiColor&quot;:1,&quot;asciiRotation&quot;:0,&quot;dither&quot;:0,&quot;ditherSize&quot;:0,&quot;bloom&quot;:0,&quot;bloomRadius&quot;:8,&quot;monoScreen&quot;:0,&quot;monoScreenSize&quot;:0,&quot;monoScreenAngle&quot;:0,&quot;monoScreenSpread&quot;:0,&quot;monoScreenShape&quot;:0,&quot;monoScreenInvert&quot;:0,&quot;scanlines&quot;:0,&quot;scanlineCount&quot;:0,&quot;scanlineSoftness&quot;:0,&quot;chromaticAberration&quot;:0,&quot;chromaticAngle&quot;:0,&quot;crtCurvature&quot;:0,&quot;digitalGlitch&quot;:0,&quot;digitalGlitchColorSplit&quot;:0,&quot;digitalGlitchLineTear&quot;:0,&quot;digitalGlitchPixelate&quot;:0,&quot;digitalGlitchBlockAmount&quot;:0,&quot;digitalGlitchBlockDisplacement&quot;:0,&quot;digitalGlitchBlockOpacity&quot;:0,&quot;digitalGlitchSpeed&quot;:0,&quot;engraving&quot;:0,&quot;engravingSpacing&quot;:0.4117647058823529,&quot;engravingMinThickness&quot;:0.2,&quot;engravingMaxThickness&quot;:0.4571428571428572,&quot;engravingAngle&quot;:0.25,&quot;engravingContrast&quot;:0.4666666666666667,&quot;engravingSharpness&quot;:0.59,&quot;engravingWave&quot;:0.2,&quot;engravingWaveFrequency&quot;:0.2222222222222222,&quot;crosshatch&quot;:0,&quot;crosshatchSpacing&quot;:0.28,&quot;crosshatchThickness&quot;:0.25,&quot;crosshatchAngle&quot;:0.25,&quot;crosshatchContrast&quot;:0.3333333333333333,&quot;crosshatchEdges&quot;:0.5,&quot;crosshatchLineWeight&quot;:0,&quot;crosshatchWave&quot;:0.33,&quot;crosshatchWaveFrequency&quot;:0.2222222222222222,&quot;kuwahara&quot;:0,&quot;kuwaharaRadius&quot;:0.14285714285714285,&quot;kuwaharaSharpness&quot;:0.3125,&quot;kuwaharaSaturation&quot;:0.5},&quot;lut&quot;:null,&quot;colorSpace&quot;:&quot;rec709&quot;}" data-hf-id="hf-iilw" id="tg-img" class="paint" src="assets/img/telegrafo.jpg" alt="Escritório de telégrafo, Salt Lake City, 1861"></div><div data-hf-id="hf-abxr" id="tg-dark"></div></div>
+      <svg data-hf-id="hf-px50" id="tg-sparks" viewBox="0 0 1080 1920" />
+    </div>
+    <div data-hf-id="hf-lt5e" id="tg-lbl" class="lbl clip" data-start="0" data-duration="4.55" data-track-index="2">
+      <i data-hf-id="hf-dkbu" id="tg-bar"></i><b data-hf-id="hf-sfdx">O TELÉGRAFO</b><span data-hf-id="hf-gt43">SALT LAKE CITY · 1861</span>
+    </div>
+    <div data-hf-id="hf-nsbl" id="tg-flash" class="clip" data-start="1.8" data-duration="1.6" data-track-index="3"></div>
+  </div>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true });
+      // faíscas determinísticas (PRNG com semente)
+      let seed = 1859; const rnd = () => { seed = (seed * 16807) % 2147483647; return (seed - 1) / 2147483646; };
+      const svg = document.querySelector("#tg-sparks"), NS = "http://www.w3.org/2000/svg";
+      const bursts = [[184, 750, 1.85], [930, 728, 2.88], [520, 790, 3.05]];
+      bursts.forEach(([cx, cy, t0], bi) => {
+        for (let k = 0; k < 16; k++) {
+          const a = rnd() * Math.PI * 2, len = 40 + rnd() * 140, d0 = 10 + rnd() * 20;
+          const ln = document.createElementNS(NS, "line");
+          ln.setAttribute("x1", cx + Math.cos(a) * d0); ln.setAttribute("y1", cy + Math.sin(a) * d0);
+          ln.setAttribute("x2", cx + Math.cos(a) * (d0 + 1)); ln.setAttribute("y2", cy + Math.sin(a) * (d0 + 1));
+          ln.setAttribute("stroke-width", 3 + rnd() * 4); ln.setAttribute("opacity", 0);
+          svg.appendChild(ln);
+          const dl = rnd() * 0.08;
+          tl.set(ln, { attr: { opacity: 1 } }, t0 + dl);
+          tl.to(ln, { attr: { x2: cx + Math.cos(a) * (d0 + len), y2: cy + Math.sin(a) * (d0 + len) + 30 }, duration: 0.22, ease: "power2.out" }, t0 + dl);
+          tl.to(ln, { attr: { x1: cx + Math.cos(a) * (d0 + len * 0.9), y1: cy + Math.sin(a) * (d0 + len * 0.9) + 26, opacity: 0 }, duration: 0.3, ease: "power1.in" }, t0 + dl + 0.12);
+        }
+      });
+      tl.fromTo("#tg-card", { scale: 1.0, rotation: -0.8 }, { scale: 1.08, rotation: 0.5, duration: 4.55, ease: "none" }, 0);
+      tl.fromTo("#tg-bg", { scale: 1.05 }, { scale: 1.15, duration: 4.55, ease: "none" }, 0);
+      tl.fromTo("#tg-bar", { scaleY: 0 }, { scaleY: 1, duration: 0.3, ease: "power3.out" }, 0.1);
+      tl.fromTo("#tg-lbl b, #tg-lbl span", { opacity: 0, x: -14 }, { opacity: 1, x: 0, duration: 0.3, stagger: 0.1, ease: "power3.out" }, 0.15);
+      // clarão em "faíscas", choque em "choque" (2.88 s)
+      tl.fromTo("#tg-flash", { opacity: 0 }, { keyframes: [{ opacity: 0.55, duration: 0.04 }, { opacity: 0, duration: 0.18 }] }, 1.85);
+      tl.to("#tg-flash", { keyframes: [{ opacity: 0.8, duration: 0.03 }, { opacity: 0.1, duration: 0.05 }, { opacity: 0.6, duration: 0.03 }, { opacity: 0, duration: 0.25 }] }, 2.88);
+      tl.to("#tg-cam", { keyframes: [{ x: 14, y: -6, duration: 0.04 }, { x: -16, y: 8, duration: 0.05 }, { x: 10, y: -4, duration: 0.05 }, { x: -6, y: 2, duration: 0.05 }, { x: 0, y: 0, duration: 0.06 }] }, 2.88);
+      window.__timelines["telegrafo"] = tl;
+    })();
+  </script>
+</template>
