@@ -1,0 +1,41 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; background: #0b0a09; }
+    #ca-bg-wrap { position: absolute; inset: 0; overflow: hidden; }
+    #ca-bg { position: absolute; left: -700px; top: -60px; width: 2600px; height: 2040px; opacity: .5; object-fit: cover; object-position: 22% 50%; }
+    #ca-shade { position: absolute; inset: 0; background: radial-gradient(ellipse 85% 60% at 50% 40%, rgba(11,10,9,.3) 0%, rgba(11,10,9,.85) 100%); }
+    .cal { position: absolute; left: 290px; width: 500px; height: 300px; background: #f3ede0; border-radius: 14px; box-shadow: 0 24px 60px rgba(0,0,0,.6); overflow: hidden; text-align: center; }
+    .cal .top { height: 76px; line-height: 76px; font-family: Oswald, sans-serif; font-weight: 600; font-size: 40px; letter-spacing: .2em; color: #fff; }
+    .cal .dia { font-family: Montserrat, sans-serif; font-weight: 900; font-size: 150px; line-height: 210px; color: #161412; }
+    #ca-ago { top: 330px; } #ca-ago .top { background: #6b6358; }
+    #ca-out { top: 690px; } #ca-out .top { background: #c99a00; }
+    #ca-risco { position: absolute; left: 270px; top: 470px; width: 540px; height: 14px; background: #e5484d; border-radius: 7px; transform-origin: 0 50%; rotate: -14deg; box-shadow: 0 4px 14px rgba(0,0,0,.4); }
+    #ca-ano { position: absolute; left: 0; width: 1080px; top: 640px; text-align: center; font-family: Oswald, sans-serif; font-weight: 600; font-size: 32px; letter-spacing: .3em; color: rgba(255,255,255,.85); }
+  </style>
+  <div id="root" data-composition-id="calendario" data-width="1080" data-height="1920">
+    <div id="ca-bg-wrap" class="clip" data-start="0" data-duration="5.3" data-track-index="1">
+      <img id="ca-bg" class="paint" src="assets/img/vesuvio.jpg" alt="A erupção do Vesúvio, Pierre-Jacques Volaire" />
+      <div id="ca-shade"></div>
+    </div>
+    <div id="ca-ago" class="cal clip" data-start="1.15" data-duration="4.15" data-track-index="2"><div class="top">AGOSTO</div><div class="dia">24</div></div>
+    <div id="ca-risco" class="clip" data-start="2.85" data-duration="2.45" data-track-index="3"></div>
+    <div id="ca-ano" class="clip" data-start="1.15" data-duration="4.15" data-track-index="4">ANO 79 · O QUE DIZEM OS LIVROS</div>
+    <div id="ca-out" class="cal clip" data-start="3.65" data-duration="1.65" data-track-index="5"><div class="top">OUTUBRO</div><div class="dia">24?</div></div>
+  </div>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true });
+      tl.fromTo("#ca-bg", { scale: 1.0, x: 0 }, { scale: 1.08, x: 60, duration: 5.3, ease: "none" }, 0);
+      tl.fromTo("#ca-ago", { opacity: 0, y: 30, rotation: -3 }, { opacity: 1, y: 0, rotation: -2, duration: 0.35, ease: "power3.out" }, 1.15);
+      tl.fromTo("#ca-ano", { opacity: 0 }, { opacity: 1, duration: 0.3 }, 1.3);
+      // "agosto" (2.87): risco vermelho
+      tl.fromTo("#ca-risco", { scaleX: 0 }, { scaleX: 1, duration: 0.22, ease: "power2.out" }, 2.85);
+      tl.to("#ca-ago", { opacity: 0.55, duration: 0.3 }, 3.1);
+      tl.to("#ca-ano", { opacity: 0, duration: 0.2 }, 3.55);
+      // "outubro" (4.62) — cartão aparece em "pode ter sido"
+      tl.fromTo("#ca-out", { opacity: 0, scale: 0.7, rotation: 4 }, { opacity: 1, scale: 1, rotation: 2, duration: 0.35, ease: "back.out(2)" }, 3.68);
+      tl.fromTo("#ca-out .dia", { color: "#161412" }, { color: "#b8860b", duration: 0.2 }, 4.6);
+      window.__timelines["calendario"] = tl;
+    })();
+  </script>
+</template>

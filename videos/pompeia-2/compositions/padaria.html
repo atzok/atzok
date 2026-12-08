@@ -1,0 +1,61 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; background: #0b0a09; }
+    .full { position: absolute; inset: 0; overflow: hidden; }
+    #pa-forno { position: absolute; left: -900px; top: 0; width: 2743px; height: 1920px; }
+    #pa-pao { position: absolute; left: -160px; top: 0; width: 1400px; height: 1920px; object-fit: cover; }
+    #pa-shade { position: absolute; inset: 0; background: radial-gradient(ellipse 80% 55% at 50% 40%, rgba(0,0,0,.15) 0%, rgba(0,0,0,.6) 100%); }
+    .lbl { position: absolute; left: 120px; top: 330px; padding-left: 24px; }
+    .lbl i { position: absolute; left: 0; top: 6px; bottom: 6px; width: 7px; background: #FFD400; transform-origin: 50% 0; }
+    .lbl b { display: block; font-family: Oswald, sans-serif; font-weight: 600; font-size: 50px; letter-spacing: 0.04em; color: #fff; line-height: 1.05; text-shadow: 0 2px 10px rgba(0,0,0,.7); }
+    .lbl span { display: block; font-family: Oswald, sans-serif; font-weight: 500; font-size: 28px; letter-spacing: 0.15em; color: rgba(255,255,255,.8); text-shadow: 0 2px 8px rgba(0,0,0,.7); }
+    #pa-ano { position: absolute; left: 0; width: 1080px; top: 470px; text-align: center; }
+    #pa-ano-num { display: inline-flex; font-family: Montserrat, sans-serif; font-weight: 900; font-size: 150px; line-height: 1; color: #fff; text-shadow: 0 6px 24px rgba(0,0,0,.65); }
+    .reel { display: inline-block; height: 150px; overflow: hidden; position: relative; width: 0.72em; }
+    .reel .strip { position: absolute; left: 0; top: 0; width: 100%; display: flex; flex-direction: column; }
+    .reel .strip span { height: 150px; display: block; text-align: center; }
+    #pa-num { position: absolute; left: 0; width: 1080px; top: 470px; text-align: center; font-family: Montserrat, sans-serif; font-weight: 900; font-size: 200px; line-height: 1; color: #FFD400; text-shadow: 0 8px 40px rgba(0,0,0,.7); }
+    #pa-num-sub { position: absolute; left: 0; width: 1080px; top: 690px; text-align: center; font-family: Oswald, sans-serif; font-weight: 600; font-size: 40px; letter-spacing: .22em; color: #fff; text-shadow: 0 2px 10px rgba(0,0,0,.8); }
+  </style>
+  <div id="root" data-composition-id="padaria" data-width="1080" data-height="1920">
+    <div id="pa-w1" class="full clip" data-start="0" data-duration="3.65" data-track-index="1"><img id="pa-forno" class="paint" src="assets/img/padaria.jpg" alt="Ruínas de padaria em Pompeia" /><div id="pa-shade"></div></div>
+    <div id="pa-w2" class="full clip" data-start="3.55" data-duration="4.8" data-track-index="2"><img id="pa-pao" class="paint" src="assets/img/pao2.jpg" alt="Pão carbonizado de Pompeia" /></div>
+    <div id="pa-lbl" class="lbl clip" data-start="1.95" data-duration="1.7" data-track-index="3">
+      <i id="pa-bar"></i><b>PADARIA DE MODESTO</b><span>POMPEIA · ESCAVADA EM 1862</span>
+    </div>
+    <div id="pa-ano" class="clip" data-start="0" data-duration="1.95" data-track-index="4">
+      <div id="pa-ano-num">
+        <span class="reel"><span class="strip" id="pa-d0"><span>0</span><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span><span>9</span></span></span>
+        <span class="reel"><span class="strip" id="pa-d1"><span>0</span><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span><span>9</span></span></span>
+        <span class="reel"><span class="strip" id="pa-d2"><span>0</span><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span><span>9</span></span></span>
+        <span class="reel"><span class="strip" id="pa-d3"><span>0</span><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span><span>9</span></span></span>
+      </div>
+    </div>
+    <div id="pa-num" class="clip" data-start="3.55" data-duration="4.8" data-track-index="5">0</div>
+    <div id="pa-num-sub" class="clip" data-start="3.55" data-duration="4.8" data-track-index="6">PÃES CARBONIZADOS</div>
+  </div>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true });
+      // 1748 (fim da parte 1) → 1862
+      const from = [1, 7, 4, 8], to = [1, 8, 6, 2];
+      from.forEach((f, i) => tl.fromTo("#pa-d" + i, { y: -150 * f }, { y: -150 * to[i], duration: 0.8 + i * 0.12, ease: "power3.out" }, 0.1));
+      tl.fromTo("#pa-ano", { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.25 }, 0);
+      tl.to("#pa-ano", { opacity: 0, duration: 0.2 }, 1.75);
+      tl.fromTo("#pa-forno", { scale: 1.0, x: 0 }, { scale: 1.07, x: 80, duration: 3.65, ease: "none" }, 0);
+      tl.fromTo("#pa-bar", { scaleY: 0 }, { scaleY: 1, duration: 0.3, ease: "power3.out" }, 2.0);
+      tl.fromTo("#pa-lbl b, #pa-lbl span", { opacity: 0, x: -14 }, { opacity: 1, x: 0, duration: 0.3, stagger: 0.1, ease: "power3.out" }, 2.05);
+      // "oitenta e um pães" (7.91–8.77 abs → 4.06–4.92 rel)
+      tl.fromTo("#pa-w2", { opacity: 0 }, { opacity: 1, duration: 0.2 }, 3.55);
+      tl.fromTo("#pa-pao", { scale: 1.0, y: 0 }, { scale: 1.1, y: -40, duration: 4.8, ease: "none" }, 3.55);
+      const n = { v: 0 }, el = () => document.querySelector("#pa-num");
+      tl.fromTo(n, { v: 0 }, { v: 81, duration: 0.95, ease: "power2.out", onUpdate: () => { el().textContent = Math.round(n.v); } }, 4.0);
+      tl.set("#pa-num", { textContent: "81" }, 4.96);
+      tl.fromTo("#pa-num", { opacity: 0 }, { opacity: 1, duration: 0.2 }, 3.95);
+      tl.fromTo("#pa-num-sub", { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: 0.3 }, 4.9);
+      // "quase dois mil anos" (10.55 abs → 6.7 rel)
+      tl.set("#pa-num-sub", { textContent: "QUASE 2.000 ANOS" }, 6.7);
+      window.__timelines["padaria"] = tl;
+    })();
+  </script>
+</template>

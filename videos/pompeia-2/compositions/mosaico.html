@@ -1,0 +1,30 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; background: #0b0a09; }
+    .full { position: absolute; inset: 0; overflow: hidden; }
+    #mo-img { position: absolute; left: -100px; top: 200px; width: 1280px; height: 1280px; object-fit: cover; }
+    #mo-shade { position: absolute; inset: 0; background: radial-gradient(ellipse 80% 55% at 50% 45%, rgba(0,0,0,0) 40%, rgba(0,0,0,.7) 100%); }
+    .lbl { position: absolute; left: 120px; top: 330px; padding-left: 24px; }
+    .lbl i { position: absolute; left: 0; top: 6px; bottom: 6px; width: 7px; background: #FFD400; transform-origin: 50% 0; }
+    .lbl b { display: block; font-family: Oswald, sans-serif; font-weight: 600; font-size: 50px; letter-spacing: 0.04em; color: #fff; line-height: 1.05; text-shadow: 0 2px 10px rgba(0,0,0,.7); }
+    .lbl span { display: block; font-family: Oswald, sans-serif; font-weight: 500; font-size: 28px; letter-spacing: 0.15em; color: rgba(255,255,255,.8); text-shadow: 0 2px 8px rgba(0,0,0,.7); }
+    #mo-cave { position: absolute; left: 0; width: 1080px; top: 1420px; text-align: center; font-family: "Playfair Display", serif; font-weight: 700; font-size: 96px; letter-spacing: .12em; color: #FFD400; text-shadow: 0 4px 24px rgba(0,0,0,.8); }
+  </style>
+  <div id="root" data-composition-id="mosaico" data-width="1080" data-height="1920">
+    <div id="mo-w" class="full clip" data-start="0" data-duration="4.3" data-track-index="1"><img id="mo-img" class="paint" src="assets/img/cave-canem.jpg" alt="Mosaico Cave Canem, Casa do Poeta Trágico" /><div id="mo-shade"></div></div>
+    <div id="mo-lbl" class="lbl clip" data-start="0.2" data-duration="4.1" data-track-index="2">
+      <i id="mo-bar"></i><b>CASA DO POETA TRÁGICO</b><span>MOSAICO DA ENTRADA</span>
+    </div>
+    <div id="mo-cave" class="clip" data-start="2.75" data-duration="1.55" data-track-index="3">CAVE CANEM</div>
+  </div>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true });
+      tl.fromTo("#mo-img", { scale: 1.18, y: -40 }, { scale: 1.0, y: 0, duration: 4.3, ease: "power1.out" }, 0);
+      tl.fromTo("#mo-bar", { scaleY: 0 }, { scaleY: 1, duration: 0.3, ease: "power3.out" }, 0.25);
+      tl.fromTo("#mo-lbl b, #mo-lbl span", { opacity: 0, x: -14 }, { opacity: 1, x: 0, duration: 0.3, stagger: 0.1, ease: "power3.out" }, 0.3);
+      tl.fromTo("#mo-cave", { opacity: 0, scale: 1.25 }, { opacity: 1, scale: 1, duration: 0.45, ease: "power3.out" }, 2.75);
+      window.__timelines["mosaico"] = tl;
+    })();
+  </script>
+</template>
