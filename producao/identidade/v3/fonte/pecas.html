@@ -21,7 +21,7 @@ const P = {
      <div><div class="manchete" style="font-size:118px;line-height:.9">ALÉM DO<br>BÁSICO</div><div class="mono" style="font-size:36px;margin-top:14px">@ia.alemdobasico</div></div></div>`],
   capa: [1080, 1920, 'azul', `
      <div class="abs fio-duplo mono-rotulo" style="left:120px;right:120px;top:288px"><span>IA além do básico</span><span>${q.get('serie') || 'Nº 03 · Claude'}</span></div>
-     <div class="abs manchete" style="left:112px;right:120px;top:380px;font-size:${q.get('tam') || 300}px">${titulo.split('|').map(T).join('<br>')}</div>
+     <div class="abs manchete" id="titulo" style="left:112px;right:120px;top:380px;line-height:1;font-size:${q.get('tam') || 300}px">${titulo.split('|').map(l => `<div style="white-space:nowrap;width:max-content">${T(l)}</div>`).join('')}</div>
      <div class="abs fio" style="left:120px;right:120px;top:1560px"></div>
      <div class="abs mono" style="left:120px;right:120px;top:1590px;display:flex;justify-content:space-between;font-size:34px"><span>${q.get('sub') || 'do chat pro seu computador'}</span><span>→</span></div>`],
   assinatura: [1080, 1920, 'azul', `
@@ -41,5 +41,8 @@ const [w, h, tema, html] = P[p];
 document.body.style.width = w + 'px'; document.body.style.height = h + 'px';
 document.body.className = 'tema-' + tema;
 document.body.innerHTML = html;
-document.fonts.ready.then(() => window.PRONTO = true);
+document.fonts.ready.then(() => { const m = document.getElementById('titulo');
+  if (m) { let fs = parseFloat(m.style.fontSize); const cabe = () => Math.max(...[...m.children].map(x => x.offsetWidth)) <= 848 && m.offsetTop + m.offsetHeight <= 1530;
+    while (!cabe() && fs > 80) { fs -= 4; m.style.fontSize = fs + 'px'; } }
+  window.PRONTO = true; });
 </script></body></html>
