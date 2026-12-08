@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="pt-BR"><head><meta charset="utf-8"><title>Identidade v3 · propostas</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@800;900&family=IBM+Plex+Mono:wght@500;700&family=Instrument+Serif:ital@0;1&family=IBM+Plex+Sans+Condensed:wght@500;700&family=Bodoni+Moda:ital,opsz,wght@0,6..96,900;1,6..96,900&family=Work+Sans:wght@500;800&display=block" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{width:1080px;height:1920px;overflow:hidden;position:relative}
+body.av{height:1080px}
+.abs{position:absolute}
+/* ---------- A · MANCHETE ---------- */
+.A{background:#2236FF;color:#fff;font-family:'IBM Plex Mono'}
+.A .mast{left:72px;right:72px;top:250px;border-top:6px solid #fff;border-bottom:2px solid #fff;padding:14px 0;display:flex;justify-content:space-between;font-size:30px;font-weight:700;letter-spacing:.08em;text-transform:uppercase}
+.A .big{left:64px;right:40px;font-family:'Big Shoulders Display';font-weight:900;text-transform:uppercase;line-height:.9;letter-spacing:-.01em}
+.A .hl{background:#fff;color:#2236FF;padding:0 .08em;display:inline-block;line-height:.86;margin:.02em 0}
+.A .rule{left:72px;right:72px;height:2px;background:#fff}
+.A .leg{left:72px;right:120px;font-family:'IBM Plex Mono';font-weight:700;font-size:54px;line-height:1.15}
+.A .leg b{background:#fff;color:#2236FF;padding:0 .15em}
+.A .mark{width:100%;height:100%;display:grid;place-items:center}
+/* ---------- B · LIMÃO ---------- */
+.B{background:#0F0F0F;color:#F4F1EA;font-family:'IBM Plex Sans Condensed'}
+.B .ser{font-family:'Instrument Serif';font-weight:400;line-height:.86;letter-spacing:-.02em}
+.B .lim{color:#D6FF3B}
+.B .tag{font-weight:700;font-size:32px;letter-spacing:.1em;text-transform:uppercase}
+.B .pill{display:inline-block;border:3px solid #D6FF3B;color:#D6FF3B;border-radius:999px;padding:10px 28px}
+.B .leg{left:72px;right:120px;font-weight:700;font-size:60px;line-height:1.08}
+.B .leg i{font-family:'Instrument Serif';font-weight:400;font-size:1.15em;color:#D6FF3B}
+/* ---------- C · RECORTE ---------- */
+.C{background:#FFFFFF;color:#111;font-family:'Work Sans'}
+.C .bod{font-family:'Bodoni Moda';font-weight:900;font-variation-settings:'opsz' 11;font-optical-sizing:none;line-height:1;letter-spacing:-.02em}
+.C .red{color:#FF2B4E}
+.C .blk{background:#111;color:#fff;display:inline-block;padding:0 .14em .04em;line-height:.95;margin:.03em 0}
+.C .st{position:relative;display:inline-block}
+.C .st::after{content:'';position:absolute;left:-4%;right:-4%;top:52%;height:.11em;background:#FF2B4E;transform:rotate(-4deg)}
+.C .leg{left:72px;right:120px;font-weight:800;font-size:60px;line-height:1.08}
+.C .leg b{background:#FF2B4E;color:#fff;padding:0 .12em}
+.C .stk{background:#FF2B4E;color:#fff;font-weight:800;font-size:34px;letter-spacing:.06em;text-transform:uppercase;padding:18px 30px;transform:rotate(-6deg)}
+</style></head><body>
+<script>
+const q=new URLSearchParams(location.search), d=q.get('d')||'A', p=q.get('p')||'capa';
+document.body.className=d+(p==='avatar'?' av':'');
+const H={
+A:{
+avatar:`<div class="mark"><div style="text-align:center"><div style="font-family:'Big Shoulders Display';font-weight:900;font-size:560px;line-height:.78">IA<span style="font-size:.5em;vertical-align:.62em">+</span></div><div style="font-weight:700;font-size:54px;letter-spacing:.12em;margin-top:24px;border-top:6px solid #fff;padding-top:18px">ALÉM DO BÁSICO</div></div></div>`,
+capa:`<div class="abs mast"><span>IA além do básico</span><span>Nº 03 · Claude</span></div>
+<div class="abs big" style="top:360px;font-size:330px">Uma<br>frase<br><span class="hl">vira</span><br>app</div>
+<div class="abs rule" style="top:1580px"></div>
+<div class="abs" style="left:72px;right:72px;top:1610px;display:flex;justify-content:space-between;font-size:34px;font-weight:700"><span>do chat pro seu computador</span><span>→</span></div>`,
+meio:`<div class="abs mast"><span>Regra 01</span><span>segurança</span></div>
+<div class="abs big" style="top:360px;font-size:250px">Não dê<br><span class="hl">acesso</span><br>total</div>
+<div class="abs" style="left:72px;top:1040px;font-size:44px;font-weight:700;line-height:1.3;max-width:800px">a app que outra pessoa fez.</div>
+<div class="abs rule" style="top:1360px"></div>
+<div class="abs leg" style="top:1440px">não dá <b>acesso</b> total</div>`},
+B:{
+avatar:`<div class="abs" style="inset:0;display:grid;place-items:center"><div style="width:860px;height:860px;border-radius:50%;border:8px solid #D6FF3B;display:grid;place-items:center;text-align:center"><div><div class="ser lim" style="font-size:430px;font-style:italic">ab</div><div class="tag" style="font-size:40px;margin-top:-10px">além do básico</div></div></div></div>`,
+capa:`<div class="abs tag" style="left:72px;top:260px"><span class="pill">Claude · dá pra fazer hoje</span></div>
+<div class="abs ser" style="left:64px;right:60px;top:400px;font-size:250px">Uma frase<br><i class="lim">vira</i> um<br>app <i class="lim">no seu</i><br>computador.</div>
+<div class="abs tag" style="left:72px;top:1500px;opacity:.7">IA além do básico —</div>`,
+meio:`<div class="abs tag lim" style="left:72px;top:260px">uma regra</div>
+<div class="abs ser" style="left:64px;right:60px;top:340px;font-size:210px"><i class="lim">Não</i> dê acesso<br>total a app<br>de <i>outra</i><br>pessoa.</div>
+<div class="abs leg" style="top:1440px">não dá <i>acesso</i> total</div>`},
+C:{
+avatar:`<div class="abs" style="inset:0;display:grid;place-items:center;text-align:center"><div><div class="bod" style="font-size:420px;font-style:italic">IA</div><div style="font-weight:800;font-size:66px;margin-top:10px">além do <span class="st">básico</span></div></div></div>`,
+capa:`<div class="abs" style="left:72px;top:260px;font-weight:800;font-size:34px">IA além do <span class="st">básico</span></div>
+<div class="abs bod" style="left:56px;right:40px;top:380px;font-size:220px">Uma<br><span class="blk">frase</span><br>vira <span class="red" style="font-style:italic">app.</span></div>
+<div class="abs stk" style="left:600px;top:1180px">no seu computador</div>
+<div class="abs" style="left:72px;top:1500px;font-weight:500;font-size:34px">com o Claude, sem programar</div>`,
+meio:`<div class="abs" style="left:72px;top:260px;font-weight:800;font-size:34px;letter-spacing:.06em;text-transform:uppercase" ><span class="red">●</span> uma regra</div>
+<div class="abs bod" style="left:56px;right:40px;top:360px;font-size:176px"><span class="red" style="font-style:italic">Não</span> dê<br><span class="blk">acesso</span><br>total a app<br>de outra<br>pessoa.</div>
+<div class="abs leg" style="top:1440px">não dá <b>acesso</b> total</div>`}};
+document.body.innerHTML=H[d][p];
+document.fonts.ready.then(()=>window.PRONTO=true);
+</script></body></html>
