@@ -13,3 +13,4 @@ Cada palavra precisa de PDF público e regra no ManyChat antes do reel ir ao ar.
 | DESIGN | sex 11/12 | pendente | pendente | roteirizar |
 | RADAR | sáb 12/12 | pendente | pendente | roteirizar |
 | NEGÓCIO | dom 13/12 | pendente | pendente | roteirizar |
+| EDITA | Claude edita os seus vídeos (motion "a timeline que se edita sozinha"), roteiro 08/12 | isca pronta: `reels/2026-12-14-edita/04-pecas/isca/edita-isca.pdf` (não subiu no Drive) · produto pago "Edição com Claude" (guia 18 p. + kit), preço e link pendentes | pendente | Portão 1: roteiro, isca e produto aguardando o Caio |
