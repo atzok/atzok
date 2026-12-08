@@ -13,4 +13,4 @@ Cada palavra precisa de PDF público e regra no ManyChat antes do reel ir ao ar.
 | DESIGN | sex 11/12 | pendente | pendente | roteirizar |
 | RADAR | sáb 12/12 | pendente | pendente | roteirizar |
 | NEGÓCIO | dom 13/12 | pendente | pendente | roteirizar |
-| EDITA | Claude edita os seus vídeos (motion "a timeline que se edita sozinha"), roteiro 08/12 | isca pronta: `reels/2026-12-14-edita/04-pecas/isca/edita-isca.pdf` (não subiu no Drive) · produto pago "Edição com Claude" (guia 18 p. + kit), preço e link pendentes | pendente | voz recebida, preço R$ 39; reel v1 aguardando Portão 2; falta link de venda |
+| EDITA | Claude edita os seus vídeos (motion "a timeline que se edita sozinha"), reel v1 08/12 | PDF isca público (08/12): https://drive.google.com/file/d/1Ry3cPV1uXFysd3eVZXI7s7RHI1ZGK8YT/view?usp=drivesdk · Produto pago "Edição com Claude", R$ 39: https://filmesdocosta.hotmart.host/editando-com-claude-ia-alem-do-basico-d0c4c544-23c5-413c-a000-f12f764777b3 | pendente (DM: "Baixar o PDF" + "Guia completo · R$ 39") | reel v1 aguardando Portão 2; falta ligar a regra no ManyChat e postar |

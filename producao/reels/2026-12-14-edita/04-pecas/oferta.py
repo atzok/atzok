@@ -7,7 +7,7 @@ Depois de trocar algo aqui, rode de novo:
 # Preço e plataforma: decisão do Caio (pendente). Enquanto for placeholder, a página de oferta mostra o texto cru e o gerador avisa.
 PRECO = "R$ 39"                # confirmado pelo Caio em 08/12/2026
 PRECO_NOTA = "pagamento único"
-LINK_DE_VENDA = "LINK_DE_VENDA"  # checkout ou página do produto (Hotmart, como a AGÊNCIA)
+LINK_DE_VENDA = "https://filmesdocosta.hotmart.host/editando-com-claude-ia-alem-do-basico-d0c4c544-23c5-413c-a000-f12f764777b3"  # página Hotmart, recebida do Caio em 08/12/2026
 CONTATO = "Fale com a gente pela DM do Instagram @ia.alemdobasico"
 
 NOME_PRODUTO = "Edição com Claude"

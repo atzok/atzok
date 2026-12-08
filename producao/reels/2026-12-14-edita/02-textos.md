@@ -23,7 +23,7 @@ Mesmo texto. Hashtags: `#claude #claudecode #edicaodevideo #ia #criadordeconteud
 ## ManyChat · regra EDITA
 - Gatilho: comentário com "EDITA" neste reel.
 - Resposta pública: "Te mandei na DM!"
-- DM: "Aqui está o passo a passo pra editar seus vídeos com o Claude 👇" + botão "Baixar o PDF" (link público da isca) + botão "Guia completo" (LINK_DE_VENDA, R$ 39).
+- DM: "Aqui está o passo a passo pra editar seus vídeos com o Claude 👇" + botão "Baixar o PDF" (https://drive.google.com/file/d/1Ry3cPV1uXFysd3eVZXI7s7RHI1ZGK8YT/view?usp=drivesdk) + botão "Guia completo · R$ 39" (https://filmesdocosta.hotmart.host/editando-com-claude-ia-alem-do-basico-d0c4c544-23c5-413c-a000-f12f764777b3).
 
 ## Ao postar
 Marcar o rótulo "Conteúdo de IA" (voz sintética).

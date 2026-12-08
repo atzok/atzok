@@ -112,8 +112,8 @@ def pagina(p, n, total, serie):
 <ul><li>instalação passo a passo, do zero</li><li>os 10 prompts: cortar, reenquadrar, legendar, animar, áudio, capa e revisão</li>
 <li>a receita "edita o reel" que encadeia tudo com as suas aprovações</li><li>problemas comuns (vídeo de celular, HDR, legenda atrasada)</li>
 <li>kit com modelo de pasta, CLAUDE.md de estilo e checklist</li></ul>
-<p style="margin-top:30px"><span class="botao">{html.escape(oferta.PRECO)} · Saiba mais →</span></p>
-<p class="nota" style="margin-top:18px">{html.escape(oferta.PRECO_NOTA)} · {html.escape(oferta.LINK_DE_VENDA)}<br>Precisa de Claude Pro ou acima. Perfil independente, sem vínculo com a Anthropic.</p></div>''' + pe(n, total))
+<p style="margin-top:24px"><a class="botao" style="text-decoration:none" href="{html.escape(oferta.LINK_DE_VENDA)}">{html.escape(oferta.PRECO)} · Saiba mais →</a></p>
+<p class="nota" style="margin-top:18px">{html.escape(oferta.PRECO_NOTA)} · toque no botão para abrir a página na Hotmart<br>Precisa de Claude Pro ou acima. Perfil independente, sem vínculo com a Anthropic.</p></div>''' + pe(n, total))
     raise ValueError(t)
 
 
