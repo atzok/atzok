@@ -1,0 +1,43 @@
+{
+ "modo": "final",
+ "duracao_total_s": 24.4,
+ "cenas": [
+  {
+   "id": "a",
+   "start": 0,
+   "end": 3.2,
+   "dur": 3.2
+  },
+  {
+   "id": "b",
+   "start": 3.2,
+   "end": 7.2,
+   "dur": 4.0
+  },
+  {
+   "id": "c",
+   "start": 7.2,
+   "end": 11.6,
+   "dur": 4.4
+  },
+  {
+   "id": "d",
+   "start": 11.6,
+   "end": 17.2,
+   "dur": 5.6
+  },
+  {
+   "id": "e",
+   "start": 17.2,
+   "end": 20.4,
+   "dur": 3.2
+  },
+  {
+   "id": "f",
+   "start": 20.4,
+   "end": 24.4,
+   "dur": 4.0
+  }
+ ],
+ "palavras": []
+}

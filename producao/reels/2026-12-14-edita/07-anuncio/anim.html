@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="pt-BR"><head><meta charset="utf-8"><title>Anúncio · Edição com Claude</title>
+<link rel="stylesheet" href="/producao/identidade/v3/marca.css">
+<style>
+/* 9:16. Conteúdo entre y 300 e 1240: sobrevive ao corte 4:5 do feed (285–1635)
+   e fica acima da faixa do botão "Comprar agora" nos Reels/Stories (35% de baixo). */
+html,body{width:1080px;height:1920px;overflow:hidden}
+.cena{position:absolute;inset:0;display:none;background:var(--fundo);color:var(--texto)}
+.abs{position:absolute}
+.lin{display:block;overflow:hidden;padding-top:.14em;margin-top:-.14em}
+.lin>span{display:inline-block;white-space:nowrap}
+.fio-duplo{transform-origin:left}
+.faixa{position:absolute;left:120px;right:120px;height:70px;display:flex;gap:6px}
+.faixa div{background:var(--azul);border-radius:8px;position:relative}
+.faixa div.cut{background:transparent;outline:4px dashed #9AA3FF;outline-offset:-4px}
+.tarefa{position:absolute;left:120px;right:120px;font-family:'IBM Plex Mono';font-weight:700;font-size:52px;border-top:4px solid var(--azul);padding:26px 0}
+.tarefa .risco{position:absolute;left:0;top:56px;height:8px;width:100%;background:var(--azul);transform-origin:left}
+.item{position:absolute;left:120px;right:120px;display:flex;gap:28px;align-items:center;font-family:'IBM Plex Mono';font-weight:700;font-size:46px;line-height:1.15}
+.item .ck{flex:none;width:76px;height:76px;border-radius:14px;background:var(--azul);color:#fff;display:grid;place-items:center;font-size:44px}
+.item small{display:block;font-size:30px;font-weight:500;opacity:.75}
+.livro{position:absolute;perspective:1600px}
+.livro .cap{position:relative;transform-style:preserve-3d}
+.livro img{display:block;width:100%;box-shadow:30px 40px 60px rgba(0,0,0,.35)}
+.livro .lombada{position:absolute;left:0;top:0;bottom:0;width:44px;background:#0E1033;transform-origin:left;transform:rotateY(90deg)}
+.botao{display:inline-flex;align-items:center;gap:24px;background:#fff;color:var(--azul);border-radius:20px;padding:30px 54px;font-family:'IBM Plex Mono';font-weight:700;font-size:58px}
+.seta{font-family:'IBM Plex Mono';font-weight:700;font-size:150px;line-height:1}
+</style></head><body>
+<div id="raiz"></div>
+<script type="module">
+// Sem voz: tempos fixos (s). Pensado para rodar mudo.
+const C = { a:[0,3.2], b:[3.2,7.2], c:[7.2,11.6], d:[11.6,17.2], e:[17.2,20.4], f:[20.4,24.4] };
+const ORD = Object.keys(C), DUR = 24.4;
+const cl = x => Math.max(0, Math.min(1, x)), seg = (t, a, b) => cl((t - a) / (b - a)), eo = x => 1 - Math.pow(1 - x, 3), lerp = (a, b, x) => a + (b - a) * x;
+const $ = id => document.getElementById(id);
+const H = (linhas, tam, top, extra = '') => `<div class="abs manchete" data-man style="left:112px;right:120px;top:${top}px;font-size:${tam}px;line-height:1;${extra}">${linhas.map(l => `<span class="lin"><span>${l}</span></span>`).join('')}</div>`;
+const FIO = (e, d) => `<div class="abs fio-duplo mono-rotulo" data-fio style="left:120px;right:120px;top:320px"><span>${e}</span><span>${d}</span></div>`;
+const FAIXA = [22, 7, 18, 11, 20, 6, 16], CUT = [1, 3, 5];
+const CENAS = {
+  a: ['noite', FIO('Para criadores', 'edição de vídeo') + H(['Você grava.', 'O Claude', '<span class="bloco" id="ab">edita.</span>'], 190, 420)
+      + `<div class="faixa" id="af" style="top:1110px">${FAIXA.map((u, i) => `<div style="flex:${u}" class="${CUT.includes(i) ? 'cut' : ''}"></div>`).join('')}</div>`],
+  b: ['branco', FIO('Antes', 'tudo à mão') + H(['Pare de', 'editar <span class="bloco" id="bb">à mão</span>'], 170, 400)
+      + ['cortar silêncio', 'legendar tudo', 'acertar o volume'].map((x, i) => `<div class="tarefa" data-t style="top:${820 + i * 130}px">${x}<div class="risco"></div></div>`).join('')],
+  c: ['noite', FIO('Guia + kit', 'PDF') + H(['Edição com', '<span class="bloco" id="cb">Claude</span>'], 170, 410)
+      + `<div class="livro" id="cl" style="left:310px;top:780px;width:460px"><div class="cap"><img src="../04-pecas/guia/pagina-01.png"><div class="lombada"></div></div></div>`],
+  d: ['branco', FIO('O que vem', 'no download') + [
+        ['18 páginas', 'passo a passo, do bruto ao post'],
+        ['10 prompts prontos', 'é só copiar e colar'],
+        ['CLAUDE.md de estilo', 'o Claude edita do seu jeito'],
+        ['Checklist + pasta modelo', 'pra revisar antes de postar'],
+      ].map(([a, b], i) => `<div class="item" data-i style="top:${430 + i * 175}px"><span class="ck">✓</span><span>${a}<small>${b}</small></span></div>`).join('')
+      + `<div class="abs mono" id="dn" style="left:120px;right:120px;top:1150px;font-size:28px;font-weight:500;line-height:1.4">usa o Claude Code, incluso no plano Pro ou superior do Claude</div>`],
+  e: ['noite', FIO('Preço', 'pagamento único') + `<div class="abs manchete" id="ep" style="left:112px;top:420px;font-size:380px;line-height:1">R$ <span class="bloco">39</span></div>`
+      + `<div class="abs mono" id="eg" style="left:120px;right:120px;top:900px;font-size:46px;line-height:1.4">7 dias de garantia<br><span style="font-weight:500;font-size:34px;opacity:.8">não gostou, pede o reembolso na Hotmart</span></div>`],
+  f: ['azul', FIO('Edição com Claude', 'R$ 39') + H(['Toque em'], 190, 400)
+      + `<div class="abs" id="fb" style="left:120px;top:640px"><span class="botao">Comprar agora</span></div>`
+      + `<div class="abs seta" id="fs" style="left:120px;top:860px">↓</div>`
+      + `<div class="abs mono" id="fa" style="left:120px;right:120px;top:1100px;font-size:26px;font-weight:500;line-height:1.5">@ia.alemdobasico<br>perfil independente, sem vínculo com a Anthropic</div>`],
+};
+const raiz = $('raiz'), EL = {};
+for (const [id, [tema, html]] of Object.entries(CENAS)) { const d = document.createElement('div'); d.className = 'cena tema-' + tema; d.innerHTML = html; raiz.appendChild(d); EL[id] = d; }
+await document.fonts.ready;
+await Promise.all([...document.images].map(i => i.complete ? 0 : new Promise(r => { i.onload = i.onerror = r; })));
+for (const id of ORD) { EL[id].style.display = 'block';
+  EL[id].querySelectorAll('[data-man]').forEach(m => { let fs = parseFloat(m.style.fontSize);
+    const larg = () => Math.max(...[...m.querySelectorAll('.lin>span')].map(x => x.scrollWidth));
+    while (larg() > 848 && fs > 60) { fs -= 4; m.style.fontSize = fs + 'px'; } });
+  EL[id].style.display = 'none'; }
+
+const entra = (r, u) => {
+  r.querySelectorAll('[data-fio]').forEach(f => { f.style.transform = `scaleX(${eo(seg(u, 0, 0.3))})`; f.style.opacity = seg(u, 0, 0.05); });
+  r.querySelectorAll('[data-man] .lin>span').forEach((s, i) => { const p = eo(seg(u, 0.03 + i * 0.12, 0.3 + i * 0.12)); s.style.transform = `translateY(${(1 - p) * 105}%)`; });
+};
+const carimba = (el, t0, u) => { const p = seg(u, t0, t0 + 0.13); el.style.transform = u < t0 ? 'scale(1)' : `scale(${lerp(1.12, 1, eo(p))})`;
+  el.style.background = u < t0 ? 'transparent' : ''; el.style.color = u < t0 ? 'inherit' : ''; };
+const sobe = (el, t0, u, d = 40) => { const q = eo(seg(u, t0, t0 + 0.3)); el.style.opacity = q; el.style.transform = `translateY(${(1 - q) * d}px)`; };
+const S = {
+  a(u) { carimba($('ab'), 1.15, u); const f = $('af'); sobe(f, 0.4, u, 60);
+    [...f.children].forEach((e, i) => { if (!CUT.includes(i)) return; const k = CUT.indexOf(i); const q = eo(seg(u, 1.6 + k * 0.3, 1.95 + k * 0.3));
+      e.style.flex = FAIXA[i] * (1 - q); e.style.opacity = 1 - q; }); },
+  b(u) { carimba($('bb'), 0.55, u); EL.b.querySelectorAll('[data-t]').forEach((e, i) => { sobe(e, 0.8 + i * 0.2, u, 30);
+      e.querySelector('.risco').style.transform = `scaleX(${eo(seg(u, 1.9 + i * 0.45, 2.15 + i * 0.45))})`; e.style.opacity = Math.min(e.style.opacity, lerp(1, 0.45, seg(u, 2.15 + i * 0.45, 2.4 + i * 0.45))); }); },
+  c(u) { carimba($('cb'), 0.5, u); const l = $('cl'); const q = eo(seg(u, 0.7, 1.4));
+    l.style.opacity = q; l.querySelector('.cap').style.transform = `translateY(${(1 - q) * 300}px) rotateY(${lerp(-70, -22, q) + Math.sin(u * 1.4) * 3}deg) rotateZ(${lerp(-8, 0, q)}deg)`; },
+  d(u) { EL.d.querySelectorAll('[data-i]').forEach((e, i) => { sobe(e, 0.3 + i * 0.9, u, 30); const ck = e.querySelector('.ck'); const p = seg(u, 0.45 + i * 0.9, 0.6 + i * 0.9);
+      ck.style.transform = `scale(${p > 0 ? lerp(1.4, 1, eo(p)) : 0})`; }); sobe($('dn'), 4.1, u, 20); },
+  e(u) { const p = $('ep'); const q = seg(u, 0.1, 0.3); p.style.opacity = q > 0 ? 1 : 0; p.style.transform = `scale(${lerp(1.25, 1, eo(q))})`; p.style.transformOrigin = 'left top';
+    sobe($('eg'), 1.0, u); },
+  f(u) { const b = $('fb'); const q = eo(seg(u, 0.5, 0.8)); b.style.opacity = q;
+    const ap = u > 2.2 && u < 2.45 ? 0.94 : 1; b.style.transform = `translateY(${(1 - q) * 40}px) scale(${ap})`;
+    const s = $('fs'); s.style.opacity = seg(u, 0.9, 1.1); s.style.transform = `translateY(${Math.abs(Math.sin(u * 4)) * 50}px)`;
+    sobe($('fa'), 1.4, u, 20); },
+};
+window.renderAt = (t) => {
+  const id = ORD.find(i => t >= C[i][0] && t < C[i][1]) || ORD[ORD.length - 1];
+  for (const k of ORD) EL[k].style.display = k === id ? 'block' : 'none';
+  const u = t - C[id][0]; entra(EL[id], u); S[id](u); return id;
+};
+window.DUR = DUR; window.PRONTO = true;
+</script></body></html>

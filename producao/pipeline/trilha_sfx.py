@@ -185,7 +185,8 @@ for comp, padrao, g in SPEC["plim"]:
 for comp, padrao, g in SPEC.get("pop", []):
     for tt in eventos(comp, padrao):
         pos(pop(), tt, g)
-pos(plim(), cena["assinatura"] + 0.15, SPEC.get("assinatura", 0.6))
+if "assinatura" in cena:  # peças sem assinatura (ex.: anúncio) pulam o plim final
+    pos(plim(), cena["assinatura"] + 0.15, SPEC.get("assinatura", 0.6))
 fx = fx[: int(DUR * SR)]
 gravar(PASTA / "assets/sfx-mix.wav", fx / (np.max(np.abs(fx)) + 1e-9) * 0.9)
 
