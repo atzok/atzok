@@ -1,0 +1,230 @@
+<!doctype html>
+<html lang="pt-BR"><head><meta charset="utf-8"><title>EDITA · animação</title>
+<link rel="stylesheet" href="/producao/identidade/v3/marca.css">
+<style>
+html,body{width:1080px;height:1920px;overflow:hidden}
+.cena{position:absolute;inset:0;display:none;background:var(--fundo);color:var(--texto)}
+.abs{position:absolute}
+.lin{display:block;overflow:hidden;padding-top:.14em;margin-top:-.14em}
+.lin>span{display:inline-block;will-change:transform;white-space:nowrap}
+.fio-duplo{transform-origin:left}
+.painel{background:#151733;border:2px solid #2A2E66;border-radius:18px;overflow:hidden}
+.painel .barra{height:60px;background:#1C1F45;display:flex;align-items:center;gap:12px;padding:0 24px;font-size:24px;color:#9AA3FF;font-family:'IBM Plex Mono';font-weight:700}
+.painel .barra i{width:16px;height:16px;border-radius:50%;background:#3A3F80;display:inline-block}
+.cod{font-family:'IBM Plex Mono';font-weight:500;color:#fff}
+.cursor{display:inline-block;width:.5em;height:1em;background:var(--azul);vertical-align:-.12em;margin-left:.06em}
+.chip{display:inline-flex;align-items:center;gap:16px;background:var(--azul);color:#fff;border-radius:14px;padding:18px 26px;font-family:'IBM Plex Mono';font-weight:700;font-size:40px}
+.chip small{font-size:24px;opacity:.8;font-weight:500}
+.carimbo{border:12px solid currentColor;font-family:'Big Shoulders Display';font-weight:900;font-size:150px;line-height:1;padding:10px 34px 18px;text-transform:uppercase;display:inline-block}
+.campo{border:6px solid currentColor;border-radius:999px;padding:22px 40px;display:flex;justify-content:space-between;align-items:center;font-family:'Big Shoulders Display';font-weight:900;font-size:120px;line-height:1}
+.envia{width:96px;height:96px;border-radius:50%;background:#fff;color:var(--azul);display:grid;place-items:center;font-family:'IBM Plex Mono';font-weight:700;font-size:56px}
+#leg{position:absolute;left:120px;right:192px;top:1440px;z-index:5}
+/* timeline */
+#tl{position:absolute;left:120px;right:120px;top:1000px;height:350px;z-index:4;display:none;color:#fff}
+#tl .rot{position:absolute;left:0;width:56px;font-family:'IBM Plex Mono';font-weight:700;font-size:26px;opacity:.6}
+#tl .pista{position:absolute;left:70px;right:0;height:66px;border-radius:8px;background:rgba(255,255,255,.05)}
+#tl .seg{position:absolute;top:0;bottom:0;overflow:hidden}
+#tl .clip{position:absolute;inset:0 2px;background:var(--azul);border-radius:8px}
+#tl .clip.cut{background:#3A3F80;outline:3px dashed #9AA3FF;outline-offset:-3px}
+#tl .barras{position:absolute;inset:0 2px;display:flex;align-items:center;gap:3px}
+#tl .barras i{flex:1;background:#9AA3FF;border-radius:2px}
+#tl .lg{position:absolute;top:10px;bottom:10px;background:#fff;color:var(--azul);border-radius:6px;font-family:'IBM Plex Mono';font-weight:700;font-size:20px;display:flex;align-items:center;padding:0 8px;white-space:nowrap;overflow:hidden}
+#tl .mo{position:absolute;top:8px;bottom:8px;background:#fff;border-radius:6px}
+#tl .ph{position:absolute;top:-24px;bottom:-6px;width:4px;background:#fff;margin-left:68px}
+#tl .ph:before{content:'';position:absolute;top:0;left:-10px;border:12px solid transparent;border-top:16px solid #fff}
+.medidor{position:absolute;left:120px;right:120px;height:90px;border:4px solid #fff;border-radius:12px;overflow:hidden}
+.medidor .enche{position:absolute;left:0;top:0;bottom:0;background:var(--azul)}
+.alvo{position:absolute;top:-8px;bottom:-8px;width:6px;background:#fff}
+.ferr{position:absolute;font-family:'IBM Plex Mono';font-weight:700;font-size:44px;border:5px solid var(--azul);border-radius:16px;padding:22px 30px;background:#fff}
+.nucleo{position:absolute;font-family:'Big Shoulders Display';font-weight:900;font-size:110px;text-transform:uppercase;background:var(--azul);color:#fff;padding:18px 40px 10px;line-height:1}
+.liga{position:absolute;height:5px;background:var(--azul);transform-origin:left}
+.versao{position:absolute;left:120px;right:120px;height:250px;border:6px solid var(--azul);border-radius:20px;padding:30px 40px;font-family:'IBM Plex Mono';font-weight:700;font-size:44px}
+.versao small{display:block;font-size:28px;font-weight:500;opacity:.75;margin-top:10px}
+.blocos{position:absolute;left:120px;right:120px;height:130px;display:flex;gap:6px}
+.blocos div{background:rgba(255,255,255,.25);border-radius:8px;position:relative;font-family:'IBM Plex Mono';font-weight:700;font-size:22px;padding:8px 6px;overflow:hidden}
+.blocos div.on{background:#fff;color:var(--azul)}
+</style></head><body>
+<div id="raiz"></div>
+<div id="tl"></div>
+<div id="leg" class="legenda"></div>
+<script type="module">
+const TIMING = new URLSearchParams(location.search).get('timing') || 'timing.json';
+const TM = await (await fetch(TIMING)).json();
+const C = Object.fromEntries(TM.cenas.map(c => [c.id, c])), P = TM.palavras;
+const norm = s => s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[^a-z0-9]/g, '');
+const pw = (cena, txt, n = 0) => { const l = P.filter(p => p.cena === cena && norm(p.texto) === norm(txt)); return (l[n] || l[0] || { start: C[cena].start }).start; };
+const cl = x => Math.max(0, Math.min(1, x)), seg = (t, a, b) => cl((t - a) / (b - a)), eo = x => 1 - Math.pow(1 - x, 3);
+const lerp = (a, b, x) => a + (b - a) * x;
+const $ = id => document.getElementById(id);
+
+// ---------- cenas ----------
+const H = (linhas, tam, top, extra = '') => `<div class="abs manchete" data-man style="left:112px;right:120px;top:${top}px;font-size:${tam}px;${extra}">${linhas.map(l => `<span class="lin"><span>${l}</span></span>`).join('')}</div>`;
+const FIO = (esq, dir) => `<div class="abs fio-duplo mono-rotulo" data-fio style="left:120px;right:120px;top:288px"><span>${esq}</span><span>${dir}</span></div>`;
+const PALAVRAS_S4 = P.filter(p => p.cena === 's4');
+const CENAS = {
+  s1: ['noite', FIO('Pergunta comum', 'o Claude vê vídeo?') + `
+      <div class="abs painel" style="left:120px;right:120px;top:400px;height:430px"><div class="barra"><i></i><i></i><i></i>&nbsp; chat · anexar arquivo</div>
+        <div class="abs" id="s1f" style="left:60px;top:150px"><span class="chip">▶ video.mp4 <small>arquivo de vídeo</small></span></div>
+        <div class="abs" id="s1x" style="left:300px;top:250px;color:#fff;transform:rotate(-7deg)"><span class="carimbo" style="font-size:110px">Não abre</span></div></div>`
+      + H(['Ele não', '<span class="bloco" data-b>assiste</span>'], 200, 900, 'line-height:1')],
+  s2: ['azul', FIO('Mas', 'edição de verdade') + H(['Mas edita', 'ele <span class="bloco" data-b>inteiro</span>'], 230, 420, 'line-height:1')],
+  s3: ['noite', FIO('Pedido', 'Claude Code · no seu computador') + `
+      <div class="abs painel" style="left:120px;right:120px;top:400px;height:500px"><div class="barra"><i></i><i></i><i></i>&nbsp; meu-reel/</div>
+        <div class="cod" style="padding:34px 40px;font-size:38px;line-height:1.5;color:#C9CEFF">bruto/video.mp4</div>
+        <div class="cod" id="s3t" style="padding:0 40px;font-size:40px;line-height:1.3;white-space:nowrap"></div></div>`],
+  s4: ['noite', FIO('1 · Transcrever', 'palavra + tempo') + `<div class="abs" id="s4w" style="left:120px;right:120px;top:400px;display:flex;flex-wrap:wrap;gap:22px">${PALAVRAS_S4.map(p => `<span class="chip" style="background:#1C1F45">${p.texto.replace(/[.,]/g, '')} <small>${p.start.toFixed(2).replace('.', ',')} s</small></span>`).join('')}</div>`],
+  s5: ['noite', FIO('2 · Cortar', 'você aprova antes') + `<div class="abs" style="left:120px;right:120px;top:400px;font-family:'IBM Plex Mono';font-weight:700;font-size:40px;line-height:1">
+      ${['silêncio', 'frase repetida', 'silêncio'].map((m, i) => `<div class="s5l" style="display:flex;justify-content:space-between;border-top:3px solid #fff;padding:30px 0"><span>corte ${i + 1} · ${m}</span><span class="ok">✓</span></div>`).join('')}</div>`],
+  s6: ['noite', FIO('3 · Legendar', 'acende na fala') + `<div class="abs legenda" id="s6g" style="left:120px;right:120px;top:480px;font-size:120px;line-height:1.15"></div>`],
+  s7: ['noite', FIO('4 · Animar', 'HTML vira vídeo') + `
+      <div class="abs painel" style="left:120px;right:120px;top:400px;height:270px"><div class="barra"><i></i><i></i><i></i>&nbsp; animacao/titulo.html</div>
+        <div class="cod" id="s7t" style="padding:26px 40px;font-size:38px;line-height:1.4;white-space:pre"></div></div>
+      <div class="abs manchete" id="s7p" style="left:112px;top:720px;font-size:200px">Edita <span class="bloco" id="s7b">tudo</span></div>`],
+  s8: ['noite', FIO('5 · Áudio', 'volume nivelado') + `
+      <div class="abs mono-rotulo" style="left:120px;top:420px">volume</div>
+      <div class="medidor" style="top:480px"><div class="enche" id="s8e"></div><div class="alvo" style="left:66%"></div></div>
+      <div class="abs mono" style="left:120px;right:120px;top:600px;font-size:34px;display:flex;justify-content:space-between"><span>baixo</span><span style="margin-left:300px">alvo · -14 LUFS</span><span>alto</span></div>
+      <div class="abs mono" id="s8ok" style="left:120px;top:700px;font-size:56px"><span class="bloco" style="font-family:'IBM Plex Mono'">nivelado ✓</span></div>`],
+  s9: ['branco', FIO('Tudo no seu computador', 'sem editor pago') + `
+      <div class="liga" data-l style="left:540px;top:770px;width:330px;transform:rotate(-38deg)"></div>
+      <div class="liga" data-l style="left:540px;top:770px;width:330px;transform:rotate(-142deg)"></div>
+      <div class="liga" data-l style="left:540px;top:770px;width:330px;transform:rotate(90deg)"></div>
+      <div class="ferr" data-f style="left:120px;top:400px">whisper</div>
+      <div class="ferr" data-f style="right:120px;top:400px">ffmpeg</div>
+      <div class="ferr" data-f style="left:330px;top:1080px">html → mp4</div>
+      <div class="nucleo" id="s9n" style="left:220px;top:700px">Claude Code</div>
+      <div class="abs mono" id="s9p" style="left:120px;right:120px;top:1250px;font-size:40px;text-align:center"><span class="bloco" style="font-family:'IBM Plex Mono'">incluso no Pro</span><br><span style="font-size:28px;font-weight:500">preço atual em claude.com/pricing</span></div>`],
+  s10: ['azul', FIO('Prova', 'este reel') + H(['Este vídeo', 'foi editado', '<span class="bloco" data-b>assim</span>'], 200, 400, 'line-height:1')
+      + `<div class="blocos" id="s10b" style="top:1060px"></div><div class="abs" id="s10ph" style="top:1030px;width:6px;height:190px;background:#fff"></div>`],
+  s11: ['branco', FIO('Você no controle', 'portão de aprovação') + H(['Não é', '<span class="bloco" data-b>mágica</span>'], 220, 400, 'line-height:1')
+      + `<div class="versao" id="v1" style="top:880px">v1 · devolvida<small>"legenda atrasada no segundo 12"</small><div class="abs" style="left:30px;right:30px;top:58px;height:6px;background:var(--azul)" id="v1r"></div></div>
+         <div class="versao" id="v2" style="top:1160px;background:var(--azul);color:#fff">v2 · <span id="v2s">em revisão</span><small>corrigida e conferida por você</small></div>`],
+  s12: ['azul', FIO('Comenta a palavra', 'DM') + H(['Comenta'], 230, 400) + `
+      <div class="abs campo" id="s12c" style="left:120px;right:120px;top:690px"><span id="s12t"></span><span class="envia">↑</span></div>
+      <img class="abs" id="s12i" src="../04-pecas/isca/pagina-01.png" style="left:560px;top:950px;width:360px;border:6px solid #fff;transform:rotate(4deg)">
+      <div class="abs mono" id="s12a" style="left:120px;width:400px;top:990px;font-size:42px;line-height:1.3">o passo a passo + os prompts que eu uso</div>`],
+  assinatura: ['azul', `<div class="abs" data-sel style="left:120px;top:420px"><div class="marca-ia" style="font-size:420px">IA<sup>+</sup></div></div>
+      ${H(['Além do', 'básico'], 170, 800)}
+      <div class="abs fio-duplo mono" data-fio style="left:120px;right:192px;top:1140px;font-size:40px;letter-spacing:0"><span>@ia.alemdobasico</span><span>siga →</span></div>
+      <div class="abs mono" data-sel style="left:120px;right:192px;top:1250px;font-size:28px;line-height:1.5">feito com Claude · voz criada com IA<br>perfil independente, sem vínculo com a Anthropic</div>`],
+};
+const raiz = $('raiz'), EL = {};
+for (const [id, [tema, html]] of Object.entries(CENAS)) { const d = document.createElement('div'); d.className = 'cena tema-' + tema; d.innerHTML = html; raiz.appendChild(d); EL[id] = d; }
+
+// ---------- timeline (s2 a s8) ----------
+// segmentos em unidades; cut=true sai no corte
+const SEGS = [{ u: 22 }, { u: 7, cut: 1 }, { u: 18 }, { u: 11, cut: 1, rep: 1 }, { u: 20 }, { u: 6, cut: 1 }, { u: 16 }];
+const TOT = SEGS.reduce((a, s) => a + s.u, 0), W = 770;
+const TL = $('tl');
+TL.innerHTML = ['V', 'A', 'L', 'M'].map((r, i) => `<div class="rot" style="top:${i * 86 + 18}px">${r}</div><div class="pista" id="p${r}" style="top:${i * 86}px"></div>`).join('') + '<div class="ph" id="ph"></div>';
+const rnd = i => (Math.sin(i * 12.9898) * 43758.5453) % 1;
+SEGS.forEach((s, k) => {
+  const v = document.createElement('div'); v.className = 'seg'; v.innerHTML = `<div class="clip${s.cut ? ' cut' : ''}"></div>`; $('pV').appendChild(v); s.v = v;
+  const a = document.createElement('div'); a.className = 'seg'; const n = Math.round(s.u * 1.3);
+  a.innerHTML = `<div class="barras">${Array.from({ length: n }, (_, i) => `<i data-h="${s.cut && !s.rep ? 0.08 : 0.25 + Math.abs(rnd(k * 50 + i)) * 0.75}"></i>`).join('')}</div>`; $('pA').appendChild(a); s.a = a;
+});
+const LGS = ['coloca', 'legenda', 'acendendo', 'junto', 'com a', 'fala'];
+LGS.forEach(w => { const e = document.createElement('div'); e.className = 'lg'; e.textContent = w; $('pL').appendChild(e); });
+const MOS = [[0.04, 0.2], [0.3, 0.22], [0.6, 0.18]];
+MOS.forEach(() => { const e = document.createElement('div'); e.className = 'mo'; $('pM').appendChild(e); });
+
+function timeline(t) {
+  const vis = t >= pw('s2', 'inteiro') - 0.2 && t < C.s9.start; TL.style.display = vis ? 'block' : 'none'; if (!vis) return;
+  // entrada do clipe (cai em s2)
+  const ent = eo(seg(t, pw('s2', 'inteiro') - 0.2, pw('s2', 'inteiro') + 0.2));
+  TL.style.transform = `translateY(${(1 - ent) * 80}px)`; TL.style.opacity = ent;
+  // pistas aparecem por etapa
+  $('pA').style.opacity = seg(t, C.s3.start, C.s3.start + 0.3);
+  $('pL').style.opacity = seg(t, C.s6.start - 0.2, C.s6.start + 0.1);
+  $('pM').style.opacity = seg(t, C.s7.start - 0.2, C.s7.start + 0.1);
+  // corte: segmentos marcados somem um a um
+  const tc = pw('s5', 'corta'); let k = 0, x = 0;
+  SEGS.forEach(s => { let u = s.u; if (s.cut) { u = s.u * (1 - eo(seg(t, tc + 0.35 + k * 0.4, tc + 0.75 + k * 0.4))); k++; }
+    const marca = t >= C.s5.start - 0.1; s.v.firstChild.classList.toggle('cut', !!s.cut && marca);
+    for (const e of [s.v, s.a]) { e.style.left = (x / TOT * W) + 'px'; e.style.width = (u / TOT * W) + 'px'; }
+    x += u; });
+  const fimX = x / TOT * W;
+  // legenda: chips por palavra dentro do trecho mantido
+  const l6 = P.filter(p => p.cena === 's6');
+  [...$('pL').children].forEach((e, i) => { const tp = l6[Math.min(i, l6.length - 1)]?.start ?? C.s6.start; const on = t >= tp - 0.05;
+    e.style.left = (i / LGS.length * fimX) + 'px'; e.style.width = (fimX / LGS.length - 6) + 'px'; e.style.opacity = on ? 1 : 0; });
+  // motion: blocos entram em s7
+  [...$('pM').children].forEach((e, i) => { const q = eo(seg(t, C.s7.start + 0.3 + i * 0.35, C.s7.start + 0.6 + i * 0.35));
+    e.style.left = (MOS[i][0] * fimX) + 'px'; e.style.width = (MOS[i][1] * fimX * q) + 'px'; });
+  // áudio: barras nivelam em s8
+  const nv = eo(seg(t, pw('s8', 'nivela'), pw('s8', 'nivela') + 0.8));
+  TL.querySelectorAll('.barras i').forEach(b => { const h = parseFloat(b.dataset.h); const alvo = h < 0.1 ? h : 0.62; b.style.height = (lerp(h, alvo, nv) * 100) + '%'; });
+  // agulha percorre de s3 ao fim de s8
+  $('ph').style.left = (seg(t, C.s3.start, C.s8.end) * fimX) + 'px';
+}
+
+await document.fonts.ready;
+for (const id of Object.keys(EL)) { EL[id].style.display = 'block';
+  EL[id].querySelectorAll('[data-man]').forEach(m => { let fs = parseFloat(m.style.fontSize);
+    const larg = () => Math.max(...[...m.querySelectorAll('.lin>span')].map(x => x.scrollWidth));
+    while (larg() > 848 && fs > 60) { fs -= 4; m.style.fontSize = fs + 'px'; } });
+  EL[id].style.display = 'none'; }
+// blocos do próprio reel (s10)
+const ORD = TM.cenas.map(c => c.id);
+$('s10b').innerHTML = ORD.map(id => `<div data-id="${id}" style="flex:${C[id].dur}">${id === 'assinatura' ? '' : id.slice(1)}</div>`).join('');
+
+// ---------- animação ----------
+const entra = (raizC, u) => {
+  raizC.querySelectorAll('[data-fio]').forEach(f => { f.style.transform = `scaleX(${eo(seg(u, 0, 0.3))})`; f.style.opacity = seg(u, 0, 0.05); });
+  raizC.querySelectorAll('[data-man] .lin>span').forEach((s, i) => { const p = eo(seg(u, 0.03 + i * 0.08, 0.28 + i * 0.08)); s.style.transform = `translateY(${(1 - p) * 105}%)`; });
+};
+const carimba = (el, t0, t) => { if (!el) return; const p = seg(t, t0, t0 + 0.13); el.style.transform = t < t0 ? 'scale(1)' : `scale(${lerp(1.12, 1, eo(p))})`;
+  el.style.background = t < t0 ? 'transparent' : ''; el.style.color = t < t0 ? 'inherit' : ''; };
+const sobe = (el, t0, t, d = 40) => { if (!el) return; const q = eo(seg(t, t0, t0 + 0.25)); el.style.opacity = q; el.style.transform = `translateY(${(1 - q) * d}px)`; };
+const digita = (el, txt, t0, t1, t, cor = 'var(--azul)') => { const n = Math.round(txt.length * seg(t, t0, t1)); el.innerHTML = txt.slice(0, n).replace(/&/g, '&amp;').replace(/</g, '&lt;') + (n < txt.length || Math.floor(t * 2) % 2 ? `<span class="cursor" style="background:${cor}"></span>` : ''); };
+const S = {
+  s1(t) { const f = $('s1f'); const q = eo(seg(t, 0, 0.35)); f.style.transform = `translateY(${(1 - q) * -200}px)`; f.style.opacity = q;
+    const x = $('s1x'); const tn = pw('s1', 'nao'); const p = seg(t, tn - 0.02, tn + 0.14); x.style.opacity = p > 0 ? 1 : 0; x.style.transform = `rotate(-7deg) scale(${lerp(1.6, 1, eo(p))})`;
+    carimba(EL.s1.querySelector('[data-b]'), pw('s1', 'assiste'), t); },
+  s2(t) { carimba(EL.s2.querySelector('[data-b]'), pw('s2', 'inteiro'), t); },
+  s3(t) { digita($('s3t'), '> corta os silêncios e põe legenda', pw('s3', 'pede') - 0.3, C.s3.end - 0.1, t); },
+  s4(t) { [...$('s4w').children].forEach((e, i) => { const p = PALAVRAS_S4[i]; const on = t >= p.start - 0.03; const q = eo(seg(t, p.start - 0.03, p.start + 0.12));
+    e.style.background = on ? 'var(--azul)' : '#1C1F45'; e.style.opacity = lerp(0.35, 1, q); e.style.transform = `scale(${on ? lerp(1.1, 1, q) : 1})`; }); },
+  s5(t) { const tc = pw('s5', 'corta'); EL.s5.querySelectorAll('.s5l').forEach((l, i) => { sobe(l, C.s5.start + 0.1 + i * 0.15, t, 30);
+    l.querySelector('.ok').style.opacity = t >= tc + 0.35 + i * 0.4 ? 1 : 0; }); },
+  s6(t) { const d = P.filter(p => p.cena === 's6'); const at = d.filter(p => p.start <= t + 0.02).pop() || d[0]; const k = d.indexOf(at), g = Math.floor(k / 3) * 3;
+    $('s6g').innerHTML = d.slice(g, g + 3).map(p => p === at && t >= d[0].start - 0.02 ? `<b>${p.texto}</b>` : `<span>${p.texto}</span>`).join(' '); },
+  s7(t) { digita($('s7t'), '<h1 class="manchete">\n  edita <b>tudo</b>\n</h1>', C.s7.start + 0.1, pw('s7', 'codigo') + 0.3, t, '#fff');
+    sobe($('s7p'), pw('s7', 'essas') - 0.1, t, 60); carimba($('s7b'), pw('s7', 'aqui'), t); },
+  s8(t) { const tn = pw('s8', 'nivela'); const nv = eo(seg(t, tn, tn + 0.8)); const jit = 0.5 + 0.28 * Math.sin(t * 17) * Math.sin(t * 5.3);
+    $('s8e').style.width = (lerp(jit, 0.66, nv) * 100) + '%'; sobe($('s8ok'), tn + 0.9, t); },
+  s9(t) { const u = t - C.s9.start; EL.s9.querySelectorAll('[data-f]').forEach((f, i) => sobe(f, C.s9.start + 0.15 + i * 0.25, t));
+    EL.s9.querySelectorAll('[data-l]').forEach((l, i) => { const base = l.style.transform.replace(/ scaleX\(.*\)/, ''); l.style.transform = base + ` scaleX(${eo(seg(t, pw('s9', 'claude') - 0.1 + i * 0.08, pw('s9', 'claude') + 0.25 + i * 0.08))})`; });
+    const n = $('s9n'); const q = seg(t, pw('s9', 'claude') - 0.05, pw('s9', 'claude') + 0.12); n.style.opacity = q > 0 ? 1 : 0; n.style.transform = `scale(${lerp(1.3, 1, eo(q))})`;
+    sobe($('s9p'), pw('s9', 'pro') - 0.1, t); },
+  s10(t) { carimba(EL.s10.querySelector('[data-b]'), pw('s10', 'assim'), t); const b = $('s10b'); const q = eo(seg(t, C.s10.start + 0.2, C.s10.start + 0.5)); b.style.opacity = q;
+    [...b.children].forEach(e => e.classList.toggle('on', e.dataset.id === 's10'));
+    const r = b.getBoundingClientRect(); $('s10ph').style.left = (r.left + r.width * (t / TM.duracao_total_s) - 3) + 'px'; $('s10ph').style.opacity = q; },
+  s11(t) { carimba(EL.s11.querySelector('[data-b]'), pw('s11', 'magica'), t); sobe($('v1'), pw('s11', 'revisa') - 0.1, t);
+    $('v1r').style.transform = `scaleX(${eo(seg(t, pw('s11', 'cada'), pw('s11', 'cada') + 0.25))})`; $('v1r').style.transformOrigin = 'left';
+    sobe($('v2'), pw('s11', 'versao') - 0.05, t); const ok = t >= pw('s11', 'postar'); $('v2s').innerHTML = ok ? '<span class="bloco" style="font-family:\'IBM Plex Mono\'">aprovada ✓</span>' : 'em revisão'; },
+  s12(t) { const W = 'EDITA'; const ta = pw('s12', 'edita') - 0.05; const n = Math.round(W.length * seg(t, ta, ta + 0.4));
+    $('s12t').innerHTML = W.slice(0, n) + (n < W.length ? '<span class="cursor" style="background:#fff"></span>' : '');
+    const c = $('s12c'); const q = eo(seg(t, C.s12.start + 0.15, C.s12.start + 0.45)); c.style.opacity = q; c.style.transform = `scaleX(${lerp(0.7, 1, q)})`; c.style.transformOrigin = 'left';
+    const tp = pw('s12', 'passo'); const i = $('s12i'); const r = eo(seg(t, tp - 0.2, tp + 0.15)); i.style.opacity = r; i.style.transform = `rotate(${lerp(14, 4, r)}deg) translateY(${(1 - r) * 120}px)`;
+    sobe($('s12a'), tp - 0.1, t); },
+  assinatura(t) { const u = t - C.assinatura.start; EL.assinatura.querySelectorAll('[data-sel]').forEach((e, i) => { const q = eo(seg(u, i * 0.25, 0.35 + i * 0.25)); e.style.opacity = q; e.style.transform = `translateY(${(1 - q) * 40}px)`; }); },
+};
+const LEG = $('leg');
+function legenda(id, t) {
+  if (['s6', 's12', 'assinatura'].includes(id)) { LEG.innerHTML = ''; return; }
+  const at = P.filter(p => p.cena === id && p.start <= t + 0.02).pop(); if (!at) { LEG.innerHTML = ''; return; }
+  const d = P.filter(p => p.cena === id); const k = d.indexOf(at), g = Math.floor(k / 3) * 3;
+  LEG.innerHTML = d.slice(g, g + 3).map(p => p === at ? `<b>${p.texto}</b>` : `<span>${p.texto}</span>`).join(' ');
+  const br = EL[id].classList.contains('tema-branco'), az = EL[id].classList.contains('tema-azul');
+  LEG.style.setProperty('--destaque-fundo', az ? '#fff' : 'var(--azul)'); LEG.style.setProperty('--destaque-texto', az ? 'var(--azul)' : '#fff');
+  LEG.style.color = br ? 'var(--azul)' : '#fff';
+}
+window.renderAt = (t) => {
+  const id = ORD.find(i => t >= C[i].start && t < C[i].end) || ORD[ORD.length - 1];
+  for (const k of ORD) EL[k].style.display = k === id ? 'block' : 'none';
+  entra(EL[id], t - C[id].start); S[id](t); timeline(t); legenda(id, t);
+  return id;
+};
+window.DUR = TM.duracao_total_s; window.PRONTO = true;
+</script></body></html>

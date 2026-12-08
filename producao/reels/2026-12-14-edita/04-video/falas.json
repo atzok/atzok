@@ -1,0 +1,53 @@
+{
+ "cenas": [
+  {
+   "id": "s1",
+   "fala": "O Claude não assiste o seu vídeo."
+  },
+  {
+   "id": "s2",
+   "fala": "Mas ele edita ele inteiro."
+  },
+  {
+   "id": "s3",
+   "fala": "Você coloca o arquivo numa pasta e pede em português."
+  },
+  {
+   "id": "s4",
+   "fala": "Ele transcreve a sua fala, palavra por palavra."
+  },
+  {
+   "id": "s5",
+   "fala": "Corta os silêncios e as frases que você errou."
+  },
+  {
+   "id": "s6",
+   "fala": "Coloca legenda acendendo junto com a fala."
+  },
+  {
+   "id": "s7",
+   "fala": "Cria as animações em código, que nem essas aqui."
+  },
+  {
+   "id": "s8",
+   "fala": "E nivela o áudio pra ninguém precisar aumentar o volume."
+  },
+  {
+   "id": "s9",
+   "fala": "Tudo isso rodando no seu computador, pelo Claude Code, que vem no plano Pro."
+  },
+  {
+   "id": "s10",
+   "fala": "Este vídeo aqui foi editado assim."
+  },
+  {
+   "id": "s11",
+   "fala": "Não é mágica: você revisa cada versão antes de postar."
+  },
+  {
+   "id": "s12",
+   "fala": "Comenta EDITA que eu te mando o passo a passo, com os prompts que eu uso."
+  }
+ ],
+ "assinatura_s": 3.0
+}

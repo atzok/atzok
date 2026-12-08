@@ -1,0 +1,974 @@
+{
+ "modo": "final",
+ "duracao_total_s": 37.59,
+ "cenas": [
+  {
+   "id": "s1",
+   "start": 0.0,
+   "end": 2.05,
+   "dur": 2.05
+  },
+  {
+   "id": "s2",
+   "start": 2.05,
+   "end": 4.135,
+   "dur": 2.085
+  },
+  {
+   "id": "s3",
+   "start": 4.135,
+   "end": 6.97,
+   "dur": 2.835
+  },
+  {
+   "id": "s4",
+   "start": 6.97,
+   "end": 9.94,
+   "dur": 2.97
+  },
+  {
+   "id": "s5",
+   "start": 9.94,
+   "end": 12.765,
+   "dur": 2.825
+  },
+  {
+   "id": "s6",
+   "start": 12.765,
+   "end": 15.02,
+   "dur": 2.255
+  },
+  {
+   "id": "s7",
+   "start": 15.02,
+   "end": 17.82,
+   "dur": 2.8
+  },
+  {
+   "id": "s8",
+   "start": 17.82,
+   "end": 20.85,
+   "dur": 3.03
+  },
+  {
+   "id": "s9",
+   "start": 20.85,
+   "end": 25.545,
+   "dur": 4.695
+  },
+  {
+   "id": "s10",
+   "start": 25.545,
+   "end": 27.41,
+   "dur": 1.865
+  },
+  {
+   "id": "s11",
+   "start": 27.41,
+   "end": 30.91,
+   "dur": 3.5
+  },
+  {
+   "id": "s12",
+   "start": 30.91,
+   "end": 34.59,
+   "dur": 3.68
+  },
+  {
+   "id": "assinatura",
+   "start": 34.59,
+   "end": 37.59,
+   "dur": 3.0
+  }
+ ],
+ "palavras": [
+  {
+   "cena": "s1",
+   "fala": 0,
+   "texto": "O",
+   "start": 0.07,
+   "end": 0.07,
+   "i": 0
+  },
+  {
+   "cena": "s1",
+   "fala": 0,
+   "texto": "Claude",
+   "start": 0.07,
+   "end": 0.53,
+   "i": 1
+  },
+  {
+   "cena": "s1",
+   "fala": 0,
+   "texto": "não",
+   "start": 0.53,
+   "end": 0.76,
+   "i": 2
+  },
+  {
+   "cena": "s1",
+   "fala": 0,
+   "texto": "assiste",
+   "start": 0.76,
+   "end": 1.29,
+   "i": 3
+  },
+  {
+   "cena": "s1",
+   "fala": 0,
+   "texto": "o",
+   "start": 1.29,
+   "end": 1.36,
+   "i": 4
+  },
+  {
+   "cena": "s1",
+   "fala": 0,
+   "texto": "seu",
+   "start": 1.36,
+   "end": 1.59,
+   "i": 5
+  },
+  {
+   "cena": "s1",
+   "fala": 0,
+   "texto": "vídeo.",
+   "start": 1.59,
+   "end": 2.05,
+   "i": 6
+  },
+  {
+   "cena": "s2",
+   "fala": 0,
+   "texto": "Mas",
+   "start": 2.05,
+   "end": 2.45,
+   "i": 7
+  },
+  {
+   "cena": "s2",
+   "fala": 0,
+   "texto": "ele",
+   "start": 2.45,
+   "end": 2.69,
+   "i": 8
+  },
+  {
+   "cena": "s2",
+   "fala": 0,
+   "texto": "edita",
+   "start": 2.69,
+   "end": 3.12,
+   "i": 9
+  },
+  {
+   "cena": "s2",
+   "fala": 0,
+   "texto": "ele",
+   "start": 3.12,
+   "end": 3.34,
+   "i": 10
+  },
+  {
+   "cena": "s2",
+   "fala": 0,
+   "texto": "inteiro.",
+   "start": 3.48,
+   "end": 4.1,
+   "i": 11
+  },
+  {
+   "cena": "s3",
+   "fala": 0,
+   "texto": "Você",
+   "start": 4.17,
+   "end": 4.31,
+   "i": 12
+  },
+  {
+   "cena": "s3",
+   "fala": 0,
+   "texto": "coloca",
+   "start": 4.31,
+   "end": 4.6,
+   "i": 13
+  },
+  {
+   "cena": "s3",
+   "fala": 0,
+   "texto": "o",
+   "start": 4.65,
+   "end": 4.68,
+   "i": 14
+  },
+  {
+   "cena": "s3",
+   "fala": 0,
+   "texto": "arquivo",
+   "start": 4.68,
+   "end": 5.08,
+   "i": 15
+  },
+  {
+   "cena": "s3",
+   "fala": 0,
+   "texto": "numa",
+   "start": 5.15,
+   "end": 5.35,
+   "i": 16
+  },
+  {
+   "cena": "s3",
+   "fala": 0,
+   "texto": "pasta",
+   "start": 5.37,
+   "end": 5.71,
+   "i": 17
+  },
+  {
+   "cena": "s3",
+   "fala": 0,
+   "texto": "e",
+   "start": 5.71,
+   "end": 5.78,
+   "i": 18
+  },
+  {
+   "cena": "s3",
+   "fala": 0,
+   "texto": "pede",
+   "start": 5.78,
+   "end": 6.05,
+   "i": 19
+  },
+  {
+   "cena": "s3",
+   "fala": 0,
+   "texto": "em",
+   "start": 6.07,
+   "end": 6.2,
+   "i": 20
+  },
+  {
+   "cena": "s3",
+   "fala": 0,
+   "texto": "português.",
+   "start": 6.2,
+   "end": 6.97,
+   "i": 21
+  },
+  {
+   "cena": "s4",
+   "fala": 0,
+   "texto": "Ele",
+   "start": 6.97,
+   "end": 7.12,
+   "i": 22
+  },
+  {
+   "cena": "s4",
+   "fala": 0,
+   "texto": "transcreve",
+   "start": 7.52,
+   "end": 7.88,
+   "i": 23
+  },
+  {
+   "cena": "s4",
+   "fala": 0,
+   "texto": "a",
+   "start": 7.88,
+   "end": 7.95,
+   "i": 24
+  },
+  {
+   "cena": "s4",
+   "fala": 0,
+   "texto": "sua",
+   "start": 7.95,
+   "end": 8.16,
+   "i": 25
+  },
+  {
+   "cena": "s4",
+   "fala": 0,
+   "texto": "fala,",
+   "start": 8.16,
+   "end": 8.58,
+   "i": 26
+  },
+  {
+   "cena": "s4",
+   "fala": 0,
+   "texto": "palavra",
+   "start": 8.58,
+   "end": 8.88,
+   "i": 27
+  },
+  {
+   "cena": "s4",
+   "fala": 0,
+   "texto": "por",
+   "start": 9.25,
+   "end": 9.29,
+   "i": 28
+  },
+  {
+   "cena": "s4",
+   "fala": 0,
+   "texto": "palavra.",
+   "start": 9.29,
+   "end": 9.89,
+   "i": 29
+  },
+  {
+   "cena": "s5",
+   "fala": 0,
+   "texto": "Corta",
+   "start": 9.99,
+   "end": 10.28,
+   "i": 30
+  },
+  {
+   "cena": "s5",
+   "fala": 0,
+   "texto": "os",
+   "start": 10.28,
+   "end": 10.52,
+   "i": 31
+  },
+  {
+   "cena": "s5",
+   "fala": 0,
+   "texto": "silêncios",
+   "start": 10.59,
+   "end": 11.1,
+   "i": 32
+  },
+  {
+   "cena": "s5",
+   "fala": 0,
+   "texto": "e",
+   "start": 11.1,
+   "end": 11.16,
+   "i": 33
+  },
+  {
+   "cena": "s5",
+   "fala": 0,
+   "texto": "as",
+   "start": 11.16,
+   "end": 11.29,
+   "i": 34
+  },
+  {
+   "cena": "s5",
+   "fala": 0,
+   "texto": "frases",
+   "start": 11.29,
+   "end": 11.67,
+   "i": 35
+  },
+  {
+   "cena": "s5",
+   "fala": 0,
+   "texto": "que",
+   "start": 11.68,
+   "end": 11.87,
+   "i": 36
+  },
+  {
+   "cena": "s5",
+   "fala": 0,
+   "texto": "você",
+   "start": 11.87,
+   "end": 12.13,
+   "i": 37
+  },
+  {
+   "cena": "s5",
+   "fala": 0,
+   "texto": "errou.",
+   "start": 12.13,
+   "end": 12.57,
+   "i": 38
+  },
+  {
+   "cena": "s6",
+   "fala": 0,
+   "texto": "Coloca",
+   "start": 12.96,
+   "end": 12.97,
+   "i": 39
+  },
+  {
+   "cena": "s6",
+   "fala": 0,
+   "texto": "legenda",
+   "start": 13.03,
+   "end": 13.48,
+   "i": 40
+  },
+  {
+   "cena": "s6",
+   "fala": 0,
+   "texto": "acendendo",
+   "start": 13.48,
+   "end": 14.06,
+   "i": 41
+  },
+  {
+   "cena": "s6",
+   "fala": 0,
+   "texto": "junto",
+   "start": 14.06,
+   "end": 14.31,
+   "i": 42
+  },
+  {
+   "cena": "s6",
+   "fala": 0,
+   "texto": "com",
+   "start": 14.31,
+   "end": 14.505,
+   "i": 43
+  },
+  {
+   "cena": "s6",
+   "fala": 0,
+   "texto": "a",
+   "start": 14.505,
+   "end": 14.7,
+   "i": 44
+  },
+  {
+   "cena": "s6",
+   "fala": 0,
+   "texto": "fala.",
+   "start": 14.7,
+   "end": 15.02,
+   "i": 45
+  },
+  {
+   "cena": "s7",
+   "fala": 0,
+   "texto": "Cria",
+   "start": 15.02,
+   "end": 15.33,
+   "i": 46
+  },
+  {
+   "cena": "s7",
+   "fala": 0,
+   "texto": "as",
+   "start": 15.47,
+   "end": 15.53,
+   "i": 47
+  },
+  {
+   "cena": "s7",
+   "fala": 0,
+   "texto": "animações",
+   "start": 15.63,
+   "end": 16.1,
+   "i": 48
+  },
+  {
+   "cena": "s7",
+   "fala": 0,
+   "texto": "em",
+   "start": 16.1,
+   "end": 16.23,
+   "i": 49
+  },
+  {
+   "cena": "s7",
+   "fala": 0,
+   "texto": "código,",
+   "start": 16.23,
+   "end": 16.73,
+   "i": 50
+  },
+  {
+   "cena": "s7",
+   "fala": 0,
+   "texto": "que",
+   "start": 16.73,
+   "end": 16.92,
+   "i": 51
+  },
+  {
+   "cena": "s7",
+   "fala": 0,
+   "texto": "nem",
+   "start": 16.92,
+   "end": 17.1,
+   "i": 52
+  },
+  {
+   "cena": "s7",
+   "fala": 0,
+   "texto": "essas",
+   "start": 17.1,
+   "end": 17.43,
+   "i": 53
+  },
+  {
+   "cena": "s7",
+   "fala": 0,
+   "texto": "aqui.",
+   "start": 17.43,
+   "end": 17.8,
+   "i": 54
+  },
+  {
+   "cena": "s8",
+   "fala": 0,
+   "texto": "E",
+   "start": 17.84,
+   "end": 17.86,
+   "i": 55
+  },
+  {
+   "cena": "s8",
+   "fala": 0,
+   "texto": "nivela",
+   "start": 17.86,
+   "end": 18.23,
+   "i": 56
+  },
+  {
+   "cena": "s8",
+   "fala": 0,
+   "texto": "o",
+   "start": 18.23,
+   "end": 18.29,
+   "i": 57
+  },
+  {
+   "cena": "s8",
+   "fala": 0,
+   "texto": "áudio",
+   "start": 18.29,
+   "end": 18.58,
+   "i": 58
+  },
+  {
+   "cena": "s8",
+   "fala": 0,
+   "texto": "pra",
+   "start": 18.58,
+   "end": 18.74,
+   "i": 59
+  },
+  {
+   "cena": "s8",
+   "fala": 0,
+   "texto": "ninguém",
+   "start": 18.88,
+   "end": 19.19,
+   "i": 60
+  },
+  {
+   "cena": "s8",
+   "fala": 0,
+   "texto": "precisar",
+   "start": 19.57,
+   "end": 19.88,
+   "i": 61
+  },
+  {
+   "cena": "s8",
+   "fala": 0,
+   "texto": "aumentar",
+   "start": 19.88,
+   "end": 20.21,
+   "i": 62
+  },
+  {
+   "cena": "s8",
+   "fala": 0,
+   "texto": "o",
+   "start": 20.21,
+   "end": 20.31,
+   "i": 63
+  },
+  {
+   "cena": "s8",
+   "fala": 0,
+   "texto": "volume.",
+   "start": 20.31,
+   "end": 20.85,
+   "i": 64
+  },
+  {
+   "cena": "s9",
+   "fala": 0,
+   "texto": "Tudo",
+   "start": 20.85,
+   "end": 21.12,
+   "i": 65
+  },
+  {
+   "cena": "s9",
+   "fala": 0,
+   "texto": "isso",
+   "start": 21.12,
+   "end": 21.39,
+   "i": 66
+  },
+  {
+   "cena": "s9",
+   "fala": 0,
+   "texto": "rodando",
+   "start": 21.39,
+   "end": 21.85,
+   "i": 67
+  },
+  {
+   "cena": "s9",
+   "fala": 0,
+   "texto": "no",
+   "start": 21.86,
+   "end": 21.99,
+   "i": 68
+  },
+  {
+   "cena": "s9",
+   "fala": 0,
+   "texto": "seu",
+   "start": 21.99,
+   "end": 22.19,
+   "i": 69
+  },
+  {
+   "cena": "s9",
+   "fala": 0,
+   "texto": "computador,",
+   "start": 22.19,
+   "end": 23,
+   "i": 70
+  },
+  {
+   "cena": "s9",
+   "fala": 0,
+   "texto": "pelo",
+   "start": 23,
+   "end": 23.21,
+   "i": 71
+  },
+  {
+   "cena": "s9",
+   "fala": 0,
+   "texto": "Claude",
+   "start": 23.28,
+   "end": 23.58,
+   "i": 72
+  },
+  {
+   "cena": "s9",
+   "fala": 0,
+   "texto": "Code,",
+   "start": 23.72,
+   "end": 24.03,
+   "i": 73
+  },
+  {
+   "cena": "s9",
+   "fala": 0,
+   "texto": "que",
+   "start": 24.03,
+   "end": 24.07,
+   "i": 74
+  },
+  {
+   "cena": "s9",
+   "fala": 0,
+   "texto": "vem",
+   "start": 24.41,
+   "end": 24.47,
+   "i": 75
+  },
+  {
+   "cena": "s9",
+   "fala": 0,
+   "texto": "no",
+   "start": 24.47,
+   "end": 24.59,
+   "i": 76
+  },
+  {
+   "cena": "s9",
+   "fala": 0,
+   "texto": "plano",
+   "start": 24.64,
+   "end": 24.94,
+   "i": 77
+  },
+  {
+   "cena": "s9",
+   "fala": 0,
+   "texto": "Pro.",
+   "start": 24.94,
+   "end": 25.5,
+   "i": 78
+  },
+  {
+   "cena": "s10",
+   "fala": 0,
+   "texto": "Este",
+   "start": 25.59,
+   "end": 25.76,
+   "i": 79
+  },
+  {
+   "cena": "s10",
+   "fala": 0,
+   "texto": "vídeo",
+   "start": 25.77,
+   "end": 26.09,
+   "i": 80
+  },
+  {
+   "cena": "s10",
+   "fala": 0,
+   "texto": "aqui",
+   "start": 26.09,
+   "end": 26.34,
+   "i": 81
+  },
+  {
+   "cena": "s10",
+   "fala": 0,
+   "texto": "foi",
+   "start": 26.34,
+   "end": 26.52,
+   "i": 82
+  },
+  {
+   "cena": "s10",
+   "fala": 0,
+   "texto": "editado",
+   "start": 26.53,
+   "end": 26.96,
+   "i": 83
+  },
+  {
+   "cena": "s10",
+   "fala": 0,
+   "texto": "assim.",
+   "start": 26.97,
+   "end": 27.41,
+   "i": 84
+  },
+  {
+   "cena": "s11",
+   "fala": 0,
+   "texto": "Não",
+   "start": 27.41,
+   "end": 27.56,
+   "i": 85
+  },
+  {
+   "cena": "s11",
+   "fala": 0,
+   "texto": "é",
+   "start": 27.56,
+   "end": 27.78,
+   "i": 86
+  },
+  {
+   "cena": "s11",
+   "fala": 0,
+   "texto": "mágica:",
+   "start": 27.78,
+   "end": 28.15,
+   "i": 87
+  },
+  {
+   "cena": "s11",
+   "fala": 0,
+   "texto": "você",
+   "start": 28.15,
+   "end": 28.4,
+   "i": 88
+  },
+  {
+   "cena": "s11",
+   "fala": 0,
+   "texto": "revisa",
+   "start": 28.4,
+   "end": 28.84,
+   "i": 89
+  },
+  {
+   "cena": "s11",
+   "fala": 0,
+   "texto": "cada",
+   "start": 28.84,
+   "end": 29.09,
+   "i": 90
+  },
+  {
+   "cena": "s11",
+   "fala": 0,
+   "texto": "versão",
+   "start": 29.09,
+   "end": 29.31,
+   "i": 91
+  },
+  {
+   "cena": "s11",
+   "fala": 0,
+   "texto": "antes",
+   "start": 29.69,
+   "end": 29.88,
+   "i": 92
+  },
+  {
+   "cena": "s11",
+   "fala": 0,
+   "texto": "de",
+   "start": 29.95,
+   "end": 30.01,
+   "i": 93
+  },
+  {
+   "cena": "s11",
+   "fala": 0,
+   "texto": "postar.",
+   "start": 30.11,
+   "end": 30.87,
+   "i": 94
+  },
+  {
+   "cena": "s12",
+   "fala": 0,
+   "texto": "Comenta",
+   "start": 30.95,
+   "end": 31.28,
+   "i": 95
+  },
+  {
+   "cena": "s12",
+   "fala": 0,
+   "texto": "EDITA",
+   "start": 31.28,
+   "end": 31.67,
+   "i": 96
+  },
+  {
+   "cena": "s12",
+   "fala": 0,
+   "texto": "que",
+   "start": 31.67,
+   "end": 31.84,
+   "i": 97
+  },
+  {
+   "cena": "s12",
+   "fala": 0,
+   "texto": "eu",
+   "start": 31.84,
+   "end": 31.95,
+   "i": 98
+  },
+  {
+   "cena": "s12",
+   "fala": 0,
+   "texto": "te",
+   "start": 31.95,
+   "end": 32.06,
+   "i": 99
+  },
+  {
+   "cena": "s12",
+   "fala": 0,
+   "texto": "mando",
+   "start": 32.06,
+   "end": 32.34,
+   "i": 100
+  },
+  {
+   "cena": "s12",
+   "fala": 0,
+   "texto": "o",
+   "start": 32.34,
+   "end": 32.34,
+   "i": 101
+  },
+  {
+   "cena": "s12",
+   "fala": 0,
+   "texto": "passo",
+   "start": 32.34,
+   "end": 32.63,
+   "i": 102
+  },
+  {
+   "cena": "s12",
+   "fala": 0,
+   "texto": "a",
+   "start": 32.63,
+   "end": 32.68,
+   "i": 103
+  },
+  {
+   "cena": "s12",
+   "fala": 0,
+   "texto": "passo,",
+   "start": 32.68,
+   "end": 32.91,
+   "i": 104
+  },
+  {
+   "cena": "s12",
+   "fala": 0,
+   "texto": "com",
+   "start": 32.91,
+   "end": 33.12,
+   "i": 105
+  },
+  {
+   "cena": "s12",
+   "fala": 0,
+   "texto": "os",
+   "start": 33.12,
+   "end": 33.33,
+   "i": 106
+  },
+  {
+   "cena": "s12",
+   "fala": 0,
+   "texto": "prompts",
+   "start": 33.33,
+   "end": 33.66,
+   "i": 107
+  },
+  {
+   "cena": "s12",
+   "fala": 0,
+   "texto": "que",
+   "start": 33.66,
+   "end": 33.83,
+   "i": 108
+  },
+  {
+   "cena": "s12",
+   "fala": 0,
+   "texto": "eu",
+   "start": 33.83,
+   "end": 33.94,
+   "i": 109
+  },
+  {
+   "cena": "s12",
+   "fala": 0,
+   "texto": "uso.",
+   "start": 33.94,
+   "end": 34.24,
+   "i": 110
+  }
+ ]
+}
