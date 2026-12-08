@@ -24,6 +24,7 @@ _ap.add_argument("pasta", type=Path)
 _ap.add_argument("--mp4", type=Path)
 _ap.add_argument("--saida", type=Path)
 _ap.add_argument("--sfx", type=Path)
+_ap.add_argument("--eventos", type=Path, help="JSON com [[tipo, segundos, ganho], ...] (tipo: whoosh, digitacao, tic, plim, pop); substitui a chave sfx")
 _args = _ap.parse_args()
 PASTA = _args.pasta.resolve()
 _meta = json.loads((PASTA / "meta.json").read_text()) if (PASTA / "meta.json").exists() else {"id": "reel-agencia-final"}
@@ -164,6 +165,11 @@ def pop():
     return np.sin(2 * np.pi * np.cumsum(f) / SR) * env(m, 0.002, 0.04) * 0.6
 
 
+if _args.eventos:  # eventos já em segundos (ex.: vídeo 3D, sem compositions/)
+    for tipo, tt, g, *resto in json.loads(_args.eventos.read_text()):
+        if tipo == "digitacao": pos(tecla[: int(resto[0] * SR)] * np.linspace(1, 0.6, len(tecla[: int(resto[0] * SR)])), tt, g)
+        else: pos({"whoosh": whoosh, "tic": tic}.get(tipo) if tipo in ("whoosh", "tic") else (plim() if tipo == "plim" else pop()), tt, g)
+    SPEC = {"whoosh": [], "digitacao": [], "tic": [], "plim": [], "pop": [], "assinatura": SPEC.get("assinatura", 0.6)}
 # trocas de cena
 for c in SPEC["whoosh"]:
     pos(whoosh, cena[c] - 0.12, 0.8)

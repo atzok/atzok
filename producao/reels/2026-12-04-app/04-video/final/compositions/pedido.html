@@ -1,0 +1,125 @@
+<template>
+  <style>
+    #root { position:absolute; inset:0; overflow:hidden; background:#F3EFE6;
+      background-image:linear-gradient(rgba(20,20,20,.06) 1px,transparent 1px),linear-gradient(90deg,rgba(20,20,20,.06) 1px,transparent 1px);background-size:72px 72px; font-family:'Inter'; color:#141414; -webkit-font-smoothing:antialiased; }
+    #root .mono { font-family:'Space Mono'; }
+    #root .wm { font-family:'Archivo Black'; letter-spacing:-.035em; line-height:.9; }
+    #root .abs { position:absolute; }
+    
+    #root .win { border:4px solid #141414; border-radius:28px; background:#FBF9F4; overflow:hidden; }
+    #root .head { left:0; top:0; width:100%; height:64px; background:#141414; }
+    #root .dot { position:absolute; top:22px; width:20px; height:20px; border-radius:50%; background:#F3EFE6; opacity:.55; }
+    #root .balao { left:208px; top:92px; width:530px; padding:18px 26px 20px; background:#141414; color:#F3EFE6;
+      border-radius:28px 28px 8px 28px; font-weight:700; font-size:34px; line-height:1.24; }
+    #root .painel { border:3px solid #141414; border-radius:22px; background:#FFFFFF; overflow:hidden; }
+    #root .ph { left:0; top:0; width:100%; height:58px; border-bottom:3px solid #141414; background:#F3EFE6; }
+    #root .sk { background:rgba(20,20,20,.12); border-radius:12px; }
+    #root .pill { border:4px solid #141414; border-radius:44px; font-weight:900; }
+    
+    #root .pd-pz { display:inline-block; width:14px; height:14px; margin-left:8px; background:#EB4E12; vertical-align:2px; opacity:.25; }
+    
+  </style>
+  <div id="root" data-composition-id="pedido" data-width="1080" data-height="1920">
+
+    <div id="pd-win" class="abs win" style="left:120px;top:300px;width:768px;height:760px;opacity:0">
+      <div class="abs head"><div class="dot" style="left:24px"></div><div class="dot" style="left:56px"></div><div class="dot" style="left:88px"></div><div class="abs mono" style="left:130px;top:12px;font-size:28px;color:#F3EFE6">nova conversa</div></div>
+      <div id="pd-bal" class="abs balao" style="opacity:0"><span id="pd-c0" style="display:none">f</span><span id="pd-c1" style="display:none">a</span><span id="pd-c2" style="display:none">z</span><span id="pd-c3" style="display:none"> </span><span id="pd-c4" style="display:none">u</span><span id="pd-c5" style="display:none">m</span><span id="pd-c6" style="display:none"> </span><span id="pd-c7" style="display:none">a</span><span id="pd-c8" style="display:none">p</span><span id="pd-c9" style="display:none">p</span><span id="pd-c10" style="display:none"> </span><span id="pd-c11" style="display:none">q</span><span id="pd-c12" style="display:none">u</span><span id="pd-c13" style="display:none">e</span><span id="pd-c14" style="display:none"> </span><span id="pd-c15" style="display:none">m</span><span id="pd-c16" style="display:none">e</span><span id="pd-c17" style="display:none"> </span><span id="pd-c18" style="display:none">l</span><span id="pd-c19" style="display:none">e</span><span id="pd-c20" style="display:none">m</span><span id="pd-c21" style="display:none">b</span><span id="pd-c22" style="display:none">r</span><span id="pd-c23" style="display:none">a</span><span id="pd-c24" style="display:none"> </span><span id="pd-c25" style="display:none">d</span><span id="pd-c26" style="display:none">e</span><span id="pd-c27" style="display:none"> </span><span id="pd-c28" style="display:none">a</span><span id="pd-c29" style="display:none">l</span><span id="pd-c30" style="display:none">o</span><span id="pd-c31" style="display:none">n</span><span id="pd-c32" style="display:none">g</span><span id="pd-c33" style="display:none">a</span><span id="pd-c34" style="display:none">r</span><span id="pd-c35" style="display:none"> </span><span id="pd-c36" style="display:none">a</span><span id="pd-c37" style="display:none"> </span><span id="pd-c38" style="display:none">c</span><span id="pd-c39" style="display:none">a</span><span id="pd-c40" style="display:none">d</span><span id="pd-c41" style="display:none">a</span><span id="pd-c42" style="display:none"> </span><span id="pd-c43" style="display:none">h</span><span id="pd-c44" style="display:none">o</span><span id="pd-c45" style="display:none">r</span><span id="pd-c46" style="display:none">a</span></div>
+      <div id="pd-ai" class="abs mono" style="left:30px;top:244px;font-size:28px;font-weight:700;opacity:0">Claude
+        <span id="pd-pz0" class="pd-pz"></span><span id="pd-pz1" class="pd-pz"></span><span id="pd-pz2" class="pd-pz"></span></div>
+      <div id="pd-pan" class="abs painel" style="left:30px;top:300px;width:708px;height:430px;opacity:0">
+        <div class="abs ph"><div class="abs mono" style="left:22px;top:12px;font-size:28px">lembrete-de-alongar</div>
+          <div class="abs" style="right:18px;top:10px;width:58px;height:34px;border-radius:10px;border:3px solid #141414;text-align:center;font-weight:900;font-size:28px;line-height:22px">···</div></div>
+        <div id="pd-cod" class="abs mono" style="left:30px;top:76px;width:640px;height:340px;overflow:hidden;font-size:28px;color:#141414;opacity:0">
+          <div id="pd-codi"><div style="height:44px;white-space:nowrap">&lt;div class="timer"&gt;</div><div style="height:44px;white-space:nowrap">lembrar(60 * 60)</div><div style="height:44px;white-space:nowrap">notificar("Hora de alongar")</div><div style="height:44px;white-space:nowrap">&lt;button&gt;pausar&lt;/button&gt;</div><div style="height:44px;white-space:nowrap">boneco.alongar()</div><div style="height:44px;white-space:nowrap">salvar("feitos hoje")</div><div style="height:44px;white-space:nowrap">&lt;div class="timer"&gt;</div><div style="height:44px;white-space:nowrap">lembrar(60 * 60)</div><div style="height:44px;white-space:nowrap">notificar("Hora de alongar")</div><div style="height:44px;white-space:nowrap">&lt;button&gt;pausar&lt;/button&gt;</div><div style="height:44px;white-space:nowrap">boneco.alongar()</div><div style="height:44px;white-space:nowrap">salvar("feitos hoje")</div></div></div>
+        <div id="pd-sk0" class="abs sk" style="left:30px;top:80px;width:300px;height:40px;opacity:0"></div><div id="pd-sk1" class="abs sk" style="left:30px;top:142px;width:420px;height:130px;opacity:0"></div><div id="pd-sk2" class="abs sk" style="left:480px;top:120px;width:200px;height:170px;opacity:0"></div><div id="pd-sk3" class="abs sk" style="left:30px;top:300px;width:230px;height:84px;opacity:0"></div><div id="pd-sk4" class="abs sk" style="left:290px;top:322px;width:260px;height:34px;opacity:0"></div>
+        
+        <div id="pd-r0" class="abs" style="left:30px;top:78px;font-weight:900;font-size:40px;opacity:0;">Hora de alongar</div>
+        <div id="pd-r1" class="abs wm" style="left:28px;top:142px;font-size:118px;line-height:1;opacity:0;"><span id="pd-tm">60:00</span></div>
+        <div id="pd-r2" class="abs" style="left:500px;top:120px;opacity:0;"><svg width="176" height="160" viewBox="0 0 176 160" shape-rendering="crispEdges" ><rect x="0" y="0" width="16" height="16" fill="#EB4E12"/><rect x="64" y="0" width="16" height="16" fill="#EB4E12"/><rect x="80" y="0" width="16" height="16" fill="#EB4E12"/><rect x="96" y="0" width="16" height="16" fill="#EB4E12"/><rect x="160" y="0" width="16" height="16" fill="#EB4E12"/><rect x="16" y="16" width="16" height="16" fill="#EB4E12"/><rect x="64" y="16" width="16" height="16" fill="#EB4E12"/><rect x="80" y="16" width="16" height="16" fill="#EB4E12"/><rect x="96" y="16" width="16" height="16" fill="#EB4E12"/><rect x="144" y="16" width="16" height="16" fill="#EB4E12"/><rect x="32" y="32" width="16" height="16" fill="#EB4E12"/><rect x="64" y="32" width="16" height="16" fill="#EB4E12"/><rect x="80" y="32" width="16" height="16" fill="#EB4E12"/><rect x="96" y="32" width="16" height="16" fill="#EB4E12"/><rect x="128" y="32" width="16" height="16" fill="#EB4E12"/><rect x="48" y="48" width="16" height="16" fill="#EB4E12"/><rect x="64" y="48" width="16" height="16" fill="#EB4E12"/><rect x="80" y="48" width="16" height="16" fill="#EB4E12"/><rect x="96" y="48" width="16" height="16" fill="#EB4E12"/><rect x="112" y="48" width="16" height="16" fill="#EB4E12"/><rect x="64" y="64" width="16" height="16" fill="#EB4E12"/><rect x="80" y="64" width="16" height="16" fill="#EB4E12"/><rect x="96" y="64" width="16" height="16" fill="#EB4E12"/><rect x="64" y="80" width="16" height="16" fill="#EB4E12"/><rect x="80" y="80" width="16" height="16" fill="#EB4E12"/><rect x="96" y="80" width="16" height="16" fill="#EB4E12"/><rect x="64" y="96" width="16" height="16" fill="#EB4E12"/><rect x="80" y="96" width="16" height="16" fill="#EB4E12"/><rect x="96" y="96" width="16" height="16" fill="#EB4E12"/><rect x="48" y="112" width="16" height="16" fill="#EB4E12"/><rect x="64" y="112" width="16" height="16" fill="#EB4E12"/><rect x="96" y="112" width="16" height="16" fill="#EB4E12"/><rect x="112" y="112" width="16" height="16" fill="#EB4E12"/><rect x="48" y="128" width="16" height="16" fill="#EB4E12"/><rect x="112" y="128" width="16" height="16" fill="#EB4E12"/><rect x="32" y="144" width="16" height="16" fill="#EB4E12"/><rect x="48" y="144" width="16" height="16" fill="#EB4E12"/><rect x="112" y="144" width="16" height="16" fill="#EB4E12"/><rect x="128" y="144" width="16" height="16" fill="#EB4E12"/></svg></div>
+        <div id="pd-r3" class="abs pill" style="left:30px;top:300px;width:230px;height:84px;background:#EB4E12;opacity:0;">
+          <div class="abs" style="left:0;top:18px;width:100%;text-align:center;font-size:34px">pausar</div></div>
+        <div id="pd-r4" class="abs mono" style="left:290px;top:322px;font-size:28px;opacity:0;">a cada 1 hora</div>
+        <div id="pd-shine" class="abs" style="left:-260px;top:0;width:200px;height:100%;background:linear-gradient(100deg,rgba(255,255,255,0),rgba(235,78,18,.28),rgba(255,255,255,0));transform:skewX(-14deg)"></div>
+      </div>
+    </div>
+    <div id="pd-zoom" class="abs" style="left:0;top:0;width:1080px;height:1920px;background:#EB4E12"></div>
+  </div>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true });
+      tl.set("#pd-win", { opacity: 1 }, 0);
+      tl.fromTo("#pd-zoom", { x: 0, y: 0, scaleX: 1, scaleY: 1, transformOrigin: "0% 0%" }, { x: 120, y: 300, scaleX: 0.7111, scaleY: 0.0333, duration: 0.42, ease: "power4.inOut" }, 0);
+      tl.to("#pd-zoom", { backgroundColor: "#141414", duration: 0.2 }, 0.3);
+      tl.to("#pd-zoom", { opacity: 0, duration: 0.1 }, 0.5);
+      tl.fromTo("#pd-win", { clipPath: "inset(0 0 100% 0 round 28px)" }, { clipPath: "inset(0 0 0% 0 round 28px)", duration: 0.5, ease: "power3.out" }, 0.28);
+      tl.fromTo("#pd-bal", { opacity: 0, scale: 0.6, transformOrigin: "100% 100%" }, { opacity: 1, scale: 1, duration: 0.3, ease: "back.out(2)" }, 0.590);
+      tl.set("#pd-c0", { display: "inline" }, 0.790);
+      tl.set("#pd-c1", { display: "inline" }, 0.846);
+      tl.set("#pd-c2", { display: "inline" }, 0.902);
+      tl.set("#pd-c3", { display: "inline" }, 0.959);
+      tl.set("#pd-c4", { display: "inline" }, 1.015);
+      tl.set("#pd-c5", { display: "inline" }, 1.071);
+      tl.set("#pd-c6", { display: "inline" }, 1.127);
+      tl.set("#pd-c7", { display: "inline" }, 1.183);
+      tl.set("#pd-c8", { display: "inline" }, 1.239);
+      tl.set("#pd-c9", { display: "inline" }, 1.296);
+      tl.set("#pd-c10", { display: "inline" }, 1.352);
+      tl.set("#pd-c11", { display: "inline" }, 1.408);
+      tl.set("#pd-c12", { display: "inline" }, 1.464);
+      tl.set("#pd-c13", { display: "inline" }, 1.520);
+      tl.set("#pd-c14", { display: "inline" }, 1.576);
+      tl.set("#pd-c15", { display: "inline" }, 1.633);
+      tl.set("#pd-c16", { display: "inline" }, 1.689);
+      tl.set("#pd-c17", { display: "inline" }, 1.745);
+      tl.set("#pd-c18", { display: "inline" }, 1.801);
+      tl.set("#pd-c19", { display: "inline" }, 1.857);
+      tl.set("#pd-c20", { display: "inline" }, 1.913);
+      tl.set("#pd-c21", { display: "inline" }, 1.970);
+      tl.set("#pd-c22", { display: "inline" }, 2.026);
+      tl.set("#pd-c23", { display: "inline" }, 2.082);
+      tl.set("#pd-c24", { display: "inline" }, 2.138);
+      tl.set("#pd-c25", { display: "inline" }, 2.194);
+      tl.set("#pd-c26", { display: "inline" }, 2.250);
+      tl.set("#pd-c27", { display: "inline" }, 2.307);
+      tl.set("#pd-c28", { display: "inline" }, 2.363);
+      tl.set("#pd-c29", { display: "inline" }, 2.419);
+      tl.set("#pd-c30", { display: "inline" }, 2.475);
+      tl.set("#pd-c31", { display: "inline" }, 2.531);
+      tl.set("#pd-c32", { display: "inline" }, 2.587);
+      tl.set("#pd-c33", { display: "inline" }, 2.644);
+      tl.set("#pd-c34", { display: "inline" }, 2.700);
+      tl.set("#pd-c35", { display: "inline" }, 2.756);
+      tl.set("#pd-c36", { display: "inline" }, 2.812);
+      tl.set("#pd-c37", { display: "inline" }, 2.868);
+      tl.set("#pd-c38", { display: "inline" }, 2.924);
+      tl.set("#pd-c39", { display: "inline" }, 2.981);
+      tl.set("#pd-c40", { display: "inline" }, 3.037);
+      tl.set("#pd-c41", { display: "inline" }, 3.093);
+      tl.set("#pd-c42", { display: "inline" }, 3.149);
+      tl.set("#pd-c43", { display: "inline" }, 3.205);
+      tl.set("#pd-c44", { display: "inline" }, 3.261);
+      tl.set("#pd-c45", { display: "inline" }, 3.318);
+      tl.set("#pd-c46", { display: "inline" }, 3.374);
+      tl.fromTo("#pd-ai", { opacity: 0, x: -20 }, { opacity: 1, x: 0, duration: 0.25, ease: "expo.out" }, 3.410);
+      tl.fromTo(".pd-pz", { opacity: 0.25 }, { opacity: 1, duration: 0.12, stagger: 0.1, repeat: 3, yoyo: true }, 3.510);
+      tl.fromTo("#pd-pan", { opacity: 0, scaleY: 0.2, transformOrigin: "50% 0%" }, { opacity: 1, scaleY: 1, duration: 0.38, ease: "expo.out" }, 3.750);
+      tl.fromTo("#pd-cod", { opacity: 0 }, { opacity: 0.28, duration: 0.15 }, 3.900);
+      tl.fromTo("#pd-codi", { y: 0 }, { y: -264, duration: 0.900, ease: "none" }, 3.900);
+      tl.fromTo("#pd-sk0", { opacity: 0, scaleX: 0.3, transformOrigin: "0% 50%" }, { opacity: 1, scaleX: 1, duration: 0.22, ease: "expo.out" }, 4.020);
+      tl.fromTo("#pd-sk1", { opacity: 0, scaleX: 0.3, transformOrigin: "0% 50%" }, { opacity: 1, scaleX: 1, duration: 0.22, ease: "expo.out" }, 4.130);
+      tl.fromTo("#pd-sk2", { opacity: 0, scaleX: 0.3, transformOrigin: "0% 50%" }, { opacity: 1, scaleX: 1, duration: 0.22, ease: "expo.out" }, 4.240);
+      tl.fromTo("#pd-sk3", { opacity: 0, scaleX: 0.3, transformOrigin: "0% 50%" }, { opacity: 1, scaleX: 1, duration: 0.22, ease: "expo.out" }, 4.350);
+      tl.fromTo("#pd-sk4", { opacity: 0, scaleX: 0.3, transformOrigin: "0% 50%" }, { opacity: 1, scaleX: 1, duration: 0.22, ease: "expo.out" }, 4.460);
+      tl.to("#pd-cod", { opacity: 0, duration: 0.15 }, 4.800);
+      tl.to(".sk", { opacity: 0, duration: 0.18, stagger: 0.05 }, 4.800);
+      tl.fromTo("#pd-r0", { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.26, ease: "back.out(2)" }, 4.840);
+      tl.fromTo("#pd-r1", { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.26, ease: "back.out(2)" }, 4.900);
+      tl.fromTo("#pd-r2", { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.26, ease: "back.out(2)" }, 4.960);
+      tl.fromTo("#pd-r3", { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.26, ease: "back.out(2)" }, 5.020);
+      tl.fromTo("#pd-r4", { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.26, ease: "back.out(2)" }, 5.080);
+      tl.fromTo("#pd-shine", { x: 0 }, { x: 1100, duration: 0.6, ease: "power2.inOut" }, 5.000);
+
+      window.__timelines["pedido"] = tl;
+    })();
+  </script>
+</template>
