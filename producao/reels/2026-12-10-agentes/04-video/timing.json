@@ -1,0 +1,714 @@
+{
+ "modo": "final",
+ "duracao_total_s": 34.15,
+ "cenas": [
+  {
+   "id": "hook",
+   "start": 0.0,
+   "end": 3.355,
+   "dur": 3.355
+  },
+  {
+   "id": "a01",
+   "start": 3.355,
+   "end": 4.96,
+   "dur": 1.605
+  },
+  {
+   "id": "a02",
+   "start": 4.96,
+   "end": 5.76,
+   "dur": 0.8
+  },
+  {
+   "id": "a03",
+   "start": 5.76,
+   "end": 6.95,
+   "dur": 1.19
+  },
+  {
+   "id": "a04",
+   "start": 6.95,
+   "end": 8.025,
+   "dur": 1.075
+  },
+  {
+   "id": "a05",
+   "start": 8.025,
+   "end": 8.92,
+   "dur": 0.895
+  },
+  {
+   "id": "a06",
+   "start": 8.92,
+   "end": 9.68,
+   "dur": 0.76
+  },
+  {
+   "id": "a07",
+   "start": 9.68,
+   "end": 10.75,
+   "dur": 1.07
+  },
+  {
+   "id": "a08",
+   "start": 10.75,
+   "end": 11.43,
+   "dur": 0.68
+  },
+  {
+   "id": "a09",
+   "start": 11.43,
+   "end": 12.21,
+   "dur": 0.78
+  },
+  {
+   "id": "a10",
+   "start": 12.21,
+   "end": 13.445,
+   "dur": 1.235
+  },
+  {
+   "id": "a11",
+   "start": 13.445,
+   "end": 14.75,
+   "dur": 1.305
+  },
+  {
+   "id": "a12",
+   "start": 14.75,
+   "end": 16.1,
+   "dur": 1.35
+  },
+  {
+   "id": "a13",
+   "start": 16.1,
+   "end": 17.48,
+   "dur": 1.38
+  },
+  {
+   "id": "a14",
+   "start": 17.48,
+   "end": 18.63,
+   "dur": 1.15
+  },
+  {
+   "id": "a15",
+   "start": 18.63,
+   "end": 19.24,
+   "dur": 0.61
+  },
+  {
+   "id": "a16",
+   "start": 19.24,
+   "end": 20.31,
+   "dur": 1.07
+  },
+  {
+   "id": "a17",
+   "start": 20.31,
+   "end": 21.34,
+   "dur": 1.03
+  },
+  {
+   "id": "v1",
+   "start": 21.34,
+   "end": 23.08,
+   "dur": 1.74
+  },
+  {
+   "id": "v2",
+   "start": 23.08,
+   "end": 25.72,
+   "dur": 2.64
+  },
+  {
+   "id": "v3",
+   "start": 25.72,
+   "end": 27.98,
+   "dur": 2.26
+  },
+  {
+   "id": "cta",
+   "start": 27.98,
+   "end": 31.15,
+   "dur": 3.17
+  },
+  {
+   "id": "assinatura",
+   "start": 31.15,
+   "end": 34.15,
+   "dur": 3.0
+  }
+ ],
+ "palavras": [
+  {
+   "cena": "hook",
+   "fala": 0,
+   "texto": "Dezessete",
+   "start": 0.1,
+   "end": 0.7,
+   "i": 0
+  },
+  {
+   "cena": "hook",
+   "fala": 0,
+   "texto": "agentes",
+   "start": 0.7,
+   "end": 1.51,
+   "i": 1
+  },
+  {
+   "cena": "hook",
+   "fala": 0,
+   "texto": "de",
+   "start": 1.51,
+   "end": 1.73,
+   "i": 2
+  },
+  {
+   "cena": "hook",
+   "fala": 0,
+   "texto": "IA.",
+   "start": 1.73,
+   "end": 2.15,
+   "i": 3
+  },
+  {
+   "cena": "hook",
+   "fala": 0,
+   "texto": "Um",
+   "start": 2.2,
+   "end": 2.3,
+   "i": 4
+  },
+  {
+   "cena": "hook",
+   "fala": 0,
+   "texto": "por",
+   "start": 2.3,
+   "end": 2.53,
+   "i": 5
+  },
+  {
+   "cena": "hook",
+   "fala": 0,
+   "texto": "segundo.",
+   "start": 2.53,
+   "end": 3.32,
+   "i": 6
+  },
+  {
+   "cena": "a01",
+   "fala": 0,
+   "texto": "Gerente",
+   "start": 3.39,
+   "end": 3.93,
+   "i": 7
+  },
+  {
+   "cena": "a01",
+   "fala": 0,
+   "texto": "de",
+   "start": 3.93,
+   "end": 4.1,
+   "i": 8
+  },
+  {
+   "cena": "a01",
+   "fala": 0,
+   "texto": "projetos.",
+   "start": 4.1,
+   "end": 4.96,
+   "i": 9
+  },
+  {
+   "cena": "a02",
+   "fala": 0,
+   "texto": "Pesquisador.",
+   "start": 4.96,
+   "end": 5.76,
+   "i": 10
+  },
+  {
+   "cena": "a03",
+   "fala": 0,
+   "texto": "Estrategista.",
+   "start": 5.76,
+   "end": 6.95,
+   "i": 11
+  },
+  {
+   "cena": "a04",
+   "fala": 0,
+   "texto": "Planejador.",
+   "start": 6.95,
+   "end": 7.97,
+   "i": 12
+  },
+  {
+   "cena": "a05",
+   "fala": 0,
+   "texto": "Roteirista.",
+   "start": 8.08,
+   "end": 8.92,
+   "i": 13
+  },
+  {
+   "cena": "a06",
+   "fala": 0,
+   "texto": "Redator.",
+   "start": 8.92,
+   "end": 9.68,
+   "i": 14
+  },
+  {
+   "cena": "a07",
+   "fala": 0,
+   "texto": "Diretor",
+   "start": 9.68,
+   "end": 10.12,
+   "i": 15
+  },
+  {
+   "cena": "a07",
+   "fala": 0,
+   "texto": "de",
+   "start": 10.21,
+   "end": 10.29,
+   "i": 16
+  },
+  {
+   "cena": "a07",
+   "fala": 0,
+   "texto": "arte.",
+   "start": 10.29,
+   "end": 10.75,
+   "i": 17
+  },
+  {
+   "cena": "a08",
+   "fala": 0,
+   "texto": "Curador.",
+   "start": 10.75,
+   "end": 11.42,
+   "i": 18
+  },
+  {
+   "cena": "a09",
+   "fala": 0,
+   "texto": "Designer.",
+   "start": 11.44,
+   "end": 12.08,
+   "i": 19
+  },
+  {
+   "cena": "a10",
+   "fala": 0,
+   "texto": "Editor",
+   "start": 12.34,
+   "end": 12.69,
+   "i": 20
+  },
+  {
+   "cena": "a10",
+   "fala": 0,
+   "texto": "de",
+   "start": 12.69,
+   "end": 12.84,
+   "i": 21
+  },
+  {
+   "cena": "a10",
+   "fala": 0,
+   "texto": "vídeo.",
+   "start": 12.84,
+   "end": 13.38,
+   "i": 22
+  },
+  {
+   "cena": "a11",
+   "fala": 0,
+   "texto": "Diretor",
+   "start": 13.51,
+   "end": 13.92,
+   "i": 23
+  },
+  {
+   "cena": "a11",
+   "fala": 0,
+   "texto": "de",
+   "start": 13.92,
+   "end": 14.06,
+   "i": 24
+  },
+  {
+   "cena": "a11",
+   "fala": 0,
+   "texto": "criação.",
+   "start": 14.11,
+   "end": 14.75,
+   "i": 25
+  },
+  {
+   "cena": "a12",
+   "fala": 0,
+   "texto": "Revisor",
+   "start": 14.75,
+   "end": 15.42,
+   "i": 26
+  },
+  {
+   "cena": "a12",
+   "fala": 0,
+   "texto": "de",
+   "start": 15.42,
+   "end": 15.57,
+   "i": 27
+  },
+  {
+   "cena": "a12",
+   "fala": 0,
+   "texto": "texto.",
+   "start": 15.57,
+   "end": 16.1,
+   "i": 28
+  },
+  {
+   "cena": "a13",
+   "fala": 0,
+   "texto": "Revisor",
+   "start": 16.1,
+   "end": 16.64,
+   "i": 29
+  },
+  {
+   "cena": "a13",
+   "fala": 0,
+   "texto": "de",
+   "start": 16.71,
+   "end": 16.81,
+   "i": 30
+  },
+  {
+   "cena": "a13",
+   "fala": 0,
+   "texto": "design.",
+   "start": 16.81,
+   "end": 17.48,
+   "i": 31
+  },
+  {
+   "cena": "a14",
+   "fala": 0,
+   "texto": "Compliance.",
+   "start": 17.48,
+   "end": 18.42,
+   "i": 32
+  },
+  {
+   "cena": "a15",
+   "fala": 0,
+   "texto": "Entrega.",
+   "start": 18.84,
+   "end": 19.24,
+   "i": 33
+  },
+  {
+   "cena": "a16",
+   "fala": 0,
+   "texto": "Atendimento.",
+   "start": 19.24,
+   "end": 20.31,
+   "i": 34
+  },
+  {
+   "cena": "a17",
+   "fala": 0,
+   "texto": "Analista.",
+   "start": 20.31,
+   "end": 21.29,
+   "i": 35
+  },
+  {
+   "cena": "v1",
+   "fala": 0,
+   "texto": "Todo",
+   "start": 21.39,
+   "end": 21.55,
+   "i": 36
+  },
+  {
+   "cena": "v1",
+   "fala": 0,
+   "texto": "mundo",
+   "start": 21.55,
+   "end": 21.81,
+   "i": 37
+  },
+  {
+   "cena": "v1",
+   "fala": 0,
+   "texto": "quer",
+   "start": 21.85,
+   "end": 22.05,
+   "i": 38
+  },
+  {
+   "cena": "v1",
+   "fala": 0,
+   "texto": "te",
+   "start": 22.06,
+   "end": 22.17,
+   "i": 39
+  },
+  {
+   "cena": "v1",
+   "fala": 0,
+   "texto": "vender",
+   "start": 22.17,
+   "end": 22.51,
+   "i": 40
+  },
+  {
+   "cena": "v1",
+   "fala": 0,
+   "texto": "curso",
+   "start": 22.51,
+   "end": 22.79,
+   "i": 41
+  },
+  {
+   "cena": "v1",
+   "fala": 0,
+   "texto": "de",
+   "start": 22.79,
+   "end": 22.9,
+   "i": 42
+  },
+  {
+   "cena": "v1",
+   "fala": 0,
+   "texto": "IA.",
+   "start": 22.9,
+   "end": 23.07,
+   "i": 43
+  },
+  {
+   "cena": "v2",
+   "fala": 0,
+   "texto": "Eu",
+   "start": 23.09,
+   "end": 23.16,
+   "i": 44
+  },
+  {
+   "cena": "v2",
+   "fala": 0,
+   "texto": "prefiro",
+   "start": 23.45,
+   "end": 23.62,
+   "i": 45
+  },
+  {
+   "cena": "v2",
+   "fala": 0,
+   "texto": "abrir",
+   "start": 23.62,
+   "end": 23.9,
+   "i": 46
+  },
+  {
+   "cena": "v2",
+   "fala": 0,
+   "texto": "a",
+   "start": 23.9,
+   "end": 23.95,
+   "i": 47
+  },
+  {
+   "cena": "v2",
+   "fala": 0,
+   "texto": "minha",
+   "start": 23.95,
+   "end": 24.22,
+   "i": 48
+  },
+  {
+   "cena": "v2",
+   "fala": 0,
+   "texto": "agência",
+   "start": 24.22,
+   "end": 24.62,
+   "i": 49
+  },
+  {
+   "cena": "v2",
+   "fala": 0,
+   "texto": "pra",
+   "start": 24.69,
+   "end": 24.79,
+   "i": 50
+  },
+  {
+   "cena": "v2",
+   "fala": 0,
+   "texto": "você",
+   "start": 24.79,
+   "end": 25.12,
+   "i": 51
+  },
+  {
+   "cena": "v2",
+   "fala": 0,
+   "texto": "ver.",
+   "start": 25.12,
+   "end": 25.65,
+   "i": 52
+  },
+  {
+   "cena": "v3",
+   "fala": 0,
+   "texto": "Se",
+   "start": 25.79,
+   "end": 25.85,
+   "i": 53
+  },
+  {
+   "cena": "v3",
+   "fala": 0,
+   "texto": "curtiu,",
+   "start": 25.85,
+   "end": 26.36,
+   "i": 54
+  },
+  {
+   "cena": "v3",
+   "fala": 0,
+   "texto": "me",
+   "start": 26.42,
+   "end": 26.5,
+   "i": 55
+  },
+  {
+   "cena": "v3",
+   "fala": 0,
+   "texto": "segue,",
+   "start": 26.5,
+   "end": 26.79,
+   "i": 56
+  },
+  {
+   "cena": "v3",
+   "fala": 0,
+   "texto": "que",
+   "start": 26.83,
+   "end": 27,
+   "i": 57
+  },
+  {
+   "cena": "v3",
+   "fala": 0,
+   "texto": "vem",
+   "start": 27.03,
+   "end": 27.2,
+   "i": 58
+  },
+  {
+   "cena": "v3",
+   "fala": 0,
+   "texto": "mais",
+   "start": 27.2,
+   "end": 27.45,
+   "i": 59
+  },
+  {
+   "cena": "v3",
+   "fala": 0,
+   "texto": "bastidor.",
+   "start": 27.45,
+   "end": 27.98,
+   "i": 60
+  },
+  {
+   "cena": "cta",
+   "fala": 0,
+   "texto": "E",
+   "start": 27.98,
+   "end": 28.04,
+   "i": 61
+  },
+  {
+   "cena": "cta",
+   "fala": 0,
+   "texto": "comenta",
+   "start": 28.04,
+   "end": 28.49,
+   "i": 62
+  },
+  {
+   "cena": "cta",
+   "fala": 0,
+   "texto": "AGÊNCIA",
+   "start": 28.55,
+   "end": 28.71,
+   "i": 63
+  },
+  {
+   "cena": "cta",
+   "fala": 0,
+   "texto": "que",
+   "start": 29.09,
+   "end": 29.19,
+   "i": 64
+  },
+  {
+   "cena": "cta",
+   "fala": 0,
+   "texto": "eu",
+   "start": 29.19,
+   "end": 29.32,
+   "i": 65
+  },
+  {
+   "cena": "cta",
+   "fala": 0,
+   "texto": "te",
+   "start": 29.32,
+   "end": 29.44,
+   "i": 66
+  },
+  {
+   "cena": "cta",
+   "fala": 0,
+   "texto": "mando",
+   "start": 29.46,
+   "end": 29.77,
+   "i": 67
+  },
+  {
+   "cena": "cta",
+   "fala": 0,
+   "texto": "como",
+   "start": 29.77,
+   "end": 30.04,
+   "i": 68
+  },
+  {
+   "cena": "cta",
+   "fala": 0,
+   "texto": "ela",
+   "start": 30.11,
+   "end": 30.19,
+   "i": 69
+  },
+  {
+   "cena": "cta",
+   "fala": 0,
+   "texto": "funciona.",
+   "start": 30.2,
+   "end": 30.8,
+   "i": 70
+  }
+ ]
+}

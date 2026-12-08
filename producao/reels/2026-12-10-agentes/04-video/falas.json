@@ -1,0 +1,110 @@
+{
+ "cenas": [
+  {
+   "id": "hook",
+   "fala": "Dezessete agentes de IA. Um por segundo."
+  },
+  {
+   "id": "a01",
+   "fala": "Gerente de projetos.",
+   "linha": "conduz a esteira e para nos portões"
+  },
+  {
+   "id": "a02",
+   "fala": "Pesquisador.",
+   "linha": "confere novidade na fonte oficial"
+  },
+  {
+   "id": "a03",
+   "fala": "Estrategista.",
+   "linha": "pilares, metas e funil"
+  },
+  {
+   "id": "a04",
+   "fala": "Planejador.",
+   "linha": "calendário: 1 reel por dia"
+  },
+  {
+   "id": "a05",
+   "fala": "Roteirista.",
+   "linha": "gancho em 3 s, uma frase por linha"
+  },
+  {
+   "id": "a06",
+   "fala": "Redator.",
+   "linha": "legenda, texto na tela e PDF"
+  },
+  {
+   "id": "a07",
+   "fala": "Diretor de arte.",
+   "linha": "roteiro vira plano de cenas"
+  },
+  {
+   "id": "a08",
+   "fala": "Curador.",
+   "linha": "repertório, nunca cópia"
+  },
+  {
+   "id": "a09",
+   "fala": "Designer.",
+   "linha": "capa, PDF e carrossel"
+  },
+  {
+   "id": "a10",
+   "fala": "Editor de vídeo.",
+   "linha": "sincronia palavra a palavra"
+  },
+  {
+   "id": "a11",
+   "fala": "Diretor de criação.",
+   "linha": "aprova ou devolve"
+  },
+  {
+   "id": "a12",
+   "fala": "Revisor de texto.",
+   "linha": "fato conferido, sem exagero"
+  },
+  {
+   "id": "a13",
+   "fala": "Revisor de design.",
+   "linha": "zona segura e leitura no celular"
+  },
+  {
+   "id": "a14",
+   "fala": "Compliance.",
+   "linha": "marca, direitos e LGPD"
+  },
+  {
+   "id": "a15",
+   "fala": "Entrega.",
+   "linha": "pacote pronto pra postar"
+  },
+  {
+   "id": "a16",
+   "fala": "Atendimento.",
+   "linha": "separa comentário, dúvida e DM"
+  },
+  {
+   "id": "a17",
+   "fala": "Analista.",
+   "linha": "métricas viram recomendação"
+  },
+  {
+   "id": "v1",
+   "fala": "Todo mundo quer te vender curso de IA."
+  },
+  {
+   "id": "v2",
+   "fala": "Eu prefiro abrir a minha agência pra você ver."
+  },
+  {
+   "id": "v3",
+   "fala": "Se curtiu, me segue, que vem mais bastidor."
+  },
+  {
+   "id": "cta",
+   "fala": "E comenta AGÊNCIA que eu te mando como ela funciona."
+  }
+ ],
+ "assinatura_s": 3.0
+}

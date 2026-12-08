@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="pt-BR"><head><meta charset="utf-8"><title>AGENTES · animação</title>
+<link rel="stylesheet" href="/producao/identidade/v3/marca.css">
+<style>
+html,body{width:1080px;height:1920px;overflow:hidden}
+.cena{position:absolute;inset:0;display:none;background:var(--fundo);color:var(--texto)}
+.abs{position:absolute}
+.lin{display:block;overflow:hidden;padding-top:.14em;margin-top:-.14em}
+.lin>span{display:inline-block;will-change:transform;white-space:nowrap}
+.fio-duplo{transform-origin:left}
+.painel{background:#151733;border:2px solid #2A2E66;border-radius:18px;overflow:hidden}
+.painel .barra{height:64px;background:#1C1F45;display:flex;align-items:center;gap:12px;padding:0 24px;font-size:26px;color:#9AA3FF}
+.painel .barra i{width:16px;height:16px;border-radius:50%;background:#3A3F80;display:inline-block}
+.cod{font-family:'IBM Plex Mono';font-weight:500;color:#fff}
+.cursor{display:inline-block;width:.5em;height:1em;background:var(--azul);vertical-align:-.12em;margin-left:.06em}
+.carimbo{border:12px solid var(--azul);color:var(--azul);font-family:'Big Shoulders Display';font-weight:900;font-size:170px;line-height:1;padding:10px 34px 18px;text-transform:uppercase}
+.nota{background:var(--azul);color:#fff;padding:34px 38px;font-family:'IBM Plex Mono';font-weight:700;font-size:38px;line-height:1.35}
+.nota small{display:block;font-size:26px;font-weight:500;opacity:.8;margin-bottom:14px;letter-spacing:.06em;text-transform:uppercase}
+.campo{border:6px solid var(--azul);border-radius:999px;padding:22px 40px;display:flex;justify-content:space-between;align-items:center;font-family:'Big Shoulders Display';font-weight:900;font-size:120px;color:var(--azul);line-height:1}
+.envia{width:96px;height:96px;border-radius:50%;background:var(--azul);color:#fff;display:grid;place-items:center;font-family:'IBM Plex Mono';font-weight:700;font-size:56px}
+#leg{position:absolute;left:120px;right:192px;top:1440px;z-index:5}
+#leg span{display:inline-block;margin-right:.32em}
+.trilho{position:absolute;left:120px;right:120px;height:150px}
+.trilho .linha{position:absolute;left:0;right:0;top:74px;height:2px;background:currentColor;opacity:.35}
+.trilho .corte{position:absolute;top:0;width:4px;height:150px;background:currentColor}
+.trilho .fx{position:absolute;top:47px;width:56px;height:56px;border-radius:50%}
+.num{font-family:'Big Shoulders Display';font-weight:900;line-height:.8;font-size:300px;white-space:nowrap}
+.num small{font-size:110px;opacity:.45;margin-left:12px}
+.regua{position:absolute;left:120px;right:120px;top:1300px;height:64px;display:flex;gap:10px;align-items:flex-end}
+.regua i{flex:1;height:40px;border:4px solid currentColor;opacity:.5}
+.regua i.ok{background:currentColor;opacity:1}.regua i.ag{height:64px;background:currentColor;opacity:1}
+.grade{position:absolute;left:120px;right:120px;top:380px;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:repeat(9,auto);grid-auto-flow:column;column-gap:40px;row-gap:14px;font-family:'IBM Plex Mono';font-weight:500;font-size:31px;line-height:1.15}
+.grade div{white-space:nowrap;border-bottom:2px solid rgba(34,54,255,.25);padding-bottom:10px}
+.grade b{font-weight:700;margin-right:14px}
+.botao{display:inline-flex;gap:24px;align-items:center;background:#fff;color:var(--azul);border-radius:999px;padding:26px 52px;font-family:'IBM Plex Mono';font-weight:700;font-size:56px}
+.risco{position:absolute;left:-2%;right:-2%;top:52%;height:.09em;background:#fff;transform-origin:left}
+</style></head><body>
+<div id="raiz"></div>
+<div id="leg" class="legenda"></div>
+<script type="module">
+const TIMING = new URLSearchParams(location.search).get('timing') || 'timing.json';
+const TM = await (await fetch(TIMING)).json();
+const C = Object.fromEntries(TM.cenas.map(c => [c.id, c])), P = TM.palavras;
+const norm = s => s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[^a-z0-9]/g, '');
+const pw = (cena, txt, n = 0) => { const l = P.filter(p => p.cena === cena && norm(p.texto) === norm(txt)); return (l[n] || l[0] || { start: C[cena].start }).start; };
+const cl = x => Math.max(0, Math.min(1, x)), seg = (t, a, b) => cl((t - a) / (b - a)), eo = x => 1 - Math.pow(1 - x, 3);
+const lerp = (a, b, x) => a + (b - a) * x;
+
+// ---------- cenas ----------
+const AG = [["Gerente de projetos", "conduz a esteira e para nos portões"], ["Pesquisador", "confere novidade na fonte oficial"], ["Estrategista", "pilares, metas e funil"], ["Planejador", "calendário: 1 reel por dia"], ["Roteirista", "gancho em 3 s, uma frase por linha"], ["Redator", "legenda, texto na tela e PDF"], ["Diretor de arte", "roteiro vira plano de cenas"], ["Curador", "repertório, nunca cópia"], ["Designer", "capa, PDF e carrossel"], ["Editor de vídeo", "sincronia palavra a palavra"], ["Diretor de criação", "aprova ou devolve"], ["Revisor de texto", "fato conferido, sem exagero"], ["Revisor de design", "zona segura e leitura no celular"], ["Compliance", "marca, direitos e LGPD"], ["Entrega", "pacote pronto pra postar"], ["Atendimento", "separa comentário, dúvida e DM"], ["Analista", "métricas viram recomendação"]];
+const H = (linhas, tam, top, extra = '') => `<div class="abs manchete" data-man style="left:112px;right:120px;top:${top}px;font-size:${tam}px;${extra}">${linhas.map(l => `<span class="lin"><span>${l}</span></span>`).join('')}</div>`;
+const FIO = (esq, dir) => `<div class="abs fio-duplo mono-rotulo" data-fio style="left:120px;right:120px;top:288px"><span>${esq}</span><span>${dir}</span></div>`;
+const NN = i => String(i + 1).padStart(2, '0');
+const CENAS = {
+  hook: ['azul', FIO('Bastidor', 'Nº 05 · índice') + H(['17 agentes', 'de IA.', '1 por', '<span class="bloco" data-b>segundo</span>'], 230, 420, 'line-height:.98')],
+};
+AG.forEach(([nome, linha], i) => { const w = nome.split(' '), ult = w.pop();
+  const linhas = w.length ? [w.join(' '), `<span class="bloco" data-b>${ult}</span>`] : [`<span class="bloco" data-b>${ult}</span>`];
+  CENAS['a' + NN(i)] = ['azul', FIO('17 agentes · 1 por segundo', NN(i) + ' / 17')
+    + `<div class="abs num" data-num style="left:112px;top:380px">${NN(i)}<small>/17</small></div>`
+    + H(linhas, 210, 660, 'line-height:.98')
+    + `<div class="abs mono" data-depois style="left:120px;right:120px;font-size:50px;line-height:1.25">${linha}</div>`
+    + `<div class="regua">${AG.map((_, k) => `<i class="${k < i ? 'ok' : k === i ? 'ag' : ''}"></i>`).join('')}</div>`]; });
+Object.assign(CENAS, {
+  v1: ['noite', FIO('Enquanto isso', 'no seu feed') + H(['Todo mundo', 'quer te vender', '<span style="position:relative;display:inline-block">curso<i class="risco" id="v1r"></i></span> de IA'], 200, 420, 'line-height:1')],
+  v2: ['branco', FIO('Eu prefiro', 'portas abertas') + H(['Eu prefiro', 'abrir a minha', '<span class="bloco" data-b>agência</span>', 'pra você ver'], 200, 420, 'line-height:1')],
+  v3: ['azul', FIO('Gostou?', 'vem mais bastidor') + H(['Se curtiu,', 'me <span class="bloco" data-b>segue</span>'], 250, 420, 'line-height:1')
+      + `<div class="abs" id="v3b" data-depois style="left:120px"><span class="botao" id="v3t">Seguir <span>→</span></span></div>`],
+  cta: ['branco', FIO('Índice · a agência', '17 / 17') + `<div class="grade" id="gr">${AG.map(([n], i) => `<div><b>${NN(i)}</b>${n}</div>`).join('')}</div>
+      <div class="abs manchete" id="cc" style="left:112px;top:1000px;font-size:120px">Comenta</div>
+      <div class="abs campo" id="cf" style="left:120px;right:120px;top:1130px"><span id="ct"></span><span class="envia">↑</span></div>
+      <div class="abs mono" id="ca" style="left:120px;right:192px;top:1350px;font-size:42px;line-height:1.3">e eu te mando como ela funciona.</div>`],
+  assinatura: ['azul', `<div class="abs" data-sel style="left:120px;top:420px"><div class="marca-ia" style="font-size:420px">IA<sup>+</sup></div></div>
+      ${H(['Além do', 'básico'], 170, 800)}
+      <div class="abs fio-duplo mono" data-fio style="left:120px;right:192px;top:1140px;font-size:40px;letter-spacing:0"><span>@ia.alemdobasico</span><span>siga →</span></div>
+      <div class="abs mono" data-sel style="left:120px;right:192px;top:1250px;font-size:28px;line-height:1.5">feito com Claude · voz criada com IA<br>perfil independente, sem vínculo com a Anthropic</div>`],
+});
+const raiz = document.getElementById('raiz'), EL = {};
+for (const [id, [tema, html]] of Object.entries(CENAS)) { const d = document.createElement('div'); d.className = 'cena tema-' + tema; d.innerHTML = html; raiz.appendChild(d); EL[id] = d; }
+await document.fonts.ready;
+for (const id of Object.keys(EL)) { EL[id].style.display = 'block';
+  EL[id].querySelectorAll('[data-man]').forEach(m => { let fs = parseFloat(m.style.fontSize);
+    const larg = () => Math.max(...[...m.querySelectorAll('.lin>span')].map(x => x.scrollWidth));
+    const lim = id.startsWith('a') ? 1110 : 1380;
+    while ((larg() > 848 || m.offsetTop + m.offsetHeight > lim) && fs > 60) { fs -= 4; m.style.fontSize = fs + 'px'; } });
+  EL[id].querySelectorAll('[data-depois]').forEach(d => { const m = EL[id].querySelector('[data-man]'); d.style.top = (m.offsetTop + m.offsetHeight + 40) + 'px'; });
+  EL[id].style.display = 'none'; }
+
+// ---------- animação ----------
+const ORD = TM.cenas.map(c => c.id);
+const entra = (raizC, u) => {
+  raizC.querySelectorAll('[data-fio]').forEach(f => { f.style.transform = `scaleX(${eo(seg(u, 0, 0.3))})`; f.style.opacity = seg(u, 0, 0.05); });
+  raizC.querySelectorAll('[data-man] .lin>span').forEach((s, i) => { const p = eo(seg(u, 0.03 + i * 0.07, 0.25 + i * 0.07)); s.style.transform = `translateY(${(1 - p) * 105}%)`; });
+};
+const carimba = (el, t0, t) => { if (!el) return; const p = seg(t, t0, t0 + 0.13); el.style.transform = t < t0 ? 'scale(1)' : `scale(${lerp(1.12, 1, eo(p))})`;
+  el.style.background = t < t0 ? 'transparent' : ''; el.style.color = t < t0 ? 'inherit' : ''; };
+const sobe = (el, t0, t, d = 40) => { if (!el) return; const q = eo(seg(t, t0, t0 + 0.25)); el.style.opacity = q; el.style.transform = `translateY(${(1 - q) * d}px)`; };
+const fim = id => P.filter(p => p.cena === id).pop()?.end ?? C[id].end;
+const card = id => t => { const R = EL[id], u = t - C[id].start;
+  const n = R.querySelector('[data-num]'); const q = eo(seg(u, 0, 0.22)); n.style.transform = `translateX(${(1 - q) * -160}px)`; n.style.opacity = q;
+  carimba(R.querySelector('[data-b]'), C[id].start + 0.2, t);
+  sobe(R.querySelector('.mono[data-depois]'), C[id].start + 0.22, t, 30);
+  const ag = R.querySelector('.regua .ag'); ag.style.transform = `scaleY(${lerp(0.4, 1, eo(seg(u, 0, 0.2)))})`; ag.style.transformOrigin = 'bottom'; };
+const S = {
+  hook(t) { carimba(EL.hook.querySelector('[data-b]'), pw('hook', 'segundo'), t); },
+  v1(t) { const r = document.getElementById('v1r'); const t0 = pw('v1', 'curso'); r.style.transform = `scaleX(${eo(seg(t, t0 + 0.15, t0 + 0.4))})`; },
+  v2(t) { carimba(EL.v2.querySelector('[data-b]'), pw('v2', 'agencia'), t); },
+  v3(t) { const ts = pw('v3', 'segue'); carimba(EL.v3.querySelector('[data-b]'), ts, t); sobe(document.getElementById('v3b'), C.v3.start + 0.3, t);
+    const b = document.getElementById('v3t'); const on = t >= ts + 0.15; b.innerHTML = on ? 'Seguindo <span>✓</span>' : 'Seguir <span>→</span>';
+    b.style.background = on ? 'var(--tinta)' : '#fff'; b.style.color = on ? '#fff' : 'var(--azul)';
+    b.style.transform = `scale(${t >= ts && t < ts + 0.15 ? 0.92 : 1})`; },
+  cta(t) { const u = t - C.cta.start; [...document.querySelectorAll('#gr div')].forEach((e, i) => { const q = eo(seg(u, i * 0.035, 0.2 + i * 0.035)); e.style.opacity = q; e.style.transform = `translateY(${(1 - q) * 24}px)`; });
+    sobe(document.getElementById('cc'), C.cta.start + 0.5, t); sobe(document.getElementById('cf'), C.cta.start + 0.6, t);
+    const W = 'AGÊNCIA'; const ta = pw('cta', 'agencia') - 0.05; const n = Math.round(W.length * seg(t, ta, ta + 0.45));
+    document.getElementById('ct').innerHTML = W.slice(0, n) + (n < W.length ? '<span class="cursor" style="background:var(--azul)"></span>' : '');
+    sobe(document.getElementById('ca'), pw('cta', 'mando') - 0.1, t); },
+  assinatura(t) { const u = t - C.assinatura.start; EL.assinatura.querySelectorAll('[data-sel]').forEach((e, i) => { const q = eo(seg(u, i * 0.25, 0.35 + i * 0.25)); e.style.opacity = q; e.style.transform = `translateY(${(1 - q) * 40}px)`; }); },
+};
+AG.forEach((_, i) => S['a' + NN(i)] = card('a' + NN(i)));
+const LEG = document.getElementById('leg');
+function legenda(id, t) {
+  if (id === 'cta' || id === 'assinatura') { LEG.innerHTML = ''; return; }
+  const at = P.filter(p => p.cena === id && p.start <= t + 0.02).pop(); if (!at) { LEG.innerHTML = ''; return; }
+  const d = P.filter(p => p.cena === id); const k = d.indexOf(at), g = Math.floor(k / 3) * 3;
+  LEG.innerHTML = d.slice(g, g + 3).map(p => p === at ? `<b>${p.texto}</b>` : `<span>${p.texto}</span>`).join(' ');
+  LEG.className = 'legenda'; LEG.style.setProperty('--destaque-fundo', EL[id].classList.contains('tema-branco') ? 'var(--azul)' : (EL[id].classList.contains('tema-noite') ? 'var(--azul)' : '#fff'));
+  LEG.style.setProperty('--destaque-texto', EL[id].classList.contains('tema-azul') ? 'var(--azul)' : '#fff');
+  LEG.style.color = EL[id].classList.contains('tema-branco') ? 'var(--azul)' : '#fff';
+}
+window.renderAt = (t) => {
+  const id = ORD.find(i => t >= C[i].start && t < C[i].end) || ORD[ORD.length - 1];
+  for (const k of ORD) EL[k].style.display = k === id ? 'block' : 'none';
+  const u = t - C[id].start;
+  entra(EL[id], u);
+  S[id](t); legenda(id, t);
+  return id;
+};
+window.DUR = TM.duracao_total_s; window.PRONTO = true;
+</script></body></html>
