@@ -227,7 +227,7 @@ const add = (id, g) => { g.visible = false; scene.add(g); CENAS[id].g = g; };
   const tm = palavra_t(id, 'menu'), tcl = palavra_t(id, 'clica'), tin = palavra_t(id, 'instalar'), f1 = fala_t(id, 1);
   CENAS[id].up = (t) => {
     const u = t - c.start; const b = eio(seg(t, f1 - 0.1, f1 + 0.7));
-    jan.position.set(lerp(-0.6, 0.6, b), lerp(-0.6, 1.6, b), lerp(4, 0.5, b)); jan.rotation.set(lerp(-0.05, -0.12, b), lerp(-0.12, -0.28, b), 0.02);
+    jan.position.set(lerp(-0.6, 0.6, b), lerp(-0.6, 0.9, b), lerp(4, 0.5, b)); jan.rotation.set(lerp(-0.05, -0.12, b), lerp(-0.12, -0.28, b), 0.02);
     jan.scale.setScalar(Math.max(0.0001, back(seg(u, 0, 0.5)) * lerp(1.05, 1, b)));
     itens.forEach((q, i) => { const p = back(seg(t, tm - 0.05 + i * 0.09, tm + 0.35 + i * 0.09)); q.scale.setScalar(Math.max(0.0001, p * (1 - b))); });
     menuBase.scale.setScalar(Math.max(0.0001, back(seg(t, tm - 0.1, tm + 0.3)) * (1 - b)));
