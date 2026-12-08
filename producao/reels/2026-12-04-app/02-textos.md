@@ -43,7 +43,7 @@ Pouca gente sabe que dá pra pedir um app pro Claude e instalar no computador.
 ```
 Oi! Aqui está o seu PDF do APP, de graça: o passo a passo pra instalar no computador um app feito pelo Claude, com 5 ideias e o prompt pronto de cada uma.
 
-[Botão: Baixar o PDF] → (link público do Drive, entra depois do Portão 2)
+[Botão: Baixar o PDF] → https://drive.google.com/file/d/1GwNV0wJFdv0PBdn8wQVQGki6wMFmfWRW/view?usp=drivesdk
 ```
 Regra sugerida (o Caio configura): comentário com "APP" (qualquer caixa; aceitar também "app", "APP!" e "aplicativo") dispara esta DM. Cuidado: "app" é palavra comum; se o ManyChat disparar demais com comentários como "que app é esse?", tudo bem, a pessoa recebe o PDF do mesmo jeito.
 Opcional (decisão do Caio): segundo botão "Saiba mais" → Hotmart da AGÊNCIA. Recomendo não colocar na DM deste reel: o PDF já leva até lá.

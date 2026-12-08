@@ -4,7 +4,7 @@ Cada palavra precisa de PDF público e regra no ManyChat antes do reel ir ao ar.
 
 | Palavra | Reel | PDF | Regra ManyChat | Status |
 |---|---|---|---|---|
-| APP | Uma frase vira um app (instalar artefato como app), sex 04/12 cedo | pendente: `reels/2026-12-04-app/04-pecas/app-isca.pdf` pronto, sobe no Drive depois do Portão 2 | pendente (DM: botão "Baixar o PDF") | roteiro aguardando Portão 1; animatic e PDF prontos |
+| APP | Uma frase vira um app (instalar artefato como app), aprovado 08/12 | https://drive.google.com/file/d/1GwNV0wJFdv0PBdn8wQVQGki6wMFmfWRW/view?usp=drivesdk | regra APP no ManyChat (Caio configura; DM só com "Baixar o PDF") | Portão 2 aprovado; reel final com voz ElevenLabs, marcar rótulo de IA |
 | MÁQUINA | A Máquina (v4), qua 09/12 | [A Máquina · ia.descomplicando.pdf](https://drive.google.com/file/d/1nkJL4khKAHSapWigvS8A-COlacwH0nF3/view?usp=drivesdk) (público com link, 03/12) | pendente | PDF liberado; falta a regra no ManyChat |
 | AGÊNCIA | Os 17 agentes (primeiro post), postagem 03/12 (substitui AGENTES de 07/12) | PDF isca público (03/12): https://drive.google.com/file/d/1O6VOp9o5Kxm9BNgdJUVEipuVDFA-VAlQ/view?usp=drivesdk · Produto pago na Hotmart, de R$ 47 por R$ 13: https://hotmart.com/pt-br/marketplace/produtos/claude-agencia-de-social-media/Q108784742H | pendente (DM: botão "Baixar o PDF" + "Saiba mais" → Hotmart) | Portões 1 e 2 aprovados; falta ligar a regra no ManyChat e postar |
 | DUET | ter 08/12 | pendente | pendente | gravar |
