@@ -20,6 +20,15 @@
         ],
         "createdAt": "2026-11-21T03:46:59.344Z",
         "reason": "assistant triage: page ground is light #ece7dc, the hex is not in the source and the rendered scans do not flag it; comes from unused kit CSS"
+      },
+      {
+        "rule": "dark-glow",
+        "value": "*",
+        "files": [
+          "bolso/index.html"
+        ],
+        "createdAt": "2026-12-09T00:25:50.007Z",
+        "reason": "Claude: glow only on simulated red LEDs of a hardware-style device"
       }
     ]
   }

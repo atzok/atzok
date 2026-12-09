@@ -1758,9 +1758,9 @@
     "semantic_hash": ""
   },
   ".impeccable/config.json": {
-    "mtime": 1796757095.3299572,
-    "seen": 1796775579.522496,
-    "ast_hash": "1fb37e2d1f41b44d16a3992ea17b274a",
+    "mtime": 1796775950.0067546,
+    "seen": 1796776004.6230083,
+    "ast_hash": "32bf5896f9de400c83f478093fcd6914",
     "semantic_hash": ""
   },
   "site/.taste-skill/history.json": {
@@ -7140,9 +7140,9 @@
     "semantic_hash": ""
   },
   "synth/index.html": {
-    "mtime": 1796775552.367888,
-    "seen": 1796775579.5235028,
-    "ast_hash": "9781bf4c9dbd4352f8502a45b775f366",
+    "mtime": 1796775598.7303138,
+    "seen": 1796776004.6251683,
+    "ast_hash": "52a9864662e4b3fd6376fd3397f4862f",
     "semantic_hash": ""
   },
   "videos/apresentacao/AGENTS.md": {
@@ -8151,6 +8151,12 @@
     "mtime": 1796757095.2590005,
     "seen": 1796775579.5236785,
     "ast_hash": "e7e7597bde6612d2ac1a24d5b5590b18",
+    "semantic_hash": ""
+  },
+  "bolso/index.html": {
+    "mtime": 1796775977.1466882,
+    "seen": 1796776004.6250155,
+    "ast_hash": "ce1c9a8e8c22024143b4731bd56eeb83",
     "semantic_hash": ""
   }
 }
