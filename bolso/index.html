@@ -45,14 +45,14 @@ canvas{display:block;width:100%;aspect-ratio:2/1;image-rendering:pixelated;borde
 .l .led,.b.on .led{background:var(--led);box-shadow:0 0 6px 1px #ff332699}
 .grid{flex:1;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-template-rows:repeat(4,minmax(0,1fr));gap:2px 6px;min-height:0}
 .grid .b{container-type:size;justify-content:center;width:100%;height:100%}
-.grid .c{width:min(60px,68cqw,calc(100cqh - 24px));aspect-ratio:1}
+.grid .c{width:54px;height:54px}@supports(width:1cqw){.grid .c{width:min(60px,68cqw,calc(100cqh - 24px));height:auto;aspect-ratio:1}}
 .grid .t{max-width:100%;overflow:hidden;text-overflow:ellipsis}.grid .t i{font-style:normal;opacity:.6;margin-right:3px}
 .grid .b.sel .t i,.grid .b.on .t i{opacity:.8}
 .grid .b.ph .c{box-shadow:0 0 0 3px #0b0b0b,0 0 0 5.5px var(--silk),0 4px 0 #000}
 .b:focus-visible .c,.knob:focus-visible,.help:focus-visible{outline:3px solid var(--silk);outline-offset:6px}
-.sheet{position:absolute;inset:0;background:#111213f2;padding:max(18px,env(safe-area-inset-top)) 20px 20px;overflow:auto;display:none;z-index:5;font-size:13px;line-height:1.45}
-.sheet.open{display:block}.sheet h2{font-size:18px;margin:0 0 10px}.sheet dl{display:grid;grid-template-columns:auto 1fr;gap:7px 12px;margin:0}
-.sheet dt{font-weight:700;white-space:nowrap}.sheet dd{margin:0;opacity:.85}.sheet button{margin-top:16px;width:100%;height:46px;border-radius:8px;border:0;background:var(--silk);font:700 14px "JetBrains Mono",monospace;cursor:pointer}
+.sheet{position:absolute;inset:0;background:#111213;padding:max(18px,env(safe-area-inset-top)) 20px 20px;overflow:auto;display:none;z-index:5;font-size:13px;line-height:1.45}
+.sheet.open{display:block}.sheet h2{font-size:18px;margin:0 0 10px}.sheet dl{display:grid;grid-template-columns:minmax(0,1fr);gap:2px;margin:0}.sheet dd+dt{margin-top:10px}
+.steps{margin:0 0 18px;padding-left:20px;display:grid;gap:8px}.sheet dt{font-weight:700}.sheet dd{margin:0;opacity:.85}.sheet button{margin-top:16px;width:100%;height:46px;border-radius:8px;border:0;background:var(--silk);font:700 14px "JetBrains Mono",monospace;cursor:pointer}
 @media(max-height:640px){.fns .c,.bot .c{width:30px;height:30px}.hd span{display:none}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
@@ -68,7 +68,10 @@ canvas{display:block;width:100%;aspect-ratio:2/1;image-rendering:pixelated;borde
  <div class="fns"><button class="b" data-f="snd"><span class="c"><i class="led"></i></span><span class="t">SOUND</span></button><button class="b" data-f="pat"><span class="c"><i class="led"></i></span><span class="t">PATTERN</span></button><button class="b" data-f="bpm"><span class="c"><i class="led"></i></span><span class="t">BPM</span></button><button class="b" data-f="fx"><span class="c"><i class="led"></i></span><span class="t">FX</span></button><button class="b" data-f="edit"><span class="c"><i class="led"></i></span><span class="t">✂ EDIT</span></button></div>
  <div class="grid" id="grid"></div>
  <div class="bot"><button class="b" data-f="rec"><span class="c"><i class="led"></i></span><span class="t">● REC</span></button><button class="b" data-f="play"><span class="c"><i class="led"></i></span><span class="t">▶ PLAY</span></button><button class="b" data-f="write"><span class="c"><i class="led"></i></span><span class="t">WRITE</span></button></div>
- <div class="sheet" id="sheet"><h2>Como tocar</h2><dl>
+ <div class="sheet" id="sheet"><h2>Sua primeira batida</h2>
+  <ol class="steps"><li>Toque <b>▶ PLAY</b>: já tem uma batida pronta tocando.</li><li>Toque os pads para tocar junto (1 KICK, 3 SNARE, 6 HAT…).</li>
+  <li><b>Segure SOUND</b> e, sem soltar, toque um pad: esse vira o som escolhido.</li><li>Toque <b>WRITE</b>: agora os 16 pads são os passos desse som. Toque para ligar/desligar. WRITE de novo para sair.</li>
+  <li><b>Segure FX</b> e toque um pad para mexer no som ao vivo.</li></ol><h2>Todos os atalhos</h2><dl>
   <dt>PAD</dt><dd>toca o som 1–16 (e vira o som escolhido)</dd>
   <dt>SOUND + PAD</dt><dd>escolhe o som. Com SOUND segurado, os knobs cortam início e fim</dd>
   <dt>WRITE</dt><dd>liga o modo passos: pads = 16 passos do som escolhido. Segure um passo e gire A para mudar a nota</dd>
@@ -81,7 +84,7 @@ canvas{display:block;width:100%;aspect-ratio:2/1;image-rendering:pixelated;borde
   <dt>✂ EDIT + PAD</dt><dd>reverso, normalizar, desfazer, fábrica, picotar em 16, limpar, copiar/colar, arquivo</dd>
   <dt>Mouse</dt><dd>clique numa função para travá-la, clique de novo para soltar</dd>
   <dt>Teclado</dt><dd>pads 1234 qwer asdf zxcv · espaço play · 5 6 7 8 9 = sound pattern bpm fx edit · 0 rec · enter write</dd></dl>
-  <button id="close">ENTENDI</button></div>
+  <button id="close" type="button">ENTENDI, BORA</button></div>
  <input type="file" id="file" accept="audio/*,video/*" hidden>
 </main>
 <script>
@@ -203,7 +206,7 @@ const EDIT=[
  ['COLA PAT',()=>{if(!clip)return msg('NADA COPIADO',900);pats[chain[ci]]=JSON.parse(clip);saveLS();msg('COLADO',900)}],
  ['ARQUIVO',null,()=>pickFile(sel)],[''],[''],[''],[''],[''],['']];
 // ---------- input model: hold a function, tap a pad ----------
-const H={};let heldStep=-1,msgT={s:'',until:0},kTouch={t:0};const msg=(s,ms)=>{msgT={s,until:performance.now()+ms}};
+const H={};let lastAct=0,heldStep=-1,msgT={s:'',until:0},kTouch={t:0};const msg=(s,ms)=>{msgT={s,until:performance.now()+ms}};
 const BPMS=[80,110,128,160],LATCH=['snd','pat','fx','edit','rec'];
 $('grid').innerHTML=Array.from({length:16},(_,i)=>`<button class="b" data-p="${i}"><span class="c"><i class="led"></i></span><span class="t"></span></button>`).join('');
 const pads=[...document.querySelectorAll('[data-p]')],fnb=Object.fromEntries([...document.querySelectorAll('[data-f]')].map(b=>[b.dataset.f,b]));
@@ -211,7 +214,7 @@ const held=()=>['snd','pat','fx','edit','rec','bpm'].find(f=>H[f]);
 function label(i){const h=held();if(h==='fx')return FX[i];if(h==='edit')return EDIT[i][0]||'·';if(h==='pat')return 'PAT '+(i+1);if(h==='rec')return 'REC→'+(i+1);
  if(write&&!H.write)return 'PASSO';return S[i].name}
 function release(f){delete H[f];fnb[f].classList.remove('dn')}
-function fnDown(f,e){boot();H[f]={used:false,mouse:!!(e&&e.pointerType==='mouse')};fnb[f].classList.add('dn');
+function fnDown(f,e){boot();lastAct=performance.now();H[f]={used:false,mouse:!!(e&&e.pointerType==='mouse')};fnb[f].classList.add('dn');
  if(f==='play'&&H.rec){H.rec.used=H.play.used=true;startResample()}
  if(f==='pat')H.pat.list=[];ui()}
 function fnUp(f){const h=H[f];if(!h)return;
@@ -223,7 +226,7 @@ function fnUp(f){const h=H[f];if(!h)return;
   else if(f==='bpm'){bpm=BPMS[(BPMS.indexOf(bpm)+1)%BPMS.length];applyFX();saveLS();kTouch={t:performance.now(),k:2}}
   else msg('SEGURE + PAD',1100)}
  ui()}
-function padDown(i){boot();pads[i].classList.add('dn');const h=held();if(h)H[h].used=true;
+function padDown(i){boot();lastAct=performance.now();pads[i].classList.add('dn');const h=held();if(h)H[h].used=true;
  if(h==='snd'){sel=i;trig(i)}
  else if(h==='pat'){H.pat.list.push(i);if(!playing){chain=[i];ci=0}}
  else if(h==='fx'){fxs.add(FX[i]);applyFX()}
@@ -243,16 +246,30 @@ function padUp(i){pads[i].classList.remove('dn');
  ui()}
 // pointer routing: every pointer remembers what it pressed
 const ptr=new Map();
-document.addEventListener('pointerdown',e=>{const b=e.target.closest('.b');if(!b)return;e.preventDefault();try{b.releasePointerCapture(e.pointerId)}catch(_){}
- if(b.dataset.f){const f=b.dataset.f;if(H[f]&&H[f].latched){Object.assign(H[f],{latched:false,mouse:false,used:true});fnUp(f);return}ptr.set(e.pointerId,{f});fnDown(f,e)}
- else{const i=+b.dataset.p;ptr.set(e.pointerId,{i});padDown(i)}});
-const pup=e=>{const p=ptr.get(e.pointerId);if(!p)return;ptr.delete(e.pointerId);p.f?fnUp(p.f):padUp(p.i)};
-addEventListener('pointerup',pup);addEventListener('pointercancel',pup);addEventListener('contextmenu',e=>e.preventDefault());
+function press(b,key,type){if(b.dataset.f){const f=b.dataset.f;if(H[f]&&H[f].latched){Object.assign(H[f],{latched:false,mouse:false,used:true});fnUp(f);return}ptr.set(key,{f});fnDown(f,{pointerType:type})}
+ else{const i=+b.dataset.p;ptr.set(key,{i});padDown(i)}}
+function lift(key){const p=ptr.get(key);if(!p)return;ptr.delete(key);p.f?fnUp(p.f):padUp(p.i)}
+const KD=new Map();
+function kStart(el,key,x,y){boot();const k=el.id==='kB'?1:0;KD.set(key,{k,x,y,n:kGet(k)})}
+function kMove(key,x,y){const d=KD.get(key);if(d)kSet(d.k,d.n+((x-d.x)-(y-d.y))/170)}
+document.addEventListener('pointerdown',e=>{if(e.pointerType==='touch')return;const el=e.target.closest('.b,.knob');if(!el)return;e.preventDefault();
+ if(el.classList.contains('knob')){try{el.setPointerCapture(e.pointerId)}catch(_){}kStart(el,'p'+e.pointerId,e.clientX,e.clientY)}else press(el,'p'+e.pointerId,e.pointerType)});
+addEventListener('pointermove',e=>{if(e.pointerType!=='touch')kMove('p'+e.pointerId,e.clientX,e.clientY)});
+const pup=e=>{if(e.pointerType==='touch')return;KD.delete('p'+e.pointerId);lift('p'+e.pointerId)};
+addEventListener('pointerup',pup);addEventListener('pointercancel',pup);
+// iPhone: own the gesture so the app around the page cannot steal a held button
+document.addEventListener('touchstart',e=>{let hit=false;for(const t of e.changedTouches){const el=t.target.closest&&t.target.closest('.b,.knob');if(!el)continue;hit=true;
+ if(el.classList.contains('knob'))kStart(el,'t'+t.identifier,t.clientX,t.clientY);else press(el,'t'+t.identifier,'touch')}if(hit)e.preventDefault()},{passive:false});
+document.addEventListener('touchmove',e=>{for(const t of e.changedTouches)kMove('t'+t.identifier,t.clientX,t.clientY);if(!e.target.closest?.('.sheet'))e.preventDefault()},{passive:false});
+const tend=e=>{for(const t of e.changedTouches){KD.delete('t'+t.identifier);lift('t'+t.identifier)}};
+document.addEventListener('touchend',tend);document.addEventListener('touchcancel',tend);
+addEventListener('contextmenu',e=>e.preventDefault());
 const KP='1234qwerasdfzxcv',KF={'5':'snd','6':'pat','7':'bpm','8':'fx','9':'edit','0':'rec',' ':'play','enter':'write'},kd=new Set();
 addEventListener('keydown',e=>{if(e.repeat||e.target.closest?.('.knob'))return;const k=e.key.toLowerCase();if(kd.has(k))return;
  if(KF[k]){e.preventDefault();kd.add(k);fnDown(KF[k])}else{const i=KP.indexOf(k);if(i>=0){kd.add(k);padDown(i)}}});
 addEventListener('keyup',e=>{const k=e.key.toLowerCase();if(!kd.has(k))return;kd.delete(k);if(KF[k])fnUp(KF[k]);else padUp(KP.indexOf(k))});
-$('help').onclick=()=>$('sheet').classList.add('open');$('close').onclick=()=>$('sheet').classList.remove('open');
+$('help').onclick=()=>$('sheet').classList.add('open');$('close').onclick=()=>{$('sheet').classList.remove('open');try{localStorage.setItem('bolso.seen','1')}catch(e){}};
+try{if(!localStorage.getItem('bolso.seen'))$('sheet').classList.add('open')}catch(e){}
 // ---------- knobs: meaning depends on what is held ----------
 function kCtx(){if(H.bpm)return'bpm';if(H.snd)return'trim';if(write&&heldStep>=0)return'lock';return'snd'}
 const KL={bpm:['BPM','SWING'],trim:['INICIO','FIM'],lock:['NOTA','DECAY'],snd:['PITCH','DECAY']};
@@ -265,8 +282,7 @@ function kSet(k,n){n=Math.min(1,Math.max(0,n));const s=S[sel],c=kCtx();
  else{if(k)s.decay=n;else s.pitch=Math.round(n*24-12)}kTouch={t:performance.now(),k};saveLS();ui()}
 function kVal(k){const s=S[sel],c=kCtx();if(c==='bpm')return k?Math.round(swing*100):bpm;if(c==='trim')return Math.round((k?s.end:s.start)*100);
  if(c==='lock'&&!k)return P()[sel][heldStep];return k?Math.round(s.decay*99):s.pitch}
-['kA','kB'].forEach((id,k)=>{const el=$(id);el.addEventListener('pointerdown',e=>{e.preventDefault();e.stopPropagation();boot();try{el.setPointerCapture(e.pointerId)}catch(_){}const x0=e.clientX,y0=e.clientY,n0=kGet(k);
- el.onpointermove=ev=>kSet(k,n0+((ev.clientX-x0)-(ev.clientY-y0))/170);el.onpointerup=el.onpointercancel=()=>el.onpointermove=null});
+['kA','kB'].forEach((id,k)=>{const el=$(id);
  el.addEventListener('keydown',e=>{const d={ArrowUp:1,ArrowRight:1,ArrowDown:-1,ArrowLeft:-1}[e.key];if(d){e.preventDefault();e.stopPropagation();kSet(k,kGet(k)+d/24)}})});
 function ui(){pads.forEach((p,i)=>{const t=p.querySelector('.t');t.innerHTML=`<i>${i+1}</i>`;t.append(label(i));p.classList.toggle('sel',!held()&&!write&&i===sel)});
  const c=KL[kCtx()];$('lA').textContent=c[0];$('lB').textContent=c[1];$('kA').style.setProperty('--n',kGet(0));$('kB').style.setProperty('--n',kGet(1));
@@ -289,7 +305,7 @@ function bug(x,y,now){const tt=ctx?ctx.currentTime:0,rec=k=>!!ctx&&tt-hitT[k]<.1
  if(rec(1)){px(-1,1,1,4);px(16,1,1,4)}else{px(-1,7,1,3);px(16,7,1,3)}
  const st=playing&&!rec(0)?(now/180|0)%2:0;px(4,12,2,2-st);px(10,12,2,1+st);
  if(idle&&(now/700|0)%3){g.fillStyle=INK;tx('z',x+34,y+8-(now/700|0)%3*3)}}
-let phS=-1,phP=0;
+let phS=-1,phP=0;const TIPS=['TOQUE PLAY','TOQUE OS PADS','SEGURE SOUND+PAD','WRITE = PASSOS','SEGURE FX+PAD','TOQUE ? = AJUDA'];
 function frame(){const now=performance.now();g.fillStyle=BG;g.fillRect(0,0,160,80);
  if(ctx&&playing){while(vis.length&&vis[0][1]<=ctx.currentTime){const v=vis.shift();phS=v[0];phP=v[2]}}else{phS=-1;phP=chain[ci]}
  const h=held(),s=S[sel],ag=now-kTouch.t,kOn=ag<1300&&kTouch.k!=null;
@@ -300,7 +316,7 @@ function frame(){const now=performance.now();g.fillStyle=BG;g.fillRect(0,0,160,8
  g.fillStyle=INK;tx(kOn?(kTouch.k===2?'BPM':KL[kCtx()][kTouch.k]):'BPM',2,18);
  g.fillStyle=GH;g.fillRect(0,21,160,1);
  const info=msgT.until>now?msgT.s:micOn?'GRAVANDO '+((now-micOn.t)/1000).toFixed(1):capSrc?'RESAMPLE '+Math.max(0,rsEnd-ctx.currentTime).toFixed(1):
-  h?{snd:'ESCOLHA O SOM',pat:'ESCOLHA PADRAO',fx:'SEGURE UM FX',edit:'EDITA S'+(sel+1),rec:micOK?'SEGURE PAD=MIC':'SOLTE PAD=ARQ',bpm:'GIRE OS KNOBS'}[h]:'';
+  h?{snd:'ESCOLHA O SOM',pat:'ESCOLHA PADRAO',fx:'SEGURE UM FX',edit:'EDITA S'+(sel+1),rec:micOK?'SEGURE PAD=MIC':'SOLTE PAD=ARQ',bpm:'GIRE OS KNOBS'}[h]:(!playing&&now-lastAct>4000?TIPS[(now/2600|0)%TIPS.length]:'');
  bug(4,26,now);
  g.fillStyle=INK;
  if(!ctx){tx('TOQUE UM PAD',99,40,'center');tx('P/ LIGAR O SOM',99,51,'center')}
