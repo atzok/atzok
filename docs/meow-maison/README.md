@@ -24,6 +24,7 @@ As operações administrativas e financeiras passam pela Matuzza (adm/financeiro
 | 16/12/2026, 17h → 17/12, 3h | Operação | Montar equipe compatível; pontos de limpeza (vide grupo) |
 
 ## Ideias e notas
+- 09/12/2026 — Staff (planilhas de ACIONAMENTO no Drive, só freelancers/Mega/limpeza/hostess, sem os R$ 9,5 mil extras/mês): jan R$ 40.865 · fev 49.709 · mar 49.353 · abr 55.295 · mai 37.293 · jun 44.802 · jul 52.941 · ago 37.675 · set 50.594 · out 62.891 · nov 40.600 · dez (até 5/12) 9.867. Jan–nov: R$ 522.018; mar–nov: R$ 431.443. A semana de 2 a 4/4 (R$ 12.050) estava nas planilhas de março e de abril; contei uma vez só.
 - 28/11/2026 — Decoração de Natal para bares e caixas (orçamento R$ 600, Mercado Livre): fio de fada LED, bolas vermelhas/douradas, guirlandas e mini árvores. Lista na conversa; falta confirmar quantos bares e caixas.
 - 2026-11-23 — Pasta criada para concentrar o projeto Meow Maison.
 
