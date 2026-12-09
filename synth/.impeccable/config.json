@@ -1,0 +1,17 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "dark-glow",
+        "value": "*",
+        "files": [
+          "synth/index.html"
+        ],
+        "createdAt": "2026-12-09T00:18:53.374Z",
+        "reason": "Claude: glow is only on simulated LEDs and the LED-ring knob arc of a hardware-style synth; real LEDs glow"
+      }
+    ]
+  }
+}
