@@ -1746,9 +1746,9 @@
     "semantic_hash": ""
   },
   ".impeccable/config.json": {
-    "mtime": 1796187362.6183565,
-    "seen": 1796340517.1405842,
-    "ast_hash": "2d0e0cb5dacea35f6965de935f4b2932",
+    "mtime": 1796662740.139199,
+    "seen": 1796814783.8124301,
+    "ast_hash": "3eb0b7cba59768fbf8e5bb86dad78b74",
     "semantic_hash": ""
   },
   "skills-lock.json": {
@@ -5526,9 +5526,9 @@
     "semantic_hash": ""
   },
   "docs/ATZOK.md": {
-    "mtime": 1796340499.0551186,
-    "seen": 1796340517.1416109,
-    "ast_hash": "f3c2a5b106dda8bd89d83286b63cafa2",
+    "mtime": 1796814746.043719,
+    "seen": 1796814783.8136823,
+    "ast_hash": "96892b272ea5906b0c4748c01364c1eb",
     "semantic_hash": ""
   },
   "docs/figma-design-system-rules.md": {
@@ -5538,9 +5538,9 @@
     "semantic_hash": ""
   },
   "site/index.html": {
-    "mtime": 1796186999.5548158,
-    "seen": 1796187329.8313496,
-    "ast_hash": "4ee2a23c3a27481044941924dbe3b76a",
+    "mtime": 1796669369.3293135,
+    "seen": 1796814783.8137176,
+    "ast_hash": "36a14b03f3bfeee5a29da288d3654238",
     "semantic_hash": ""
   },
   "videos/apresentacao/AGENTS.md": {
@@ -8172,9 +8172,177 @@
     "semantic_hash": ""
   },
   "trabalhos/atzok/01-briefing.md": {
-    "mtime": 1796340611.1570137,
-    "seen": 1796340615.4973798,
-    "ast_hash": "305a790e03c66450cb3d8034021338ca",
+    "mtime": 1796685629.0624392,
+    "seen": 1796814783.8137224,
+    "ast_hash": "6365db520fab846799b0f4148aa6e423",
+    "semantic_hash": ""
+  },
+  "posts/agenda-xerox/anima.py": {
+    "mtime": 1796664228.9290953,
+    "seen": 1796814783.8124342,
+    "ast_hash": "119652045923e9ac5414666466cd231f",
+    "semantic_hash": ""
+  },
+  "posts/agenda-xerox/caixas.json": {
+    "mtime": 1796669387.4076912,
+    "seen": 1796814783.8124373,
+    "ast_hash": "47c4874d9e6f8ef06441f47add950256",
+    "semantic_hash": ""
+  },
+  "posts/agenda-xerox/desenha.py": {
+    "mtime": 1796662686.4530277,
+    "seen": 1796814783.8124394,
+    "ast_hash": "349aab4d894a3a5701a31f4514e0813b",
+    "semantic_hash": ""
+  },
+  "posts/agenda-xerox/opcao_a2.py": {
+    "mtime": 1796663353.1916046,
+    "seen": 1796814783.8124654,
+    "ast_hash": "4d4435f51b20801fcccdfb6aa070cd20",
+    "semantic_hash": ""
+  },
+  "posts/agenda-xerox/opcao_b.py": {
+    "mtime": 1796663025.1533854,
+    "seen": 1796814783.812467,
+    "ast_hash": "1bb78747f1611ff598f5ec431ff01942",
+    "semantic_hash": ""
+  },
+  "posts/agenda-xerox/opcao_c.py": {
+    "mtime": 1796663112.948485,
+    "seen": 1796814783.8124685,
+    "ast_hash": "c53fe342e0c84ddac7461d169e809b45",
+    "semantic_hash": ""
+  },
+  "posts/agenda-xerox/templo.py": {
+    "mtime": 1796663686.5094247,
+    "seen": 1796814783.8124702,
+    "ast_hash": "d99e184dbb04215269bb5488c38c0a63",
+    "semantic_hash": ""
+  },
+  "posts/agenda-xerox/xerox.py": {
+    "mtime": 1796663654.6103032,
+    "seen": 1796814783.812472,
+    "ast_hash": "79be1c79c23718241a0df34940e5d646",
+    "semantic_hash": ""
+  },
+  "videos/raio-x-l4-paulista/.hyperframes/video-state.json": {
+    "mtime": 1796814722.1187947,
+    "seen": 1796814783.8125408,
+    "ast_hash": "156bded2c2ee28f84069806a7668c512",
+    "semantic_hash": ""
+  },
+  "videos/raio-x-l4-paulista/hyperframes.json": {
+    "mtime": 1796814670.5974798,
+    "seen": 1796814783.8125424,
+    "ast_hash": "7b33c6cb9ecfe380a4657c509ff8af33",
+    "semantic_hash": ""
+  },
+  "videos/raio-x-l4-paulista/meta.json": {
+    "mtime": 1796814670.6544414,
+    "seen": 1796814783.8125443,
+    "ast_hash": "719444ab0cdee8f54ca3cb079349ec36",
+    "semantic_hash": ""
+  },
+  "videos/raio-x-l4-paulista/package.json": {
+    "mtime": 1796814670.5979967,
+    "seen": 1796814783.812546,
+    "ast_hash": "f853883e6db823fd63d51b311a907e85",
+    "semantic_hash": ""
+  },
+  "posts/agenda-xerox/texto.html": {
+    "mtime": 1796669369.327179,
+    "seen": 1796814783.81369,
+    "ast_hash": "24a909c187f15af01dedcae98d0332f0",
+    "semantic_hash": ""
+  },
+  "videos/raio-x-l4-paulista/compositions/painel.html": {
+    "mtime": 1796814685.427989,
+    "seen": 1796814783.813754,
+    "ast_hash": "33e0681271adf8fce82393fc8e777f7a",
+    "semantic_hash": ""
+  },
+  "videos/raio-x-l4-paulista/index.html": {
+    "mtime": 1796814694.6715758,
+    "seen": 1796814783.813756,
+    "ast_hash": "be0624cab19b85832327841a687b9a99",
+    "semantic_hash": ""
+  },
+  "posts/agenda-xerox/agenda-xerox-a-v1-v2.jpg": {
+    "mtime": 1796663389.601407,
+    "seen": 1796814783.8139849,
+    "ast_hash": "969c66bdd0a61adec87b5ea2cdf869c8",
+    "semantic_hash": ""
+  },
+  "posts/agenda-xerox/agenda-xerox-a2.png": {
+    "mtime": 1796669412.5196927,
+    "seen": 1796814783.8139868,
+    "ast_hash": "897147df1e94ff069eef7be113894c5d",
+    "semantic_hash": ""
+  },
+  "posts/agenda-xerox/agenda-xerox-b.png": {
+    "mtime": 1796663055.077387,
+    "seen": 1796814783.8139882,
+    "ast_hash": "8901227e008b44fef4f3f55a57353749",
+    "semantic_hash": ""
+  },
+  "posts/agenda-xerox/agenda-xerox-c.png": {
+    "mtime": 1796663117.3493907,
+    "seen": 1796814783.8139896,
+    "ast_hash": "5b36d512340b8b50c11d30518185e5b5",
+    "semantic_hash": ""
+  },
+  "posts/agenda-xerox/agenda-xerox-opcoes.jpg": {
+    "mtime": 1796663128.8213916,
+    "seen": 1796814783.8139906,
+    "ast_hash": "563b7355a89e1b690fcc01c012754d2b",
+    "semantic_hash": ""
+  },
+  "posts/agenda-xerox/agenda-xerox-previa.jpg": {
+    "mtime": 1796662714.789367,
+    "seen": 1796814783.8139925,
+    "ast_hash": "d37495634d04985298ea9ba06751baf5",
+    "semantic_hash": ""
+  },
+  "posts/agenda-xerox/agenda-xerox.png": {
+    "mtime": 1796662703.4013662,
+    "seen": 1796814783.813994,
+    "ast_hash": "4d3ff91d368b8827afc7a8d2466fb795",
+    "semantic_hash": ""
+  },
+  "posts/agenda-xerox/texto.png": {
+    "mtime": 1796669387.3876913,
+    "seen": 1796814783.8139951,
+    "ast_hash": "8c90e3af7c9c3f44b12d6d7f91e192c5",
+    "semantic_hash": ""
+  },
+  "videos/raio-x-l4-paulista/assets/badge4.png": {
+    "mtime": 1796814670.6018412,
+    "seen": 1796814783.8142903,
+    "ast_hash": "8be3dfdf4fda283870bd07566610b711",
+    "semantic_hash": ""
+  },
+  "videos/raio-x-l4-paulista/assets/capa.jpg": {
+    "mtime": 1796814670.6039982,
+    "seen": 1796814783.8142915,
+    "ast_hash": "1e3ee5087e87633582c35857958c2b19",
+    "semantic_hash": ""
+  },
+  "videos/raio-x-l4-paulista/assets/cubo.png": {
+    "mtime": 1796814670.60294,
+    "seen": 1796814783.8142927,
+    "ast_hash": "b0096ecf2c7d12c7fcda5d0e35a9af5d",
+    "semantic_hash": ""
+  },
+  "videos/raio-x-l4-paulista/renders/previa-estatica.jpg": {
+    "mtime": 1796814735.9157605,
+    "seen": 1796814783.8142946,
+    "ast_hash": "8760c65eaf145599b7f3d42b2b123394",
+    "semantic_hash": ""
+  },
+  "posts/agenda-xerox/agenda-xerox-loop-previa.mp4": {
+    "mtime": 1796669855.975719,
+    "seen": 1796814783.8143423,
+    "ast_hash": "5acec33fbec28128e5ea4d03798cc60b",
     "semantic_hash": ""
   },
   "site/package-lock.json": {
