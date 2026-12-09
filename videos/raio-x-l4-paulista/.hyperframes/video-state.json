@@ -359,5 +359,16 @@
         "attribution": "unversioned"
       }
     ]
-  }
+  },
+  "renders": {
+    "latest": {
+      "id": "71ea85d0-cc97-4cde-88a7-e5c576e133ec",
+      "completedAt": 1796817141164,
+      "output": "/home/user/atzok/videos/raio-x-l4-paulista/renders/raio-x-l4-paulista-reels.mp4",
+      "status": "completed",
+      "revision": null
+    },
+    "retainedRevisions": []
+  },
+  "pendingArtifactCleanup": []
 }
