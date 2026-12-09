@@ -123,7 +123,11 @@ let db;try{const rq=indexedDB.open('bolso16',1);rq.onupgradeneeded=()=>rq.result
 function store(i){try{const os=db.transaction('s','readwrite').objectStore('s');S[i].user?os.put({name:S[i].name,data:S[i].data,sr:S[i].sr},i):os.delete(i)}catch(e){}}
 // ---------- audio ----------
 let ctx,bus,shp,flt,trem,lfoG,dSend,vSend,dl;const curves={};let capSrc=null,rsBuf=[],rsEnd=0,rsSlot=0;
-function boot(){if(ctx){if(ctx.state!=='running')ctx.resume();return}
+let unlocked=false,silent;
+function unlock(){if(unlocked)return;try{silent=silent||new Audio('data:audio/wav;base64,UklGRiQAAABXQVZFZm10IBAAAAABAAEAQB8AAIA+AAACABAAZGF0YQAAAAA=');silent.loop=true;
+ silent.play().then(()=>unlocked=true).catch(()=>{})}catch(e){}
+ if(ctx){const b=ctx.createBuffer(1,1,22050),s=ctx.createBufferSource();s.buffer=b;s.connect(ctx.destination);s.start(0)}}
+function boot(){unlock();if(ctx){if(ctx.state!=='running')ctx.resume();return}
  try{navigator.audioSession&&(navigator.audioSession.type='playback')}catch(e){}
  ctx=new (window.AudioContext||window.webkitAudioContext)();
  bus=ctx.createGain();shp=ctx.createWaveShaper();flt=ctx.createBiquadFilter();flt.frequency.value=20000;trem=ctx.createGain();
@@ -135,7 +139,6 @@ function boot(){if(ctx){if(ctx.state!=='running')ctx.resume();return}
  curves.bit=Float32Array.from({length:1024},(_,i)=>Math.round((i/511.5-1)*4)/4);curves.dist=Float32Array.from({length:1024},(_,i)=>Math.tanh((i/511.5-1)*7));
  const cap=ctx.createScriptProcessor(4096,1,1),z=ctx.createGain();z.gain.value=0;comp.connect(cap);cap.connect(z).connect(ctx.destination);
  cap.onaudioprocess=e=>{if(capSrc==='rs'){rsBuf.push(new Float32Array(e.inputBuffer.getChannelData(0)));if(ctx.currentTime>=rsEnd)finishResample()}};
- try{const a=new Audio('data:audio/wav;base64,UklGRiQAAABXQVZFZm10IBAAAAABAAEAQB8AAIA+AAACABAAZGF0YQAAAAA=');a.loop=true;a.play().catch(()=>{})}catch(e){}
  setInterval(tick,25)}
 ['pointerdown','pointerup','touchend','click','keydown'].forEach(ev=>addEventListener(ev,boot,{capture:true,passive:true}));
 function buf(s,rev){const k=rev?'rbuf':'buf';if(!s[k]){const b=ctx.createBuffer(1,s.data.length,s.sr),d=b.getChannelData(0);d.set(s.data);if(rev)d.reverse();s[k]=b}return s[k]}
@@ -262,7 +265,7 @@ function kSet(k,n){n=Math.min(1,Math.max(0,n));const s=S[sel],c=kCtx();
  else{if(k)s.decay=n;else s.pitch=Math.round(n*24-12)}kTouch={t:performance.now(),k};saveLS();ui()}
 function kVal(k){const s=S[sel],c=kCtx();if(c==='bpm')return k?Math.round(swing*100):bpm;if(c==='trim')return Math.round((k?s.end:s.start)*100);
  if(c==='lock'&&!k)return P()[sel][heldStep];return k?Math.round(s.decay*99):s.pitch}
-['kA','kB'].forEach((id,k)=>{const el=$(id);el.addEventListener('pointerdown',e=>{e.preventDefault();e.stopPropagation();boot();el.setPointerCapture(e.pointerId);const x0=e.clientX,y0=e.clientY,n0=kGet(k);
+['kA','kB'].forEach((id,k)=>{const el=$(id);el.addEventListener('pointerdown',e=>{e.preventDefault();e.stopPropagation();boot();try{el.setPointerCapture(e.pointerId)}catch(_){}const x0=e.clientX,y0=e.clientY,n0=kGet(k);
  el.onpointermove=ev=>kSet(k,n0+((ev.clientX-x0)-(ev.clientY-y0))/170);el.onpointerup=el.onpointercancel=()=>el.onpointermove=null});
  el.addEventListener('keydown',e=>{const d={ArrowUp:1,ArrowRight:1,ArrowDown:-1,ArrowLeft:-1}[e.key];if(d){e.preventDefault();e.stopPropagation();kSet(k,kGet(k)+d/24)}})});
 function ui(){pads.forEach((p,i)=>{const t=p.querySelector('.t');t.innerHTML=`<i>${i+1}</i>`;t.append(label(i));p.classList.toggle('sel',!held()&&!write&&i===sel)});
