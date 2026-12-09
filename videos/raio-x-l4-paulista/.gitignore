@@ -2,3 +2,4 @@ assets/trecho.wav
 renders/*.mp4
 renders/.*
 renders/work-*/
+.hyperframes/
