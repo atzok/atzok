@@ -228,7 +228,8 @@
       }
 
 
-      const NOTAS = [0.6, D.drop / 2, D.drop + 0.4, D.drop + 8 * D.compasso];
+      // Paul!sta: 01 no começo, 02 na virada, 03 no último quarto da timeline (pedido do Caio)
+      const NOTAS = [0.6, D.drop / 2, D.drop + 0.4, D.duracao * 0.75];
       const temNota = (i) => (($("sx-nota" + (i + 1)).querySelector("span").textContent) || "").trim().length > 0;
       // numera só as notas que existem (01, 02, 03 sem pular)
       const rotulo = (i) => { let k = 0; for (let j = 0; j <= i; j++) if (temNota(j)) k++; return "0" + k; };
