@@ -1,4 +1,4 @@
-# O Manual do A&B — Banco de Inteligência v1.0
+# O Manual do A&B — Banco de Inteligência v1.1
 *Missão 1 · dezembro de 2026 · texto dos 100 problemas gerado com o ChatGPT e revisado pelo Claude*
 
 **Revisão aplicada:** nenhuma estatística, alíquota ou valor legal encontrado (conferido em todo o texto). Duplicidade #43/#44 (validade × PVPS) resolvida: PVPS foi incorporado ao #43 e o #44 virou "etiquetagem de produtos abertos e preparações". Temas tributários (#12, #13), trabalhistas (#60, #68) e sanitários (#43, #44, #50, #51, #65, #99) remetem a contador, vigilância sanitária local ou norma vigente — manter assim nos roteiros.
@@ -1936,38 +1936,58 @@ reforma.
 
 ---
 
-## PARTE 2 — OS 20 PROBLEMAS DE MAIOR POTENCIAL EDITORIAL
+## PARTE 2 — TENDÊNCIAS DO SETOR (pesquisa de dezembro de 2026)
 
-**Critérios usados (peso igual):** (1) atinge todos os segmentos; (2) dor sentida no bolso e reconhecível em 3 segundos (bom gancho); (3) dá para ensinar com exemplo e conta simples; (4) gera produto digital; (5) é base para entender outros temas.
+O que está pesando no bolso do dono agora, segundo pesquisas com empresários (Abrasel e Sebrae) e a legislação recente. Isso reordenou o top 20.
 
-| # | Problema | Pilar | Por que entra |
+| Tendência | O que mostra | Problemas ligados | Fonte |
 |---|---|---|---|
-| 1 | Trabalha muito e não sobra dinheiro (#1) | 01 | É a dor-mãe da marca e a própria assinatura ("quem trabalha muito também precisa aprender a lucrar"). Porta de entrada para todo o resto. |
-| 2 | Confunde faturamento com lucro (#2) | 01 | Conceito-base; sem ele nenhum vídeo de preço ou CMV faz sentido. Gancho natural ("faturar R$ 30 mil não é pôr R$ 30 mil no bolso"). |
-| 3 | Mistura dinheiro pessoal e do negócio (#3) | 01 | Universal, gera identificação imediata e tem solução simples (duas contas + pró-labore). |
-| 4 | Sem pró-labore definido (#4) | 01 | Complemento direto do #3; transforma conselho em regra prática. |
-| 5 | Não sabe o ponto de equilíbrio (#5) | 01 | Responde "quanto preciso vender por dia?" — pergunta concreta, ótima para calculadora. |
-| 6 | Ignora taxas de maquininha e antecipação (#9) | 01 | Custo invisível no dia a dia; dá conta simples e chocante com exemplo hipotético. |
-| 7 | Não sabe o que é CMV (#16) | 02 | Tema âncora do Documento Mestre (exemplo de multiformato). Alto potencial de planilha. |
-| 8 | Preço "vezes 2 ou 3" sem critério (#18) | 02 | Prática comum e fácil de reconhecer; abre a série de precificação. |
-| 9 | Confunde markup com margem (#19) | 02 | Erro técnico que o documento proíbe confundir; conteúdo que diferencia a marca de canais genéricos. |
-| 10 | Não sabe quais produtos dão lucro (#21) | 02 | Tema "Como descobrir quais produtos dão mais dinheiro" já previsto na lista inicial; leva à engenharia de cardápio. |
-| 11 | Delivery com preço do salão (#23) | 02 | Dor atual e recorrente; conta clara (comissão + embalagem). |
-| 12 | Promoções e combos sem calcular margem (#25) | 02 | Erro que dá prejuízo "vendendo mais" — gancho forte, alta aplicação. |
-| 13 | Medo de reajustar preço (#29) | 02 | Barreira emocional que impede aplicar todo o conteúdo de precificação. |
-| 14 | Não tem ficha técnica (#30) | 03 | Ferramenta-base para CMV, padrão e estoque; produto digital óbvio (modelo). |
-| 15 | Ignora o fator de correção (#33) | 03 | Explica por que "a conta do custo nunca bate"; demonstração visual (pesar antes/depois). |
-| 16 | Nunca fez inventário (#45) | 04 | Sem inventário não existe CMV real; tutorial prático e checklist. |
-| 17 | Perde produto por validade (#43) | 04 | Dor visível (comida no lixo), solução barata (PVPS e etiquetas). |
-| 18 | Produz demais e joga fora (#56) | 05 | Une desperdício e dinheiro; serve a padaria, restaurante e lanchonete. |
-| 19 | Ticket médio baixo (#70) | 06 | Responde "como vender mais sem baixar preço" (tema 11 da lista inicial). |
-| 20 | Golpes digitais / Pix falso (#90) | 07 | Risco real, urgente e compartilhável; porta de entrada para o pilar de tecnologia. |
+| **Margem apertada** | Abrasel-RJ, janeiro de 2026: só 45% dos bares e restaurantes tiveram lucro, 29% ficaram no zero a zero e 24% no prejuízo. Abrasel-RN, fevereiro de 2026: 33% no prejuízo. Os números variam por estado e por mês. | #1, #2, #5 | [Diário do Rio](https://diariodorio.com/mais-da-metade-dos-bares-e-restaurantes-do-rio-registra-queda-de-faturamento-em-janeiro/index.html) · [Portal N10](https://portaln10.com.br/brasil/nordeste/rn/pesquisa-expoe-aperto-no-rn-33-dos-bares-e-restaurantes-ja-operam-no-prejuizo-327495/) |
+| **Endividamento** | Na Abrasel-RN, mais de 40% dos estabelecimentos estavam endividados em janeiro de 2026. No DF, a seccional da Abrasel relata dívidas em alta. | #14, #8 | [Portal N10](https://portaln10.com.br/brasil/mais-de-40-dos-bares-e-restaurantes-do-rn-estao-endividados-aponta-abrasel-324211/) · [Correio da Manhã](https://www.correiodamanha.com.br/colunistas/brasilianas/2026/03/267413-brasilianas-faturamento-cai-e-dividas-disparam-nos-bares-do-df.html) |
+| **Preço defasado** | No Rio, 28% dos empresários não reajustaram preços em 12 meses (Abrasel-RJ). Na pesquisa da Abrasel, 87% preveem reajuste com a nova jornada de trabalho. | #20, #29 | [Diário do Rio](https://diariodorio.com/mais-da-metade-dos-bares-e-restaurantes-do-rio-registra-queda-de-faturamento-em-janeiro/index.html) · [GiroNews](https://gironews.com/food-service/87-dos-bares-e-restaurantes-preveem-reajustar-precos-apos-mudanca-da-escala-de-trabalho/) |
+| **Fim da escala 6x1 (EC 141/2026)** | Promulgada em 16/10/2026. A partir de 16/12/2026 são duas folgas semanais e limite de 42 h; o limite cai para 40 h em 16/12/2027, sem reduzir salário. O alívio para MEI/ME/EPP depende de lei complementar ainda não editada. | #60, #12, #68, #29 | [Agência Sebrae](https://agenciasebrae.com.br/economia-e-politica/congresso-promulga-fim-da-escala-6x1-saiba-como-os-pequenos-negocios-podem-se-adaptar/) · [Fenacon](https://fenacon.org.br/noticias/congresso-promulga-emenda-que-extingue-a-escala-6x1-e-reduz-jornada-para-40-horas-semanais/) |
+| **Reforma tributária** | O Simples continua. A partir de 2027 entram IBS e CBS, e as notas fiscais do Simples passam a ter esses campos em janeiro de 2027. Há o regime "híbrido", e o Sebrae tem simulador específico para bares e restaurantes. | #13 | [Agência Sebrae — simulador](https://agenciasebrae.com.br/economia-e-politica/simples-ou-regime-hibrido-simulador-ajuda-bares-e-restaurantes-na-decisao/) · [E-book Sebrae](https://sebrae.com.br/Sebrae/Portal%20Sebrae/Reforma%20tributaria/CTDs/Reforma_Tribut%C3%A1ria_Pequenos_Neg%C3%B3cios_-_ebook.pdf) |
+| **Novo teto do MEI (LC 238/2026)** | Sancionada em 21/10/2026. O limite fica em R$ 110 mil para 2027, com até 2 empregados e perdão de débitos federais. A data de efeito do novo teto diverge entre fontes. | #13, #96 | [Planalto — LC 238](https://www.planalto.gov.br/ccivil_03/LEIS/LCP/lcp238.htm) · [Senado](https://legis.senado.leg.br/norma/44276013/publicacao/44280206) |
+| **Delivery no pico** | Em pesquisa Abrasel/99Food com 1.710 empresários (ago/2026), 35% relatam perda de qualidade quando o salão e o delivery lotam ao mesmo tempo. | #23, #63, #74 | [Meio & Mensagem](https://www.meioemensagem.com.br/marketing/delivery-cresce-mas-restaurantes-ainda-enfrentam-gargalos) |
 
-**Por que os pilares 08 (Oportunidades) e parte do 07 ficaram fora do top 20:** inovação e expansão só funcionam depois que o dono sabe custo, preço e lucro. Esses temas entram a partir do 4º mês, quando a audiência já tem a base. Não é falta de importância; é ordem de aprendizado (diretriz 5: "não avançar etapas importantes sem concluir a anterior").
+**Regra para os roteiros:** todo percentual acima só entra em vídeo com mês, região e fonte na tela. As estimativas da Abrasel sobre impacto da 6x1 (de 7% a 20%) são posicionamento da entidade, não medição, e **não serão usadas como fato**.
 
 ---
 
-## PARTE 3 — COMUM A TODOS × ESPECÍFICO POR SEGMENTO
+## PARTE 3 — TOP 20 (decisão)
+
+**Critérios:** a dor vale para todos os segmentos; é atual (Parte 2); dá gancho reconhecível em 3 segundos; ensina-se com conta simples; vira produto digital; é base para os temas seguintes.
+
+| # | Problema | Por que entra |
+|---|---|---|
+| 1 | #1 Trabalha muito e não sobra | É a dor-mãe e a própria assinatura da marca. Com mais da metade das casas sem lucro em pesquisas regionais de 2026, é a dor do momento. |
+| 2 | #2 Faturamento ≠ lucro | Conceito-base de todo o resto. |
+| 3 | #3 Mistura dinheiro pessoal e do negócio | Universal, com solução imediata. |
+| 4 | #4 Pró-labore | Complementa o #3 com uma regra prática. |
+| 5 | #5 Ponto de equilíbrio (absorve o #6, fixo × variável) | Responde "quanto preciso vender por dia". |
+| 6 | #9 Taxas da maquininha e antecipação | Custo invisível com conta chocante. |
+| 7 | #14 Dívida cara cobrindo o caixa | O endividamento do setor está em alta. |
+| 8 | #13 Impostos (reforma, Simples, MEI) | Mudanças de 2027 geram busca e insegurança. Tratar com contador e fontes oficiais. |
+| 9 | #16 CMV | Tema âncora, com calculadora. |
+| 10 | #19 Markup × margem (absorve o #18, "vezes 3") | Diferencia a marca de canais genéricos. |
+| 11 | #21 Quais produtos dão lucro | Leva à engenharia de cardápio. |
+| 12 | #23 Preço do delivery | Delivery é gargalo atual. |
+| 13 | #25 Promoções e combos com prejuízo | Ensina que vender mais pode dar prejuízo. |
+| 14 | #29 Medo de reajustar preço | Reajuste represado e pressão nova da folha de pagamento. |
+| 15 | #30 Ficha técnica | Ferramenta-base. |
+| 16 | #33 Fator de correção | Demonstração visual forte. |
+| 17 | #45 Inventário | Sem ele não existe CMV real. |
+| 18 | #60 Escala da equipe (nova jornada) | Urgência em dezembro de 2026: todo negócio com CLT precisa refazer a escala. |
+| 19 | #70 Ticket médio | Vender mais sem baixar preço. |
+| 20 | #90 Golpe do Pix | Risco real e muito compartilhável. |
+
+**Saíram do top 20 e viraram Shorts:** #6 (dentro do #5), #18 (dentro do #19), #43 (validade) e #56 (produzir demais).
+
+**Decisão sobre o "CMV ideal":** fontes secundárias citam faixas diferentes (Sebrae 30–40%, Abrasel 25–40%) e não achei documento primário que feche o número. **O canal não vai dizer "o CMV ideal é X%".** Vai ensinar a calcular o próprio CMV e acompanhá-lo mês a mês, que é mais útil e não depende de referência frágil.
+
+---
+
+## PARTE 4 — COMUM A TODOS × ESPECÍFICO POR SEGMENTO
 
 ### Comuns a todos os segmentos (um vídeo serve para todos; só os exemplos variam)
 - Todo o pilar 01 (dinheiro, lucro, pró-labore, caixa, capital de giro, taxas, dívidas, provisões, impostos).
@@ -1997,70 +2017,48 @@ reforma.
 
 ---
 
-## PARTE 4 — SEQUÊNCIA DE PUBLICAÇÃO (PRIMEIROS 4 MESES)
+## PARTE 5 — SEQUÊNCIA DE PUBLICAÇÃO (16 semanas a partir do lançamento)
 
-Ritmo do Documento Mestre: 2 vídeos principais + 3 Shorts por semana. A lógica é **dinheiro → custo → preço → controle → venda → ferramentas**: cada mês usa o que o anterior ensinou.
+Ritmo: 2 vídeos + 3 Shorts por semana. Lógica: **urgência do calendário → dinheiro → custo → preço → controle → venda**. Os temas de lei ficam no quadro "A CONTA NÃO FECHA", sempre com "confirme com seu contador".
 
-### Mês 1 — "Onde está o dinheiro?" (pilar 01)
-| Semana | Vídeo A | Vídeo B | Shorts (3) |
+| Sem. | Vídeo A | Vídeo B | Shorts |
 |---|---|---|---|
-| 1 | #1 Trabalha muito e não sobra | #2 Faturamento não é lucro | O que é lucro? · Faturar não é ganhar · 1 pergunta para saber se você lucra |
-| 2 | #3 Dinheiro pessoal × da empresa | #4 Pró-labore: quanto o dono pode tirar | O erro do bolso único · Duas contas · Salário do dono |
-| 3 | #6 Custos fixos × variáveis | #5 Ponto de equilíbrio | Fixo ou variável? · Quanto vender por dia · O custo que você esquece |
-| 4 | #9 Taxas da maquininha | #7 Fluxo de caixa simples | Antecipar vale a pena? · Caixa no papel · Por que falta dinheiro dia 10 |
+| 1 | #1 Você trabalha o mês inteiro. Cadê o dinheiro? | #60 Fim da 6x1: como refazer a escala sem quebrar o caixa | Faturar não é lucrar · 2 folgas: o que muda na prática · A pergunta que mostra se você lucra |
+| 2 | #2 Faturamento não é lucro | #3 Dinheiro do negócio × dinheiro de casa | Duas contas · Salário do dono · Fiado no caderninho (#10) |
+| 3 | #4 Pró-labore: quanto o dono pode tirar | #13 Imposto em 2027: o que muda para quem é Simples ou MEI | Novo teto do MEI · Nota fiscal com IBS/CBS · Pergunte isso ao contador |
+| 4 | #5 Quanto vender por dia para não ter prejuízo | #9 A maquininha vendeu. Quanto chegou? | Fixo ou variável (#6) · Antecipar vale a pena? · Caixa que não fecha (#11) |
+| 5 | #14 Seu negócio trabalha para pagar juros? | #7 Fluxo de caixa no papel | Cheque especial no caixa · Reserva para o forno quebrar (#15) · Boleto esquecido (#91) |
+| 6 | #16 CMV: o número que você precisa conhecer | Tutorial: calculando o CMV do mês | O que é CMV · CMV de uma porção de batata · O erro que aumenta seu CMV |
+| 7 | #19 Markup e margem não são a mesma coisa | #29 Como reajustar preço sem perder cliente | A conta do "vezes 3" (#18) · Preço do concorrente (#17) · Insumo subiu, e seu preço? (#20) |
+| 8 | #21 Qual produto coloca dinheiro no caixa | #25 O combo que dá prejuízo | Campeão de venda × de lucro · Cardápio grande demais (#22) · Embalagem esquecida (#24) |
+| 9 | #23 Delivery: lucro ou só movimento? | #30 Ficha técnica: por que ter | Comissão do app · Porção no olho (#32) · A receita que muda (#31) |
+| 10 | Tutorial: sua primeira ficha técnica | #33 Você paga pelo que compra ou pelo que aproveita? | Pesa antes, pesa depois · A carne encolheu (#34) · Custo de cada pão (#35) |
+| 11 | #45 Inventário em uma tarde | #40 Você sabe o que tem no estoque? | Dinheiro parado na prateleira (#53) · PVPS (#43) · Etiqueta no pote (#44) |
+| 12 | #56 Comida para vender ou para jogar fora? | #49 Negociar com fornecedor | Compra de promoção (#41) · Confira a entrega (#50) · Curva ABC em 30s (#46) |
+| 13 | #70 Vender um pouco mais em cada atendimento | #73 Cardápio que vende | A pergunta que aumenta a conta · Vitrine (#81) · Atendimento padrão (#72) |
+| 14 | #90 Comprovante de Pix não é dinheiro | #76 Seu negócio aparece no Google? | Golpe do falso fornecedor · WhatsApp Business (#75) · Responder avaliação ruim (#78) |
+| 15 | #84 Planilha para quem tem medo de planilha | #87 IA no seu negócio sem complicação | Backup do celular (#89) · Relatório do PDV (#85) · Tarefa repetida (#88) |
+| 16 | #54 Seu negócio funciona sem você? | #55 Checklist de abertura e fechamento | Treinar não é "olhar" (#59) · Manutenção preventiva (#66) · Conta de luz (#67) |
 
-**Produto de apoio do mês:** planilha "Raio-X do Dinheiro" (lucro, pró-labore, ponto de equilíbrio).
+**Produtos de apoio, na ordem em que nascem:** planilha "Raio-X do Dinheiro" (sem. 2–5), calculadora de CMV e preço (sem. 6–9), modelo de ficha técnica e inventário (sem. 10–11), kit de checklists (sem. 16).
 
-### Mês 2 — "Quanto custa e quanto cobrar" (pilar 02)
-| Semana | Vídeo A | Vídeo B | Shorts (3) |
-|---|---|---|---|
-| 5 | #16 O que é CMV | Como calcular o CMV do mês (tutorial) | O que é CMV? · O erro que aumenta seu CMV · CMV de uma porção de batata |
-| 6 | #18 Preço "vezes 3" | #19 Markup × margem | Markup não é margem · A conta do x3 · Preço de concorrente (#17) |
-| 7 | #21 Produtos que dão mais dinheiro | #22 Cardápio grande demais | Margem de contribuição em 30s · Item campeão de vendas × de lucro · Corte sem medo |
-| 8 | #23 Preço do delivery | #25 Promoções sem margem | Comissão do app · Combo que dá prejuízo · #29 Como reajustar preço |
-
-**Produto:** calculadora de CMV e preço de venda (marca já previu no Documento Mestre).
-
-### Mês 3 — "Casa em ordem" (pilares 03 e 04)
-| Semana | Vídeo A | Vídeo B | Shorts (3) |
-|---|---|---|---|
-| 9 | #30 Ficha técnica: por que ter | Como montar sua primeira ficha técnica | Ficha técnica em 30s · Porcionar no olho (#32) · Receita que muda (#31) |
-| 10 | #33 Fator de correção | #34 Fator de cocção | Pesa antes, pesa depois · Quanto rende 1 kg · Custo da porção real |
-| 11 | #45 Inventário passo a passo | #40 Saber o que tem no estoque | Inventário em 1 hora · Estoque cheio ≠ negócio saudável · Dinheiro na prateleira (#53) |
-| 12 | #43 Validade e PVPS | #56 Produzir demais | Primeiro que vence, primeiro que sai · O lixo que custa caro · Etiqueta de validade |
-
-**Produto:** modelo de ficha técnica + checklist de inventário.
-
-### Mês 4 — "Venda mais e use o celular a seu favor" (pilares 06 e 07)
-| Semana | Vídeo A | Vídeo B | Shorts (3) |
-|---|---|---|---|
-| 13 | #70 Ticket médio | #11 Vender mais sem baixar preço (lista inicial) | A pergunta que aumenta a conta · Adicional certo · Combo que lucra |
-| 14 | #76 Perfil no Google | #75 WhatsApp Business | Apareça no mapa · Catálogo no Whats · Responder avaliação (#78) |
-| 15 | #90 Golpes do Pix | #84 Planilha para quem tem medo de planilha | Comprovante falso · Primeira planilha · Contas a pagar no celular (#91) |
-| 16 | #87 IA para pequenos negócios | #12 Cinco ferramentas gratuitas (lista inicial) | IA escreve seu cardápio · IA calcula? cuidado · App de estoque grátis |
-
-**A partir do mês 5:** operação e equipe (pilar 05), temas específicos por segmento (Parte 3) e oportunidades (pilar 08).
-
-**Observação:** esta é uma sequência proposta. Os temas da semana podem trocar de lugar conforme o desempenho dos primeiros vídeos (usar retenção e comentários para validar quais dores mais engajam).
+**Ajuste depois do lançamento:** a partir da semana 4, trocar a ordem dos vídeos B conforme retenção e comentários. Os vídeos A da sequência dinheiro → CMV → preço não mudam de ordem, porque um depende do outro.
 
 ---
 
-## FONTES CONSULTADAS NESTA ETAPA
+## FONTES — SITUAÇÃO DA CONFERÊNCIA
 
-Nenhuma estatística foi usada no banco. Fontes que sustentam conceitos citados e que devem ser usadas nos roteiros:
+| Item | Situação | Decisão |
+|---|---|---|
+| RDC Anvisa 216/2004 | **Vigente.** Alterada pela RDC 52/2014 e ainda aplicada pela Diretoria Colegiada em 2025 ([voto CD 799/2025](https://www.gov.br/anvisa/pt-br/composicao/diretoria-colegiada/reunioes-da-diretoria/votos-dos-circuitos-deliberativos-1/2025/cd-0799-2025-voto.pdf); [RDC 52/2014](https://bvsms.saude.gov.br/bvs/saudelegis/anvisa/2014/rdc0052_29_09_2014.html)). Não achei ato de revogação. | Pode citar como norma nacional, sempre com "e as regras do seu município". |
+| CMV ideal | Faixas divergentes, sem fonte primária. | Não citar faixa (ver Parte 3). |
+| Teto do MEI | LC 238/2026 sancionada: R$ 110 mil para 2027 ([Planalto](https://www.planalto.gov.br/ccivil_03/LEIS/LCP/lcp238.htm)). Fontes divergem sobre a data de efeito. | Ler o texto no Planalto antes do roteiro da semana 3. |
+| Fim da 6x1 | EC 141/2026; marcos em 16/12/2026 e 16/12/2027 ([Agência Sebrae](https://agenciasebrae.com.br/economia-e-politica/congresso-promulga-fim-da-escala-6x1-saiba-como-os-pequenos-negocios-podem-se-adaptar/)). | Roteiro da semana 1 com orientação geral + "confirme com seu contador". |
+| Reforma tributária | Simples mantido; IBS/CBS a partir de 2027 ([Sebrae](https://agenciasebrae.com.br/economia-e-politica/simples-ou-regime-hibrido-simulador-ajuda-bares-e-restaurantes-na-decisao/)). | Indicar o simulador do Sebrae no vídeo. |
+| Ficha técnica, fator de correção, cocção | Sebrae: [e-book fichas técnicas](https://sebrae.com.br/Sebrae/Portal%20Sebrae/Arquivos/E-book_Como_elaborar_fichas_t%C3%A9cnicas.pdf), [cartilha bares e restaurantes](https://sebrae.com.br/Sebrae/Portal%20Sebrae/UFs/RJ/Anexos/Cartilha%20BARES_RESTAURANTES.pdf). | Fonte confirmada. |
+| CMV (fórmula) e preço | [Sebrae PR — CMV](https://sebraepr.com.br/comunidade/artigo/entendendo-o-cmv-de-restaurante-como-fazer-o-calculo-e-sua-importancia); [Sebrae — preço de venda](https://sebrae.com.br/Sebrae/Portal%20Sebrae/Arquivos/ebook_sebrae_saiba_como_fazer_seu_preco_de_venda.pdf); [Sebrae PR — margem de contribuição](https://sebraepr.com.br/comunidade/artigo/o-que-a-margem-de-contribuicao-revela-sobre-o-seu-comercio). | Fonte confirmada. |
 
-- Anvisa — RDC nº 216/2004, Boas Práticas para Serviços de Alimentação: [texto (FAOLEX)](https://faolex.fao.org/docs/pdf/bra181030.pdf) · [cópia Vigilância Sanitária Rio](https://vigilanciasanitaria.prefeitura.rio/wp-content/uploads/sites/84/2023/05/RESOLUcaORDCN216ANVISA.pdf). *Pendente: confirmar no site da Anvisa se segue vigente sem substituição antes de citar em roteiro.*
-- Exemplo de norma estadual complementar: [Portaria SES-RS nº 799/2023](https://estado.rs.gov.br/upload/arquivos/portaria-ses-799-2023.pdf).
-- Sebrae — [E-book "Como elaborar fichas técnicas"](https://sebrae.com.br/Sebrae/Portal%20Sebrae/Arquivos/E-book_Como_elaborar_fichas_t%C3%A9cnicas.pdf) (inclui fator de correção, índice de cocção, rendimento).
-- Sebrae — [Cartilha Bares e Restaurantes (RJ)](https://sebrae.com.br/Sebrae/Portal%20Sebrae/UFs/RJ/Anexos/Cartilha%20BARES_RESTAURANTES.pdf).
-- Sebrae MG — [Redução de desperdício na cozinha](https://sebraetec.sebraemg.com.br/wp-content/uploads/2023/08/REDUCAO-DE-DESPERDICIO-NA-COZINHA.pdf).
-- Sebrae PR — [CMV de restaurante: cálculo e importância](https://sebraepr.com.br/comunidade/artigo/entendendo-o-cmv-de-restaurante-como-fazer-o-calculo-e-sua-importancia) (CMV = estoque inicial + compras − estoque final).
-- Sebrae — [E-book "Saiba como fazer seu preço de venda"](https://sebrae.com.br/Sebrae/Portal%20Sebrae/Arquivos/ebook_sebrae_saiba_como_fazer_seu_preco_de_venda.pdf) e [Sebrae PR — margem de contribuição](https://sebraepr.com.br/comunidade/artigo/o-que-a-margem-de-contribuicao-revela-sobre-o-seu-comercio).
-- Abrasel — pesquisas mensais de conjuntura (ex.: [Abrasel-RN, fev/2026](https://portaln10.com.br/brasil/nordeste/rn/pesquisa-expoe-aperto-no-rn-33-dos-bares-e-restaurantes-ja-operam-no-prejuizo-327495/); [Abrasel-RJ, jan/2026](https://diariodorio.com/mais-da-metade-dos-bares-e-restaurantes-do-rio-registra-queda-de-faturamento-em-janeiro/index.html)). **Uso:** as pesquisas mostram que parte relevante do setor opera com prejuízo ou no zero a zero, o que sustenta a dor #1. Os percentuais variam por estado e por mês; **só citar com mês, região e fonte primária da Abrasel conferidos**.
-- **Divergência a resolver antes dos roteiros de CMV:** fontes secundárias atribuem ao Sebrae e à Abrasel faixas de "CMV ideal" diferentes. Não usar nenhuma faixa até localizar o documento primário.
+**Limite desta pesquisa:** a voz do público veio de pesquisas com empresários (Abrasel e Sebrae), não da leitura de comentários de vídeos. Não tenho acesso à API do YouTube aqui. A validação pelo público real acontece com os próprios vídeos: comentários e retenção a partir da semana 4.
 
-## PRÓXIMOS PASSOS (para validação)
-1. Você valida/ajusta a lista dos 100 e o top 20.
-2. Validação das dores com o público real (comentários de vídeos do setor, grupos de empreendedores, conversa com 5–10 donos) antes de travar o calendário.
-3. Pesquisa primária das fontes pendentes (Anvisa vigência, faixas de CMV, regras de MEI/Simples).
-4. Só então: roteiros do Mês 1.
+## PRÓXIMO PASSO
+Roteiros da semana 1: #1 e #60, no formato do item 12 do Documento Mestre.
