@@ -1,0 +1,17 @@
+{
+  "tema": "Por que chove?",
+  "titulo": "POR QUE a chuva cai do céu?",
+  "capa": {"linha1": "POR QUE", "linha2": "CHOVE?", "personagem": "caetano", "expressao": "choque"},
+  "cenas": [
+    {"personagem": "caetano", "expressao": "choque", "cenario": "parque", "fala": "Vó! Quem colocou toda essa água lá no céu pra chover?!"},
+    {"personagem": "vovo", "expressao": "risada", "cenario": "parque", "fala": "Ninguém colocou, Caê! Foi o Sol que levou a água lá pra cima."},
+    {"personagem": "vovo", "expressao": "normal", "cenario": "ciclo", "fala": "O Sol esquenta a água do mar e dos rios. Ela vira vapor e sobe."},
+    {"personagem": "duda", "expressao": "normal", "cenario": "ciclo", "fala": "Lá em cima é frio, e o vapor vira gotinhas bem pequenas. Isso é a nuvem!"},
+    {"personagem": "caetano", "expressao": "estrela", "cenario": "ciclo", "fala": "A nuvem é feita de água? Eu achava que era algodão!"},
+    {"personagem": "vovo", "expressao": "normal", "cenario": "ciclo", "fala": "As gotinhas vão se juntando, ficam pesadas demais e caem. Aí chove!"},
+    {"personagem": "duda", "expressao": "choque", "cenario": "ciclo", "fala": "E uma nuvem comum pode pesar tanto quanto cem elefantes!"},
+    {"personagem": "pipoca", "expressao": "choque", "cenario": "quarto", "fala": "Au! Cem elefantes em cima da minha casa? Vou morar debaixo da cama!"},
+    {"personagem": "caetano", "expressao": "risada", "cenario": "quarto", "fala": "Comenta NUVEM se você também achava que nuvem era algodão!"}
+  ],
+  "comentario": "NUVEM"
+}

@@ -15,6 +15,12 @@
 1. Vídeo "áudio da vovó" produzido (36,9 s, 575 créditos no mês até aqui). Falta o dono assistir e postar.
 2. Ver o vídeo e ajustar volume dos efeitos/música se preciso (sem gerar de novo).
 
+## Nova linha do canal (decidida em 10/12): curiosidades
+Formato: Caê pergunta em choque → família explica em 3-4 falas com cena que mostra o processo (cenário animado, elenco menor) → piada do Pipoca/Caê → "Comenta X se você não sabia!". Fatos sempre conferidos.
+- Feito: "Por que chove?" (`episodios/2026-12-10-por-que-chove`, cenário animado `ciclo`).
+- Fila: por que o céu é azul, por que o gelo boia, de onde vem o trovão, por que o mar é salgado, dia e noite, vulcão, vida sem luz elétrica, pirâmides.
+- Cada tema novo pede um cenário que explica (como `ciclo` em `personagens/cenarios.js`, recebe o quadro `f` para animar).
+
 ## Regras de economia
 - Créditos da ElevenLabs: nada de testes repetidos; efeitos gerados uma única vez.
 - Tokens do Claude: respostas curtas; roteiros em lote quando possível.

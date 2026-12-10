@@ -3,7 +3,7 @@ import {execFile} from 'node:child_process';import {fileURLToPath} from 'node:ur
 export const PERSONAGENS=['caetano','mae','duda','vovo','pipoca'];
 export const EXPRESSOES=['normal','choque','risada','choro','raiva','estrela'];
 export const OBJETOS=['bolo','presente','bola','livro','celular','pizza','planta','controle','mochila','balao','panela','tv'];
-export const CENARIOS=['rua','sala','cozinha','quarto','parque','escola'];
+export const CENARIOS=['rua','sala','cozinha','quarto','parque','escola','ciclo'];
 const MARCAS=/roblox|minecraft|fortnite|free ?fire|youtube|tiktok|disney|pok[eé]mon|smurf|mario|sonic|barbie|marvel|netflix/i;
 const IA=fileURLToPath(new URL('../../tools/ia.sh',import.meta.url));
 

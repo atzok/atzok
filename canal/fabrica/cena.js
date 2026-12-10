@@ -22,6 +22,7 @@ function caberLegenda(){const e=document.getElementById('legenda');if(!e)return;
 function estado(f){const t=D.timeline;if(f>=t.loop.inicio)return {c:t.loop,i:-1,falando:false,close:true};
  let i=t.cenas.findIndex(c=>f>=c.inicio&&f<c.fim);let falando=i>=0;if(i<0)i=t.cenas.findLastIndex(c=>c.inicio<=f);
  return {c:t.cenas[i],i,falando,close:f<CLOSE}}
+const PEQ={ciclo:0.7};// cenários que explicam algo: elenco menor e mais abaixo, para o desenho aparecer
 const SLOTS={1:[540],2:[300,780],3:[210,540,870]},ESC={1:[2.15,3],2:[1.75,2.4],3:[1.5,2.05]};
 // Pose e movimento de um membro do elenco no quadro f.
 function membro(k,j,n,f,{c,i,falando}){const cenas=D.timeline.cenas,fala=k===c.personagem,ts=f-c.inicio,ph=j*2.1;
@@ -42,12 +43,12 @@ function membro(k,j,n,f,{c,i,falando}){const cenas=D.timeline.cenas,fala=k===c.p
  const b=B.find(b=>i>=b.ini&&i<=b.fimCena),dir=x<540?-1:1,sai=b&&i===b.fimCena&&i<cenas.length-1&&!falando?clamp((f-c.fim)/D.timeline.gap):0;
  if(b&&b.idx>0){const te=f-b.inicio;if(te<ENTRA)dx+=dir*(1-easeBack(clamp(te/ENTRA)))*700}
  if(sai)dx+=dir*easeOut(sai)*900;
- const e=ESC[n][k==='pipoca'?1:0]*(n===1?1:0.88+0.12*hl);
- return boneco(k,expr,o,e,{x,pe:1560,dx,dy,rot,sx,sy,brilho:n===1?1:0.78+0.22*hl,z:fala?3:2})}
+ const e=ESC[n][k==='pipoca'?1:0]*(n===1?1:0.88+0.12*hl)*(PEQ[c.cenario]||1);
+ return boneco(k,expr,o,e,{x,pe:PEQ[c.cenario]?1760:1560,dx,dy,rot,sx,sy,brilho:n===1?1:0.78+0.22*hl,z:fala?3:2})}
 function fundo(b,f){const pr=clamp((f-b.inicio)/Math.max(1,b.fim-b.inicio)),obj=b.objetos;
  const atras=obj[2]?objeto(obj[2],540,1460,0.7):'';
  const frente=(obj[0]?objeto(obj[0],110,1790,1.4):'')+(obj[1]?objeto(obj[1],970,1790,1.4):'');
- return {atras:`<div class="cam" style="transform:scale(${1+0.04*pr})">${cenario(b.cenario).replace('</svg>',atras+'</svg>')}</div>`,
+ return {atras:`<div class="cam" style="transform:scale(${1+0.04*pr})">${cenario(b.cenario,f).replace('</svg>',atras+'</svg>')}</div>`,
   frente:`<svg class="frente" viewBox="0 0 1080 1920" width="1080" height="1920">${frente}</svg>`}}
 window.renderFrame=(f)=>{const p=document.getElementById('palco');const st=estado(f),{c,i,falando,close}=st;
  if(close){const o={boca:'auto',piscando:false,pose:{}};p.className='roxo';const pulse=1+0.04*Math.sin(f/2);
