@@ -5,9 +5,9 @@ export async function abrirCena(dados){const browser=await chromium.launch();con
  await page.goto(PAGINA);await page.evaluate(d=>window.setup(d),dados);return {browser,page}}
 export async function renderVideo({timeline,envelopes,roteiro,audioWav,saidaMp4}){const tmp=saidaMp4.replace(/\.mp4$/,'')+'.tmp.mp4';
  const {browser,page}=await abrirCena({timeline,envelopes,roteiro});
- const ff=spawn('ffmpeg',['-loglevel','error','-y','-f','image2pipe','-vcodec','mjpeg','-r',String(timeline.fps),'-i','-','-i',audioWav,'-c:v','libx264','-preset','veryfast','-crf','20','-pix_fmt','yuv420p','-c:a','aac','-b:a','160k','-shortest',tmp],{stdio:['pipe','inherit','inherit']});
+ const ff=spawn('ffmpeg',['-loglevel','error','-y','-f','image2pipe','-vcodec','mjpeg','-r',String(timeline.fps),'-i','-','-i',audioWav,'-c:v','libx264','-preset','veryfast','-crf','17','-pix_fmt','yuv420p','-c:a','aac','-b:a','160k','-shortest',tmp],{stdio:['pipe','inherit','inherit']});
  const fim=new Promise((ok,err)=>ff.on('close',c=>c?err(new Error('ffmpeg saiu com '+c)):ok()));
- try{for(let f=0;f<timeline.totalFrames;f++){await page.evaluate(n=>window.renderFrame(n),f);const jpg=await page.screenshot({type:'jpeg',quality:92});
+ try{for(let f=0;f<timeline.totalFrames;f++){await page.evaluate(n=>window.renderFrame(n),f);const jpg=await page.screenshot({type:'jpeg',quality:95});
    if(!ff.stdin.write(jpg))await new Promise(r=>ff.stdin.once('drain',r))}}
  finally{ff.stdin.end();await browser.close()}
  await fim;fs.renameSync(tmp,saidaMp4)}

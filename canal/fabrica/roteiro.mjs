@@ -1,7 +1,8 @@
 // Roteiro: prompt para a IA gratuita, extração e validação do JSON.
 import {execFile} from 'node:child_process';import {fileURLToPath} from 'node:url';
 export const PERSONAGENS=['caetano','mae','duda','vovo','pipoca'];
-export const EXPRESSOES=['normal','choque','risada','choro','raiva','estrela'];
+export const EXPRESSOES=['normal','choque','risada','choro','raiva','estrela','duvida','medo','pensando','convencido'];
+export const GANCHO=['choque','estrela','duvida','medo','raiva','convencido','pensando'];
 export const OBJETOS=['bolo','presente','bola','livro','celular','pizza','planta','controle','mochila','balao','panela','tv'];
 export const CENARIOS=['rua','sala','cozinha','quarto','parque','escola','ciclo'];
 const MARCAS=/roblox|minecraft|fortnite|free ?fire|youtube|tiktok|disney|pok[eé]mon|smurf|mario|sonic|barbie|marvel|netflix/i;
@@ -16,7 +17,7 @@ Regras:
 - titulo: no máximo 50 caracteres, começa com "E se", "Quem" ou com a ideia, uma palavra em MAIÚSCULA, sem hashtag.
 - capa: duas linhas curtas em MAIÚSCULAS.
 - 8 a 10 cenas; cada fala entre 45 e 90 caracteres; a soma de todas as falas entre 450 e 700 caracteres (30 a 50 segundos falados).
-- expressao: ${EXPRESSOES.join(', ')}. A PRIMEIRA cena tem expressao "choque" ou "estrela" e já é o gancho.
+- expressao: ${EXPRESSOES.join(', ')}. A PRIMEIRA cena tem uma reação forte (${GANCHO.join(", ")}), variando de vídeo para vídeo, e já é o gancho.
 - cenario: ${CENARIOS.join(', ')}.
 - A última fala começa com "Comenta" e pede um comentário de UMA palavra (a mesma de "comentario").
 - Falas em letras normais (não tudo em maiúsculas), naturais, como uma família brasileira fala, com começo, virada e final engraçado que faça sentido.
@@ -37,10 +38,10 @@ export function validarRoteiro(r){const p=[];const t=r?.titulo||'';
   if(!CENARIOS.includes(c.cenario))p.push(`cena ${i+1}: cenário desconhecido "${c.cenario}"`);
   for(const o of c.objetos||[])if(!OBJETOS.includes(o))p.push(`cena ${i+1}: objeto desconhecido "${o}"`);
   if(!c.fala)p.push(`cena ${i+1}: sem fala`);if((c.fala||'').length>120)p.push(`cena ${i+1}: fala com ${c.fala.length} caracteres (máx 120)`)});
- const cp=r.capa||{};if(!cp.linha1||!cp.linha2)p.push('capa precisa de linha1 e linha2');if(!PERSONAGENS.includes(cp.personagem))p.push(`capa: personagem desconhecido "${cp.personagem}"`);if(!['choque','estrela'].includes(cp.expressao))p.push('capa: expressão precisa ser choque ou estrela');
+ const cp=r.capa||{};if(!cp.linha1||!cp.linha2)p.push('capa precisa de linha1 e linha2');if(!PERSONAGENS.includes(cp.personagem))p.push(`capa: personagem desconhecido "${cp.personagem}"`);if(!GANCHO.includes(cp.expressao))p.push('capa: expressão precisa ser uma reação forte');
  const total=r.cenas.reduce((n,c)=>n+(c.fala||'').length,0);
  if(total<400)p.push(`falas somam ${total} caracteres (mín 400, cerca de 30 s)`);if(total>750)p.push(`falas somam ${total} caracteres (máx 750, cerca de 50 s)`);
- if(!['choque','estrela'].includes(r.cenas[0].expressao))p.push('primeira cena precisa de choque ou estrela');
+ if(!GANCHO.includes(r.cenas[0].expressao))p.push('primeira cena precisa de uma reação forte ('+GANCHO.join(', ')+')');
  if(!/^comenta/i.test(r.cenas.at(-1).fala||''))p.push('última fala precisa começar com "Comenta"');
  return p}
 

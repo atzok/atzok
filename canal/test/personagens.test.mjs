@@ -1,6 +1,6 @@
 import test from 'node:test';import assert from 'node:assert/strict';import {carregar} from './carregar.mjs';
 const g=carregar('personagens.js');
-const EXP=['normal','choque','risada','choro','raiva','estrela'];
+const EXP=['normal','choque','risada','choro','raiva','estrela','duvida','medo','pensando','convencido'];
 test('todo personagem e expressão gera SVG',()=>{for(const k of ['caetano','mae','duda','vovo'])for(const e of EXP){const s=g.person(k,e);assert.ok(s.startsWith('<svg')&&s.includes('</svg>'),k+e)}
  for(const e of EXP)assert.ok(g.dog(e).startsWith('<svg'))});
 test('boca aberta/fechada',()=>{assert.ok(g.person('caetano','normal',{boca:'aberta'}).includes('#6e1626'));assert.ok(!g.person('caetano','normal',{boca:'fechada'}).includes('#6e1626'))});

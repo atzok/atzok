@@ -21,6 +21,10 @@ Formato: Caê pergunta em choque → família explica em 3-4 falas com cena que 
 - Fila: por que o céu é azul, por que o gelo boia, de onde vem o trovão, por que o mar é salgado, dia e noite, vulcão, vida sem luz elétrica, pirâmides.
 - Cada tema novo pede um cenário que explica (como `ciclo` em `personagens/cenarios.js`, recebe o quadro `f` para animar).
 
+## Refino (feedback do dono, 10/12)
+- Feito: câmera com planos (aberto, médio, close com fundo desfocado), cabeça que mexe separada do corpo, olhar para quem fala, boca com 3 aberturas, antecipação antes do pulo, luz e vinheta, render em qualidade maior. Expressões novas: duvida, medo, pensando, convencido; o gancho pode ser qualquer reação forte (não só choque).
+- Vozes: `voz.mjs` tem dois ajustes (`v2` multilíngue mais estável; `v3` com etiqueta de emoção). Escolha em `vozes.json` com `"_modelo"`. Amostra para o dono: `canal/marca/vozes-AB.mp3` (A=v2, B=v3). Aguardando escolha.
+
 ## Regras de economia
 - Créditos da ElevenLabs: nada de testes repetidos; efeitos gerados uma única vez.
 - Tokens do Claude: respostas curtas; roteiros em lote quando possível.

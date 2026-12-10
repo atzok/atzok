@@ -12,7 +12,7 @@ test('regras',()=>{
  assert.equal(mut(r=>r.titulo='E se #vovo').length,1);
  assert.equal(mut(r=>r.titulo='E se a vovó jogasse Roblox').length,1);
  assert.equal(mut(r=>r.cenas[0].personagem='tio').length,1);
- assert.equal(mut(r=>r.cenas[1].expressao='medo').length,1);
+ assert.equal(mut(r=>r.cenas[1].expressao='tedio').length,1);
  assert.equal(mut(r=>r.cenas[1].cenario='lua').length,1);
  assert.equal(mut(r=>r.cenas[0].expressao='normal').length,1);
  assert.equal(mut(r=>r.cenas[1].fala='Tchau!').length,1);

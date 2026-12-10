@@ -14,7 +14,7 @@ function hairFront(h,c){const[a,l,d]=c;
  if(h==='long')return `<path d="M44 200 L44 92 Q48 36 120 32 L244 32 Q314 36 318 92 L318 200 L294 196 L290 124 L256 118 Q210 126 200 100 Q186 126 120 120 L74 124 L68 196Z" fill="${a}" stroke="${K}" stroke-width="${W}" stroke-linejoin="round"/><path d="M90 62 Q140 44 190 50 M214 50 Q256 50 282 70" fill="none" stroke="${l}" stroke-width="9" stroke-linecap="round"/>`;
  if(h==='grand')return `<path d="M50 160 L50 98 Q54 52 120 48 L242 48 Q308 52 312 98 L312 160 Q298 140 294 118 Q260 96 226 112 Q200 92 170 110 Q140 92 108 112 Q80 100 68 120 Q64 140 50 160Z" fill="${a}" stroke="${K}" stroke-width="${W}" stroke-linejoin="round"/><path d="M88 80 q30 -16 60 0 M180 74 q30 -16 60 0 M110 100 q16 -10 32 0 M200 98 q16 -10 32 0" stroke="${d}" stroke-width="5" fill="none" stroke-linecap="round"/>`;
  return ''}
-function person(k,exName,o={}){const c=C[k],e={...E[exName],eye:{...E[exName].eye}};const P=o.pose||{};if(o.piscando)e.eye={closed:1};if(o.boca==='aberta')e.m='o';if(o.boca==='fechada')e.m='smile';if(c.look&&exName==='normal')e.eye={side:6};
+function person(k,exName,o={}){const c=C[k],e={...E[exName],eye:{...E[exName].eye}};const P=o.pose||{};if(o.piscando)e.eye={closed:1};if(o.boca==='aberta')e.m='o';if(o.boca==='media')e.m='media';if(o.boca==='fechada')e.m='smile';if(c.look&&exName==='normal')e.eye={side:6};if(P.olhar!=null&&!e.eye.closed&&!e.eye.sad&&!e.eye.star)e.eye={...e.eye,side:P.olhar*12};
  const id=k+exName,ty=330,th=c.th,ly=ty+th-14,sy=ly+c.lh,H=sy+44,a1=P.bracoE??e.arm[0],a2=P.bracoD??e.arm[1],up=Math.abs(a1)>90||Math.abs(a2)>90;
  const arm=(x,r,px,m)=>`<g transform="rotate(${r} ${px} ${ty+14})"><rect x="${x}" y="${ty+6}" width="46" height="${th-38}" rx="8" fill="${c.top}" stroke="${K}" stroke-width="${W}"/><rect x="${x+4}" y="${ty+th-60}" width="38" height="12" fill="${c.topd}"/>${m==='aberta'?`<g data-mao="aberta"><rect x="${x-4}" y="${ty+th-42}" width="54" height="40" rx="10" fill="${c.sk}" stroke="${K}" stroke-width="${W}"/><path d="M${x+6} ${ty+th-14} v14 M${x+18} ${ty+th-12} v16 M${x+30} ${ty+th-12} v16 M${x+42} ${ty+th-14} v14" stroke="${K}" stroke-width="4" stroke-linecap="round"/></g>`:`<rect data-mao="fechada" x="${x+4}" y="${ty+th-40}" width="38" height="34" rx="9" fill="${c.sk}" stroke="${K}" stroke-width="${W}"/>`}</g>`;
  const ARMS=arm(68,a1,112,P.maoE)+arm(248,a2,250,P.maoD);
@@ -33,7 +33,7 @@ function person(k,exName,o={}){const c=C[k],e={...E[exName],eye:{...E[exName].ey
  ${k==='caetano'?`<rect x="142" y="404" width="78" height="44" rx="10" fill="#e8730f" stroke="${K}" stroke-width="5"/><path d="M160 438 l10 -16 l11 12 l10 -18 l10 22" fill="none" stroke="#ffd23f" stroke-width="7" stroke-linejoin="round"/>`:''}
  ${k==='mae'?`<path d="M150 ${ty} l31 34 l31 -34" fill="#fff" stroke="${K}" stroke-width="5" stroke-linejoin="round"/><circle cx="181" cy="${ty+80}" r="14" fill="#ffd23f" stroke="${K}" stroke-width="4"/><path d="M175 ${ty+80} l6 -6 l6 6 l-6 6z" fill="${c.top}"/>`:''}
  ${k==='duda'?`<path d="M140 ${ty+60} q41 30 82 0 v40 q-41 30 -82 0z" fill="#fff" opacity=".9" stroke="${K}" stroke-width="4"/><path d="M162 ${ty+82} l10 10 l18 -20" stroke="${c.top}" stroke-width="7" fill="none"/>`:''}
- <rect x="42" y="176" width="26" height="54" rx="10" fill="${c.sk}" stroke="${K}" stroke-width="${W}"/><rect x="294" y="176" width="26" height="54" rx="10" fill="${c.sk}" stroke="${K}" stroke-width="${W}"/>
+ <g transform="translate(0 ${P.cabecaY||0}) rotate(${P.cabeca||0} 181 330)"><rect x="42" y="176" width="26" height="54" rx="10" fill="${c.sk}" stroke="${K}" stroke-width="${W}"/><rect x="294" y="176" width="26" height="54" rx="10" fill="${c.sk}" stroke="${K}" stroke-width="${W}"/>
  ${c.earring?`<circle cx="50" cy="240" r="12" fill="none" stroke="${c.earring}" stroke-width="6"/><circle cx="312" cy="240" r="12" fill="none" stroke="${c.earring}" stroke-width="6"/>`:''}
  <rect x="58" y="56" width="246" height="262" rx="26" fill="${c.sk}" stroke="${K}" stroke-width="${W}"/>
  <g clip-path="url(#h${id})"><rect x="262" y="56" width="50" height="270" fill="${c.skd}" opacity=".55"/><rect x="58" y="286" width="250" height="40" fill="${c.skd}" opacity=".45"/><rect x="72" y="150" width="10" height="56" rx="5" fill="#fff" opacity=".35"/></g>
@@ -43,15 +43,15 @@ function person(k,exName,o={}){const c=C[k],e={...E[exName],eye:{...E[exName].ey
  ${c.freck?`<g fill="#c97c55">${[[96,228],[110,236],[100,244],[262,228],[248,236],[258,244]].map(p=>`<circle cx="${p[0]}" cy="${p[1]}" r="4.5"/>`).join('')}</g>`:''}
  ${c.wr?`<path d="M96 210 q10 6 20 0 M246 210 q10 6 20 0 M150 288 q31 10 62 0" stroke="${c.skd}" stroke-width="4" fill="none"/>`:''}
  ${e.blush||e.sparkle||c.lips?`<ellipse cx="104" cy="240" rx="22" ry="11" fill="#ff7f8f" opacity=".5"/><ellipse cx="258" cy="240" rx="22" ry="11" fill="#ff7f8f" opacity=".5"/>`:''}
- ${(eye(132,150,e.eye)+eye(230,150,e.eye)).replaceAll('#3f8f3a',c.iris)}
+ ${(eye(132,150,e.eye)+eye(230,150,e.eye)).replaceAll('#3f8f3a',c.iris).replaceAll('#f4bf8e',c.sk)}
  ${c.lips&&!e.eye.closed&&!e.eye.sad?`<path d="M102 156 l-10 -8 M106 150 l-6 -12 M256 156 l10 -8 M252 150 l6 -12" stroke="${K}" stroke-width="5" stroke-linecap="round"/>`:''}
  ${brow(132,128+e.b[2],e.b[0],c.hc[2])}${brow(230,128+e.b[2],e.b[1],c.hc[2])}
  ${glasses}
  <path d="M176 222 q6 6 12 0" fill="none" stroke="${c.skd}" stroke-width="5" stroke-linecap="round"/>
  ${c.lips?mouth(e.m).replace('fill="none" stroke="'+K+'" stroke-width="9"','fill="none" stroke="#c22d4a" stroke-width="11"'):mouth(e.m)}
  ${e.sweat?`<path d="M300 96 q18 28 0 42 q-18 -14 0 -42z" fill="#8fe3ff" stroke="${K}" stroke-width="5"/>`:''}
- ${up?ARMS:''}</svg>`}
-function dog(ex,o={}){const sh=ex==='choque'||o.boca==='aberta';return `<svg viewBox="0 0 300 300" width="216" height="216">
+ </g>${up?ARMS:''}</svg>`}
+function dog(ex,o={}){const sh=['choque','medo'].includes(ex)||o.boca==='aberta'||o.boca==='media';return `<svg viewBox="0 0 300 300" width="216" height="216">
  <ellipse cx="150" cy="282" rx="110" ry="12" fill="#000" opacity=".22"/>
  <path d="M236 170 q40 -30 34 -70" stroke="${K}" stroke-width="22" fill="none" stroke-linecap="round"/><path d="M236 170 q40 -30 34 -70" stroke="#e8c48a" stroke-width="10" fill="none" stroke-linecap="round"/>
  <rect x="70" y="150" width="180" height="96" rx="20" fill="#e8c48a" stroke="${K}" stroke-width="${W}"/><rect x="180" y="160" width="50" height="40" rx="12" fill="#a8693a"/>
