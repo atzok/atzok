@@ -15,7 +15,7 @@
 ## Global Constraints
 - Video 1080×1920, 30 fps, 30–50 s total; capa PNG 1080×1920.
 - Background: purple radial gradient `#a07cf0 → #7046d0 55% → #4a2a9e`.
-- Characters: only `tavinho`, `mae`, `duda`, `vovo`, `pipoca`. Expressions: only `normal`, `choque`, `risada`, `choro`, `raiva`, `estrela`.
+- Characters: only `caetano`, `mae`, `duda`, `vovo`, `pipoca`. Expressions: only `normal`, `choque`, `risada`, `choro`, `raiva`, `estrela`.
 - Título: ≤ 50 characters, no `#`, starts with `E se`, `Quem` or the idea; one word in CAPS when possible.
 - Frame 0: close-up face already reacting (`choque` or `estrela`) with the title on top.
 - No "se inscreve" anywhere. Last line asks for a one-word comment ("Comenta …").
@@ -42,13 +42,21 @@
 - Test: `canal/test/personagens.test.mjs`
 
 **Interfaces:**
-- Produces (browser globals, also loadable in `node:vm`): `person(key, expr, opts?) -> string` (SVG), `dog(expr, opts?) -> string`, `C` (cast config), `E` (expressions). `opts = { boca?: 'auto'|'aberta'|'fechada', piscando?: boolean }`. `'aberta'` draws mouth `o`; `'fechada'` draws `smile`; `'auto'` uses the expression's mouth.
+- Produces (browser globals, also loadable in `node:vm`): `person(key, expr, opts?) -> string` (SVG), `dog(expr, opts?) -> string`, `C` (cast config), `E` (expressions). `opts = { boca?: 'auto'|'aberta'|'fechada', piscando?: boolean, pose?: {bracoE?:number, bracoD?:number, maoE?:'aberta'|'fechada', maoD?:'aberta'|'fechada', pernaE?:number, pernaD?:number} }` (angles in degrees, override the expression's arms; legs rotate at the hip). `'aberta'` draws mouth `o`; `'fechada'` draws `smile`; `'auto'` uses the expression's mouth.
 
-- [ ] **Step 1: Write failing test** — load `lib.js` + `personagens.js` into one `vm` context; assert for every cast key × every expression `person()` returns a string starting with `<svg` and containing `</svg>`; assert `person('tavinho','normal',{boca:'aberta'})` contains `#6e1626` (open mouth fill) and `{boca:'fechada'}` does not; assert `{piscando:true}` output contains no `#3f8f3a` iris.
+- [ ] **Step 1: Write failing test** — load `lib.js` + `personagens.js` into one `vm` context; assert for every cast key × every expression `person()` returns a string starting with `<svg` and containing `</svg>`; assert `person('caetano','normal',{boca:'aberta'})` contains `#6e1626` (open mouth fill) and `{boca:'fechada'}` does not; assert `{piscando:true}` output contains no `#3f8f3a` iris.
 - [ ] **Step 2:** `node --test canal/test/` → FAIL (file missing).
 - [ ] **Step 3:** Implement the move and the `opts` handling (blink = render `eye(...,{closed:1})`).
 - [ ] **Step 4:** `node --test canal/test/` → PASS; render `familia.html` and confirm it looks identical to `familia.png`.
 - [ ] **Step 5:** Commit `feat(canal): character module with mouth and blink control`.
+
+### Task 1b: Cenários
+
+**Files:** Create `canal/personagens/cenarios.js`; Test `canal/test/cenarios.test.mjs`
+
+**Interfaces:** Produces browser/vm global `cenario(nome) -> string` (SVG 1080×1920, ground line at y=1500) and `CENARIOS = ['rua','sala','cozinha','quarto','parque','escola']`.
+
+- [ ] Test: every name returns `<svg`…`</svg>`; unknown name throws. Implement, render a gallery PNG and check visually. Commit `feat(canal): scene backgrounds`.
 
 ### Task 2: Roteiro (prompt, parse, validate)
 
@@ -58,13 +66,13 @@
 
 **Interfaces:**
 - Produces:
-  - `type Roteiro = { tema, titulo, capa:{linha1, linha2, personagem, expressao}, cenas:[{personagem, expressao, fala}], comentario }`
+  - `type Roteiro = { tema, titulo, capa:{linha1, linha2, personagem, expressao}, cenas:[{personagem, expressao, cenario, fala}], comentario }`
   - `promptRoteiro(tema: string) -> string` — Portuguese prompt embedding every Global Constraint and asking for JSON only, 6–10 cenas, first cena `choque`/`estrela`, last fala = `"Comenta <comentario>!"`.
   - `extrairJSON(texto: string) -> object` — throws `Error('JSON inválido')`.
   - `validarRoteiro(r) -> string[]` — list of problems, empty = ok.
   - `gerarRoteiro(tema, ia = chamarIA) -> Promise<Roteiro>` — `chamarIA(prompt)` spawns `tools/ia.sh`; on invalid JSON or problems, retries once with the problems appended; then throws.
 
-- [ ] **Step 1: Failing tests**: `extrairJSON('bla {"a":1} bla')` → `{a:1}`; `extrairJSON('nada')` throws; `validarRoteiro` flags: título 51 chars, título with `#`, título containing `Roblox`, unknown personagem `tio`, unknown expressão `medo`, first cena `normal`, last fala not starting with `Comenta`, any fala containing `inscrev`; valid fixture → `[]`. `gerarRoteiro` with fake `ia` returning broken then valid → resolves; broken twice → rejects.
+- [ ] **Step 1: Failing tests**: `extrairJSON('bla {"a":1} bla')` → `{a:1}`; `extrairJSON('nada')` throws; `validarRoteiro` flags: título 51 chars, título with `#`, título containing `Roblox`, unknown personagem `tio`, unknown expressão `medo`, unknown cenário `lua`, first cena `normal`, last fala not starting with `Comenta`, any fala containing `inscrev`; valid fixture → `[]`. `gerarRoteiro` with fake `ia` returning broken then valid → resolves; broken twice → rejects.
 - [ ] **Step 2:** run → FAIL. **Step 3:** implement. **Step 4:** run → PASS.
 - [ ] **Step 5:** Smoke: `node -e "import('./canal/fabrica/roteiro.mjs').then(m=>m.gerarRoteiro('E se a vovó virasse gamer').then(r=>console.log(JSON.stringify(r,null,1))))"` → valid roteiro printed.
 - [ ] **Step 6:** Commit `feat(canal): roteiro generation and validation`.
@@ -92,11 +100,11 @@
 **Interfaces:**
 - Consumes: `Roteiro` (Task 2), `envelope` (Task 3).
 - Produces:
-  - `vozes.json`: `{ "tavinho": "<voice_id>", "mae": "...", "duda": "...", "vovo": "...", "pipoca": "<voice_id or same as tavinho>" }` — pick via `GET https://api.elevenlabs.io/v1/voices` (send a dummy `xi-api-key`; proxy replaces it): child-like voice for tavinho, adult female for mae, teen female for duda, elderly female for vovo.
+  - `vozes.json`: `{ "caetano": "<voice_id>", "mae": "...", "duda": "...", "vovo": "...", "pipoca": "<voice_id or same as caetano>" }` — pick via `GET https://api.elevenlabs.io/v1/voices` (send a dummy `xi-api-key`; proxy replaces it): child-like voice for caetano, adult female for mae, teen female for duda, elderly female for vovo.
   - `sintetizar(texto, personagem, saidaMp3, fetchImpl = fetch) -> Promise<number>` — `POST /v1/text-to-speech/{id}` with `model_id: "eleven_multilingual_v2"`; returns duration in seconds via `ffprobe`. Throws `Error('Voz falhou na fala N: …')` on non-200.
   - `montarAudio(mp3s: string[], timeline, saidaWav) -> Promise<number[][]>` — ffmpeg places each mp3 at its cena `inicio/fps` (adelay + amix), writes 44.1 kHz WAV; returns per-cena envelopes (decode each to s16le mono 8 kHz, call `envelope`).
 
-- [ ] **Step 1: Failing tests**: fake `fetchImpl` returning 429 → `sintetizar` rejects with message containing `429`; integration (skipped if `SKIP_NET=1`): `sintetizar('Oi, vovó!','tavinho',tmp)` → file exists, duration between 0.3 and 5.
+- [ ] **Step 1: Failing tests**: fake `fetchImpl` returning 429 → `sintetizar` rejects with message containing `429`; integration (skipped if `SKIP_NET=1`): `sintetizar('Oi, vovó!','caetano',tmp)` → file exists, duration between 0.3 and 5.
 - [ ] **Step 2:** FAIL. **Step 3:** implement + fill `vozes.json`. **Step 4:** PASS.
 - [ ] **Step 5:** Commit `feat(canal): ElevenLabs voices and audio track`.
 
@@ -110,7 +118,7 @@
 - Consumes: `person/dog` (Task 1), timeline (Task 3), envelopes (Task 4).
 - Produces:
   - In `cena.js` (browser): `window.setup({timeline, envelopes, roteiro})`, `window.renderFrame(f)`, `window.renderCapa()`.
-  - Frame rules: 1080×1920 purple background; speaking character centered at ~70% height, others of the cena not needed (one on screen at a time); mouth `aberta` when envelope > 0.25 else `fechada`; blink 4 frames every 90 frames; vertical bounce `sin` ±8 px; legenda white 64 px Arial Black with 8 px black stroke, centered at y≈1150, wrapped to ≤ 3 lines inside 80 px side margins.
+  - Frame rules: 1080×1920 purple background; cena's `cenario(...)` behind; speaking character standing on the ground line (one on screen at a time); talking gestures: arms alternate small waves and hands open/close every 15 frames while speaking; mouth `aberta` when envelope > 0.25 else `fechada`; blink 4 frames every 90 frames; vertical bounce `sin` ±8 px; legenda white 64 px Arial Black with 8 px black stroke, centered at y≈1150, wrapped to ≤ 3 lines inside 80 px side margins.
   - Frame 0..14 and the loop beat: close-up (character scaled ×2.2, face filling the top half) with `titulo` in yellow `#ffd23f` 84 px, black stroke, at top.
   - Capa: same close-up, `capa.linha1` white / `capa.linha2` yellow, 2 lines, character in `capa.expressao`.
   - `render.mjs`: `renderVideo({timeline, envelopes, roteiro, audioWav, saidaMp4}) -> Promise<void>` (Playwright page 1080×1920 DPR 1 → PNG per frame piped to `ffmpeg -f image2pipe -r 30 -i - -i audio -c:v libx264 -pix_fmt yuv420p -c:a aac -shortest`; writes to `saida.tmp.mp4` then renames); `renderCapa({roteiro, saidaPng}) -> Promise<void>`.

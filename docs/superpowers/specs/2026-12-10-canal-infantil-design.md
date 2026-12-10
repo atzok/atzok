@@ -26,13 +26,17 @@ Criar do zero um canal **família / público geral** de YouTube Shorts (**não**
 
 ## Elenco (aprovado)
 Arquivos em `canal/personagens/` (`lib.js` traz olhos, bocas, sobrancelhas e expressões; `familia.html` traz os personagens):
-- **Tavinho (7):** protagonista, cabelo castanho arrepiado, sardas, moletom laranja.
+- **Caetano "Caê" (7):** protagonista, cabelo castanho arrepiado, sardas, moletom laranja.
 - **Mamãe Lu:** morena, coque cacheado, argolas, blusa coral, calça verde.
 - **Duda (13):** irmã, cabelo rosa, fone no pescoço, moletom azul.
 - **Vovó Zizi:** coque branco, óculos dourados, pérolas, casaquinho verde-menta e saia.
 - **Pipoca:** cachorro em estilo bloco, coleira vermelha.
 
+Corpo animável: boca abre e fecha, olhos piscam, mãos abrem, fecham e gesticulam, braços e pernas se mexem (andar, pular, acenar).
 Expressões: normal, choque, risada, choro, raiva, estrela. Cada parte é uma peça separada, o que permite animar.
+## Cenários
+Cada cena acontece num cenário desenhado em código, no mesmo estilo (contorno grosso, cores chapadas, sem muito detalhe): **rua** (casinhas e prédios), **sala**, **cozinha**, **quarto**, **parque**, **escola**. O roteiro escolhe o cenário por cena. O roxo é a cor de fundo da capa e do close do primeiro quadro.
+
 Fundo padrão: **roxo** (degradê #a07cf0 → #7046d0 → #4a2a9e).
 
 ## Molde do episódio (30–50 s, 1080×1920)
