@@ -23,3 +23,5 @@ test('gerarRoteiro tenta de novo uma vez',async()=>{let n=0;const r=await gerarR
 
 test('capa validada',()=>{assert.equal(mut(r=>r.capa.personagem='tio').length,1);assert.equal(mut(r=>r.capa.expressao='normal').length,1);assert.ok(mut(r=>delete r.capa).length>=1);assert.equal(mut(r=>r.capa.linha2='').length,1)});
 test('fala longa demais',()=>{assert.equal(mut(r=>{r.cenas[1].fala='Comenta '+'x'.repeat(130)}).length,1)});
+test('objeto desconhecido na cena é apontado',()=>{const r={titulo:'x',cenas:[{personagem:'duda',expressao:'choque',cenario:'sala',fala:'oi',objetos:['foguete']}]};
+ assert.ok(validarRoteiro(r).some(p=>p.includes('objeto desconhecido')))});

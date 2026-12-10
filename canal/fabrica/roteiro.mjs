@@ -2,6 +2,7 @@
 import {execFile} from 'node:child_process';import {fileURLToPath} from 'node:url';
 export const PERSONAGENS=['caetano','mae','duda','vovo','pipoca'];
 export const EXPRESSOES=['normal','choque','risada','choro','raiva','estrela'];
+export const OBJETOS=['bolo','presente','bola','livro','celular','pizza','planta','controle','mochila','balao','panela','tv'];
 export const CENARIOS=['rua','sala','cozinha','quarto','parque','escola'];
 const MARCAS=/roblox|minecraft|fortnite|free ?fire|youtube|tiktok|disney|pok[eé]mon|smurf|mario|sonic|barbie|marvel|netflix/i;
 const IA=fileURLToPath(new URL('../../tools/ia.sh',import.meta.url));
@@ -34,6 +35,7 @@ export function validarRoteiro(r){const p=[];const t=r?.titulo||'';
  r.cenas.forEach((c,i)=>{if(!PERSONAGENS.includes(c.personagem))p.push(`cena ${i+1}: personagem desconhecido "${c.personagem}"`);
   if(!EXPRESSOES.includes(c.expressao))p.push(`cena ${i+1}: expressão desconhecida "${c.expressao}"`);
   if(!CENARIOS.includes(c.cenario))p.push(`cena ${i+1}: cenário desconhecido "${c.cenario}"`);
+  for(const o of c.objetos||[])if(!OBJETOS.includes(o))p.push(`cena ${i+1}: objeto desconhecido "${o}"`);
   if(!c.fala)p.push(`cena ${i+1}: sem fala`);if((c.fala||'').length>120)p.push(`cena ${i+1}: fala com ${c.fala.length} caracteres (máx 120)`)});
  const cp=r.capa||{};if(!cp.linha1||!cp.linha2)p.push('capa precisa de linha1 e linha2');if(!PERSONAGENS.includes(cp.personagem))p.push(`capa: personagem desconhecido "${cp.personagem}"`);if(!['choque','estrela'].includes(cp.expressao))p.push('capa: expressão precisa ser choque ou estrela');
  const total=r.cenas.reduce((n,c)=>n+(c.fala||'').length,0);

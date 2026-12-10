@@ -5,3 +5,6 @@ test('envelope metade alta',()=>{const pcm=new Int16Array(8000);for(let i=4000;i
 test('timeline',()=>{const r={cenas:[{personagem:'caetano',expressao:'choque',cenario:'sala',fala:'a'},{personagem:'mae',expressao:'normal',cenario:'rua',fala:'b'}]};
  const t=montarTimeline(r,[1,2],30);assert.equal(t.cenas[0].inicio,0);assert.equal(t.cenas[0].fim,30);assert.equal(t.cenas[1].inicio,36);assert.equal(t.cenas[1].fim,96);
  assert.deepEqual([t.loop.inicio,t.loop.fim],[102,120]);assert.equal(t.totalFrames,120);assert.equal(t.loop.personagem,'caetano');assert.equal(t.loop.cenario,'sala')});
+import {eventosSfx} from '../fabrica/timeline.mjs';
+test('efeitos automáticos: whoosh na troca de cenário, boing no choque, latido do Pipoca',()=>{const r={cenas:[{personagem:'duda',expressao:'choque',cenario:'sala',fala:'a'},{personagem:'pipoca',expressao:'normal',cenario:'rua',fala:'b'}]};
+ const ev=eventosSfx(montarTimeline(r,[1,1],30)).map(e=>e.sfx);assert.deepEqual(ev.sort(),['boing','latido','whoosh'])});

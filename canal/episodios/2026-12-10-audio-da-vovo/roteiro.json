@@ -1,0 +1,18 @@
+{
+  "tema": "Vovó mandou um áudio de dez minutos no grupo da família",
+  "titulo": "O ÁUDIO de 10 minutos da vovó",
+  "capa": {"linha1": "ÁUDIO DE", "linha2": "10 MINUTOS!", "personagem": "duda", "expressao": "choque"},
+  "cenas": [
+    {"personagem": "duda", "expressao": "choque", "cenario": "sala", "objetos": ["celular"], "fala": "Gente, a vovó mandou um áudio de DEZ minutos no grupo da família!"},
+    {"personagem": "mae", "expressao": "risada", "cenario": "sala", "fala": "Dez minutos? Deve ser a receita do bolo de novo."},
+    {"personagem": "caetano", "expressao": "estrela", "cenario": "sala", "fala": "Coloca no viva-voz, Duda! Eu quero ouvir tudo!"},
+    {"personagem": "vovo", "expressao": "normal", "cenario": "cozinha", "objetos": ["panela", "bolo"], "fala": "Oi, família... tô aqui na cozinha... cadê meu óculos..."},
+    {"personagem": "pipoca", "expressao": "choque", "cenario": "cozinha", "fala": "Au! Ela vai falar de mim no áudio? Eu sou famoso!"},
+    {"personagem": "vovo", "expressao": "risada", "cenario": "cozinha", "fala": "Pipoca, sai daí! Não é com você, é com o pessoal do grupo!"},
+    {"personagem": "duda", "expressao": "raiva", "cenario": "sala", "objetos": ["celular"], "fala": "Vó, são oito minutos só de barulho de panela!"},
+    {"personagem": "caetano", "expressao": "choque", "cenario": "sala", "fala": "Espera! No final ela disse que tem bolo pra quem chegar primeiro!"},
+    {"personagem": "mae", "expressao": "estrela", "cenario": "rua", "objetos": ["balao"], "fala": "Corre, família! Ninguém fica sem bolo!"},
+    {"personagem": "caetano", "expressao": "risada", "cenario": "rua", "fala": "Comenta BOLO se a sua vó também manda áudio gigante!"}
+  ],
+  "comentario": "BOLO"
+}

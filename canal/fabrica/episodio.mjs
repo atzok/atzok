@@ -1,6 +1,6 @@
 // CLI: node canal/fabrica/episodio.mjs roteiro "<tema>"  |  produzir <pasta-do-episodio>
 import fs from 'node:fs';import path from 'node:path';import {fileURLToPath} from 'node:url';
-import {gerarRoteiro,validarRoteiro} from './roteiro.mjs';import {montarTimeline} from './timeline.mjs';import {sintetizar,montarAudio} from './voz.mjs';
+import {gerarRoteiro,validarRoteiro} from './roteiro.mjs';import {montarTimeline,eventosSfx} from './timeline.mjs';import {arquivoSfx} from './sfx.mjs';import {sintetizar,montarAudio} from './voz.mjs';
 import {renderVideo,renderCapa} from './render.mjs';import {checklist} from './checklist.mjs';
 const RAIZ=fileURLToPath(new URL('../episodios/',import.meta.url));
 export const slug=(t)=>t.normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'').slice(0,40).replace(/-$/,'');
@@ -12,7 +12,8 @@ export async function cmdProduzir(dir){const r=JSON.parse(fs.readFileSync(path.j
  if(p.length)throw new Error('Roteiro inválido: '+p.join('; '));const aud=path.join(dir,'audio');fs.mkdirSync(aud,{recursive:true});
  const mp3s=[],dur=[];for(const [i,c] of r.cenas.entries()){const m=path.join(aud,`${String(i+1).padStart(2,'0')}-${c.personagem}.mp3`);
   try{dur.push(await sintetizar(c.fala,c.personagem,m))}catch(e){throw new Error(`Fala ${i+1}: ${e.message}`)}mp3s.push(m)}
- const t=montarTimeline(r,dur,30);checarDuracao(t.totalFrames/30);const wav=path.join(aud,'trilha.wav');const env=montarAudio(mp3s,t,wav);
+ const t=montarTimeline(r,dur,30);checarDuracao(t.totalFrames/30);const wav=path.join(aud,'trilha.wav');const sfx=eventosSfx(t).map(e=>({...e,arq:arquivoSfx(e.sfx)})).filter(e=>fs.existsSync(e.arq)),mus=arquivoSfx('musica');
+ const env=montarAudio(mp3s,t,wav,{sfx,musica:fs.existsSync(mus)?mus:null});
  await renderVideo({timeline:t,envelopes:env,roteiro:r,audioWav:wav,saidaMp4:path.join(dir,'video.mp4')});
  await renderCapa({roteiro:r,saidaPng:path.join(dir,'capa.png')});
  fs.writeFileSync(path.join(dir,'titulo.txt'),r.titulo+'\n');fs.writeFileSync(path.join(dir,'checklist.md'),checklist(r));return {segundos:t.totalFrames/30}}

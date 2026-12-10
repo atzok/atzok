@@ -18,8 +18,10 @@ export async function sintetizar(texto,personagem,saidaMp3,fetchImpl=curlFetch){
  const p=v.pitch||1;ff('-i',bruto,'-af',p===1?'anull':`asetrate=${Math.round(44100*p)},aresample=44100,atempo=${(1/p).toFixed(4)}`,saidaMp3);fs.unlinkSync(bruto);fs.writeFileSync(marca,chave);
  return duracao(saidaMp3)}
 
-export function montarAudio(mp3s,timeline,saidaWav){const fps=timeline.fps;
- const filtros=mp3s.map((_,i)=>`[${i}:a]adelay=${Math.round(timeline.cenas[i].inicio/fps*1000)}:all=1[a${i}]`).join(';');
- ff(...mp3s.flatMap(m=>['-i',m]),'-filter_complex',`${filtros};${mp3s.map((_,i)=>`[a${i}]`).join('')}amix=inputs=${mp3s.length}:normalize=0,apad=whole_dur=${timeline.totalFrames/fps}[s]`,'-map','[s]','-ar','44100','-t',String(timeline.totalFrames/fps),saidaWav);
+export function montarAudio(mp3s,timeline,saidaWav,{sfx=[],musica=null,volMusica=0.12}={}){const fps=timeline.fps,dur=timeline.totalFrames/fps;
+ const ent=[...mp3s.map((m,i)=>({arq:m,ms:Math.round(timeline.cenas[i].inicio/fps*1000),vol:1})),...sfx.map(e=>({arq:e.arq,ms:Math.round(e.frame/fps*1000),vol:e.vol??1}))];
+ const filtros=ent.map((e,i)=>`[${i}:a]aresample=44100,aformat=channel_layouts=mono,volume=${e.vol},adelay=${e.ms}:all=1[a${i}]`);let n=ent.length,entradas=ent.flatMap(e=>['-i',e.arq]);
+ if(musica){entradas.push('-stream_loop','-1','-i',musica);filtros.push(`[${n}:a]aresample=44100,aformat=channel_layouts=mono,volume=${volMusica},atrim=0:${dur},afade=t=out:st=${Math.max(0,dur-1.5)}:d=1.5[a${n}]`);n++}
+ ff(...entradas,'-filter_complex',`${filtros.join(';')};${Array.from({length:n},(_,i)=>`[a${i}]`).join('')}amix=inputs=${n}:normalize=0,alimiter=limit=0.95,apad=whole_dur=${dur}[s]`,'-map','[s]','-ar','44100','-t',String(dur),saidaWav);
  return mp3s.map(m=>{const pcm=execFileSync('ffmpeg',['-loglevel','error','-i',m,'-f','s16le','-ac','1','-ar','8000','-'],{maxBuffer:1e8});
   return envelope(new Int16Array(pcm.buffer,pcm.byteOffset,pcm.length>>1),8000,fps)})}

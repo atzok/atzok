@@ -6,14 +6,14 @@
 - Vozes aprovadas para uso (`canal/fabrica/vozes.json`): Caê = Caetano, Mamãe = Mamãe, Pipoca = Ätzøk (vozes da conta); Duda = Nandinha, Vovó = Bianca (biblioteca). ElevenLabs no plano Creator (121 mil créditos/mês). Um vídeo de 40 s custa cerca de 600 créditos. Falas já geradas são reaproveitadas (não gastam de novo).
 - Episódio 1 (Pipoca falando) feito com as vozes antigas; não refazer por enquanto.
 
-## Próxima sessão (pedido do dono)
-1. **Melhorar a animação antes do vídeo novo:**
-   - Movimento mais vivo: corpo inclina e balança, braços gesticulam mais, pulo nas reações (choque, estrela), personagem entra e sai de cena.
-   - Mais de um personagem em cena quando a conversa é entre dois (quem fala fica em destaque).
-   - Transições entre cenas (corte com whoosh, zoom rápido).
-   - Cenas mais caprichadas (objetos ligados ao tema, profundidade).
-2. **Efeitos sonoros:** whoosh na troca de cena, boing ou pop no susto, latido do Pipoca, risadas, e música de fundo baixinha. Gerar uma vez com a ElevenLabs (sound generation), guardar em `canal/sfx/` e reutilizar para sempre (não gerar por vídeo).
-3. **Vídeo novo** com as vozes novas: Claude escreve o roteiro (as IAs gratuitas escreveram mal), o dono aprova, depois produz.
+## Feito em 10/12
+- Animação nova (`canal/fabrica/cena.js`): corpo inclina e balança, braços gesticulam, pulo com achatamento no choque e na estrela, risada sacode; elenco de até 3 por cenário (quem fala em destaque, os outros menores e mais escuros, reagem ao choque e à risada); entram e saem pelos lados; troca de cenário com zoom rápido e flash; fundo com leve zoom, vinheta e objetos (`objetos` em cada cena, lista em `roteiro.mjs`/`personagens/objetos.js`).
+- Efeitos em `canal/sfx/` (whoosh, boing, pop, latido, risada, música de 20 s em loop), gerados uma vez (`node canal/fabrica/sfx.mjs` só gera o que falta). Entram sozinhos na trilha: whoosh na troca de cenário, boing no choque, pop na estrela, latido quando o Pipoca entra, risada no fim das falas com risada, música baixinha (12%).
+- Roteiro do vídeo novo escrito: `canal/episodios/2026-12-10-audio-da-vovo/roteiro.json` (521 caracteres, cerca de 37 s).
+
+## Próxima sessão
+1. Se o dono aprovou o roteiro: `node canal/fabrica/episodio.mjs produzir canal/episodios/2026-12-10-audio-da-vovo` (cerca de 550 créditos).
+2. Ver o vídeo e ajustar volume dos efeitos/música se preciso (sem gerar de novo).
 
 ## Regras de economia
 - Créditos da ElevenLabs: nada de testes repetidos; efeitos gerados uma única vez.
