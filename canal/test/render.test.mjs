@@ -9,7 +9,8 @@ test('vídeo 1080x1920 com a duração da timeline',async()=>{const wav=path.joi
  const mp4=path.join(tmp,'v.mp4');await renderVideo({timeline,envelopes,roteiro,audioWav:wav,saidaMp4:mp4});
  assert.equal(probe(mp4,'stream=width,height').split('\n')[0],'1080,1920');assert.ok(Math.abs(+probe(mp4,'format=duration')-timeline.totalFrames/30)<0.2)});
 test('capa 1080x1920',async()=>{const png=path.join(tmp,'c.png');await renderCapa({roteiro,saidaPng:png});assert.equal(probe(png,'stream=width,height'),'1080,1920')});
-test('legenda longa: até 3 linhas e dentro da margem',async()=>{const r=structuredClone(roteiro);r.cenas[0].fala='palavra '.repeat(25).trim();
+test('legenda e título dentro da área segura (x 130-888, y 288-1248)',async()=>{const r=structuredClone(roteiro);r.cenas[0].fala='palavra '.repeat(25).trim();
  const {browser,page}=await abrirCena({timeline,envelopes,roteiro:r});await page.evaluate(()=>renderFrame(20));
- const m=await page.evaluate(()=>{const e=document.querySelector('#legenda'),b=e.getBoundingClientRect(),lh=parseFloat(getComputedStyle(e).lineHeight);return {linhas:Math.round(b.height/lh),x0:b.left,x1:b.right}});
- await browser.close();assert.ok(m.linhas<=3,JSON.stringify(m));assert.ok(m.x0>=80&&m.x1<=1000,JSON.stringify(m))});
+ const m=await page.evaluate(()=>{const e=document.querySelector('#legenda'),b=e.getBoundingClientRect(),lh=parseFloat(getComputedStyle(e).lineHeight);return {linhas:Math.round(b.height/lh),x0:b.left,x1:b.right,y0:b.top,y1:b.bottom}});
+ const t0=await page.evaluate(()=>{renderFrame(0);const b=document.querySelector('#titulo').getBoundingClientRect();return {y0:b.top,y1:b.bottom,x0:b.left,x1:b.right}});
+ await browser.close();assert.ok(m.linhas<=3,JSON.stringify(m));for(const q of [m,t0])assert.ok(q.x0>=130&&q.x1<=888&&q.y0>=288&&q.y1<=1248,JSON.stringify(q))});
