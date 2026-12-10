@@ -1,0 +1,42 @@
+// Cenários desenhados em código, 1080x1920, chão em y=1500. Estilo: contorno grosso, cores chapadas.
+const CENARIOS=['rua','sala','cozinha','quarto','parque','escola'];
+const _K='#16161d',_S=8;
+const _r=(x,y,w,h,f,rx=0,sw=_S)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${rx}" fill="${f}" stroke="${_K}" stroke-width="${sw}"/>`;
+const _janela=(x,y,w,h,ceu='#8fd8ff')=>_r(x,y,w,h,ceu,10)+`<path d="M${x+w/2} ${y} v${h} M${x} ${y+h/2} h${w}" stroke="${_K}" stroke-width="${_S}"/><path d="M${x+18} ${y+20} l40 -0 M${x+18} ${y+36} l24 0" stroke="#fff" stroke-width="8" stroke-linecap="round" opacity=".7"/>`;
+const _nuvem=(x,y,s=1)=>`<g transform="translate(${x} ${y}) scale(${s})" fill="#fff" stroke="${_K}" stroke-width="6"><rect x="0" y="30" width="200" height="60" rx="30"/><rect x="40" y="0" width="90" height="80" rx="40"/><rect x="100" y="14" width="80" height="70" rx="35"/></g>`;
+const _arvore=(x,y,s=1)=>`<g transform="translate(${x} ${y}) scale(${s})">${_r(-22,120,44,180,'#8a5528',6)}${_r(-110,-60,220,200,'#3fae4a',40)}${_r(-70,-120,140,110,'#56c45e',36)}<rect x="-80" y="-40" width="40" height="60" rx="14" fill="#7ed67f"/></g>`;
+function _ceu(c1='#8fd8ff',c2='#d8f3ff'){return `<defs><linearGradient id="ceu" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${c1}"/><stop offset="1" stop-color="${c2}"/></linearGradient></defs><rect width="1080" height="1920" fill="url(#ceu)"/>`}
+function _parede(cor,listra){return `<rect width="1080" height="1500" fill="${cor}"/>${listra?Array.from({length:14},(_,i)=>`<rect x="${i*80}" y="0" width="40" height="1500" fill="${listra}" opacity=".35"/>`).join(''):''}<rect x="0" y="1440" width="1080" height="60" fill="#fff" stroke="${_K}" stroke-width="${_S}"/>`}
+function _piso(cor,cor2){return `<rect x="0" y="1500" width="1080" height="420" fill="${cor}" stroke="${_K}" stroke-width="${_S}"/>`+Array.from({length:9},(_,i)=>`<path d="M${i*130} 1500 L${i*130-60} 1920" stroke="${cor2}" stroke-width="8"/>`).join('')}
+const _CEN={
+rua:()=>_ceu()+_nuvem(80,160)+_nuvem(700,260,.8)+
+ [[0,520,200,'#ff9f6b'],[210,640,170,'#6bb7ff'],[700,560,180,'#ffd166'],[890,700,190,'#8fd18a']].map(([x,y,w,c])=>_r(x,y,w,1460-y,c,4)+Array.from({length:Math.floor((1400-y)/120)},(_,i)=>_r(x+30,y+40+i*120,46,60,'#fff7c2',6,5)+_r(x+w-76,y+40+i*120,46,60,'#fff7c2',6,5)).join('')).join('')+
+ [[380,'#ff6f61','#ffd9a8'],[560,'#4f8de8','#fff1d6']].map(([x,t,c])=>_r(x+10,1050,160,410,c,4)+`<path d="M${x-10} 1060 L${x+90} 940 L${x+190} 1060Z" fill="${t}" stroke="${_K}" stroke-width="${_S}" stroke-linejoin="round"/>`+_r(x+60,1300,60,160,'#8a5528',6)+_janela(x+30,1120,110,100)).join('')+
+ _r(-10,1450,1100,110,'#c9c9d6',0)+Array.from({length:9},(_,i)=>`<path d="M${i*130} 1450 v110" stroke="#9a9aab" stroke-width="6"/>`).join('')+
+ `<rect x="-10" y="1560" width="1100" height="370" fill="#4a4a5a" stroke="${_K}" stroke-width="${_S}"/>`+Array.from({length:6},(_,i)=>`<rect x="${i*200+30}" y="1730" width="120" height="22" rx="6" fill="#ffd23f"/>`).join(''),
+sala:()=>_parede('#ffe6b8','#ffd28a')+_janela(90,520,300,320)+_r(640,480,300,220,'#fff',6)+`<path d="M670 660 l80 -90 l60 60 l40 -40 l60 70z" fill="#56c45e" stroke="${_K}" stroke-width="5"/><circle cx="880" cy="540" r="26" fill="#ffd23f" stroke="${_K}" stroke-width="5"/>`+
+ _r(560,1180,460,200,'#ff6f61',30)+_r(540,1120,90,330,'#e8574a',24)+_r(950,1120,90,330,'#e8574a',24)+_r(600,1280,380,120,'#ff8a7d',20)+_r(600,1100,380,110,'#ff8a7d',24)+
+ _r(130,1000,18,440,'#16161d',4)+`<path d="M60 1000 L220 1000 L180 880 L100 880Z" fill="#ffd23f" stroke="${_K}" stroke-width="${_S}" stroke-linejoin="round"/>`+_r(70,1430,140,24,'#8a5528',8)+
+ _piso('#c98a52','#a86f3e')+`<ellipse cx="540" cy="1690" rx="420" ry="110" fill="#4fb6c9" stroke="${_K}" stroke-width="${_S}"/><ellipse cx="540" cy="1690" rx="300" ry="70" fill="none" stroke="#fff" stroke-width="8" opacity=".6"/>`,
+cozinha:()=>`<rect width="1080" height="1500" fill="#dff4ff"/>`+Array.from({length:12},(_,i)=>Array.from({length:6},(_,j)=>`<rect x="${i*90}" y="${720+j*90}" width="90" height="90" fill="none" stroke="#a9d6ee" stroke-width="5"/>`).join('')).join('')+
+ _janela(380,300,320,300)+_r(70,300,240,300,'#ffbf5e',10)+_r(770,300,240,300,'#ffbf5e',10)+`<path d="M190 300 v300 M890 300 v300" stroke="${_K}" stroke-width="6"/>`+
+ _r(40,560,400,30,'#c98a52',4)+_r(-10,1100,700,400,'#ffbf5e',6)+_r(-20,1060,720,60,'#f2f2f7',8)+[60,290,520].map(x=>_r(x,1160,180,280,'#ffcf80',8)+_r(x+130,1290,16,40,_K,6,0)).join('')+
+ _r(300,980,120,90,'#8fd8ff',20)+_r(330,960,60,30,'#5ab0e0',10)+
+ _r(740,700,300,800,'#f2f2f7',30)+`<path d="M740 1000 h300" stroke="${_K}" stroke-width="${_S}"/>`+_r(770,820,20,120,'#c9c9d6',8,5)+_r(770,1060,20,160,'#c9c9d6',8,5)+_r(860,760,70,70,'#ff6f61',8,5)+
+ `<rect x="0" y="1500" width="1080" height="420" fill="#fff" stroke="${_K}" stroke-width="${_S}"/>`+Array.from({length:9},(_,i)=>Array.from({length:4},(_,j)=>(i+j)%2?`<rect x="${i*120}" y="${1500+j*105}" width="120" height="105" fill="#4fb6c9"/>`:'').join('')).join(''),
+quarto:()=>_parede('#bfe6ff','#a3d8ff')+_janela(680,420,300,300,'#1d2a5a')+`<circle cx="900" cy="500" r="36" fill="#fff36b" stroke="${_K}" stroke-width="5"/>${[[740,470],[790,640],[930,650]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="7" fill="#fff"/>`).join('')}`+
+ _r(90,420,220,300,'#ff6f61',10)+`<path d="${'M200 480 l18 40 l44 4 l-34 28 l12 44 l-40 -24 l-40 24 l12 -44 l-34 -28 l44 -4z'}" fill="#ffd23f" stroke="${_K}" stroke-width="5"/>`+
+ _r(60,860,360,24,'#8a5528',6)+_r(90,790,60,70,'#4f8de8',10)+_r(170,760,50,100,'#ffd23f',10)+_r(240,800,110,60,'#56c45e',30)+
+ _r(480,1160,560,240,'#4f8de8',20)+_r(480,1060,120,400,'#3466c4',16)+_r(620,1120,150,80,'#fff',30)+_r(560,1220,480,160,'#ffd23f',16)+`<path d="M600 1260 h420 M600 1320 h420" stroke="#f0a91c" stroke-width="8"/>`+
+ _piso('#9ad3a0','#86c08c')+`<rect x="80" y="1600" width="420" height="200" rx="40" fill="#ff8fb1" stroke="${_K}" stroke-width="${_S}"/>`,
+parque:()=>_ceu('#7fd0ff','#e0f6ff')+`<circle cx="880" cy="260" r="90" fill="#ffd23f" stroke="${_K}" stroke-width="${_S}"/>`+_nuvem(90,200)+
+ `<path d="M-20 1220 Q270 1080 560 1220 T1100 1200 L1100 1500 L-20 1500Z" fill="#6fcf6a" stroke="${_K}" stroke-width="${_S}"/>`+_arvore(180,1060,1.1)+_arvore(900,1080,1)+
+ _r(620,1000,20,460,'#e8463c',4)+_r(820,1000,20,460,'#e8463c',4)+_r(600,980,260,40,'#e8463c',10)+_r(690,1140,80,24,'#ffd23f',8)+`<path d="M700 1020 v120 M760 1020 v120" stroke="${_K}" stroke-width="5"/>`+
+ _r(330,1330,300,40,'#c98a52',10)+_r(350,1370,24,90,'#8a5528',4)+_r(586,1370,24,90,'#8a5528',4)+_r(330,1270,300,40,'#c98a52',10)+
+ `<rect x="-10" y="1500" width="1100" height="430" fill="#56c45e" stroke="${_K}" stroke-width="${_S}"/><path d="M380 1920 Q480 1700 540 1500 L700 1500 Q660 1700 760 1920Z" fill="#e8d29a" stroke="${_K}" stroke-width="${_S}"/>`+[[120,1650],[900,1600],[220,1820],[960,1820]].map(([x,y])=>`<path d="M${x} ${y} l10 -30 l10 30 l10 -24 l10 24" fill="none" stroke="#2f8a3a" stroke-width="6"/>`).join(''),
+escola:()=>`<rect width="1080" height="1500" fill="#bfe8c4"/>`+_r(-10,1100,1100,400,'#9ad3a0',0)+_r(110,360,860,480,'#2f6b4f',14)+_r(90,340,900,520,'none',18)+`<rect x="100" y="350" width="880" height="500" rx="14" fill="none" stroke="#c98a52" stroke-width="22"/>`+
+ `<g stroke="#fff" stroke-width="8" fill="none" stroke-linecap="round"><path d="M200 460 h80 M240 460 v120"/><path d="M340 520 q40 -60 80 0 q40 60 80 0"/><circle cx="700" cy="520" r="60"/><path d="M820 470 l40 100 l40 -100"/><path d="M200 700 h300" opacity=".6"/></g>`+_r(400,860,280,20,'#c98a52',6)+
+ `<circle cx="920" cy="200" r="70" fill="#fff" stroke="${_K}" stroke-width="${_S}"/><path d="M920 200 v-44 M920 200 h30" stroke="${_K}" stroke-width="8" stroke-linecap="round"/>`+
+ [[40,1240],[760,1240]].map(([x,y])=>_r(x,y,280,40,'#ffbf5e',8)+_r(x+20,y+40,24,220,'#8a5528',4)+_r(x+236,y+40,24,220,'#8a5528',4)+_r(x+60,y-40,120,40,'#4f8de8',6,5)).join('')+
+ _piso('#e8d29a','#d4bb7d')}
+function cenario(nome){if(!_CEN[nome])throw new Error('Cenário desconhecido: '+nome);return `<svg viewBox="0 0 1080 1920" width="1080" height="1920" xmlns="http://www.w3.org/2000/svg">${_CEN[nome]()}</svg>`}
