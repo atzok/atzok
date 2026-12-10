@@ -2,7 +2,8 @@
   "caetano": {
     "id": "nolR3EbVhGGYWbedY6gb",
     "nome": "Caetano",
-    "pitch": 1.0
+    "pitch": 1.0,
+    "modelo": "v2"
   },
   "mae": {
     "id": "IF8tWYGfLpLz7ATuTHXm",
@@ -17,7 +18,8 @@
   "vovo": {
     "id": "HReOQZPV9tH5iTEnSbGo",
     "nome": "Bianca (biblioteca)",
-    "pitch": 1.0
+    "pitch": 1.0,
+    "modelo": "v3"
   },
   "pipoca": {
     "id": "uryfaA1hk373NdUgXjsg",

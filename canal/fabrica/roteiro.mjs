@@ -4,7 +4,7 @@ export const PERSONAGENS=['caetano','mae','duda','vovo','pipoca'];
 export const EXPRESSOES=['normal','choque','risada','choro','raiva','estrela','duvida','medo','pensando','convencido'];
 export const GANCHO=['choque','estrela','duvida','medo','raiva','convencido','pensando'];
 export const OBJETOS=['bolo','presente','bola','livro','celular','pizza','planta','controle','mochila','balao','panela','tv'];
-export const CENARIOS=['rua','sala','cozinha','quarto','parque','escola','ciclo'];
+export const CENARIOS=['rua','sala','cozinha','quarto','parque','escola','ciclo','luz'];
 const MARCAS=/roblox|minecraft|fortnite|free ?fire|youtube|tiktok|disney|pok[eé]mon|smurf|mario|sonic|barbie|marvel|netflix/i;
 const IA=fileURLToPath(new URL('../../tools/ia.sh',import.meta.url));
 

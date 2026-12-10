@@ -1,0 +1,16 @@
+{
+  "tema": "Por que o céu é azul?",
+  "titulo": "POR QUE o céu é azul?",
+  "capa": {"linha1": "POR QUE O CÉU", "linha2": "É AZUL?", "personagem": "caetano", "expressao": "duvida"},
+  "cenas": [
+    {"personagem": "caetano", "expressao": "duvida", "cenario": "parque", "fala": "Vó, por que o céu é azul e não verde, roxo ou amarelo?"},
+    {"personagem": "vovo", "expressao": "risada", "cenario": "parque", "fala": "Pergunta boa, Caê! A culpa é da luz do Sol."},
+    {"personagem": "duda", "expressao": "normal", "cenario": "luz", "fala": "A luz do Sol parece branca, mas ela é uma mistura de todas as cores."},
+    {"personagem": "vovo", "expressao": "pensando", "cenario": "luz", "fala": "Quando essa luz bate no ar, o azul se espalha muito mais que as outras cores."},
+    {"personagem": "caetano", "expressao": "estrela", "cenario": "luz", "fala": "Então o céu fica cheio de azul espalhado pra todo lado!"},
+    {"personagem": "duda", "expressao": "convencido", "cenario": "luz", "fala": "E no fim da tarde a luz atravessa muito mais ar. Por isso o céu fica laranja!"},
+    {"personagem": "pipoca", "expressao": "choque", "cenario": "parque", "fala": "Au! Então eu fiquei laranja porque passei a tarde inteira no sol?"},
+    {"personagem": "caetano", "expressao": "risada", "cenario": "parque", "fala": "Comenta AZUL se você também não sabia disso!"}
+  ],
+  "comentario": "AZUL"
+}

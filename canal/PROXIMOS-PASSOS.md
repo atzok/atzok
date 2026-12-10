@@ -18,12 +18,13 @@
 ## Nova linha do canal (decidida em 10/12): curiosidades
 Formato: Caê pergunta em choque → família explica em 3-4 falas com cena que mostra o processo (cenário animado, elenco menor) → piada do Pipoca/Caê → "Comenta X se você não sabia!". Fatos sempre conferidos.
 - Feito: "Por que chove?" (`episodios/2026-12-10-por-que-chove`, cenário animado `ciclo`).
-- Fila: por que o céu é azul, por que o gelo boia, de onde vem o trovão, por que o mar é salgado, dia e noite, vulcão, vida sem luz elétrica, pirâmides.
+- Feito: "Por que o céu é azul?" (cenário `luz`).
+- Fila: por que o gelo boia, de onde vem o trovão, por que o mar é salgado, dia e noite, vulcão, vida sem luz elétrica, pirâmides.
 - Cada tema novo pede um cenário que explica (como `ciclo` em `personagens/cenarios.js`, recebe o quadro `f` para animar).
 
 ## Refino (feedback do dono, 10/12)
 - Feito: câmera com planos (aberto, médio, close com fundo desfocado), cabeça que mexe separada do corpo, olhar para quem fala, boca com 3 aberturas, antecipação antes do pulo, luz e vinheta, render em qualidade maior. Expressões novas: duvida, medo, pensando, convencido; o gancho pode ser qualquer reação forte (não só choque).
-- Vozes: `voz.mjs` tem dois ajustes (`v2` multilíngue mais estável; `v3` com etiqueta de emoção). Escolha em `vozes.json` com `"_modelo"`. Amostra para o dono: `canal/marca/vozes-AB.mp3` (A=v2, B=v3). Aguardando escolha.
+- Vozes: `voz.mjs` tem dois ajustes (`v2` multilíngue mais estável; `v3` com etiqueta de emoção). Escolha em `vozes.json` com `"_modelo"`. Amostra para o dono: `canal/marca/vozes-AB.mp3` (A=v2, B=v3). Escolha do dono: Caê = v2, Vovó = v3 (campo "modelo" em vozes.json); demais em v2.
 
 ## Regras de economia
 - Créditos da ElevenLabs: nada de testes repetidos; efeitos gerados uma única vez.

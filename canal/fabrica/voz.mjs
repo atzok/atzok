@@ -16,7 +16,7 @@ const TAG={choque:'[surprised]',estrela:'[excited]',risada:'[laughs]',raiva:'[an
 export function corpoVoz(texto,expressao,modelo=MODELO){const a=AJUSTE[modelo];const t=modelo==='v3'&&TAG[expressao]?TAG[expressao]+' '+texto:texto;
  return {text:t,model_id:a.model_id,voice_settings:a.voice_settings,language_code:'pt'}}
 export async function sintetizar(texto,personagem,saidaMp3,fetchImpl=curlFetch,expressao='normal'){const v=VOZES[personagem];if(!v)throw new Error('Sem voz para '+personagem);
- const corpo=corpoVoz(texto,expressao),chave=JSON.stringify({texto,id:v.id,pitch:v.pitch||1,modelo:MODELO,expressao:MODELO==='v3'?expressao:undefined}),marca=saidaMp3+'.json';
+ const mod=v.modelo||MODELO,corpo=corpoVoz(texto,expressao,mod),chave=JSON.stringify({texto,id:v.id,pitch:v.pitch||1,modelo:mod,expressao:mod==='v3'?expressao:undefined}),marca=saidaMp3+'.json';
  if(fs.existsSync(saidaMp3)&&fs.existsSync(marca)&&fs.readFileSync(marca,'utf8')===chave)return duracao(saidaMp3);
  const r=await fetchImpl(`https://api.elevenlabs.io/v1/text-to-speech/${v.id}?output_format=mp3_44100_128`,{method:'POST',
   headers:{'xi-api-key':'proxy','Content-Type':'application/json'},body:JSON.stringify(corpo)});

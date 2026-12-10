@@ -1,5 +1,5 @@
 // Cenários desenhados em código, 1080x1920, chão em y=1500. Estilo: contorno grosso, cores chapadas.
-const CENARIOS=['rua','sala','cozinha','quarto','parque','escola','ciclo'];
+const CENARIOS=['rua','sala','cozinha','quarto','parque','escola','ciclo','luz'];
 const _K='#16161d',_S=8;
 const _r=(x,y,w,h,f,rx=0,sw=_S)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${rx}" fill="${f}" stroke="${_K}" stroke-width="${sw}"/>`;
 const _janela=(x,y,w,h,ceu='#8fd8ff')=>_r(x,y,w,h,ceu,10)+`<path d="M${x+w/2} ${y} v${h} M${x} ${y+h/2} h${w}" stroke="${_K}" stroke-width="${_S}"/><path d="M${x+18} ${y+20} l40 -0 M${x+18} ${y+36} l24 0" stroke="#fff" stroke-width="8" stroke-linecap="round" opacity=".7"/>`;
@@ -44,6 +44,16 @@ ciclo:(f=0)=>{const lbl=(x,y,t,c='#fff')=>`<text x="${x}" y="${y}" text-anchor="
  `<path d="M-20 1300 Q120 1270 260 1300 T540 1300 L560 1500 L-20 1500Z" fill="#3fa4e0" stroke="${_K}" stroke-width="${_S}"/><path d="M40 1360 q40 -20 80 0 M240 1400 q40 -20 80 0 M120 1450 q40 -20 80 0" stroke="#fff" stroke-width="7" fill="none" opacity=".7"/>`+vapor+
  `<rect x="-10" y="1500" width="1100" height="430" fill="#56c45e" stroke="${_K}" stroke-width="${_S}"/>`+
  lbl(250,1240,'MAR')+lbl(300,760,'VAPOR ↑')+lbl(810,620,'NUVEM','#ffd23f')+lbl(1000,1240,'CHUVA ↓')},
+luz:(f=0)=>{const lbl=(x,y,t,c='#fff',fs=44)=>`<text x="${x}" y="${y}" text-anchor="middle" font-family="Arial Black,Arial" font-weight="900" font-size="${fs}" fill="${c}" stroke="${_K}" stroke-width="10" paint-order="stroke">${t}</text>`;
+ const cores=['#e8463c','#ff8a1f','#ffd23f','#56c45e','#4f8de8','#3a4fc4','#8a4fd0'];
+ const feixe=cores.map((c,i)=>`<path d="M230 ${640+i*9} L600 ${900+i*9}" stroke="${c}" stroke-width="9"/>`).join('');
+ const mol=[[620,930],[760,860],[880,1010],[700,1080],[960,880],[820,1160],[600,1200]];
+ const ondas=mol.map(([x,y],i)=>{const t=((f+i*9)%45)/45;return `<circle cx="${x}" cy="${y}" r="${(16+t*90).toFixed(0)}" fill="none" stroke="#2f7cf0" stroke-width="8" opacity="${(1-t).toFixed(2)}"/>`}).join('')+mol.map(([x,y])=>`<circle cx="${x}" cy="${y}" r="16" fill="#fff" stroke="${_K}" stroke-width="5"/>`).join('');
+ const raios=Array.from({length:8},(_,i)=>{const a=i*Math.PI/4+f/40;return `<path d="M${(150+Math.cos(a)*105).toFixed(0)} ${(640+Math.sin(a)*105).toFixed(0)} L${(150+Math.cos(a)*145).toFixed(0)} ${(640+Math.sin(a)*145).toFixed(0)}" stroke="#ffb31a" stroke-width="12" stroke-linecap="round"/>`}).join('');
+ return _ceu('#5fb4ff','#cfeaff')+raios+`<circle cx="150" cy="640" r="80" fill="#fff6c2" stroke="${_K}" stroke-width="${_S}"/>`+
+ `<path d="M230 630 L600 890 L600 960 L230 700Z" fill="#fff" opacity=".85" stroke="${_K}" stroke-width="5"/>`+feixe+ondas+
+ `<path d="M-20 1380 Q540 1290 1100 1380 L1100 1500 L-20 1500Z" fill="#6fcf6a" stroke="${_K}" stroke-width="${_S}"/><rect x="-10" y="1500" width="1100" height="430" fill="#56c45e" stroke="${_K}" stroke-width="${_S}"/>`+
+ lbl(300,820,'LUZ DO SOL',"#ffd23f")+lbl(300,880,'(todas as cores)','#fff',34)+lbl(800,800,'AR')+lbl(780,1290,'O AZUL SE ESPALHA','#8fd8ff')},
 escola:()=>`<rect width="1080" height="1500" fill="#bfe8c4"/>`+_r(-10,1100,1100,400,'#9ad3a0',0)+_r(110,360,860,480,'#2f6b4f',14)+_r(90,340,900,520,'none',18)+`<rect x="100" y="350" width="880" height="500" rx="14" fill="none" stroke="#c98a52" stroke-width="22"/>`+
  `<g stroke="#fff" stroke-width="8" fill="none" stroke-linecap="round"><path d="M200 460 h80 M240 460 v120"/><path d="M340 520 q40 -60 80 0 q40 60 80 0"/><circle cx="700" cy="520" r="60"/><path d="M820 470 l40 100 l40 -100"/><path d="M200 700 h300" opacity=".6"/></g>`+_r(400,860,280,20,'#c98a52',6)+
  `<circle cx="920" cy="200" r="70" fill="#fff" stroke="${_K}" stroke-width="${_S}"/><path d="M920 200 v-44 M920 200 h30" stroke="${_K}" stroke-width="8" stroke-linecap="round"/>`+
