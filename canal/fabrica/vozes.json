@@ -1,7 +1,27 @@
 {
-  "caetano": {"id": "nolR3EbVhGGYWbedY6gb", "nome": "Caetano", "pitch": 1.0},
-  "mae":     {"id": "IF8tWYGfLpLz7ATuTHXm", "nome": "Mamãe", "pitch": 1.0},
-  "duda":    {"id": "IF8tWYGfLpLz7ATuTHXm", "nome": "Mamãe (mais aguda)", "pitch": 1.1},
-  "vovo":    {"id": "IF8tWYGfLpLz7ATuTHXm", "nome": "Mamãe (mais grave)", "pitch": 0.88},
-  "pipoca":  {"id": "uryfaA1hk373NdUgXjsg", "nome": "Ätzøk", "pitch": 1.0}
+  "caetano": {
+    "id": "nolR3EbVhGGYWbedY6gb",
+    "nome": "Caetano",
+    "pitch": 1.0
+  },
+  "mae": {
+    "id": "IF8tWYGfLpLz7ATuTHXm",
+    "nome": "Mamãe",
+    "pitch": 1.0
+  },
+  "duda": {
+    "id": "2X9Z76WMMBAwEqPIZQjd",
+    "nome": "Nandinha (biblioteca)",
+    "pitch": 1.0
+  },
+  "vovo": {
+    "id": "HReOQZPV9tH5iTEnSbGo",
+    "nome": "Bianca (biblioteca)",
+    "pitch": 1.0
+  },
+  "pipoca": {
+    "id": "uryfaA1hk373NdUgXjsg",
+    "nome": "Ätzøk",
+    "pitch": 1.0
+  }
 }

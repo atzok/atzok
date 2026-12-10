@@ -9,11 +9,13 @@ export async function curlFetch(url,{method='GET',headers={},body}={}){const a=[
  if(body)a.push('--data-binary','@-');const out=execFileSync('curl',a,{input:body,maxBuffer:1e8});const i=out.lastIndexOf(10);const status=+out.subarray(i+1).toString();const corpo=out.subarray(0,i);
  return {ok:status>=200&&status<300,status,text:async()=>corpo.toString(),arrayBuffer:async()=>corpo}}
 export async function sintetizar(texto,personagem,saidaMp3,fetchImpl=curlFetch){const v=VOZES[personagem];if(!v)throw new Error('Sem voz para '+personagem);
+ const chave=JSON.stringify({texto,id:v.id,pitch:v.pitch||1}),marca=saidaMp3+'.json';
+ if(fs.existsSync(saidaMp3)&&fs.existsSync(marca)&&fs.readFileSync(marca,'utf8')===chave)return duracao(saidaMp3);
  const r=await fetchImpl(`https://api.elevenlabs.io/v1/text-to-speech/${v.id}?output_format=mp3_44100_128`,{method:'POST',
   headers:{'xi-api-key':'proxy','Content-Type':'application/json'},body:JSON.stringify({text:texto,model_id:'eleven_multilingual_v2',voice_settings:{stability:0.4,similarity_boost:0.8,style:0.5}})});
  if(!r.ok)throw new Error(`Voz falhou (${r.status}) para "${texto.slice(0,40)}": ${(await r.text()).slice(0,200)}`);
  const bruto=saidaMp3+'.bruto.mp3';fs.writeFileSync(bruto,Buffer.from(await r.arrayBuffer()));
- const p=v.pitch||1;ff('-i',bruto,'-af',p===1?'anull':`asetrate=${Math.round(44100*p)},aresample=44100,atempo=${(1/p).toFixed(4)}`,saidaMp3);fs.unlinkSync(bruto);
+ const p=v.pitch||1;ff('-i',bruto,'-af',p===1?'anull':`asetrate=${Math.round(44100*p)},aresample=44100,atempo=${(1/p).toFixed(4)}`,saidaMp3);fs.unlinkSync(bruto);fs.writeFileSync(marca,chave);
  return duracao(saidaMp3)}
 
 export function montarAudio(mp3s,timeline,saidaWav){const fps=timeline.fps;
