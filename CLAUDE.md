@@ -12,3 +12,8 @@ Rules:
 ## Figma designs
 
 Before turning a Figma design into code, read `docs/figma-design-system-rules.md` (brand tokens, scene format, safe areas, assets).
+
+## Modo econômico (canal de shorts)
+
+- Texto pesado (roteiros, variações de título, análises de métricas) vai para IAs gratuitas: `tools/ia.sh "prompt"` (OmniRoute, modelo `gratis-chat`; fallback `gratis-rapido`). Claude só orquestra, revisa e decide.
+- Respostas ao usuário: curtas e completas, em português, sem repetir o que já foi dito.
