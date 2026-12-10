@@ -1,7 +1,7 @@
-# Canal infantil de shorts, design
+# Canal família de shorts, design
 
 ## Intenção
-Criar do zero um canal **infantil oficial** (marcado como "conteúdo para crianças") de YouTube Shorts para crianças de **5 a 8 anos**, feito com IA e código. A base é a fórmula de postagem de um canal de referência que funcionou (primeiro quadro, capa em série, título, publicação programada, análise em 48h), adaptada ao público infantil. O dono do canal precisa economizar tokens, por isso o texto pesado vai para IAs gratuitas.
+Criar do zero um canal **família / público geral** de YouTube Shorts (**não** marcado como "conteúdo para crianças", para manter os comentários), com conteúdo leve e limpo que crianças de 5 a 8 anos também assistem, feito com IA e código. A base é a fórmula de postagem de um canal de referência que funcionou (primeiro quadro, capa em série, título, publicação programada, análise em 48h), adaptada ao público infantil. O dono do canal precisa economizar tokens, por isso o texto pesado vai para IAs gratuitas.
 
 ## Objetivos
 - Uma skill `fabrica-shorts`: recebe um tema e entrega o vídeo pronto (MP4 vertical), mais capa, título e checklist de postagem.
@@ -14,13 +14,14 @@ Criar do zero um canal **infantil oficial** (marcado como "conteúdo para crian�
 
 ## O que não pode acontecer
 - Vídeos quase iguais produzidos em massa. O YouTube chama isso de "conteúdo inautêntico" e tira a monetização.
-- Histórias sem lição, descoberta ou estímulo à imaginação, que a política de qualidade infantil penaliza.
-- Copiar o canal de referência: nada de roxo de fundo, mãe de óculos com rabo de cavalo ou boné.
+- Conteúdo que obrigue a marcação como infantil (didático para crianças pequenas), porque desligaria os comentários.
+- Copiar o canal de referência: nada de mãe de óculos com rabo de cavalo nem boné. O fundo roxo é o mesmo dele, por escolha do dono, então a identidade própria vem do elenco e dos temas.
 - Nomes ou logos de marcas de terceiros (Roblox, Minecraft…) em títulos e cenas.
 
-## Restrições do canal infantil oficial
-- Comentários desativados, então o truque "comenta uma palavra" não vale aqui. O que substitui: **loop** (o final emenda no começo), **pergunta para a criança responder em voz alta** e **personagens em série**.
-- Vídeo relacionado e telas finais podem estar bloqueados. Confirmar no Studio na primeira postagem.
+## Público e comentários
+- O canal **não** é marcado como "conteúdo para crianças", porque isso desliga os comentários (regra COPPA). Por isso o conteúdo precisa ser de fato para o público geral: humor de família e situações do dia a dia que adolescentes e adultos também curtem. Nada de conteúdo didático voltado só a crianças pequenas, que obrigaria a marcação.
+- Volta o **pedido de comentário de uma palavra** no fim ("comenta 10", "comenta mãe").
+- Conteúdo sempre leve e limpo, porque crianças assistem.
 - Pergunta sobre uso de IA no Studio: marcar "sim" só se houver conteúdo realista (não é o caso aqui).
 
 ## Elenco (aprovado)
@@ -28,17 +29,17 @@ Arquivos em `canal/personagens/` (`lib.js` traz olhos, bocas, sobrancelhas e exp
 - **Tavinho (7):** protagonista, cabelo castanho arrepiado, sardas, moletom laranja.
 - **Mamãe Lu:** morena, coque cacheado, argolas, blusa coral, calça verde.
 - **Duda (13):** irmã, cabelo rosa, fone no pescoço, moletom azul.
-- **Vovó Zizi:** coque branco, óculos dourados, pérolas, casaquinho lilás e saia.
+- **Vovó Zizi:** coque branco, óculos dourados, pérolas, casaquinho verde-menta e saia.
 - **Pipoca:** cachorro em estilo bloco, coleira vermelha.
 
 Expressões: normal, choque, risada, choro, raiva, estrela. Cada parte é uma peça separada, o que permite animar.
-Fundo padrão: turquesa com listras suaves.
+Fundo padrão: **roxo** (degradê #a07cf0 → #7046d0 → #4a2a9e).
 
 ## Molde do episódio (30–50 s, 1080×1920)
 1. **0–1 s:** close de um rosto já reagindo (choque ou estrela), com o título em cima. Esse quadro funciona como capa no feed.
 2. **Gancho "E se…?"** nos primeiros 3 s.
-3. **História** com virada e uma lição ou descoberta real.
-4. **Pergunta para a criança** ("Qual você escolheria?").
+3. **História** com virada e humor de família (lição é bem-vinda, mas não obrigatória).
+4. **Pedido de comentário de uma palavra.**
 5. **Final que emenda no começo** (loop).
 Sem "se inscreve" no meio. Legendas grandes no meio da tela.
 
@@ -53,7 +54,7 @@ Sem "se inscreve" no meio. Legendas grandes no meio da tela.
 3. **Animação:** cena HTML montada com o elenco: troca de expressão por fala, boca mexendo conforme o volume da voz, piscar, pulo e balanço, legendas.
 4. **Render:** HTML → MP4 1080×1920.
 5. **Capa:** PNG 1080×1920 no padrão de série (mesmo fundo, rosto em choque, 2 linhas de texto).
-6. **Saída:** pasta do episódio com `video.mp4`, `capa.png`, `titulo.txt` e `checklist.md` (programar às 8h, vídeo relacionado se permitido, descrição em branco, sem tags, IA = não).
+6. **Saída:** pasta do episódio com `video.mp4`, `capa.png`, `titulo.txt` e `checklist.md` (programar às 8h, vídeo relacionado apontando para um vídeo longo, descrição em branco, sem tags, IA = não, público = não é para crianças).
 
 ## Pipeline da `analise-48h`
 O dono cola os números do Studio (% que continuou assistindo, duração média, ponto de queda da curva, views). A IA gratuita compara com as metas (≥ 75% continuaram, assistiram até o fim) e aponta o segundo da queda e a mudança no roteiro ou na edição.
