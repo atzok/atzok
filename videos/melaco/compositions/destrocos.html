@@ -1,0 +1,47 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; background: #0b0a09; }
+    .full { position: absolute; inset: 0; overflow: hidden; }
+    .cover { position: absolute; object-fit: cover; }
+    .shade { position: absolute; inset: 0; background: radial-gradient(ellipse 85% 60% at 50% 42%, rgba(0,0,0,.1) 0%, rgba(0,0,0,.62) 100%); }
+    .lbl { position: absolute; left: 120px; top: 330px; padding-left: 24px; }
+    .lbl i { position: absolute; left: 0; top: 6px; bottom: 6px; width: 7px; background: #FFD400; transform-origin: 50% 0; }
+    .lbl b { display: block; font-family: Oswald, sans-serif; font-weight: 600; font-size: 50px; letter-spacing: 0.04em; color: #fff; line-height: 1.05; text-shadow: 0 2px 10px rgba(0,0,0,.7); }
+    .lbl span { display: block; font-family: Oswald, sans-serif; font-weight: 500; font-size: 28px; letter-spacing: 0.15em; color: rgba(255,255,255,.85); text-shadow: 0 2px 8px rgba(0,0,0,.7); }
+    .big { position: absolute; left: 0; width: 1080px; text-align: center; font-family: Montserrat, sans-serif; font-weight: 900; line-height: 1; color: #FFD400; text-shadow: 0 8px 40px rgba(0,0,0,.75); }
+    .sub { position: absolute; left: 0; width: 1080px; text-align: center; font-family: Oswald, sans-serif; font-weight: 600; font-size: 40px; letter-spacing: .22em; color: #fff; text-shadow: 0 2px 10px rgba(0,0,0,.85); }
+    .reelbox { position: absolute; left: 0; width: 1080px; text-align: center; }
+    .reelnum { display: inline-flex; font-family: Montserrat, sans-serif; font-weight: 900; font-size: 150px; line-height: 1; color: #fff; text-shadow: 0 6px 24px rgba(0,0,0,.65); }
+    .reel { display: inline-block; height: 150px; overflow: hidden; position: relative; width: 0.72em; }
+    .reel .strip { position: absolute; left: 0; top: 0; width: 100%; display: flex; flex-direction: column; }
+    .reel .strip span { height: 150px; display: block; text-align: center; }
+    #de-i1 { left: -1000px; top: 0; width: 3090px; height: 1920px; }
+    #de-i2 { left: -650px; top: 0; width: 2384px; height: 1920px; }
+    #de-i3 { left: -1000px; top: 0; width: 3124px; height: 1920px; }
+  </style>
+  <div id="root" data-composition-id="destrocos" data-width="1080" data-height="1920">
+    <div id="de-w1" class="full clip" data-start="0" data-duration="2.1" data-track-index="1"><img id="de-i1" class="cover" src="assets/img/wreck.jpg" alt="Destroços sob o trilho elevado depois da onda de melaço" /><div class="shade"></div></div>
+    <div id="de-w2" class="full clip" data-start="1.95" data-duration="2.4" data-track-index="2"><img id="de-i2" class="cover" src="assets/img/el52.jpg" alt="Trilhos do trem elevado entortados pela onda" /><div class="shade"></div></div>
+    <div id="de-w3" class="full clip" data-start="4.2" data-duration="2.95" data-track-index="3"><img id="de-i3" class="cover" src="assets/img/el31.jpg" alt="Commercial Street coberta de destroços e melaço" /><div class="shade"></div></div>
+    <div id="de-l1" class="lbl clip" data-start="0.2" data-duration="1.85" data-track-index="9"><i id="de-l1-i"></i><b>NORTH END</b><span>DEPOIS DA ONDA</span></div>
+    <div id="de-l2" class="lbl clip" data-start="2.15" data-duration="2.05" data-track-index="9"><i id="de-l2-i"></i><b>TREM ELEVADO</b><span>ATLANTIC AVENUE · TRILHO TORCIDO</span></div>
+    <div id="de-l3" class="lbl clip" data-start="4.4" data-duration="2.75" data-track-index="9"><i id="de-l3-i"></i><b>COMMERCIAL STREET</b><span>FOTOS DO DIA DO DESASTRE</span></div>
+  </div>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true });
+      tl.fromTo("#de-i1",{scale:1.0,x:0},{scale:1.1,x:120,duration:2.1,ease:"none"},0);
+      tl.fromTo("#de-w2",{opacity:0},{opacity:1,duration:0.15},1.95);
+      tl.fromTo("#de-i2",{scale:1.12,y:0},{scale:1.0,y:-20,duration:2.4,ease:"none"},1.95);
+      tl.fromTo("#de-w3",{opacity:0},{opacity:1,duration:0.15},4.2);
+      tl.fromTo("#de-i3",{scale:1.0,x:0},{scale:1.1,x:-140,duration:2.95,ease:"none"},4.2);
+      tl.fromTo("#de-l1-i",{scaleY:0},{scaleY:1,duration:0.3,ease:"power3.out"},0.22);
+      tl.fromTo("#de-l1 b, #de-l1 span",{opacity:0,x:-14},{opacity:1,x:0,duration:0.3,stagger:0.1,ease:"power3.out"},0.27);
+      tl.fromTo("#de-l2-i",{scaleY:0},{scaleY:1,duration:0.3,ease:"power3.out"},2.2);
+      tl.fromTo("#de-l2 b, #de-l2 span",{opacity:0,x:-14},{opacity:1,x:0,duration:0.3,stagger:0.1,ease:"power3.out"},2.25);
+      tl.fromTo("#de-l3-i",{scaleY:0},{scaleY:1,duration:0.3,ease:"power3.out"},4.45);
+      tl.fromTo("#de-l3 b, #de-l3 span",{opacity:0,x:-14},{opacity:1,x:0,duration:0.3,stagger:0.1,ease:"power3.out"},4.5);
+      window.__timelines["destrocos"] = tl;
+    })();
+  </script>
+</template>

@@ -1,0 +1,48 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; background: #0b0a09; }
+    .full { position: absolute; inset: 0; overflow: hidden; }
+    .cover { position: absolute; object-fit: cover; }
+    .shade { position: absolute; inset: 0; background: radial-gradient(ellipse 85% 60% at 50% 42%, rgba(0,0,0,.1) 0%, rgba(0,0,0,.62) 100%); }
+    .lbl { position: absolute; left: 120px; top: 330px; padding-left: 24px; }
+    .lbl i { position: absolute; left: 0; top: 6px; bottom: 6px; width: 7px; background: #FFD400; transform-origin: 50% 0; }
+    .lbl b { display: block; font-family: Oswald, sans-serif; font-weight: 600; font-size: 50px; letter-spacing: 0.04em; color: #fff; line-height: 1.05; text-shadow: 0 2px 10px rgba(0,0,0,.7); }
+    .lbl span { display: block; font-family: Oswald, sans-serif; font-weight: 500; font-size: 28px; letter-spacing: 0.15em; color: rgba(255,255,255,.85); text-shadow: 0 2px 8px rgba(0,0,0,.7); }
+    .big { position: absolute; left: 0; width: 1080px; text-align: center; font-family: Montserrat, sans-serif; font-weight: 900; line-height: 1; color: #FFD400; text-shadow: 0 8px 40px rgba(0,0,0,.75); }
+    .sub { position: absolute; left: 0; width: 1080px; text-align: center; font-family: Oswald, sans-serif; font-weight: 600; font-size: 40px; letter-spacing: .22em; color: #fff; text-shadow: 0 2px 10px rgba(0,0,0,.85); }
+    .reelbox { position: absolute; left: 0; width: 1080px; text-align: center; }
+    .reelnum { display: inline-flex; font-family: Montserrat, sans-serif; font-weight: 900; font-size: 150px; line-height: 1; color: #fff; text-shadow: 0 6px 24px rgba(0,0,0,.65); }
+    .reel { display: inline-block; height: 150px; overflow: hidden; position: relative; width: 0.72em; }
+    .reel .strip { position: absolute; left: 0; top: 0; width: 100%; display: flex; flex-direction: column; }
+    .reel .strip span { height: 150px; display: block; text-align: center; }
+    #tq-bg { left: -700px; top: 0; width: 2450px; height: 1920px; filter: blur(28px) brightness(.45); }
+    #tq-foto { position: absolute; left: 170px; top: 660px; width: 740px; height: 580px; border: 14px solid #ece5d6; box-shadow: 0 30px 70px rgba(0,0,0,.7); overflow: hidden; }
+    #tq-foto img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+    #tq-num { top: 445px; font-size: 130px; }
+    #tq-sub { top: 580px; }
+  </style>
+  <div id="root" data-composition-id="tanque" data-width="1080" data-height="1920">
+    <div id="tq-w" class="full clip" data-start="0" data-duration="4.95" data-track-index="1"><img id="tq-bg" class="cover" src="assets/img/tanque.jpg" alt="" /></div>
+    <div id="tq-foto" class="clip" data-start="0" data-duration="4.95" data-track-index="2"><img id="tq-img" src="assets/img/tanque.jpg" alt="O tanque de melaço da Purity Distilling no North End" /></div>
+    <div id="tq-lbl" class="lbl clip" data-start="0.25" data-duration="4.7" data-track-index="9"><i id="tq-lbl-i"></i><b>O TANQUE DA PURITY</b><span>COMMERCIAL ST. · 15 M DE ALTURA</span></div>
+    <div id="tq-num" class="big clip" data-start="1.7" data-duration="3.25" data-track-index="4">0</div>
+    <div id="tq-sub" class="sub clip" data-start="1.7" data-duration="3.25" data-track-index="5">MILHÕES DE LITROS</div>
+  </div>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true });
+      tl.fromTo("#tq-bg",{scale:1.0},{scale:1.08,duration:4.95,ease:"none"},0);
+      tl.fromTo("#tq-foto",{opacity:0,y:40,rotation:-4},{opacity:1,y:0,rotation:-2,duration:0.45,ease:"power3.out"},0);
+      tl.fromTo("#tq-img",{scale:1.0},{scale:1.12,duration:4.95,ease:"none"},0);
+      tl.fromTo("#tq-lbl-i",{scaleY:0},{scaleY:1,duration:0.3,ease:"power3.out"},0.3);
+      tl.fromTo("#tq-lbl b, #tq-lbl span",{opacity:0,x:-14},{opacity:1,x:0,duration:0.3,stagger:0.1,ease:"power3.out"},0.35);
+      const n={v:0}, el=()=>document.querySelector("#tq-num");
+      tl.fromTo("#tq-num",{opacity:0},{opacity:1,duration:0.2},1.75);
+      tl.fromTo(n,{v:0},{v:8.7,duration:1.0,ease:"power2.out",onUpdate:()=>{el().textContent=n.v.toFixed(1).replace(".",",");}},1.8);
+      tl.set("#tq-num",{textContent:"8,7"},2.81);
+      tl.fromTo("#tq-sub",{opacity:0,y:12},{opacity:1,y:0,duration:0.3},2.2);
+      tl.to("#tq-foto",{x:6,duration:0.05,yoyo:true,repeat:5,ease:"none"},4.55);
+      window.__timelines["tanque"] = tl;
+    })();
+  </script>
+</template>
