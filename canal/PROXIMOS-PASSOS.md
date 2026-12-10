@@ -12,7 +12,7 @@
 - Roteiro do vídeo novo escrito: `canal/episodios/2026-12-10-audio-da-vovo/roteiro.json` (521 caracteres, cerca de 37 s).
 
 ## Próxima sessão
-1. Se o dono aprovou o roteiro: `node canal/fabrica/episodio.mjs produzir canal/episodios/2026-12-10-audio-da-vovo` (cerca de 550 créditos).
+1. Vídeo "áudio da vovó" produzido (36,9 s, 575 créditos no mês até aqui). Falta o dono assistir e postar.
 2. Ver o vídeo e ajustar volume dos efeitos/música se preciso (sem gerar de novo).
 
 ## Regras de economia
