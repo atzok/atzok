@@ -28,3 +28,19 @@ Base editorial organizada, com textura, colagem, foto espontânea e pequenas imp
 - **YouTube:** vídeos longos na horizontal e Shorts com CTA de inscrição e comentário.
 - **Instagram:** Reels e carrossel.
 - **Narração:** voz do Atzok, da conta ElevenLabs.
+
+## DECISÃO (10/12/2026): Direção D, "Revista de Balcão"
+Moodboard: https://claude.ai/artifact/4vnmDAGcdTiBfxdFnWj6V7 (artboard D)
+- **Base:** grade de revista (A), foto de produto com luz natural (C) e imperfeição tirada do balcão.
+- **Aprovados pelo dono:** caneta azul circulando números, carimbo, etiqueta, papel com grão.
+- **Paleta:** verde garrafa #1F4D3A · papel #EFE9DC · tinta #1A1A18 · carimbo #D9512C · caneta #2F4BD6 · fita crepe #D6BE8C.
+- **Fontes:** Archivo Condensed Black (títulos) · Fraunces Itálico (destaques) · Inter (texto) · DM Mono (notinha) · Caveat (caneta, só em detalhes).
+- **Regra:** uma ou duas marcas por peça; texto principal sempre limpo; só fotos reais, recortadas.
+- **Próximo refinamento ("humanizar mais"):**
+  - traço de caneta irregular, com pressão variando;
+  - carimbo torto e falhado;
+  - papel com dobra e mancha leve de café ou gordura;
+  - foto com sombra de papel colado;
+  - letra de mão com rasura (riscar o número errado e escrever o certo);
+  - grampo e clipe;
+  - textura escaneada real no lugar do ruído digital.
