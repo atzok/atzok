@@ -1,0 +1,6 @@
+<!DOCTYPE html><html><body style="margin:0"><div id="a" style="position:relative;width:800px;height:800px;overflow:hidden;background:radial-gradient(circle at 50% 40%,#b48cff,#7046d0 55%,#4a2a9e)"></div>
+<script src="../personagens/lib.js"></script><script src="../personagens/personagens.js"></script><script>
+const s=new URLSearchParams(location.search),k=s.get('p')||'caetano',e=s.get('e')||'risada';
+const raios=Array.from({length:16},(_,i)=>`<path d="M400 400 L${400+700*Math.cos(i*Math.PI/8)} ${400+700*Math.sin(i*Math.PI/8)} L${400+700*Math.cos(i*Math.PI/8+.18)} ${400+700*Math.sin(i*Math.PI/8+.18)}Z" fill="#fff" opacity=".07"/>`).join('');
+document.getElementById('a').innerHTML=`<svg width="800" height="800" style="position:absolute">${raios}</svg><div style="position:absolute;left:${400-151*2.55}px;top:${70}px;transform:scale(2.55);transform-origin:top left">${person(k,e,{pose:{bracoE:150,bracoD:-150,maoE:'aberta',maoD:'aberta'}})}</div>`;
+</script></body></html>
