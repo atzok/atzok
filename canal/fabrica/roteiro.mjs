@@ -14,7 +14,7 @@ Responda SOMENTE com um JSON válido, sem texto antes ou depois, neste formato:
 Regras:
 - titulo: no máximo 50 caracteres, começa com "E se", "Quem" ou com a ideia, uma palavra em MAIÚSCULA, sem hashtag.
 - capa: duas linhas curtas em MAIÚSCULAS.
-- 6 a 10 cenas, cada fala com no máximo 120 caracteres; o vídeo todo deve ter 30 a 50 segundos falados.
+- 8 a 10 cenas; cada fala entre 45 e 90 caracteres; a soma de todas as falas entre 450 e 700 caracteres (30 a 50 segundos falados).
 - expressao: ${EXPRESSOES.join(', ')}. A PRIMEIRA cena tem expressao "choque" ou "estrela" e já é o gancho.
 - cenario: ${CENARIOS.join(', ')}.
 - A última fala começa com "Comenta" e pede um comentário de UMA palavra (a mesma de "comentario").
@@ -35,6 +35,8 @@ export function validarRoteiro(r){const p=[];const t=r?.titulo||'';
   if(!EXPRESSOES.includes(c.expressao))p.push(`cena ${i+1}: expressão desconhecida "${c.expressao}"`);
   if(!CENARIOS.includes(c.cenario))p.push(`cena ${i+1}: cenário desconhecido "${c.cenario}"`);
   if(!c.fala)p.push(`cena ${i+1}: sem fala`)});
+ const total=r.cenas.reduce((n,c)=>n+(c.fala||'').length,0);
+ if(total<400)p.push(`falas somam ${total} caracteres (mín 400, cerca de 30 s)`);if(total>750)p.push(`falas somam ${total} caracteres (máx 750, cerca de 50 s)`);
  if(!['choque','estrela'].includes(r.cenas[0].expressao))p.push('primeira cena precisa de choque ou estrela');
  if(!/^comenta/i.test(r.cenas.at(-1).fala||''))p.push('última fala precisa começar com "Comenta"');
  return p}

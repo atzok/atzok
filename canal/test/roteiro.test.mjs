@@ -2,9 +2,11 @@ import test from 'node:test';import assert from 'node:assert/strict';
 import {extrairJSON,validarRoteiro,gerarRoteiro,promptRoteiro} from '../fabrica/roteiro.mjs';
 export const OK={tema:'vovó gamer',titulo:'E se a VOVÓ virasse gamer?',capa:{linha1:'E SE A VOVÓ',linha2:'VIRASSE GAMER?',personagem:'vovo',expressao:'estrela'},
  cenas:[{personagem:'caetano',expressao:'choque',cenario:'sala',fala:'Vó, você tá jogando?!'},{personagem:'vovo',expressao:'risada',cenario:'sala',fala:'Comenta VOVÓ se você riu!'}],comentario:'VOVÓ'};
-const mut=(f)=>{const r=structuredClone(OK);f(r);return validarRoteiro(r)};
+const mut=(f)=>{const r=structuredClone(LONGO);f(r);return validarRoteiro(r)};
 test('extrairJSON',()=>{assert.deepEqual(extrairJSON('bla {"a":{"b":1}} bla'),{a:{b:1}});assert.throws(()=>extrairJSON('nada'),/JSON inválido/)});
-test('roteiro válido',()=>assert.deepEqual(validarRoteiro(OK),[]));
+const LONGO=structuredClone(OK);LONGO.cenas[0].fala='Vó, você tá jogando? '.repeat(20).trim();
+test('roteiro válido',()=>assert.deepEqual(validarRoteiro(LONGO),[]));
+test('duração: falas curtas demais ou longas demais',()=>{assert.equal(validarRoteiro(OK).length,1);const L=structuredClone(LONGO);L.cenas[0].fala='a'.repeat(800);assert.ok(validarRoteiro(L).length>=1)});
 test('regras',()=>{
  assert.equal(mut(r=>r.titulo='E se '+'x'.repeat(47)).length,1);
  assert.equal(mut(r=>r.titulo='E se #vovo').length,1);
@@ -16,5 +18,5 @@ test('regras',()=>{
  assert.equal(mut(r=>r.cenas[1].fala='Tchau!').length,1);
  assert.ok(mut(r=>r.cenas[0].fala='Se inscreve no canal!').length>=1)});
 test('prompt cita regras',()=>{const p=promptRoteiro('x');for(const s of ['JSON','50','Comenta','cenario','caetano'])assert.ok(p.includes(s),s)});
-test('gerarRoteiro tenta de novo uma vez',async()=>{let n=0;const r=await gerarRoteiro('x',async()=>++n===1?'quebrado':JSON.stringify(OK));assert.equal(r.titulo,OK.titulo);
+test('gerarRoteiro tenta de novo uma vez',async()=>{let n=0;const r=await gerarRoteiro('x',async()=>++n===1?'quebrado':JSON.stringify(LONGO));assert.equal(r.titulo,OK.titulo);
  await assert.rejects(gerarRoteiro('x',async()=>'quebrado'))});
