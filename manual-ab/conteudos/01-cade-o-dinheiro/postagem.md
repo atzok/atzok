@@ -30,7 +30,16 @@ Você vai ver a diferença entre faturamento e lucro, por que misturar o dinheir
 
 Quanto sobrou no seu mês passado? Conta aqui nos comentários.
 
-CAPÍTULOS
+0:00 Você trabalha o mês inteiro
+0:24 O que a pesquisa da Abrasel mostrou
+0:38 Por onde o dinheiro escapa
+0:52 Faturamento não é lucro
+1:54 Casa e negócio no mesmo bolso
+2:45 A maquininha
+3:16 Os custos que ninguém vê
+3:41 Sinais de que o dinheiro está vazando
+4:02 O método dos 30 dias
+5:18 Quanto o seu negócio lucrou?
 
 Os números da padaria são um exemplo hipotético, criado pra explicar a conta. Os custos do seu negócio vão ser outros.
 
