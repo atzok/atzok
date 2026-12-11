@@ -29,6 +29,15 @@
         ],
         "createdAt": "2026-12-11T16:43:14.425Z",
         "reason": "user confirmed: approved the paper #EFE9DC background of identity Direction D ('Gostei do papel', 'Suave de acordo')"
+      },
+      {
+        "rule": "cream-palette",
+        "value": "*",
+        "files": [
+          "manual-ab/fabrica/short.html"
+        ],
+        "createdAt": "2026-12-11T17:27:06.919Z",
+        "reason": "user confirmed: approved the paper #EFE9DC background of identity Direction D ('Gostei do papel', 'Suave de acordo')"
       }
     ]
   }
