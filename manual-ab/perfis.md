@@ -11,7 +11,7 @@ Manual do A&B · Gestão e lucro
 
 **Categoria:** Educação (ou "Site de educação")
 
-**Bio** (144 de 150 caracteres):
+**Bio** (148 de 150 caracteres):
 
 ```
 Gestão sem complicação pra bar, restaurante, padaria e lanchonete.
@@ -29,7 +29,7 @@ Vídeo completo no YouTube ↓
 
 **Nome do canal:** O Manual do A&B
 
-**Descrição** (cerca de 900 de 1.000 caracteres):
+**Descrição** (970 de 1.000 caracteres):
 
 ```
 O Manual do A&B é pra quem tem bar, restaurante, padaria, lanchonete, cafeteria ou delivery e trabalha muito, mas no fim do mês não vê o dinheiro.
