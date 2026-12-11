@@ -58,7 +58,7 @@ O Manual do A&B · Quem trabalha muito também precisa aprender a lucrar.
 
 ## 2. YouTube Short
 
-**Arquivo:** `01-youtube-short.mp4` (40 s)
+**Arquivo:** `01-youtube-short.mp4` (36 s)
 
 **Título:** Vende R$ 40 mil por mês e não sobra nada? Faz essa conta
 

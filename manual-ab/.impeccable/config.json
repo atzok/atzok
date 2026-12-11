@@ -1,0 +1,17 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "dark-glow",
+        "value": "*",
+        "files": [
+          "manual-ab/fabrica/short.html"
+        ],
+        "createdAt": "2026-12-11T17:23:31.322Z",
+        "reason": "false positive: only shadow is a neutral offset paper drop shadow rgba(40,30,10,.2) on a light background"
+      }
+    ]
+  }
+}

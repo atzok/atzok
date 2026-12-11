@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="pt-BR"><head><meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Fraunces:ital,opsz,wght@1,9..144,500..800&family=Inter:wght@400;600;800&family=DM+Mono:wght@400;500&family=Caveat:wght@600;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}body{margin:0;overflow:hidden;background:#EFE9DC}
+#tela{position:relative;width:1080px;height:1920px;overflow:hidden;background:#EFE9DC url(grain.png);color:#1A1A18;font-family:Inter,sans-serif}
+#barra{position:absolute;left:0;top:0;height:12px;background:#1F4D3A;z-index:9}
+.marca{position:absolute;left:60px;top:70px;display:flex;align-items:baseline;gap:8px;z-index:5}
+.marca i{font-family:Fraunces,serif;font-size:28px}.marca b{font-family:Archivo;font-stretch:62%;font-weight:900;font-size:48px;color:#1F4D3A}.marca b span{color:#D9512C}
+.hip{position:absolute;right:60px;top:74px;font-family:Caveat;font-weight:700;color:#2F4BD6;font-size:44px;transform:rotate(-3deg);z-index:5}
+#palco{position:absolute;left:0;right:0;top:170px;height:1080px;transform-origin:50% 40%}
+.A{font-family:Archivo,sans-serif;font-stretch:62%;font-weight:900;text-transform:uppercase;line-height:.88;margin:0}
+.C{font-family:Caveat,cursive;font-weight:700;color:#2F4BD6}
+.M{font-family:'DM Mono',monospace}
+.ab{position:absolute}.cx{left:0;right:0;text-align:center}
+.selo{display:inline-block;border:8px solid #D9512C;color:#D9512C;padding:6px 26px 2px;font-family:Archivo;font-stretch:62%;font-weight:900;text-transform:uppercase;filter:url(#stamp);line-height:1}
+.cupom{background:#fff;font-family:'DM Mono',monospace;box-shadow:0 14px 30px rgba(40,30,10,.2);clip-path:polygon(0 0,100% 0,100% 96%,95% 100%,90% 96%,85% 100%,80% 96%,75% 100%,70% 96%,65% 100%,60% 96%,55% 100%,50% 96%,45% 100%,40% 96%,35% 100%,30% 96%,25% 100%,20% 96%,15% 100%,10% 96%,5% 100%,0 96%)}
+.l{display:flex;justify-content:space-between;gap:20px}
+.fita{position:absolute;height:40px;background:rgba(214,190,140,.85);clip-path:polygon(2% 8%,98% 0,100% 92%,0 100%)}
+#leg{position:absolute;left:70px;right:70px;top:1300px;display:flex;flex-wrap:wrap;justify-content:center;gap:4px 22px;z-index:6}
+#leg span{font-family:Archivo;font-stretch:75%;font-weight:900;text-transform:uppercase;font-size:96px;line-height:1.02;color:#1A1A18;-webkit-text-stroke:0}
+#leg span.on{color:#D9512C}
+#leg span.fut{opacity:.28}
+</style></head><body>
+<svg width="0" height="0" style="position:absolute">
+<filter id="pen"><feTurbulence type="fractalNoise" baseFrequency="0.04" numOctaves="2" seed="3" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="6"/></filter>
+<filter id="stamp"><feTurbulence type="fractalNoise" baseFrequency="1.1" numOctaves="2" seed="8" result="n"/><feColorMatrix in="n" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -2.2 1.6" result="m"/><feComposite in="SourceGraphic" in2="m" operator="in" result="c"/><feTurbulence type="fractalNoise" baseFrequency="0.6" seed="2" result="n2"/><feDisplacementMap in="c" in2="n2" scale="2.5"/></filter>
+</svg>
+<div id="tela"><div id="barra"></div><div class="marca"><i>o manual do</i><b>A<span>&amp;</span>B</b></div><div class="hip" id="hip">exemplo hipotético</div>
+<div id="palco"></div><div id="leg"></div></div>
+<script>
+let D;
+const cl=x=>Math.min(1,Math.max(0,x)),eo=x=>1-Math.pow(1-cl(x),3);
+const brl=v=>(v<0?'−':'')+'R$ '+Math.abs(Math.round(v)).toLocaleString('pt-BR');
+const circ=p=>`<svg viewBox="0 0 150 62" preserveAspectRatio="none" style="position:absolute;left:-6%;top:-30%;width:112%;height:160%;overflow:visible"><g filter="url(#pen)" fill="none" stroke="#2F4BD6" stroke-linecap="round"><path pathLength="1" stroke-dasharray="1" stroke-dashoffset="${1-p}" d="M10 36 C 8 12, 118 2, 141 24 C 154 42, 76 61, 22 52 C 3 47, 5 31, 34 20" stroke-width="2.6"/></g></svg>`;
+const risco=p=>`<svg viewBox="0 0 100 20" preserveAspectRatio="none" style="position:absolute;left:-4%;width:108%;top:36%;height:30%;overflow:visible"><g filter="url(#pen)" fill="none" stroke="#2F4BD6" stroke-linecap="round"><path pathLength="1" stroke-dasharray="1" stroke-dashoffset="${1-p}" d="M1 12 L 99 6" stroke-width="2.4"/></g></svg>`;
+// carimbo que bate: escala 2 → 1 em 0,14 s
+const bate=(lt,rot)=>{const p=cl(lt/0.14);return `opacity:${p>0?1:0};transform:rotate(${rot}deg) scale(${2-p})`};
+window.setup=d=>{D=d};
+window.renderFrame=f=>{const t=f/D.fps,B=D.batidas;const T=a=>{const b=B.find(x=>x.acao===a||x.em===a);return b?b.t:1e9};
+ document.getElementById('barra').style.width=(100*t/D.total).toFixed(2)+'%';
+ // valor do contador: interpola após cada subtração
+ let v=D.inicio,vant=D.inicio,lastSub=-1e9;const subs=B.filter(b=>b.acao==='sub'&&b.t<=t);
+ for(const s of subs){vant=v;v-=s.v;lastSub=s.t}
+ const pv=eo((t-lastSub)/0.4),val=vant+(v-vant)*pv;
+ // soco de câmera e tremida
+ let soco=0,trem=0;for(const b of B){const d=t-b.t;if(d>=0&&d<0.3)soco=Math.max(soco,(1-d/0.3));if(b.sfx==='carimbo'&&d>=0&&d<0.25)trem=Math.max(trem,1-d/0.25)}
+ const pal=document.getElementById('palco');pal.style.transform=`translate(${(Math.sin(t*90)*14*trem).toFixed(1)}px,${(Math.cos(t*77)*10*trem).toFixed(1)}px) scale(${1+0.035*soco+0.02*(t/D.total)})`;
+ let h='';const fase=t<T('conta')?'hook':t<T('buraco')?'conta':t<T('rasura')?'buraco':t<D.ctaIni?'rasura':'cta';
+ document.getElementById('hip').style.opacity=fase==='cta'?0:1;
+ if(fase==='hook'){const lt=t-T('hook');
+  h+=`<div class="ab cx C" style="top:140px;font-size:86px;opacity:${eo(lt/0.3)}">vendeu no mês</div>
+  <div class="ab cx A" style="top:260px;font-size:300px;color:#1F4D3A;transform:scale(${1.25-0.25*eo(lt/0.35)})">R$ 40 mil</div>`;
+  const ld=t-T('devendo');if(ld>=0)h+=`<div class="ab cx" style="top:640px"><span class="selo" style="font-size:150px;${bate(ld,-7)}">ficou devendo</span></div>`}
+ if(fase==='conta'){const lt=t-T('conta'),neg=val<0,sob=T('sobrou'),fal=T('faltou');
+  h+=`<div class="ab cx C" style="top:20px;font-size:64px;opacity:${eo(lt/0.3)}">${t<sob?'sobrando no caixa':t<fal?'sobrou':'no fim do mês'}</div>
+  <div class="ab cx" style="top:100px"><span style="position:relative;display:inline-block"><span class="A" style="font-size:230px;color:${neg?'#D9512C':'#1F4D3A'}">${brl(val)}</span>${t>=sob&&t<T('tirou')-0.05?circ(eo((t-sob-0.1)/0.6)):''}</span></div>`;
+  if(t>=fal){h+=`<div class="ab" style="left:600px;top:282px;z-index:3"><span class="selo" style="font-size:88px;background:rgba(239,233,220,.55);${bate(t-fal,8)}">faltou</span></div>`}
+  const linhas=subs.map(s=>{const a=eo((t-s.t)/0.3);return `<div class="l" style="transform:translateX(${(1-a)*140}px);opacity:${a};${s.vermelho?'color:#D9512C;font-weight:500':''}"><span>${s.rot}</span><span>−${s.v.toLocaleString('pt-BR')}</span></div>`}).join('');
+  h+=`<div class="ab" style="left:110px;right:110px;top:400px;transform:rotate(-1deg);opacity:${eo(lt/0.3)}"><div class="fita" style="width:190px;left:-50px;top:-16px;transform:rotate(-12deg);z-index:2"></div>
+   <div class="cupom" style="padding:34px 50px 74px;font-size:44px;line-height:1.45"><div class="l"><span>VENDAS</span><span>40.000</span></div><div style="border-top:4px dashed #1A1A18;margin:8px 0"></div>${linhas}</div></div>`}
+ if(fase==='buraco'){const lt=t-T('buraco');
+  h+=`<div class="ab cx C" style="top:10px;font-size:64px">o buraco de</div><div class="ab cx A" style="top:90px;font-size:170px;color:#D9512C">−R$ 2.600</div>
+  <div class="ab cx C" style="top:290px;font-size:64px">vira</div>`;
+  B.filter(b=>b.acao==='buraco'&&b.t<=t).forEach((b,k)=>{h+=`<div class="ab cx" style="top:${400+k*210}px"><span class="selo" style="font-size:120px;${bate(t-b.t,[-5,4,-3][k])}">${D.buracos[b.i]}</span></div>`})}
+ if(fase==='rasura'){const lt=t-T('rasura');
+  h+=`<div class="ab cx" style="top:120px;opacity:${eo(lt/0.2)}"><span style="position:relative;display:inline-block"><span class="A" style="font-size:165px">faturamento</span>${risco(eo((lt-0.6)/0.4))}</span></div>
+  <div class="ab cx A" style="top:400px;font-size:200px;color:#D9512C;opacity:${eo((lt-0.4)/0.2)}">não é</div>
+  <div class="ab cx" style="top:610px;opacity:${eo((lt-0.7)/0.2)}"><span style="position:relative;display:inline-block"><span class="A" style="font-size:280px;color:#1F4D3A">lucro</span>${circ(eo((lt-1)/0.6))}</span></div>`}
+ if(fase==='cta'){const lt=t-D.ctaIni,c=D.cta;
+  h+=`<div class="ab cx" style="top:60px;opacity:${eo(lt/0.3)}"><div style="display:inline-flex;width:260px;height:260px;border-radius:50%;background:#1F4D3A;color:#EFE9DC;flex-direction:column;align-items:center;justify-content:center;line-height:.85"><span style="font-family:Fraunces;font-style:italic;font-size:32px">o manual do</span><span class="A" style="font-size:112px">A<span style="color:#D9512C">&amp;</span>B</span></div></div>
+  <div class="ab cx A" style="top:390px;left:60px;right:60px;font-size:150px;opacity:${eo((lt-0.2)/0.3)}">${c.titulo}</div>
+  <div class="ab cx C" style="top:850px;font-size:96px;transform:rotate(-2deg);opacity:${eo((lt-0.8)/0.3)}">${c.nota} ↓</div>`}
+ pal.innerHTML=h;
+ // legenda: bloco de até 3 palavras, palavra falada em destaque
+ const W=D.palavras;const i=W.findIndex(w=>t>=w.a&&t<w.prox);let lg='';
+ if(i>=0){const bl=W[i].bloco;lg=W.filter(w=>w.bloco===bl).map(w=>`<span class="${w===W[i]?'on':t<w.a?'fut':''}">${w.p}</span>`).join('')}
+ document.getElementById('leg').innerHTML=lg};
+</script></body></html>
