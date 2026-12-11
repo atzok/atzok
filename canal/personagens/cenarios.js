@@ -1,5 +1,5 @@
 // Cenários desenhados em código, 1080x1920, chão em y=1500. Estilo: contorno grosso, cores chapadas.
-const CENARIOS=['rua','sala','cozinha','quarto','parque','escola','ciclo','luz'];
+const CENARIOS=['rua','sala','cozinha','quarto','parque','escola','ciclo','luz','gelo'];
 const _K='#16161d',_S=8;
 const _r=(x,y,w,h,f,rx=0,sw=_S)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${rx}" fill="${f}" stroke="${_K}" stroke-width="${sw}"/>`;
 const _janela=(x,y,w,h,ceu='#8fd8ff')=>_r(x,y,w,h,ceu,10)+`<path d="M${x+w/2} ${y} v${h} M${x} ${y+h/2} h${w}" stroke="${_K}" stroke-width="${_S}"/><path d="M${x+18} ${y+20} l40 -0 M${x+18} ${y+36} l24 0" stroke="#fff" stroke-width="8" stroke-linecap="round" opacity=".7"/>`;
@@ -54,6 +54,17 @@ luz:(f=0)=>{const lbl=(x,y,t,c='#fff',fs=44)=>`<text x="${x}" y="${y}" text-anch
  `<path d="M230 630 L600 890 L600 960 L230 700Z" fill="#fff" opacity=".85" stroke="${_K}" stroke-width="5"/>`+feixe+ondas+
  `<path d="M-20 1380 Q540 1290 1100 1380 L1100 1500 L-20 1500Z" fill="#6fcf6a" stroke="${_K}" stroke-width="${_S}"/><rect x="-10" y="1500" width="1100" height="430" fill="#56c45e" stroke="${_K}" stroke-width="${_S}"/>`+
  lbl(300,820,'LUZ DO SOL',"#ffd23f")+lbl(300,880,'(todas as cores)','#fff',34)+lbl(800,800,'AR')+lbl(780,1290,'O AZUL SE ESPALHA','#8fd8ff')},
+gelo:(f=0)=>{const lbl=(x,y,t,c='#fff',fs=44)=>`<text x="${x}" y="${y}" text-anchor="middle" font-family="Arial Black,Arial" font-weight="900" font-size="${fs}" fill="${c}" stroke="${_K}" stroke-width="10" paint-order="stroke">${t}</text>`;
+ const bob=Math.sin(f/12)*8;
+ const agua=Array.from({length:30},(_,i)=>{const x=110+(i%6)*52+Math.sin(f/3+i*1.7)*7,y=1080+Math.floor(i/6)*62+Math.cos(f/2.6+i)*7;return `<circle cx="${x.toFixed(0)}" cy="${y.toFixed(0)}" r="13" fill="#2f7cf0" stroke="${_K}" stroke-width="3"/>`}).join('');
+ const gel=[[0,0],[56,0],[28,48],[-28,48],[84,48],[0,96],[56,96]].map(([x,y])=>`<circle cx="${180+x}" cy="${920+y+bob}" r="13" fill="#2f7cf0" stroke="${_K}" stroke-width="3"/>`).join('')+`<path d="M180 ${920+bob} L236 ${920+bob} L264 ${968+bob} L236 ${1016+bob} L180 ${1016+bob} L152 ${968+bob}Z" fill="none" stroke="#fff" stroke-width="5" stroke-dasharray="8 8"/>`;
+ return `<rect width="1080" height="1500" fill="#dff4ff"/>`+
+ `<path d="M70 760 L470 760 L440 1440 L100 1440Z" fill="#cfeeff" stroke="${_K}" stroke-width="${_S}" stroke-linejoin="round"/><path d="M84 1000 L456 1000 L440 1440 L100 1440Z" fill="#8fd0ff" stroke="${_K}" stroke-width="5"/>`+agua+
+ `<rect x="120" y="${880+bob}" width="210" height="190" rx="22" fill="#eafaff" opacity=".9" stroke="${_K}" stroke-width="${_S}"/>`+gel+
+ `<rect x="560" y="700" width="480" height="740" fill="#8fd8ff" stroke="${_K}" stroke-width="${_S}"/><rect x="560" y="900" width="480" height="540" fill="#2f7cf0" stroke="${_K}" stroke-width="${_S}"/>`+
+ `<g transform="translate(0 ${bob*0.6})"><path d="M760 900 L790 820 L840 840 L870 900Z" fill="#fff" stroke="${_K}" stroke-width="6" stroke-linejoin="round"/><path d="M760 900 L870 900 L960 1060 L920 1300 L760 1360 L640 1220 L660 1020Z" fill="#cfeeff" opacity=".9" stroke="${_K}" stroke-width="6" stroke-linejoin="round"/></g>`+
+ `<rect x="-10" y="1500" width="1100" height="430" fill="#fff" stroke="${_K}" stroke-width="${_S}"/>`+
+ lbl(225,740,'GELO','#fff')+lbl(270,1150,'ÁGUA','#fff')+lbl(800,670,'ICEBERG','#fff')+lbl(800,1300,'90% EMBAIXO','#ffd23f',40)+lbl(400,940,'← espaço','#ffd23f',34)},
 escola:()=>`<rect width="1080" height="1500" fill="#bfe8c4"/>`+_r(-10,1100,1100,400,'#9ad3a0',0)+_r(110,360,860,480,'#2f6b4f',14)+_r(90,340,900,520,'none',18)+`<rect x="100" y="350" width="880" height="500" rx="14" fill="none" stroke="#c98a52" stroke-width="22"/>`+
  `<g stroke="#fff" stroke-width="8" fill="none" stroke-linecap="round"><path d="M200 460 h80 M240 460 v120"/><path d="M340 520 q40 -60 80 0 q40 60 80 0"/><circle cx="700" cy="520" r="60"/><path d="M820 470 l40 100 l40 -100"/><path d="M200 700 h300" opacity=".6"/></g>`+_r(400,860,280,20,'#c98a52',6)+
  `<circle cx="920" cy="200" r="70" fill="#fff" stroke="${_K}" stroke-width="${_S}"/><path d="M920 200 v-44 M920 200 h30" stroke="${_K}" stroke-width="8" stroke-linecap="round"/>`+

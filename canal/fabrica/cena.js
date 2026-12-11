@@ -22,7 +22,7 @@ function caberLegenda(){const e=document.getElementById('legenda');if(!e)return;
 function estado(f){const t=D.timeline;if(f>=t.loop.inicio)return {c:t.loop,i:-1,falando:false,close:true};
  let i=t.cenas.findIndex(c=>f>=c.inicio&&f<c.fim);let falando=i>=0;if(i<0)i=t.cenas.findLastIndex(c=>c.inicio<=f);
  return {c:t.cenas[i],i,falando,close:f<CLOSE}}
-const PEQ={ciclo:0.7,luz:0.7};// cenários que explicam algo: elenco menor e mais abaixo, para o desenho aparecer
+const PEQ={ciclo:0.7,luz:0.7,gelo:0.7};// cenários que explicam algo: elenco menor e mais abaixo, para o desenho aparecer
 const SLOTS={1:[540],2:[300,780],3:[210,540,870]},ESC={1:[2.15,3],2:[1.75,2.4],3:[1.5,2.05]};
 // Plano de câmera de cada cena: aberto no começo do bloco, close nas reações fortes, alterna médio/close no resto.
 const FORTES=['choque','medo','estrela','raiva'],REACAO={choque:'choque',risada:'risada',medo:'medo',convencido:'duvida',raiva:'medo',estrela:'risada'};

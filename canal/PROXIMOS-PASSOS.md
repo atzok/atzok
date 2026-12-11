@@ -19,7 +19,8 @@
 Formato: Caê pergunta em choque → família explica em 3-4 falas com cena que mostra o processo (cenário animado, elenco menor) → piada do Pipoca/Caê → "Comenta X se você não sabia!". Fatos sempre conferidos.
 - Feito: "Por que chove?" (`episodios/2026-12-10-por-que-chove`, cenário animado `ciclo`).
 - Feito: "Por que o céu é azul?" (cenário `luz`).
-- Fila: por que o gelo boia, de onde vem o trovão, por que o mar é salgado, dia e noite, vulcão, vida sem luz elétrica, pirâmides.
+- Feito: "Por que o gelo boia?" (cenário `gelo`).
+- Fila: de onde vem o trovão, por que o mar é salgado, dia e noite, vulcão, vida sem luz elétrica, pirâmides.
 - Cada tema novo pede um cenário que explica (como `ciclo` em `personagens/cenarios.js`, recebe o quadro `f` para animar).
 
 ## Refino (feedback do dono, 10/12)

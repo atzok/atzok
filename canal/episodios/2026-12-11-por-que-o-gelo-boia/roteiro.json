@@ -1,0 +1,16 @@
+{
+  "tema": "Por que o gelo boia?",
+  "titulo": "POR QUE o gelo boia na água?",
+  "capa": {"linha1": "POR QUE O GELO", "linha2": "BOIA?", "personagem": "caetano", "expressao": "medo"},
+  "cenas": [
+    {"personagem": "caetano", "expressao": "medo", "cenario": "cozinha", "fala": "Mãe! O gelo do meu suco tá flutuando! Ele tá vivo?!"},
+    {"personagem": "mae", "expressao": "risada", "cenario": "cozinha", "fala": "Não tá vivo, não, filho! O gelo sempre boia na água."},
+    {"personagem": "duda", "expressao": "pensando", "cenario": "gelo", "fala": "Quase tudo encolhe quando congela. A água faz o contrário: ela cresce!"},
+    {"personagem": "mae", "expressao": "normal", "cenario": "gelo", "fala": "Por dentro o gelo fica cheio de espacinhos, por isso ele é mais leve que a água."},
+    {"personagem": "caetano", "expressao": "estrela", "cenario": "gelo", "fala": "Por isso ele fica por cima, que nem boia de piscina!"},
+    {"personagem": "duda", "expressao": "convencido", "cenario": "gelo", "fala": "E num iceberg, quase tudo fica escondido embaixo da água!"},
+    {"personagem": "pipoca", "expressao": "choque", "cenario": "cozinha", "fala": "Au! Então tem um iceberg gigante escondido no meu pote de água?"},
+    {"personagem": "caetano", "expressao": "risada", "cenario": "cozinha", "fala": "Comenta GELO se você também achava que o gelo era mágico!"}
+  ],
+  "comentario": "GELO"
+}
