@@ -1,0 +1,82 @@
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Fraunces:ital,opsz,wght@1,9..144,500..800&family=Inter:wght@400;600;800&family=DM+Mono:wght@400;500&family=Caveat:wght@600;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}body{margin:0;background:#888;display:flex;flex-direction:column;gap:20px;padding:20px}
+.s{width:1080px;height:1350px;position:relative;overflow:hidden;background:#EFE9DC url(grain.png);color:#1A1A18;font-family:Inter,sans-serif;padding:110px 90px 120px;display:flex;flex-direction:column;gap:40px}
+.th{width:1280px;height:720px;padding:0}
+.A{font-family:Archivo,sans-serif;font-stretch:62%;font-weight:900;text-transform:uppercase;line-height:.9;margin:0}
+.C{font-family:Caveat,cursive;font-weight:700;color:#2F4BD6}.M{font-family:'DM Mono',monospace}.F{font-family:Fraunces,serif;font-style:italic}
+.verde{color:#1F4D3A}.tomate{color:#D9512C}
+.top{position:absolute;left:90px;right:90px;top:48px;display:flex;justify-content:space-between;align-items:baseline}
+.top i{font-family:Fraunces,serif;font-size:28px}.top b{font-family:Archivo;font-stretch:62%;font-weight:900;font-size:44px;color:#1F4D3A}.top b span{color:#D9512C}.top .M{font-size:24px}
+.selo{align-self:flex-start;border:4px solid #D9512C;color:#D9512C;padding:8px 16px;font-family:Archivo;font-stretch:62%;font-weight:900;font-size:40px;filter:url(#stamp);transform:rotate(-3deg)}
+.cupom{background:#fff;font-family:'DM Mono',monospace;font-size:40px;line-height:1.6;padding:34px 46px 70px;box-shadow:0 12px 26px rgba(40,30,10,.18);clip-path:polygon(0 0,100% 0,100% 96%,95% 100%,90% 96%,85% 100%,80% 96%,75% 100%,70% 96%,65% 100%,60% 96%,55% 100%,50% 96%,45% 100%,40% 96%,35% 100%,30% 96%,25% 100%,20% 96%,15% 100%,10% 96%,5% 100%,0 96%);transform:rotate(1deg)}
+.l{display:flex;justify-content:space-between}.tr{border-top:3px dashed #1A1A18;margin:10px 0}
+.fita{position:absolute;height:34px;background:rgba(214,190,140,.85);clip-path:polygon(2% 8%,98% 0,100% 92%,0 100%)}
+.comanda{background-color:#FBF8F1;background-image:repeating-linear-gradient(#FBF8F1 0 75px,#D8E3EC 75px 77px);padding:20px 40px 20px 100px;position:relative;box-shadow:0 12px 26px rgba(40,30,10,.16);transform:rotate(-.6deg)}
+.comanda .mg{position:absolute;left:56px;top:0;bottom:0;width:2px;background:#E8A99A}
+.it{display:flex;gap:22px;align-items:baseline;min-height:77px;font-size:44px;font-weight:600;line-height:1.35}
+.arr{position:absolute;right:90px;bottom:60px;font-size:48px}
+</style></head><body>
+<svg width="0" height="0" style="position:absolute">
+<filter id="pen"><feTurbulence type="fractalNoise" baseFrequency="0.04" numOctaves="2" seed="3" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="6"/></filter>
+<filter id="stamp"><feTurbulence type="fractalNoise" baseFrequency="1.1" numOctaves="2" seed="8" result="n"/><feColorMatrix in="n" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -2.2 1.6" result="m"/><feComposite in="SourceGraphic" in2="m" operator="in" result="c"/><feTurbulence type="fractalNoise" baseFrequency="0.6" seed="2" result="n2"/><feDisplacementMap in="c" in2="n2" scale="2.5"/></filter>
+<filter id="ring"><feTurbulence type="fractalNoise" baseFrequency="0.05" numOctaves="2" seed="11" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="9"/><feGaussianBlur stdDeviation="0.8"/></filter>
+</svg>
+<!-- 1 capa -->
+<div class="s" id="s1" style="justify-content:center"><div class="top"><span><i>o manual do</i> <b>A<span>&amp;</span>B</b></span><span class="M">1/7</span></div>
+<div class="selo">A conta não fecha</div>
+<h1 class="A" style="font-size:150px">Você trabalha o mês inteiro.</h1>
+<div style="position:relative;align-self:flex-start"><h1 class="A verde" style="font-size:190px">Cadê o dinheiro?</h1>
+<svg viewBox="0 0 150 62" preserveAspectRatio="none" style="position:absolute;left:-5%;top:-28%;width:110%;height:150%;overflow:visible"><g filter="url(#pen)" fill="none" stroke="#2F4BD6" stroke-linecap="round"><path d="M10 36 C 8 12, 118 2, 141 24 C 154 42, 76 61, 22 52 C 3 47, 5 31, 34 20" stroke-width="2.6"/></g></svg></div>
+<div class="C arr">arrasta →</div></div>
+<!-- 2 -->
+<div class="s" id="s2" style="justify-content:center"><div class="top"><span><i>o manual do</i> <b>A<span>&amp;</span>B</b></span><span class="M">2/7</span></div>
+<h1 class="A" style="font-size:140px">Faturamento não é lucro.</h1>
+<p style="margin:0;font-size:46px;line-height:1.35"><b>Faturamento</b> é tudo o que entrou de vendas.<br><b>Lucro</b> é o que sobra depois de pagar todas as contas.</p>
+<div class="C" style="font-size:64px;transform:rotate(-2deg)">o caixa cheio engana</div></div>
+<!-- 3 -->
+<div class="s" id="s3" style="align-items:center;justify-content:center;gap:30px"><div class="top"><span><i>o manual do</i> <b>A<span>&amp;</span>B</b></span><span class="M">3/7</span></div>
+<div class="C" style="font-size:60px;transform:rotate(-2deg)">uma padaria · exemplo hipotético</div>
+<div style="position:relative"><div class="fita" style="width:170px;left:-40px;top:-14px;transform:rotate(-12deg)"></div>
+<div class="cupom" style="width:880px;font-size:38px;line-height:1.5"><div class="l"><span>VENDAS DO MÊS</span><span>40.000</span></div><div class="tr"></div>
+<div class="l"><span>MERCADORIA</span><span>-15.000</span></div><div class="l"><span>SALÁRIOS E ENCARGOS</span><span>-9.000</span></div><div class="l"><span>ALUGUEL</span><span>-4.000</span></div><div class="l"><span>ENERGIA, ÁGUA, GÁS</span><span>-3.200</span></div><div class="l"><span>IMPOSTO</span><span>-2.400</span></div><div class="l"><span>TAXAS DA MAQUININHA</span><span>-1.000</span></div><div class="l"><span>CONTADOR, SISTEMA</span><span>-1.200</span></div><div class="l"><span>EMBALAGENS</span><span>-800</span></div><div class="l"><span>MANUTENÇÃO E OUTROS</span><span>-1.000</span></div>
+<div class="tr"></div><div class="l verde" style="font-weight:500;font-size:1.25em"><span>SOBROU</span><span>2.400</span></div></div></div></div>
+<!-- 4 -->
+<div class="s" id="s4" style="justify-content:center"><div class="top"><span><i>o manual do</i> <b>A<span>&amp;</span>B</b></span><span class="M">4/7</span></div>
+<div style="position:relative;align-self:flex-start"><h1 class="A" style="font-size:240px">R$ 40.000</h1>
+<svg viewBox="0 0 100 20" preserveAspectRatio="none" style="position:absolute;left:-3%;width:106%;top:38%;height:30%;overflow:visible"><g filter="url(#pen)" fill="none" stroke="#2F4BD6" stroke-linecap="round"><path d="M1 12 L 99 6" stroke-width="2.2"/><path d="M3 16 L 97 10" stroke-width="1.4"/></g></svg></div>
+<div class="C" style="font-size:150px;transform:rotate(-4deg)">lucro: R$ 2.400</div>
+<p class="M" style="margin:0;font-size:36px">Os outros R$ 37.600 já tinham dono.</p></div>
+<!-- 5 -->
+<div class="s" id="s5" style="justify-content:center;gap:40px"><div class="top"><span><i>o manual do</i> <b>A<span>&amp;</span>B</b></span><span class="M">5/7</span></div>
+<h1 class="A" style="font-size:120px">E se o dono tirou R$ 5 mil pra casa?</h1>
+<div class="cupom" style="width:820px;align-self:center"><div class="l"><span>SOBROU NO MÊS</span><span>2.400</span></div><div class="l"><span>RETIRADAS DO DONO</span><span>-5.000</span></div><div class="tr"></div><div class="l tomate" style="font-weight:500;font-size:1.25em"><span>FALTOU</span><span>-2.600</span></div></div>
+<p style="margin:0;font-size:42px;line-height:1.35">A diferença sai do cheque especial, do cartão ou do fornecedor. <b>Por isso o dono precisa de um valor fixo: o pró-labore.</b></p></div>
+<!-- 6 -->
+<div class="s" id="s6" style="justify-content:center"><div class="top"><span><i>o manual do</i> <b>A<span>&amp;</span>B</b></span><span class="M">6/7</span></div>
+<h1 class="A" style="font-size:110px">Por onde o dinheiro escapa</h1>
+<div class="comanda"><div class="mg"></div>
+<div class="it"><span class="C" style="font-size:60px">1.</span><span>Achar que faturamento é lucro</span></div>
+<div class="it"><span class="C" style="font-size:60px">2.</span><span>Casa e negócio no mesmo bolso</span></div>
+<div class="it"><span class="C" style="font-size:60px">3.</span><span>Taxas e prazos da maquininha</span></div>
+<div class="it"><span class="C" style="font-size:60px">4.</span><span>Comida estragada, porção maior, compra a mais</span></div></div></div>
+<!-- 7 -->
+<div class="s" id="s7" style="justify-content:center"><div class="top"><span><i>o manual do</i> <b>A<span>&amp;</span>B</b></span><span class="M">7/7</span></div>
+<h1 class="A" style="font-size:110px">O método dos 30 dias</h1>
+<div class="comanda"><div class="mg"></div>
+<div class="it"><span class="C" style="font-size:60px">1.</span><span>Anote toda entrada, por forma de pagamento</span></div>
+<div class="it"><span class="C" style="font-size:60px">2.</span><span>Anote toda saída</span></div>
+<div class="it"><span class="C" style="font-size:60px">3.</span><span>Separe a sua retirada</span></div>
+<div class="it"><span class="C" style="font-size:60px">4.</span><span>Vendas − custos − retirada = resultado real</span></div></div>
+<div class="C" style="font-size:60px;transform:rotate(-2deg)">salva pra fazer no fim do mês</div></div>
+<!-- thumbnail -->
+<div class="s th" id="th"><svg style="position:absolute;left:880px;top:20px;width:260px;height:260px;opacity:.2" viewBox="0 0 150 150"><g filter="url(#ring)" fill="none" stroke="#7A4A22"><circle cx="75" cy="75" r="58" stroke-width="6"/></g></svg>
+<div style="position:absolute;right:40px;top:110px;width:480px;transform:rotate(3deg)"><div class="fita" style="width:150px;left:-30px;top:-16px;transform:rotate(-10deg);z-index:2"></div>
+<div class="cupom" style="font-size:30px;line-height:1.5;padding:24px 34px 54px"><div class="l"><span>VENDAS</span><span>40.000</span></div><div class="l"><span>CONTAS</span><span>-37.600</span></div><div class="tr"></div><div class="l tomate" style="font-weight:500"><span>SOBROU</span><span>?</span></div></div></div>
+<div style="position:absolute;left:54px;top:60px;width:700px;display:flex;flex-direction:column;gap:18px">
+<div class="selo" style="font-size:32px">A conta não fecha</div>
+<div style="position:relative;align-self:flex-start"><h1 class="A" style="font-size:190px;text-shadow:4px 3px 0 rgba(217,81,44,.4)">R$ 40 mil</h1>
+<svg viewBox="0 0 100 20" preserveAspectRatio="none" style="position:absolute;left:-3%;width:106%;top:38%;height:30%;overflow:visible"><g filter="url(#pen)" fill="none" stroke="#2F4BD6" stroke-linecap="round"><path d="M1 12 L 99 6" stroke-width="2.6"/></g></svg></div>
+<h1 class="A verde" style="font-size:110px">Cadê o dinheiro?</h1></div></div>
+</body></html>

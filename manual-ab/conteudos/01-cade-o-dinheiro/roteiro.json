@@ -1,0 +1,325 @@
+{
+ "titulo": "Você trabalha o mês inteiro. Cadê o dinheiro?",
+ "quadro": "A CONTA NÃO FECHA",
+ "longo": [
+  {
+   "tipo": "capa",
+   "kicker": "A conta não fecha · Nº 01",
+   "titulo": "Você trabalha o mês inteiro.",
+   "destaque": "Cadê o dinheiro?",
+   "fala": "Você abre cedo, fecha tarde, trabalha sábado, domingo e feriado. O movimento é bom, a máquina de cartão não para. Mas chega o fim do mês, e a pergunta é sempre a mesma: cadê o dinheiro?"
+  },
+  {
+   "tipo": "frase",
+   "titulo": "Não é falta de esforço.",
+   "nota": "é falta de enxergar",
+   "fala": "Se isso acontece com você, saiba que não é preguiça, nem falta de esforço. Na maioria das vezes, é falta de enxergar para onde o dinheiro vai. E isso dá pra resolver."
+  },
+  {
+   "tipo": "fonte",
+   "titulo": "Menos da metade fechou o mês no lucro",
+   "detalhe": "Bares e restaurantes do Rio de Janeiro · janeiro de 2026",
+   "fonte": "Fonte: pesquisa Abrasel-RJ (jan/2026)",
+   "fala": "E você não está sozinho. Numa pesquisa da Abrasel feita no Rio de Janeiro, em janeiro de dois mil e vinte e seis, menos da metade dos bares e restaurantes fechou o mês com lucro. O resto ficou no zero a zero, ou no prejuízo."
+  },
+  {
+   "tipo": "lista",
+   "titulo": "Por onde o dinheiro escapa",
+   "itens": [
+    "Faturamento ≠ lucro",
+    "Casa e negócio no mesmo bolso",
+    "A maquininha",
+    "Os custos que ninguém vê"
+   ],
+   "nota": "+ o método dos 30 dias",
+   "fala": "Neste vídeo, eu vou te mostrar os quatro lugares por onde o dinheiro mais escapa num negócio de alimentação. E no final, um método simples, de trinta dias, pra você descobrir quanto o seu negócio realmente deixa no seu bolso."
+  },
+  {
+   "tipo": "secao",
+   "numero": "1",
+   "titulo": "Faturamento não é lucro",
+   "fala": "Primeiro vazamento: confundir faturamento com lucro. Faturamento é tudo o que entrou de vendas. Lucro é o que sobra depois de pagar todas as contas. Parece óbvio. Mas quando o caixa está cheio, dá a sensação de que o dinheiro é seu. E não é. Boa parte dele já tem dono: o fornecedor, o aluguel, a folha, o imposto."
+  },
+  {
+   "tipo": "cupom",
+   "titulo": "Padaria · exemplo hipotético",
+   "linhas": [
+    [
+     "VENDAS DO MÊS",
+     "40.000"
+    ],
+    [
+     "MERCADORIA",
+     "-15.000"
+    ],
+    [
+     "SALÁRIOS E ENCARGOS",
+     "-9.000"
+    ],
+    [
+     "ALUGUEL",
+     "-4.000"
+    ],
+    [
+     "ENERGIA, ÁGUA, GÁS",
+     "-3.200"
+    ],
+    [
+     "IMPOSTO",
+     "-2.400"
+    ],
+    [
+     "TAXAS DA MAQUININHA",
+     "-1.000"
+    ],
+    [
+     "CONTADOR, SISTEMA",
+     "-1.200"
+    ],
+    [
+     "EMBALAGENS",
+     "-800"
+    ],
+    [
+     "MANUTENÇÃO E OUTROS",
+     "-1.000"
+    ]
+   ],
+   "fala": "Vamos a um exemplo. É um exemplo inventado, só pra fazer a conta. Uma padaria que vende quarenta mil reais por mês. Parece muito. Agora vamos tirar as contas. Quinze mil de mercadoria. Nove mil de salários e encargos. Quatro mil de aluguel. Três mil e duzentos de energia, água e gás. Dois mil e quatrocentos de imposto. Mil de taxas da maquininha. Mil e duzentos de contador, sistema e internet. Oitocentos de embalagens. E mil de manutenção e outros gastos."
+  },
+  {
+   "tipo": "rasura",
+   "errado": "R$ 40.000",
+   "certo": "sobrou R$ 2.400",
+   "legenda": "Contas do mês: R$ 37.600",
+   "fala": "Somando tudo, são trinta e sete mil e seiscentos reais. Dos quarenta mil que entraram, sobraram dois mil e quatrocentos. Esse é o lucro. Não os quarenta mil."
+  },
+  {
+   "tipo": "secao",
+   "numero": "2",
+   "titulo": "Casa e negócio no mesmo bolso",
+   "fala": "Segundo vazamento: misturar o dinheiro da casa com o dinheiro do negócio. Pagar a conta de luz de casa com o caixa, abastecer o carro, fazer a feira. Tudo saindo da gaveta. Uma retirada aqui, outra ali, sem anotar."
+  },
+  {
+   "tipo": "cupom",
+   "titulo": "A mesma padaria",
+   "linhas": [
+    [
+     "SOBROU NO MÊS",
+     "2.400"
+    ],
+    [
+     "RETIRADAS DO DONO",
+     "-5.000"
+    ]
+   ],
+   "total": [
+    "FALTOU",
+    "-2.600"
+   ],
+   "vermelho": true,
+   "fala": "Voltando à nossa padaria. Se o dono tirou cinco mil reais do caixa ao longo do mês para as despesas de casa, a conta fica assim: sobraram dois mil e quatrocentos, ele retirou cinco mil. Faltaram dois mil e seiscentos. E de onde sai esse dinheiro? Do cheque especial, do cartão, do fornecedor que fica pra depois. O negócio vendeu bem, e mesmo assim entrou no vermelho."
+  },
+  {
+   "tipo": "frase",
+   "titulo": "Pró-labore: o salário do dono.",
+   "nota": "valor fixo, todo mês",
+   "fala": "A solução aqui é simples de entender, e difícil de cumprir: definir um valor fixo pra você, o dono, tirar todo mês. O nome disso é pró-labore. É o seu salário. E ele tem que caber na conta do negócio. Não o contrário."
+  },
+  {
+   "tipo": "secao",
+   "numero": "3",
+   "titulo": "A maquininha",
+   "fala": "Terceiro vazamento: a maquininha. Vender no cartão não é o mesmo que ter dinheiro na conta. Tem a taxa de cada venda. Tem o prazo pra receber no crédito. E, se você antecipa, tem mais um desconto. Muita gente olha o total na tela da máquina e esquece que o que cai na conta é menos, e mais tarde."
+  },
+  {
+   "tipo": "lista",
+   "titulo": "Na maquininha, confira",
+   "itens": [
+    "Quanto vendeu em débito, crédito, Pix e dinheiro",
+    "Quanto caiu de fato na conta",
+    "Quanto custa antecipar, antes de antecipar"
+   ],
+   "fala": "O que fazer: anote quanto vendeu no débito, no crédito, no Pix e no dinheiro. Confira quanto caiu de fato na conta. E só antecipe recebível quando souber exatamente quanto isso custa."
+  },
+  {
+   "tipo": "secao",
+   "numero": "4",
+   "titulo": "Os custos que ninguém vê",
+   "fala": "Quarto vazamento: os custos invisíveis. A comida que estraga na geladeira. A porção que sai maior do que deveria. A mercadoria comprada a mais porque estava em promoção. Nada disso aparece como conta a pagar. Mas tudo isso é dinheiro que saiu e não voltou."
+  },
+  {
+   "tipo": "frase",
+   "titulo": "Todo vazamento aparece no papel.",
+   "nota": "e só no papel",
+   "fala": "Esses quatro vazamentos têm uma coisa em comum: eles só aparecem quando você coloca os números no papel."
+  },
+  {
+   "tipo": "lista",
+   "titulo": "Sinais de que o dinheiro está vazando",
+   "itens": [
+    "Não sabe quanto lucrou no mês passado",
+    "Paga o fornecedor com o que entrou hoje",
+    "Usa o cheque especial todo mês",
+    "Compra sem saber o que tem no estoque"
+   ],
+   "fala": "E como saber se o seu negócio tem esse problema? Repara nesses sinais. Você não sabe dizer quanto lucrou no mês passado. Paga o fornecedor com o dinheiro que entrou hoje. Usa o cheque especial todo mês. Ou compra mercadoria sem saber o que ainda tem no estoque. Se você se reconheceu em pelo menos um desses, continua comigo."
+  },
+  {
+   "tipo": "lista",
+   "titulo": "O método dos 30 dias",
+   "numerada": true,
+   "itens": [
+    "Anote toda entrada, por forma de pagamento",
+    "Anote toda saída, com o que foi pago",
+    "Separe o que é do negócio e o que é retirada sua",
+    "No fim do mês: vendas − custos − retirada"
+   ],
+   "fala": "Então aqui vai o método. Durante trinta dias, anote tudo. Passo um: toda entrada de dinheiro, separada por forma de pagamento. Passo dois: toda saída, com o que foi pago. Passo três: separe o que é do negócio e o que é retirada sua. Passo quatro: no fim do mês, faça a conta da padaria. Vendas, menos todos os custos, menos a sua retirada. O que sobrar é o resultado real do seu negócio."
+  },
+  {
+   "tipo": "cupom",
+   "titulo": "Um dia anotado · exemplo",
+   "linhas": [
+    [
+     "DÉBITO",
+     "820"
+    ],
+    [
+     "CRÉDITO",
+     "1.140"
+    ],
+    [
+     "PIX",
+     "610"
+    ],
+    [
+     "DINHEIRO",
+     "390"
+    ],
+    [
+     "FARINHA E INSUMOS",
+     "-480"
+    ],
+    [
+     "GÁS",
+     "-130"
+    ],
+    [
+     "RETIRADA DO DONO",
+     "-100"
+    ]
+   ],
+   "total": [
+    "RESULTADO DO DIA",
+    "2.250"
+   ],
+   "fala": "Na prática, um dia anotado fica assim. Débito, oitocentos e vinte. Crédito, mil cento e quarenta. Pix, seiscentos e dez. Dinheiro, trezentos e noventa. Saíram quatrocentos e oitenta de farinha e insumos, cento e trinta de gás, e cem reais de retirada sua. É só isso. Uma linha pra cada coisa. No fim do mês, você soma os dias."
+  },
+  {
+   "tipo": "frase",
+   "titulo": "Caderno, planilha ou aplicativo.",
+   "nota": "5 minutos no fechamento",
+   "fala": "Pode ser num caderno, numa planilha ou num aplicativo. O importante não é a ferramenta. É anotar todo dia. Cinco minutos no fechamento do caixa já resolvem."
+  },
+  {
+   "tipo": "frase",
+   "titulo": "O primeiro número pode assustar.",
+   "nota": "é o ponto de partida",
+   "fala": "No primeiro mês, o número pode assustar. Tudo bem. Esse número é o seu ponto de partida. A partir dele dá pra ajustar preço, cortar desperdício e definir quanto você pode tirar sem quebrar o caixa. Que é o que a gente vai ver nos próximos vídeos."
+  },
+  {
+   "tipo": "cta",
+   "titulo": "Quanto o seu negócio lucrou no mês passado?",
+   "nota": "responde aqui nos comentários",
+   "fala": "Se esse vídeo te ajudou, se inscreve no canal e ativa o sininho. E me conta aqui nos comentários: você sabe quanto o seu negócio lucrou no mês passado? O Manual do A&B. Quem trabalha muito também precisa aprender a lucrar."
+  }
+ ],
+ "curto": [
+  {
+   "tipo": "capa",
+   "kicker": "A conta não fecha",
+   "titulo": "Vende R$ 40 mil por mês.",
+   "destaque": "Quanto é seu?",
+   "fala": "Sua padaria vende quarenta mil reais por mês. Quanto disso é seu? Vamos fazer a conta, com um exemplo inventado."
+  },
+  {
+   "tipo": "cupom",
+   "titulo": "Exemplo hipotético",
+   "linhas": [
+    [
+     "VENDAS",
+     "40.000"
+    ],
+    [
+     "MERCADORIA",
+     "-15.000"
+    ],
+    [
+     "SALÁRIOS",
+     "-9.000"
+    ],
+    [
+     "ALUGUEL",
+     "-4.000"
+    ],
+    [
+     "ENERGIA, ÁGUA, GÁS",
+     "-3.200"
+    ],
+    [
+     "IMPOSTO",
+     "-2.400"
+    ],
+    [
+     "TAXAS E OUTROS",
+     "-4.000"
+    ]
+   ],
+   "total": [
+    "SOBROU",
+    "2.400"
+   ],
+   "fala": "Tira quinze mil de mercadoria. Nove mil de salários. Quatro mil de aluguel. Três mil e duzentos de energia, água e gás. Dois mil e quatrocentos de imposto. E mais quatro mil de taxas, contador, embalagens e manutenção. Sobraram dois mil e quatrocentos."
+  },
+  {
+   "tipo": "cupom",
+   "titulo": "E se o dono tirou pra casa?",
+   "linhas": [
+    [
+     "SOBROU",
+     "2.400"
+    ],
+    [
+     "RETIRADAS",
+     "-5.000"
+    ]
+   ],
+   "total": [
+    "FALTOU",
+    "-2.600"
+   ],
+   "vermelho": true,
+   "fala": "E se o dono tirou cinco mil do caixa pra casa? Faltaram dois mil e seiscentos."
+  },
+  {
+   "tipo": "rasura",
+   "errado": "R$ 40.000",
+   "certo": "lucro: R$ 2.400",
+   "legenda": "Faturamento não é lucro",
+   "fala": "Faturamento não é lucro."
+  }
+ ],
+ "fim_yt": {
+  "tipo": "cta",
+  "titulo": "O método dos 30 dias está no vídeo completo",
+  "nota": "se inscreve no canal",
+  "fala": "O método de trinta dias pra descobrir o seu lucro real tá no vídeo completo, aqui no canal. Se inscreve."
+ },
+ "fim_ig": {
+  "tipo": "cta",
+  "titulo": "Quanto sobrou no seu mês passado?",
+  "nota": "salva e comenta aqui",
+  "fala": "Salva esse vídeo pra fazer a conta no fim do mês. E me conta nos comentários: quanto sobrou no seu mês passado?"
+ }
+}

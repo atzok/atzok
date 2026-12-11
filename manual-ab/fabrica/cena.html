@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="pt-BR"><head><meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Fraunces:ital,opsz,wght@1,9..144,500..800&family=Inter:wght@400;600;800&family=DM+Mono:wght@400;500&family=Caveat:wght@600;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#EFE9DC;overflow:hidden}
+#tela{position:relative;overflow:hidden;background:#EFE9DC url(grain.png);color:#1A1A18;font-family:Inter,sans-serif}
+.h #tela{width:1920px;height:1080px}.v #tela{width:1080px;height:1920px}
+.dobra{position:absolute;top:0;bottom:0;left:71%;width:2px;background:linear-gradient(90deg,rgba(0,0,0,.06),rgba(255,255,255,.5))}
+.marca{position:absolute;display:flex;align-items:baseline;gap:8px;z-index:5}
+.h .marca{left:64px;top:44px}.v .marca{left:60px;top:70px}
+.marca i{font-family:Fraunces,serif;font-size:26px}.marca b{font-family:Archivo;font-stretch:62%;font-weight:900;font-size:44px;color:#1F4D3A}.marca b span{color:#D9512C}
+.num{position:absolute;font-family:'DM Mono',monospace;font-size:22px;z-index:5}.h .num{right:64px;top:54px}.v .num{right:60px;top:84px}
+#palco{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;transform-origin:40% 50%}
+.h #palco{padding:120px 150px 230px}.v #palco{padding:200px 80px 560px}
+.A{font-family:Archivo,sans-serif;font-stretch:62%;font-weight:900;text-transform:uppercase;line-height:.9;margin:0}
+.F{font-family:Fraunces,serif;font-style:italic}
+.C{font-family:Caveat,cursive;font-weight:700;color:#2F4BD6}
+.M{font-family:'DM Mono',monospace}
+.selo{align-self:flex-start;border:4px solid #D9512C;color:#D9512C;padding:8px 16px;font-family:Archivo;font-stretch:62%;font-weight:900;filter:url(#stamp);transform:rotate(-3deg)}
+.h .selo{font-size:34px}.v .selo{font-size:40px}
+.verde{color:#1F4D3A}.tomate{color:#D9512C}
+.papel{background:#FBF8F1;box-shadow:0 2px 0 rgba(0,0,0,.06),0 12px 26px rgba(40,30,10,.16);position:relative}
+.cupom{background:#fff;font-family:'DM Mono',monospace;box-shadow:0 12px 26px rgba(40,30,10,.18);clip-path:polygon(0 0,100% 0,100% 97%,95% 100%,90% 97%,85% 100%,80% 97%,75% 100%,70% 97%,65% 100%,60% 97%,55% 100%,50% 97%,45% 100%,40% 97%,35% 100%,30% 97%,25% 100%,20% 97%,15% 100%,10% 97%,5% 100%,0 97%)}
+.linha{display:flex;justify-content:space-between;gap:30px}
+.tracejado{border-top:3px dashed #1A1A18}
+.fita{position:absolute;height:34px;background:rgba(214,190,140,.85);clip-path:polygon(2% 8%,98% 0,100% 92%,0 100%)}
+.comanda{background-color:#FBF8F1;background-image:repeating-linear-gradient(#FBF8F1 0 63px,#D8E3EC 63px 65px)}
+.margem{position:absolute;left:46px;top:0;bottom:0;width:2px;background:#E8A99A}
+#leg{position:absolute;left:0;right:0;display:flex;justify-content:center;z-index:6}
+.h #leg{bottom:70px}.v #leg{bottom:330px;padding:0 70px}
+#leg span{font-weight:800;text-align:center;color:#1A1A18;background:#FBF8F1;box-shadow:0 6px 14px rgba(40,30,10,.12)}
+.h #leg span{font-size:42px;padding:10px 26px;max-width:1500px;line-height:1.25}
+.v #leg span{font-size:60px;padding:14px 26px;line-height:1.2}
+#leg em{font-style:normal;color:#D9512C}
+</style></head>
+<body class="h">
+<svg width="0" height="0" style="position:absolute">
+<filter id="pen"><feTurbulence type="fractalNoise" baseFrequency="0.04" numOctaves="2" seed="3" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="6"/></filter>
+<filter id="stamp"><feTurbulence type="fractalNoise" baseFrequency="1.1" numOctaves="2" seed="8" result="n"/><feColorMatrix in="n" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -2.2 1.6" result="m"/><feComposite in="SourceGraphic" in2="m" operator="in" result="c"/><feTurbulence type="fractalNoise" baseFrequency="0.6" seed="2" result="n2"/><feDisplacementMap in="c" in2="n2" scale="2.5"/></filter>
+</svg>
+<div id="tela"><div class="dobra"></div>
+<div class="marca"><i>o manual do</i><b>A<span>&amp;</span>B</b></div><div class="num M" id="num"></div>
+<div id="palco"></div><div id="leg"><span id="legt"></span></div></div>
+<script>
+const R=x=>x;let D,cur=-1;
+const pen=(w,h,col="#2F4BD6")=>`<svg class="pen" viewBox="0 0 150 62" preserveAspectRatio="none" style="position:absolute;left:-5%;top:-28%;width:110%;height:150%;overflow:visible;pointer-events:none"><g filter="url(#pen)" fill="none" stroke="${col}" stroke-linecap="round"><path pathLength="1" d="M10 36 C 8 12, 118 2, 141 24 C 154 42, 76 61, 22 52 C 3 47, 5 31, 34 20" stroke-width="3"/></g></svg>`;
+const strike=(col='#2F4BD6')=>`<svg class="pen" viewBox="0 0 100 20" preserveAspectRatio="none" style="position:absolute;left:-3%;width:106%;top:38%;height:30%;overflow:visible"><g filter="url(#pen)" fill="none" stroke="${col}" stroke-linecap="round"><path pathLength="1" d="M1 12 L 99 6" stroke-width="2.2"/><path pathLength="1" d="M3 16 L 97 10" stroke-width="1.4"/></g></svg>`;
+const V=()=>document.body.classList.contains('v');
+function tpl(c,dur){const v=V(),s=(h,vv)=>v?vv:h;const n=(c.itens||c.linhas||[]).length;const t0=0.8,t1=Math.max(t0+0.5,dur*0.78);const at=i=>(t0+i*(t1-t0)/Math.max(1,n)).toFixed(2);
+switch(c.tipo){
+case 'capa':return `<div style="display:flex;flex-direction:column;gap:${s(34,44)}px"><div class="selo" data-at="0.2" data-a="pop">${c.kicker}</div>
+<h1 class="A" data-at="0.4" style="font-size:${s(120,118)}px">${c.titulo}</h1>
+<div style="position:relative;align-self:flex-start" data-at="${(dur*0.55).toFixed(2)}"><h1 class="A verde" style="font-size:${s(190,170)}px">${c.destaque}</h1>${pen(s(1000,880),s(230,330))}</div></div>`;
+case 'frase':return `<div style="display:flex;flex-direction:column;gap:${s(40,50)}px"><h1 class="A" data-at="0.3" style="font-size:${s(140,130)}px;max-width:${s(1500,920)}px">${c.titulo}</h1>
+${c.nota?`<div class="C" data-at="${(dur*0.45).toFixed(2)}" data-a="pop" style="font-size:${s(72,84)}px;transform:rotate(-2deg);align-self:flex-start">← ${c.nota}</div>`:''}</div>`;
+case 'fonte':return `<div style="display:flex;flex-direction:column;gap:${s(36,46)}px"><h1 class="A" data-at="0.3" style="font-size:${s(124,120)}px;max-width:${s(1450,920)}px">${c.titulo}</h1>
+<p data-at="1.2" style="margin:0;font-size:${s(40,44)}px;line-height:1.3">${c.detalhe}</p><div class="selo M" data-at="1.8" data-a="pop" style="font-family:'DM Mono';font-weight:500;font-size:${s(28,32)}px">${c.fonte}</div></div>`;
+case 'secao':return `<div style="display:flex;${v?'flex-direction:column;gap:20px':'align-items:center;gap:70px'}"><div class="A tomate" data-at="0.1" data-a="pop" style="font-size:${s(460,520)}px;line-height:.8;filter:url(#stamp)">${c.numero}</div>
+<div style="display:flex;flex-direction:column;gap:22px"><div class="C" data-at="0.4" style="font-size:${s(64,72)}px">vazamento nº ${c.numero}</div><h1 class="A" data-at="0.6" style="font-size:${s(150,140)}px;max-width:${s(1000,920)}px">${c.titulo}</h1></div></div>`;
+case 'lista':return `<div style="display:flex;flex-direction:column;gap:${s(30,40)}px"><h1 class="A" data-at="0.2" style="font-size:${s(96,100)}px">${c.titulo}</h1>
+<div class="papel comanda" data-at="0.5" style="padding:${s('26px 50px 26px 90px','30px 40px 30px 86px')};transform:rotate(-0.6deg);max-width:${s(1400,920)}px"><div class="margem"></div>
+${c.itens.map((it,i)=>`<div data-at="${at(i)}" style="display:flex;gap:22px;align-items:baseline;min-height:65px;font-size:${s(46,48)}px;font-weight:600;line-height:1.3"><span class="C" style="font-size:${s(58,62)}px;min-width:44px">${c.numerada?(i+1)+'.':'✓'}</span><span>${it}</span></div>`).join('')}</div>
+${c.nota?`<div class="C" data-at="${(dur*0.8).toFixed(2)}" data-a="pop" style="font-size:${s(64,70)}px;transform:rotate(-2deg)">${c.nota}</div>`:''}</div>`;
+case 'cupom':{const tot=c.total;return `<div style="display:flex;flex-direction:column;align-items:center;gap:26px"><div class="C" data-at="0.2" style="font-size:${s(64,70)}px;transform:rotate(-2deg)">${c.titulo}</div>
+<div style="position:relative" data-at="0.4" data-a="pop"><div class="fita" style="width:170px;left:-40px;top:-14px;transform:rotate(-12deg)"></div>
+<div class="cupom" style="width:${s(n>4?860:780,900)}px;padding:${s('30px 46px 60px','36px 46px 70px')};font-size:${s(n>7?33:40,n>6?36:44)}px;line-height:${n>7?1.45:1.6};transform:rotate(1deg)">
+${c.linhas.map((l,i)=>`<div class="linha" data-at="${at(i)}"><span>${l[0]}</span><span>${l[1]}</span></div>${i===0&&n>2?'<div class="tracejado" style="margin:8px 0"></div>':''}`).join('')}
+${tot?`<div class="tracejado" style="margin:10px 0" data-at="${(dur*0.82).toFixed(2)}"></div><div class="linha" data-at="${(dur*0.84).toFixed(2)}" data-a="pop" style="font-weight:500;font-size:1.25em;color:${c.vermelho?'#D9512C':'#1F4D3A'}"><span>${tot[0]}</span><span>${tot[1]}</span></div>`:''}
+</div></div></div>`}
+case 'rasura':return `<div style="display:flex;flex-direction:column;gap:${s(30,40)}px;${v?'align-items:center;text-align:center':''}"><div style="position:relative;align-self:${v?'center':'flex-start'}" data-at="0.2"><h1 class="A" style="font-size:${s(250,200)}px">${c.errado}</h1><div data-at="${(dur*0.35).toFixed(2)}" data-a="draw">${strike()}</div></div>
+<div class="C" data-at="${(dur*0.55).toFixed(2)}" data-a="pop" style="font-size:${s(150,140)}px;transform:rotate(-4deg)">${c.certo}</div>
+<p data-at="${(dur*0.7).toFixed(2)}" class="M" style="margin:0;font-size:${s(34,38)}px">${c.legenda}</p></div>`;
+case 'cta':return `<div style="display:flex;flex-direction:column;gap:40px;${v?'align-items:center;text-align:center':''}"><div style="width:${s(190,240)}px;height:${s(190,240)}px;border-radius:50%;background:#1F4D3A;color:#EFE9DC;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:.85" data-at="0.1" data-a="pop"><span class="F" style="font-size:${s(24,30)}px">o manual</span><span class="A" style="font-size:${s(84,104)}px">A<span class="tomate">&amp;</span>B</span></div>
+<h1 class="A" data-at="0.4" style="font-size:${s(120,120)}px;max-width:${s(1500,920)}px">${c.titulo}</h1><div class="C" data-at="1.2" data-a="pop" style="font-size:${s(72,84)}px;transform:rotate(-2deg)">${c.nota} →</div></div>`;
+}}
+const ease=x=>1-Math.pow(1-Math.min(1,Math.max(0,x)),3);
+window.setup=d=>{D=d;document.body.className=d.orient;document.getElementById('num').textContent=d.num||'';};
+window.renderFrame=f=>{const t=f/D.fps;let i=D.cenas.findIndex(c=>t>=c.ini&&t<c.fim);if(i<0)i=D.cenas.length-1;const c=D.cenas[i],lt=t-c.ini,dur=c.fim-c.ini;
+ const palco=document.getElementById('palco');
+ if(i!==cur){cur=i;palco.innerHTML=tpl(c.cena,dur);palco.querySelectorAll('.pen path').forEach(p=>{p.style.strokeDasharray=1;})}
+ palco.querySelectorAll('[data-at]').forEach(el=>{const p=ease((lt-parseFloat(el.dataset.at))/0.45);const a=el.dataset.a;
+  if(a==='draw'){el.querySelectorAll('path').forEach(pp=>pp.style.strokeDashoffset=1-p);return}
+  el.style.opacity=p;el.style.translate=a==='pop'?'0 0':`0 ${(1-p)*30}px`;if(a==='pop')el.style.scale=0.85+0.15*p});
+ palco.querySelectorAll(':scope > div > div > .pen path, :scope > div > div > svg.pen path').forEach(()=>{});
+ const pc=palco.querySelector('[data-at] > .pen');if(pc){const host=pc.parentElement;const p=ease((lt-parseFloat(host.dataset.at)-0.4)/0.7);pc.querySelectorAll('path').forEach(pp=>pp.style.strokeDashoffset=1-p)}
+ palco.style.opacity=Math.min(1,lt/0.25,(dur-lt)/0.2+0.0001>1?1:Math.max(0,(dur-lt)/0.2));palco.style.scale=1+0.025*(lt/dur);
+ const L=c.leg.find(x=>lt>=x.a&&lt<x.b);document.getElementById('legt').textContent=L?L.t:'';document.getElementById('leg').style.opacity=L?1:0;};
+</script></body></html>

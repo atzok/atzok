@@ -20,6 +20,15 @@
         ],
         "createdAt": "2026-11-21T03:46:59.344Z",
         "reason": "assistant triage: page ground is light #ece7dc, the hex is not in the source and the rendered scans do not flag it; comes from unused kit CSS"
+      },
+      {
+        "rule": "cream-palette",
+        "value": "*",
+        "files": [
+          "manual-ab/fabrica/cena.html"
+        ],
+        "createdAt": "2026-12-11T16:43:14.425Z",
+        "reason": "user confirmed: approved the paper #EFE9DC background of identity Direction D ('Gostei do papel', 'Suave de acordo')"
       }
     ]
   }
