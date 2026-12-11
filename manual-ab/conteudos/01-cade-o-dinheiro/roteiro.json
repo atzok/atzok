@@ -230,9 +230,9 @@
   },
   {
    "tipo": "cta",
-   "titulo": "Quanto o seu negócio lucrou no mês passado?",
-   "nota": "responde aqui nos comentários",
-   "fala": "Se esse vídeo te ajudou, se inscreve no canal e ativa o sininho. E me conta aqui nos comentários: você sabe quanto o seu negócio lucrou no mês passado? O Manual do A&B. Quem trabalha muito também precisa aprender a lucrar."
+   "titulo": "Qual conta pesa mais no seu negócio?",
+   "nota": "mercadoria, salário ou aluguel? comenta",
+   "fala": "Se esse vídeo te ajudou, se inscreve no canal e ativa o sininho. E me conta aqui nos comentários: qual conta pesa mais no seu negócio? Mercadoria, salário ou aluguel? O Manual do A&B. Quem trabalha muito também precisa aprender a lucrar."
   }
  ],
  "curto": [
@@ -426,9 +426,9 @@
    "nota": "se inscreve no canal"
   },
   "cta_ig": {
-   "fala": "Salva esse vídeo pra fazer a conta no fim do mês. E me conta aí: quanto sobrou no seu?",
-   "titulo": "Quanto sobrou no seu mês?",
-   "nota": "salva e comenta"
+   "fala": "Salva esse vídeo pra fazer a conta no fim do mês. E comenta aqui: qual conta pesa mais no seu negócio? Mercadoria, salário ou aluguel?",
+   "titulo": "Qual conta pesa mais?",
+   "nota": "comenta: mercadoria, salário ou aluguel?"
   }
  }
 }

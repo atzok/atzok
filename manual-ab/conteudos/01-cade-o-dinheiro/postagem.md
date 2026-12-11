@@ -28,7 +28,7 @@ Seu bar, restaurante, padaria ou lanchonete vende bem, o caixa enche, e no fim d
 
 Você vai ver a diferença entre faturamento e lucro, por que misturar o dinheiro da casa com o do negócio esconde o prejuízo, o que conferir na maquininha, e o método dos 30 dias pra descobrir quanto o seu negócio lucra de verdade. Dá pra fazer no caderno.
 
-Quanto sobrou no seu mês passado? Conta aqui nos comentários.
+Qual conta pesa mais no seu negócio: mercadoria, salário ou aluguel? Comenta aqui.
 
 0:00 Você trabalha o mês inteiro
 0:25 O que a pesquisa da Abrasel mostrou
@@ -39,7 +39,7 @@ Quanto sobrou no seu mês passado? Conta aqui nos comentários.
 3:22 Os custos que ninguém vê
 3:48 Sinais de que o dinheiro está vazando
 4:09 O método dos 30 dias
-5:29 Quanto o seu negócio lucrou?
+5:29 Qual conta pesa mais no seu negócio?
 
 Os números da padaria são um exemplo hipotético, criado pra explicar a conta. Os custos do seu negócio vão ser outros.
 
@@ -58,7 +58,7 @@ O Manual do A&B · Quem trabalha muito também precisa aprender a lucrar.
 
 ## 2. YouTube Short
 
-**Arquivo:** `01-youtube-short.mp4` (40 s)
+**Arquivo:** `01-youtube-short.mp4` (40 s; Reels 42 s)
 
 **Título:** Vende R$ 40 mil por mês e não sobra nada? Faz essa conta
 
@@ -76,7 +76,7 @@ O Manual do A&B · Quem trabalha muito também precisa aprender a lucrar.
 
 Vende R$ 40 mil, paga as contas, e no fim sobram R$ 2.400. Se você tirou R$ 5 mil pra casa, faltou dinheiro e você nem viu.
 
-Quanto sobrou no seu mês passado? Salva esse vídeo pra fazer a conta no dia 30.
+Salva esse vídeo pra fazer a conta no dia 30. E comenta: qual conta pesa mais no seu negócio? Mercadoria, salário ou aluguel?
 
 (exemplo hipotético)
 
@@ -92,7 +92,7 @@ Quanto sobrou no seu mês passado? Salva esse vídeo pra fazer a conta no dia 30
 
 Faturamento é o que entra. Lucro é o que sobra depois de pagar tudo, inclusive você. Na padaria do exemplo, R$ 40 mil viram R$ 2.400.
 
-Salva pra fazer o método dos 30 dias no fim do mês. Quanto sobrou no seu mês passado?
+Salva pra fazer o método dos 30 dias no fim do mês. Qual dessas contas pesa mais no seu negócio?
 
 #gestaoderestaurante #donodebar #padaria #pequenonegocio #lucro
 

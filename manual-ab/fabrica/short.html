@@ -70,7 +70,7 @@ window.renderFrame=f=>{const t=f/D.fps,B=D.batidas;const T=a=>{const b=B.find(x=
  if(fase==='cta'){const lt=t-D.ctaIni,c=D.cta;
   h+=`<div class="ab cx" style="top:60px;opacity:${eo(lt/0.3)}"><div style="display:inline-flex;width:260px;height:260px;border-radius:50%;background:#1F4D3A;color:#EFE9DC;flex-direction:column;align-items:center;justify-content:center;line-height:.85"><span style="font-family:Fraunces;font-style:italic;font-size:32px">o manual do</span><span class="A" style="font-size:112px">A<span style="color:#D9512C">&amp;</span>B</span></div></div>
   <div class="ab cx A" style="top:390px;left:60px;right:60px;font-size:150px;opacity:${eo((lt-0.2)/0.3)}">${c.titulo}</div>
-  <div class="ab cx C" style="top:850px;font-size:96px;transform:rotate(-2deg);opacity:${eo((lt-0.8)/0.3)}">${c.nota} ↓</div>`}
+  <div class="ab cx C" style="top:${c.nota.length>24?720:850}px;left:90px;right:90px;line-height:1.05;font-size:${c.nota.length>24?84:96}px;transform:rotate(-2deg);opacity:${eo((lt-0.8)/0.3)}">${c.nota} ↓</div>`}
  pal.innerHTML=h;
  // legenda: bloco de até 3 palavras, palavra falada em destaque
  const W=D.palavras;const i=W.findIndex(w=>t>=w.a&&t<w.prox);let lg='';
