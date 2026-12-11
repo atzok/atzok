@@ -323,7 +323,7 @@
   "fala": "Salva esse vídeo pra fazer a conta no fim do mês. E me conta nos comentários: quanto sobrou no seu mês passado?"
  },
  "short": {
-  "fala": "Essa padaria vendeu quarenta mil reais no mês. E o dono ficou devendo. Olha a conta. Mercadoria: quinze mil. Salários: nove mil. Aluguel: quatro mil. Luz, água e gás: três mil e duzentos. Imposto: dois mil e quatrocentos. Maquininha, contador e o resto: quatro mil. Sobraram dois mil e quatrocentos. Só que o dono tirou cinco mil pra casa. Faltaram dois mil e seiscentos. E esse buraco vira cartão, cheque especial e boleto atrasado. Faturamento não é lucro.",
+  "fala": "Essa padaria vendeu quarenta mil reais no mês... e o dono terminou devendo. Vem comigo na conta. Quinze mil foi em mercadoria. Nove mil, salário. Quatro mil de aluguel. Luz, água e gás, mais três mil e duzentos. Dois mil e quatrocentos de imposto. E mais uns quatro mil entre maquininha, contador e o resto. Sobrou dois mil e quatrocentos. Só que o dono tirou cinco mil pra casa. Ou seja, faltou dois mil e seiscentos. E esse buraco vira cartão, cheque especial, boleto atrasado... Faturamento não é lucro.",
   "batidas": [
    {
     "em": "Essa",
@@ -335,23 +335,23 @@
     "sfx": "carimbo"
    },
    {
-    "em": "Olha",
+    "em": "Vem",
     "acao": "conta"
    },
    {
-    "em": "Mercadoria",
+    "em": "Quinze",
     "acao": "sub",
     "rot": "MERCADORIA",
     "v": 15000
    },
    {
-    "em": "Salários",
+    "em": "Nove",
     "acao": "sub",
     "rot": "SALÁRIOS",
     "v": 9000
    },
    {
-    "em": "Aluguel",
+    "em": "Quatro",
     "acao": "sub",
     "rot": "ALUGUEL",
     "v": 4000
@@ -363,19 +363,19 @@
     "v": 3200
    },
    {
-    "em": "Imposto",
+    "em": "Dois",
     "acao": "sub",
     "rot": "IMPOSTO",
     "v": 2400
    },
    {
-    "em": "Maquininha",
+    "em": "uns",
     "acao": "sub",
     "rot": "TAXAS E OUTROS",
     "v": 4000
    },
    {
-    "em": "Sobraram",
+    "em": "Sobrou",
     "acao": "sobrou",
     "sfx": "caneta"
    },
@@ -387,7 +387,7 @@
     "vermelho": true
    },
    {
-    "em": "Faltaram",
+    "em": "faltou",
     "acao": "faltou",
     "sfx": "carimbo"
    },
@@ -421,12 +421,12 @@
   ],
   "inicio": 40000,
   "cta_yt": {
-   "fala": "O método pra achar o seu lucro de verdade tá no vídeo completo, aqui no canal.",
+   "fala": "O passo a passo pra achar o seu lucro de verdade tá no vídeo completo, aqui no canal.",
    "titulo": "O método completo está no vídeo longo",
    "nota": "se inscreve no canal"
   },
   "cta_ig": {
-   "fala": "Salva pra fazer essa conta no fim do mês. E comenta: quanto sobrou no seu?",
+   "fala": "Salva esse vídeo pra fazer a conta no fim do mês. E me conta aí: quanto sobrou no seu?",
    "titulo": "Quanto sobrou no seu mês?",
    "nota": "salva e comenta"
   }
