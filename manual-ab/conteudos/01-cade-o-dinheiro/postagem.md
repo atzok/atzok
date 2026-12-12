@@ -70,7 +70,7 @@ O Manual do A&B · Quem trabalha muito também precisa aprender a lucrar.
 
 ## 3. Instagram Reels
 
-**Arquivo:** `01-instagram-reels.mp4` · **Capa:** usar o primeiro quadro ou `carrossel-1.png`
+**Arquivo:** `01-instagram-reels.mp4` · **Capa:** `capa-reels.png` (o miolo 3:4 é o que aparece no grid do perfil). Serve também de capa do Short no app do YouTube
 
 **Legenda:**
 
