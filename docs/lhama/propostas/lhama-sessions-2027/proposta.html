@@ -1,0 +1,274 @@
+<!doctype html>
+<html lang="pt-BR"><head><meta charset="utf-8">
+<title>Lhama Sessions – Proposta 2027</title>
+<style>
+@font-face{font-family:ISerif;src:url(InstrumentSerif-Regular.ttf)}
+@font-face{font-family:ISerif;font-style:italic;src:url(InstrumentSerif-Italic.ttf)}
+@font-face{font-family:Mono;src:url(DMMono-Regular.ttf)}
+@page{size:A4;margin:0}
+:root{--paper:#F4EFE2;--ink:#151515;--mute:#6b665c;--line:#d8d0bd;--lav:#5F69DB;--lavl:#E3E5FA;--pink:#D85BC4;--yel:#EEE27A}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{background:#888}
+.pg{width:210mm;height:297mm;position:relative;overflow:hidden;background:var(--paper);color:var(--ink);
+  font-family:ISerif,Georgia,serif;page-break-after:always;break-after:page;padding:22mm 20mm 20mm}
+.pg:last-child{page-break-after:auto;break-after:auto}
+.mono{font-family:Mono,monospace;text-transform:uppercase;letter-spacing:.14em;font-size:7.6pt}
+.hd{position:absolute;left:20mm;right:20mm;top:11mm;display:flex;justify-content:space-between;align-items:center;color:var(--mute)}
+.hd img{height:6.5mm}
+.ft{position:absolute;left:20mm;right:20mm;bottom:10mm;display:flex;justify-content:space-between;color:var(--mute);border-top:.3mm solid var(--line);padding-top:3mm}
+.kick{color:var(--lav);margin-bottom:5mm}
+h1{font-weight:400;font-size:44pt;line-height:.98;letter-spacing:-.01em}
+h2{font-weight:400;font-size:34pt;line-height:1.02;letter-spacing:-.01em;margin-bottom:8mm}
+h2 em,h1 em{font-style:italic;color:var(--lav)}
+h3{font-weight:400;font-size:17pt;line-height:1.15;margin-bottom:2.5mm}
+p,li{font-size:12.6pt;line-height:1.42}
+b{font-weight:400;font-style:italic;color:var(--lav)}
+.quote b,.hl b{color:inherit}
+p+p{margin-top:3mm}
+ul.dash{list-style:none}
+ul.dash li{position:relative;padding-left:5mm;margin-bottom:1.6mm}
+ul.dash li::before{content:"";position:absolute;left:0;top:2.7mm;width:2.4mm;height:.45mm;background:var(--lav)}
+.quote{margin-top:9mm;padding:8mm 9mm;background:var(--ink);color:var(--paper);border-radius:2mm}
+.quote p{font-size:19pt;line-height:1.18}
+.quote p em{color:var(--yel)}
+.note{margin-top:4mm;color:var(--mute);font-size:10.8pt;line-height:1.4}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:9mm}
+.card{border-top:.6mm solid var(--ink);padding-top:3.5mm}
+.big{font-size:40pt;line-height:1;letter-spacing:-.01em;white-space:nowrap}
+table{width:100%;border-collapse:collapse;font-size:12.4pt}
+th{font-family:Mono,monospace;font-weight:400;text-transform:uppercase;letter-spacing:.12em;font-size:7.4pt;color:var(--mute);text-align:left;padding:0 0 2.5mm;border-bottom:.35mm solid var(--ink)}
+td{padding:2.3mm 0;border-bottom:.25mm solid var(--line);vertical-align:baseline}
+td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+tr.tot td{border-bottom:none;border-top:.5mm solid var(--ink);font-size:14pt;padding-top:3mm}
+.photo{width:100%;display:block;object-fit:cover;border-radius:1.5mm}
+.tag{display:inline-block;border:.3mm solid var(--ink);border-radius:5mm;padding:.8mm 2.4mm;margin:0}
+.tl{display:grid;grid-template-columns:22mm 1fr;row-gap:0}
+.tl div{padding:3mm 0;border-bottom:.25mm solid var(--line)}
+.tl .t{font-family:Mono,monospace;font-size:10pt;color:var(--lav)}
+.hl{background:var(--lavl);border-left:1.2mm solid var(--lav);padding:5mm 6mm;margin-top:7mm}
+.hl p{font-size:12.5pt}
+</style></head><body>
+
+<!-- 1 · CAPA -->
+<section class="pg" style="padding:0;background:var(--ink);color:var(--paper)">
+  <img src="img/yt/2xUZS1hFKP0_maxresdefault.jpg" style="position:absolute;left:0;top:0;width:210mm;height:150mm;object-fit:cover;object-position:0% 50%">
+  <div style="position:absolute;left:0;top:118mm;width:210mm;height:32mm;background:linear-gradient(transparent,var(--ink))"></div>
+  <div style="position:absolute;left:20mm;top:12mm;display:flex;justify-content:space-between;width:170mm" class="mono"><span style="background:var(--ink);padding:1.5mm 3mm;border-radius:1mm">Lhama Bookings · São Paulo · Belo Horizonte</span><span style="background:var(--ink);padding:1.5mm 3mm;border-radius:1mm">Proposta 2027</span></div>
+  <div style="position:absolute;left:20mm;right:20mm;top:156mm">
+    <div class="mono" style="color:var(--yel);margin-bottom:5mm">Edição piloto · 1º bimestre de 2027</div>
+    <h1 style="font-size:66pt">Lhama <em style="color:var(--yel)">Sessions</em></h1>
+    <p style="font-size:15pt;line-height:1.35;margin-top:6mm;max-width:150mm">Um evento fechado para 30 pessoas, sets gravados de artistas do casting e um bar que paga a conta. <em>Conteúdo que gera caixa.</em></p>
+  </div>
+  <div style="position:absolute;left:20mm;right:20mm;bottom:20mm;display:grid;grid-template-columns:.7fr .8fr 1.1fr 1.4fr;gap:5mm;border-top:.3mm solid #444;padding-top:5mm">
+    <div><div class="big" style="color:var(--paper)">30</div><div class="mono" style="color:#a9a397;margin-top:2mm">convidados</div></div>
+    <div><div class="big" style="color:var(--paper)">2–3</div><div class="mono" style="color:#a9a397;margin-top:2mm">sets gravados</div></div>
+    <div><div class="big" style="color:var(--paper)">R$ 100</div><div class="mono" style="color:#a9a397;margin-top:2mm">ticket médio no bar</div></div>
+    <div><div class="big" style="color:var(--yel)">R$ 1,4 mil</div><div class="mono" style="color:#a9a397;margin-top:2mm">resultado estimado por edição</div></div>
+  </div>
+</section>
+
+<!-- 2 · A IDEIA -->
+<section class="pg">
+  <div class="hd mono"><img src="img/nome-cor.png" alt="Lhama Bookings"><span>02 · A ideia</span></div>
+  <div class="kick mono" style="margin-top:8mm">A ideia</div>
+  <h2>A Lhama já precisa investir em conteúdo. <em>O Sessions faz esse investimento se pagar.</em></h2>
+  <p>A ideia é transformar a produção de conteúdo num evento pequeno, com bar próprio. O público cobre os custos e os sets gravados viram vitrine do casting. O formato Lhama Sessions já existe no YouTube; agora ele ganha público, bar e de 2 a 3 sets por noite.</p>
+  <div class="grid2" style="margin-top:7mm;row-gap:6mm">
+    <div class="card"><div class="mono kick" style="margin-bottom:2mm">Formato</div><p>Evento fechado só para convidados, de 30 a 40 pessoas (30 é a base). <b>De 2 a 3 artistas</b> do casting tocam sets filmados, com áudio gravado.</p></div>
+    <div class="card"><div class="mono kick" style="margin-bottom:2mm">Caixa</div><p>O bar é o ponto de venda, com ticket médio de <b>R$ 100 por pessoa</b>.</p></div>
+    <div class="card"><div class="mono kick" style="margin-bottom:2mm">Conteúdo</div><p>Cada set completo em vídeo, cortes para Reels e TikTok, e fotos da noite.</p></div>
+    <div class="card"><div class="mono kick" style="margin-bottom:2mm">Vitrine</div><p>Com 2 a 3 sets por noite, cada edição gera conteúdo para várias semanas de postagem e mostra mais de um artista do casting.</p></div>
+  </div>
+  <div class="quote" style="margin-top:8mm"><p>Não é um gasto com conteúdo. <em>É conteúdo que volta como movimento de caixa.</em></p></div>
+  <div class="mono kick" style="margin-top:9mm;margin-bottom:3mm">O formato já está no ar · canal Lhama Bookings no YouTube</div>
+  <div class="grid2" style="gap:6mm">
+    <figure><img class="photo" src="img/yt/2xUZS1hFKP0_maxresdefault.jpg" alt="ÄTZØK | Lhama Sessions" style="height:40mm"><figcaption class="mono" style="margin-top:2.5mm;color:var(--mute)">ÄTZØK | Lhama Sessions · 1h15 de set</figcaption></figure>
+    <figure><img class="photo" src="img/yt/C7eMWiZxEgc_maxresdefault.jpg" alt="C4UE | Lhama Sessions" style="height:40mm"><figcaption class="mono" style="margin-top:2.5mm;color:var(--mute)">C4UE | Lhama Sessions · 1h de set</figcaption></figure>
+  </div>
+  <div class="ft mono"><span>Lhama Sessions · Proposta 2027</span><span>2</span></div>
+</section>
+
+<!-- 4 · COMO FUNCIONA -->
+<section class="pg">
+  <div class="hd mono"><img src="img/nome-cor.png" alt="Lhama Bookings"><span>03 · Como funciona</span></div>
+  <div class="kick mono" style="margin-top:8mm">Uma edição</div>
+  <h2>Uma noite, <em>dois ou três sets.</em></h2>
+  <div class="grid2" style="grid-template-columns:1.05fr 1fr;gap:10mm">
+    <div>
+      <ul class="dash">
+        <li><b>Espaço</b> que a gente já tem, montado para câmera.</li>
+        <li><b>Bar</b> com 2 drinks simples feitos com destilados comprados no atacado, cervejas, Checkmate e petiscos.</li>
+        <li><b>Som</b> compacto e bonito, que aparece no vídeo. Para 30 pessoas, não precisa ser robusto.</li>
+        <li><b>Gravação</b> de cada set completo, com áudio direto da mesa.</li>
+      </ul>
+      <div class="mono kick" style="margin-top:9mm;margin-bottom:3mm">Calendário 2027</div>
+      <div style="display:flex;gap:1.6mm;flex-wrap:nowrap"><span class="tag mono">Fev</span><span class="tag mono">Abr</span><span class="tag mono">Jun</span><span class="tag mono">Ago</span><span class="tag mono">Out</span><span class="tag mono">Dez</span></div>
+      <p class="note">Edições bimestrais. Se der certo, avaliar fazer todo mês.</p>
+    </div>
+    <div>
+      <div class="mono kick" style="margin-bottom:1mm">Roteiro sugerido</div>
+      <div class="tl">
+        <div class="t">19h</div><div>Abertura e bar</div>
+        <div class="t">20h</div><div>Set 1 gravado · 45 a 60 min</div>
+        <div class="t">21h</div><div>Set 2 gravado · 45 a 60 min</div>
+        <div class="t">22h</div><div>Set 3 gravado (opcional) · 45 a 60 min</div>
+        <div class="t">23h</div><div>Encerramento</div>
+      </div>
+      <p class="note">Com 2 sets, a noite termina mais cedo ou ganha um after curto. A troca de artista acontece com o bar aberto, o que ajuda o consumo.</p>
+    </div>
+  </div>
+  <div style="position:absolute;left:20mm;right:20mm;bottom:22mm">
+    <div class="grid2" style="grid-template-columns:1.25fr 1fr;gap:6mm">
+      <img class="photo" src="img/live1-1000.webp" alt="Ätzøk tocando de fone" style="height:62mm">
+      <img class="photo" src="img/live3-1000.webp" alt="Ätzøk em set no balcão de um bar" style="height:62mm">
+    </div>
+    <div class="mono" style="color:var(--mute);margin-top:2.5mm">Sets do casting em bar e em pista · Ätzøk</div>
+  </div>
+  <div class="ft mono"><span>Lhama Sessions · Proposta 2027</span><span>3</span></div>
+</section>
+
+<!-- 5 · CENOGRAFIA E VISUAL -->
+<section class="pg">
+  <div class="hd mono"><img src="img/nome-cor.png" alt="Lhama Bookings"><span>04 · Cenografia</span></div>
+  <div class="kick mono" style="margin-top:8mm">Cenografia</div>
+  <h2>Um cenário que <em>se reconhece no primeiro quadro.</em></h2>
+  <p>O vídeo é o produto principal, então o espaço é montado para a câmera antes de ser montado para o público. Os episódios que já existem dão o ponto de partida: plantas ao fundo, luz natural e a moldura psicodélica da Lhama na edição.</p>
+  <div class="grid2" style="margin-top:8mm;gap:8mm">
+    <div class="card"><h3>Fundo vivo</h3><p>Parede de plantas atrás da cabine, como nos episódios gravados. É barato, fica bonito em vídeo e já virou assinatura do Sessions.</p></div>
+    <div class="card"><h3>Luz de cena</h3><p>Luz quente e baixa no público e luz de recorte no artista, para separar quem toca do fundo e dar profundidade à imagem.</p></div>
+    <div class="card"><h3>Cabine como palco</h3><p>Mesa simples, na altura da câmera, com o equipamento à mostra. O artista é o centro do quadro, e o público aparece em volta.</p></div>
+    <div class="card"><h3>Marca no espaço</h3><p>Elementos da identidade da Lhama (formas e cores da marca) em peças físicas pequenas, sem poluir o quadro.</p></div>
+  </div>
+  <div class="hl" style="margin-top:9mm"><div class="mono kick" style="margin-bottom:2mm">Sugestão de parceria</div><p><b>VJ Vulto</b> faz projeção ao vivo durante os sets. A projeção vira luz de cena e conteúdo: aparece no vídeo, diferencia cada edição e entra no mesmo modelo de permuta (crédito, marcação e cortes para os canais do parceiro).</p><p class="note" style="margin-top:2mm">A validar com o VJ Vulto: disponibilidade, equipamento de projeção e superfície disponível no espaço.</p></div>
+  <div style="position:absolute;left:20mm;right:20mm;bottom:22mm">
+    <img class="photo" src="img/yt/C7eMWiZxEgc_maxresdefault.jpg" alt="Cenário do C4UE | Lhama Sessions" style="height:46mm;object-position:42% 50%">
+    <div class="mono" style="color:var(--mute);margin-top:2.5mm">Referência de cenário · C4UE | Lhama Sessions</div>
+  </div>
+  <div class="ft mono"><span>Lhama Sessions · Proposta 2027</span><span>4</span></div>
+</section>
+
+<!-- 6 · TEMOS / FALTA -->
+<section class="pg">
+  <div class="hd mono"><img src="img/nome-cor.png" alt="Lhama Bookings"><span>05 · Estrutura</span></div>
+  <div class="kick mono" style="margin-top:8mm">Estrutura</div>
+  <h2>O que já temos <em>e o que falta fechar.</em></h2>
+  <div class="grid2" style="gap:10mm;margin-top:12mm">
+    <div class="card"><div class="mono kick" style="margin-bottom:3mm">Já temos</div>
+      <ul class="dash" style="line-height:1.7"><li>O espaço</li><li>Bonificação de latas de Checkmate (custo zero na 1ª edição)</li><li>Destilados a preço de atacado</li><li>O casting</li><li>Experiência em operação de bar</li><li>O formato Lhama Sessions já publicado no YouTube</li></ul></div>
+    <div class="card"><div class="mono kick" style="margin-bottom:3mm;color:var(--pink)">Falta fechar</div>
+      <ul class="dash"><li>Parceiro de vídeo: diretor de fotografia ou equipe para filmar, captar áudio, editar e tratar</li><li>Equipamento de DJ: controladora ou CDJ e mixer</li><li>Caixas de som e retorno</li><li>Marca de áudio parceira, por exemplo Quark Audio ou Sonnet Hi-Fi (a validar)</li><li>Bartender</li><li>Cenografia e projeção (VJ Vulto, a validar)</li></ul></div>
+  </div>
+  <div class="quote" style="position:absolute;left:20mm;right:20mm;bottom:24mm"><div class="mono" style="color:var(--yel);margin-bottom:3mm">Modelo de parceria</div><p style="font-size:15pt;line-height:1.3">Vídeo, som, equipamento e projeção entram por <em>permuta</em>, em troca de crédito no vídeo, marcação nos posts, presença no espaço e cortes do conteúdo para os canais do parceiro.</p></div>
+  <div class="ft mono"><span>Lhama Sessions · Proposta 2027</span><span>5</span></div>
+</section>
+
+<!-- 7 · NÚMEROS -->
+<section class="pg">
+  <div class="hd mono"><img src="img/nome-cor.png" alt="Lhama Bookings"><span>06 · Números</span></div>
+  <div class="kick mono" style="margin-top:8mm">Números</div>
+  <h2>Uma edição, <em>cenário base.</em></h2>
+  <div class="grid2" style="grid-template-columns:1.15fr 1fr;gap:11mm">
+    <table>
+      <tr><th>Item</th><th class="n">Valor</th></tr>
+      <tr><td>Receita (30 × R$ 100)</td><td class="n">R$ 3.000</td></tr>
+      <tr><td>Destilados</td><td class="n">− R$ 350</td></tr>
+      <tr><td>Cervejas</td><td class="n">− R$ 300</td></tr>
+      <tr><td>Gelo, frutas, xaropes, copos</td><td class="n">− R$ 250</td></tr>
+      <tr><td>Petiscos</td><td class="n">− R$ 400</td></tr>
+      <tr><td>Bartender</td><td class="n">− R$ 200</td></tr>
+      <tr><td>Imprevistos</td><td class="n">− R$ 100</td></tr>
+      <tr><td>Checkmate</td><td class="n">R$ 0</td></tr>
+      <tr class="tot"><td>Resultado</td><td class="n">≈ R$ 1.400</td></tr>
+    </table>
+    <div>
+      <div class="hl" style="margin-top:0"><p><b>Faturamento não é lucro.</b> Dos R$ 3.000 que entram no bar, cerca de R$ 1.600 vão para insumos e operação. O que sobra é o resultado.</p></div>
+      <p class="note">Os custos são estimativas, a substituir pelos valores reais. Artistas, vídeo, som e projeção entram como permuta. Com 2 a 3 sets por noite, o custo de bar não muda; muda só a quantidade de conteúdo.</p>
+    </div>
+  </div>
+  <div class="mono kick" style="margin-top:11mm;margin-bottom:3mm">Cenários por edição</div>
+  <table>
+    <tr><th>Cenário</th><th class="n">Pessoas</th><th class="n">Ticket</th><th class="n">Receita</th></tr>
+    <tr><td>Base</td><td class="n">30</td><td class="n">R$ 100</td><td class="n">R$ 3.000</td></tr>
+    <tr><td>Cheio</td><td class="n">40</td><td class="n">R$ 100</td><td class="n">R$ 4.000</td></tr>
+    <tr><td>Teto</td><td class="n">40</td><td class="n">R$ 125</td><td class="n">R$ 5.000</td></tr>
+  </table>
+  <p class="note">Com 30 pessoas, chegar a R$ 5 mil exige ticket de cerca de R$ 167.</p>
+  <div class="ft mono"><span>Lhama Sessions · Proposta 2027</span><span>6</span></div>
+</section>
+
+<!-- 8 · PROJEÇÃO -->
+<section class="pg">
+  <div class="hd mono"><img src="img/nome-cor.png" alt="Lhama Bookings"><span>07 · Projeção 2027</span></div>
+  <div class="kick mono" style="margin-top:8mm">Projeção 2027</div>
+  <h2>Seis edições pagam o ano. <em>Doze dobram.</em></h2>
+  <svg viewBox="0 0 640 330" style="width:100%;height:auto;margin-top:2mm" font-family="Mono" font-size="11">
+    <g stroke="#d8d0bd" stroke-width="1">
+      <line x1="60" y1="220" x2="630" y2="220"/><line x1="60" y1="150" x2="630" y2="150"/><line x1="60" y1="80" x2="630" y2="80"/>
+    </g>
+    <g fill="#6b665c" text-anchor="end">
+      <text x="52" y="294">0</text><text x="52" y="224">10 mil</text><text x="52" y="154">20 mil</text><text x="52" y="84">30 mil</text>
+    </g>
+    <!-- escala: 7 px por mil -->
+    <rect x="120" y="164" width="90" height="126" fill="#5F69DB"/>
+    <rect x="230" y="231.2" width="90" height="58.8" fill="#EEE27A" stroke="#151515" stroke-width="1"/>
+    <rect x="380" y="38" width="90" height="252" fill="#5F69DB"/>
+    <rect x="490" y="172.4" width="90" height="117.6" fill="#EEE27A" stroke="#151515" stroke-width="1"/>
+    <line x1="60" y1="290" x2="630" y2="290" stroke="#151515" stroke-width="1.2"/>
+    <g text-anchor="middle" font-size="12">
+      <text x="165" y="184" fill="#F4EFE2">R$ 18 mil</text><text x="275" y="251" fill="#151515">R$ 8,4 mil</text>
+      <text x="425" y="58" fill="#F4EFE2">R$ 36 mil</text><text x="535" y="192" fill="#151515">R$ 16,8 mil</text>
+    </g>
+    <g text-anchor="middle" fill="#151515" font-size="12">
+      <text x="220" y="316">BIMESTRAL · 6 EDIÇÕES</text><text x="480" y="316">MENSAL · 12 EDIÇÕES</text>
+    </g>
+    <g font-size="11" fill="#151515">
+      <rect x="70" y="10" width="12" height="12" fill="#5F69DB"/><text x="88" y="20">FATURAMENTO</text>
+      <rect x="200" y="10" width="12" height="12" fill="#EEE27A" stroke="#151515"/><text x="218" y="20">RESULTADO ESTIMADO</text>
+    </g>
+  </svg>
+  <table style="margin-top:8mm">
+    <tr><th></th><th class="n">Edições</th><th class="n">Faturamento</th><th class="n">Resultado</th><th class="n">Sets gravados</th></tr>
+    <tr><td>Bimestral</td><td class="n">6</td><td class="n">R$ 18 mil</td><td class="n">≈ R$ 8,4 mil</td><td class="n">12 a 18</td></tr>
+    <tr><td>Mensal</td><td class="n">12</td><td class="n">R$ 36 mil</td><td class="n">≈ R$ 16,8 mil</td><td class="n">24 a 36</td></tr>
+  </table>
+  <p class="note">Projeção no cenário base (30 pessoas, R$ 100, R$ 1.400 de resultado por edição). A partir da 2ª edição, o Checkmate passa a ter custo, o que reduz o resultado.</p>
+  <div class="ft mono"><span>Lhama Sessions · Proposta 2027</span><span>7</span></div>
+</section>
+
+<!-- 9 · RISCOS E PRÓXIMOS PASSOS -->
+<section class="pg">
+  <div class="hd mono"><img src="img/nome-cor.png" alt="Lhama Bookings"><span>08 · Riscos e próximos passos</span></div>
+  <div class="kick mono" style="margin-top:8mm">Riscos e próximos passos</div>
+  <h2>O que pode dar errado <em>e por onde começar.</em></h2>
+  <div class="grid2" style="gap:10mm">
+    <div class="card"><div class="mono kick" style="margin-bottom:3mm;color:var(--pink)">Riscos</div>
+      <ul class="dash">
+        <li><b>Ticket incerto.</b> Solução: vender o convite antecipado como consumação (R$ 100 que viram crédito no bar).</li>
+        <li>O Checkmate grátis só vale na 1ª edição.</li>
+        <li>Ter um plano B se a permuta de vídeo cair.</li>
+        <li>Definir se os artistas tocam por permuta ou por cachê simbólico.</li>
+        <li>Confirmar se o espaço permite vender bebida alcoólica.</li>
+      </ul></div>
+    <div class="card"><div class="mono kick" style="margin-bottom:3mm">Próximos passos</div>
+      <ol style="padding-left:5mm">
+        <li>Cotar os insumos e fechar a carta.</li>
+        <li>Fechar o vídeo.</li>
+        <li>Fechar o som.</li>
+        <li>Conversar com o VJ Vulto sobre a projeção.</li>
+        <li>Escolher os artistas da 1ª edição (2 a 3).</li>
+        <li>Montar a lista de 30 convidados.</li>
+        <li>Fazer o piloto em fevereiro.</li>
+      </ol></div>
+  </div>
+  <div class="quote" style="position:absolute;left:20mm;right:20mm;bottom:24mm">
+    <div class="mono" style="color:var(--yel);margin-bottom:4mm">O piloto deu certo se</div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:5mm 8mm;align-items:start">
+      <p style="font-size:14pt;line-height:1.25;margin:0"><em>Receita de pelo menos R$ 3 mil</em></p>
+      <p style="font-size:14pt;line-height:1.25;margin:0"><em>Custo de até 55% da receita</em></p>
+      <p style="font-size:14pt;line-height:1.25;margin:0"><em>Sets publicados e pelo menos 5 cortes</em></p>
+      <p style="font-size:14pt;line-height:1.25;margin:0"><em>Um parceiro querendo voltar</em></p>
+    </div>
+  </div>
+  <div class="ft mono"><span>Lhama Sessions · Proposta 2027</span><span>8</span></div>
+</section>
+</body></html>
