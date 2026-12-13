@@ -223,6 +223,8 @@ As três variações:
 
 **Rodada 12, escolhida (2026-12-13):** a **t1** com azeitona (`flyer_final.py`). As tags de data, hora, local e "a última do ano" ficaram cheias, com o texto vazado, pra ler em cima da explosão de luz. No rodapé entram o símbolo da Lhama (a lhama no arco, em traço, de `logo-pb` sem o nome) e "LHAMA BOOKINGS" embaixo. Pra renderizar: `python3 flyer_final.py <saida> <escala>`. Falta o line-up e a versão em alta.
 
+**Rodada 13 (2026-12-13):** o usuário achou a taça desenhada "superficial". Gerei uma foto de taça de martini em preto e branco no Canva (fundo preto, luz de contorno) e apliquei a mesma retícula amarela, numa trama mais fina (cell 5,5). A explosão de luz é cortada pela silhueta da taça. A foto limpa (o Canva tinha colocado um texto "MARTINI" por cima, removido e com a haste refeita) está em `takeover-1812/taca-foto.png`. Pra renderizar: `python3 flyer_final.py <saida> <escala> taca-foto.png`, que gera `foto1.png`. A versão com respingo ficou embolada e foi descartada.
+
 **Arquivos:** `docs/lhama/flyers/takeover-1812/flyer.html`, da rodada 1. Pra renderizar: `node docs/lhama/flyers/render_flyer.js <flyer.html> <formas-png> <saida> <escala>`, com as formas geradas em 1000 px.
 
 ## 6. Merch "anúncio clássico" (paródia de maço de cigarro dos anos 90), em andamento

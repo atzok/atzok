@@ -144,13 +144,32 @@ def glass(cx, top, rim, depth, stem, foot, level=0.72, tilt=0.0):
     return np.clip(L, 0, 1), np.clip(A, 0, 1)
 
 
-def compose(name, glass_kw, layout, burst_c=(540, 600), cell=8, col=YEL, col2=None, knock=None):
+def photo_glass(path, cx, top, height, gamma=1.0, gain=1.15):
+    """Taça a partir de foto P&B em fundo preto: luminância vira tinta e a silhueta corta a explosão."""
+    from scipy import ndimage
+    im = Image.open(path).convert("L")
+    g = np.asarray(im).astype(np.float32) / 255
+    rows = np.where(g.max(1) > 0.25)[0]; cols = np.where(g.max(0) > 0.25)[0]
+    im = im.crop((max(cols[0] - 20, 0), max(rows[0] - 20, 0), min(cols[-1] + 20, im.width), min(rows[-1] + 20, im.height)))
+    w = height * im.width / im.height
+    im = im.resize((int(w * S), int(height * S)), Image.LANCZOS)
+    a = np.asarray(im).astype(np.float32) / 255
+    L = np.zeros((H, W), np.float32)
+    x0, y0 = int((cx - w / 2) * S), int(top * S)
+    L[y0:y0 + a.shape[0], x0:x0 + a.shape[1]] = a[:H - y0, :W - x0]
+    L = np.clip((L ** gamma) * gain, 0, 1)
+    sil = ndimage.binary_closing(L > 0.12, iterations=int(6 * S))
+    sil = ndimage.binary_fill_holes(sil).astype(np.float32)
+    return L, sil
+
+
+def compose(name, glass_kw, layout, photo=None, burst_c=(540, 600), cell=8, col=YEL, col2=None, knock=None):
     base = np.ones((H, W, 3), np.float32) * NIGHT
-    gL, gA = glass(**glass_kw)
+    gL, gA = photo_glass(**photo) if photo else glass(**glass_kw)
     gA_s = blur(gA, 1.5)
     # a explosão fica atrás e "contorna" a taça com um halo
-    b = burst(*burst_c) * (1 - blur(gA, 6))
-    glass_ink = screen(blur(gL, 0.6) * 1.05, cell=cell) * gA_s
+    b = burst(*burst_c) * (1 - blur(gA, 10 if photo else 6))
+    glass_ink = screen(blur(gL, 0.6) * 1.05, cell=(5.5 if photo else cell)) * (np.maximum(gA_s, gL) if photo else gA_s)
     halo = spray(blur(gA, 18) * 0.6 * (1 - gA), seed=9)
     ink = np.clip(b + glass_ink + halo, 0, 1)
     ink = np.clip(ink + layout, 0, 1)
@@ -207,5 +226,12 @@ info = text([("RUA SILVA PINTO, 429", font(F_MONO, 24), 1020, 896), ("BOM RETIRO
 lay = halftone_title([("LHAMA", big(300), 540, 165), ("TAKEOVER", big(196), 540, 1055)]) \
     + fill1 + fill2 + fill3 + info + symbol(540, 1192, 124) \
     + text([("LHAMA BOOKINGS", font(F_MONO, 24), 540, 1295)])
-compose("final", dict(cx=540, top=420, rim=255, depth=270, stem=170, foot=140), lay,
+import sys as _s
+PH = _s.argv[3:] 
+if not PH:
+  compose("final", dict(cx=540, top=420, rim=255, depth=270, stem=170, foot=140), lay,
         burst_c=(540, 545), knock=np.clip(k1 + k2 + k3, 0, 1))
+POS = [dict(top=355, height=520), dict(top=290, height=590)]
+for i, ph in enumerate(PH):
+    compose("foto%d" % (i + 1), None, lay, photo=dict(path=ph, cx=540, **POS[i % 2]),
+            burst_c=(540, 545), knock=np.clip(k1 + k2 + k3, 0, 1))
