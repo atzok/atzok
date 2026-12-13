@@ -217,6 +217,8 @@ As três variações:
 2. **t2:** taça inclinada e grande à direita, com o tipo empilhado à esquerda e tags embaixo.
 3. **t3:** duas tintas (amarelo e rosa no líquido, deslocado como erro de registro), com "LHAMA TAKEOVER" numa linha e data grande.
 
+**Rodada 11 (2026-12-13):** o usuário retomou o caminho amarelo e preto e pediu pra **trocar a azeitona pela cabeça da lhama** (`direcionamento/img/head.png`, a lhama de fone). Arquivo: `martini_lhama.py`, as mesmas t1 a t3. A cabeça vai espetada no palito e meio afundada no drink, impressa numa retícula mais fina (cell 4) pra manter o traço. Ainda falta escolher entre t1, t2 e t3 e receber o line-up.
+
 **Arquivos:** `docs/lhama/flyers/takeover-1812/flyer.html`, da rodada 1. Pra renderizar: `node docs/lhama/flyers/render_flyer.js <flyer.html> <formas-png> <saida> <escala>`, com as formas geradas em 1000 px.
 
 ## 6. Merch "anúncio clássico" (paródia de maço de cigarro dos anos 90), em andamento
