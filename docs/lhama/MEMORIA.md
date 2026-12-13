@@ -219,6 +219,10 @@ As três variações:
 
 **Rodada 11 (2026-12-13):** o usuário retomou o caminho amarelo e preto e pediu pra **trocar a azeitona pela cabeça da lhama** (`direcionamento/img/head.png`, a lhama de fone). Arquivo: `martini_lhama.py`, as mesmas t1 a t3. A cabeça vai espetada no palito e meio afundada no drink, impressa numa retícula mais fina (cell 4) pra manter o traço. Ainda falta escolher entre t1, t2 e t3 e receber o line-up.
 
+- **Reprovada:** a cabeça da lhama no drink ("ficou horrível"). Volta a azeitona.
+
+**Rodada 12, escolhida (2026-12-13):** a **t1** com azeitona (`flyer_final.py`). As tags de data, hora, local e "a última do ano" ficaram cheias, com o texto vazado, pra ler em cima da explosão de luz. No rodapé entram o símbolo da Lhama (a lhama no arco, em traço, de `logo-pb` sem o nome) e "LHAMA BOOKINGS" embaixo. Pra renderizar: `python3 flyer_final.py <saida> <escala>`. Falta o line-up e a versão em alta.
+
 **Arquivos:** `docs/lhama/flyers/takeover-1812/flyer.html`, da rodada 1. Pra renderizar: `node docs/lhama/flyers/render_flyer.js <flyer.html> <formas-png> <saida> <escala>`, com as formas geradas em 1000 px.
 
 ## 6. Merch "anúncio clássico" (paródia de maço de cigarro dos anos 90), em andamento
