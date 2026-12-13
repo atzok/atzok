@@ -226,6 +226,8 @@ As três variações:
 **Rodada 13 (2026-12-13):** o usuário achou a taça desenhada "superficial". Gerei uma foto de taça de martini em preto e branco no Canva (fundo preto, luz de contorno) e apliquei a mesma retícula amarela, numa trama mais fina (cell 5,5). A explosão de luz é cortada pela silhueta da taça. A foto limpa (o Canva tinha colocado um texto "MARTINI" por cima, removido e com a haste refeita) está em `takeover-1812/taca-foto.png`. Pra renderizar: `python3 flyer_final.py <saida> <escala> taca-foto.png`, que gera `foto1.png`. A versão com respingo ficou embolada e foi descartada.
 - **Aprovada ("amei essa última versão").** Final em alta, 2160×2700, em `takeover-1812/final/` (PNG e JPG). Sem line-up, que o usuário não passou.
 
+**Motion quadrado (2026-12-13):** 1080×1080, 40 s, 24 qps, silencioso e em loop. `motion_quadrado.py <saida> [escala] [segundos] [fps]`. Movimento leve: a explosão respira em 8 s e os raios giram de leve em 20 s, a taça flutua 5 px em 5 s, os pontos do título respiram em 10 s e o grão da luz troca a 4 qps, como stop-motion de risografia. O grão fino é fixo pra não estourar o tamanho do arquivo, que fica em 76 MB no crf 23. Também tem uma versão leve no crf 29. Os vídeos não vão pro git.
+
 **Arquivos:** `docs/lhama/flyers/takeover-1812/flyer.html`, da rodada 1. Pra renderizar: `node docs/lhama/flyers/render_flyer.js <flyer.html> <formas-png> <saida> <escala>`, com as formas geradas em 1000 px.
 
 ## 6. Merch "anúncio clássico" (paródia de maço de cigarro dos anos 90), em andamento
