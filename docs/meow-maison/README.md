@@ -29,6 +29,7 @@ As operações administrativas e financeiras passam pela Matuzza (adm/financeiro
 - 2026-11-23 — Pasta criada para concentrar o projeto Meow Maison.
 
 ## Materiais e links
+- [Compras de produto 2026](financeiro-compras-2026.md)
 - [Gasto artístico mar–nov 2026](financeiro-artistico-2026.md)
 - [Reuniões de tráfego e campanhas, 08/12](reunioes/2026-12-08-trafego.md)
 - Apresentação de fim de ano: https://claude.ai/artifact/JvwP7ABzhTa6SCkuJebeaP
