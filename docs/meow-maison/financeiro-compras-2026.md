@@ -17,3 +17,10 @@ Fonte: nomes dos PDFs com "NF" no Drive (pastas do "(Meow) Arquivo Digital", inc
 Bebidas por fornecedor: Front 232,7 mil; BEBS 172,5 mil; FG7 45,4 mil; Ambev 29,9 mil; Rafael de Matos/Xeque Mate 27,9 mil; HNK 19,7 mil; FFRR 16,4 mil; Spon 14,5 mil; Arena 10,4 mil; Spal 5,7 mil; King 2,8 mil.
 
 Limitações: recibos de hortifruti sem "NF" no nome (ex.: "HORTIFRUTI 2.12") não entram; notas sem valor no nome contam como zero; FFRR e NSA classificados por suposição (FFRR = bebidas, NSA = limpeza/descartáveis).
+
+## Compras x vendas (no deck, slide 18)
+
+- Bebida comprada de maio a novembro: R$ 519 mil. Vendas no mesmo período: R$ 3,45 mi. Bebida = 15% das vendas.
+- Abril ficou de fora porque as notas só começam no fim do mês.
+- Julho pesa mais (21%) por duas compras de Red Bull da Front (R$ 42 mil).
+- Front e BEBS somam 70% da bebida comprada.
