@@ -26,3 +26,12 @@ O que ele faz:
 7. Copie o link `/exec` e mande para a equipe. No celular, dá para usar "Adicionar à tela inicial".
 
 Para atualizar depois de mudar o código, use **Implantar › Gerenciar implantações › editar › Nova versão**. O link continua o mesmo.
+
+## Versão no Claude (funcionando)
+
+`claude-app.html` está publicado como app no claude.ai: https://claude.ai/artifact/RpE9kTQcBbkhgEVCc9K8GB
+
+- A leitura é feita pelo Claude. O app converte as páginas do PDF em imagem e pede de volta razão social, CNPJ, número, valor e vencimento.
+- Para salvar, usa o conector Google Drive de quem abre o app. Busca a pasta Ano / Mês / Dia, cria a que faltar, avisa se a nota já existe e sobe o PDF.
+- Os apelidos aprendidos ficam guardados no navegador de quem usa o app.
+- A versão Apps Script acima continua como alternativa para quem não usa o claude.ai.

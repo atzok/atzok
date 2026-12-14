@@ -1,0 +1,264 @@
+<title>Meow NF</title>
+<meta name="claude:search" content="App para subir notas fiscais em PDF. Você escolhe o PDF, o Claude lê fornecedor, número, valor e vencimento, você confere e o app salva no Google Drive com o nome no padrão e na pasta do dia do vencimento. Visual escuro em preto, creme e vermelho. Upload de notas com leitura automática.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Barlow+Condensed:wght@500;700&display=swap" rel="stylesheet">
+<style>
+  :root{color-scheme:dark;--ink:#0D0A0A;--creme:#FFF0D7;--carmim:#AB1515;--red:#E3242B;--muted:#CDB9A8;--line:#3a2b2b;--box:#1a1414}
+  *{box-sizing:border-box;margin:0;min-width:0}
+  html,body{background:var(--ink)}
+  body{color:var(--creme);font:500 19px/1.3 'Barlow Condensed',Arial,sans-serif;padding-block:20px 40px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+  main{max-width:520px;margin:0 auto}
+  h1{font:400 44px/1 Anton,Impact,sans-serif}
+  h1 span{color:var(--red)}
+  .sub{color:var(--muted);margin:6px 0 22px}
+  label{display:block;font-weight:700;font-size:15px;color:var(--muted);margin:16px 0 6px}
+  input{width:100%;background:var(--box);color:var(--creme);border:1px solid var(--line);border-radius:10px;padding:14px;font:500 21px 'Barlow Condensed',Arial,sans-serif;outline:none}
+  input:focus-visible{border-color:var(--red)}
+  input[type=date]{color-scheme:dark}
+  input.falta{border-color:#d9a400;background:#2a2210}
+  .hint{font-size:15px;color:var(--muted);margin-top:4px}
+  .hint.falta{color:#f0c040}
+  .row{display:flex;gap:12px}.row>div{flex:1}
+  .drop{display:block;border:2px dashed var(--carmim);border-radius:14px;padding:44px 16px;text-align:center;cursor:pointer;background:#140e0e}
+  .drop:focus-within{border-color:var(--red)}
+  .drop b{display:block;font:400 30px Anton,Impact,sans-serif;margin-bottom:6px}
+  .drop input{position:absolute;opacity:0;width:1px;height:1px}
+  .file{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:12px 14px;border-radius:10px;background:var(--box);margin-bottom:4px}
+  .file span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .link{all:unset;cursor:pointer;color:var(--red);font-weight:700;flex:none;padding:8px 0}
+  .link:focus-visible{outline:2px solid var(--red)}
+  .preview{margin-top:22px;padding:14px;border-radius:10px;background:#2a1212;border:1px solid var(--carmim)}
+  .preview small{display:block;color:var(--muted);font-size:14px}
+  .preview b{font-weight:700;word-break:break-word}
+  .go{width:100%;margin-top:20px;padding:18px;border:0;border-radius:12px;background:var(--carmim);color:var(--creme);font:400 26px Anton,Impact,sans-serif;letter-spacing:1px;cursor:pointer}
+  .go:disabled{opacity:.45}
+  .go:focus-visible{outline:3px solid var(--creme)}
+  .ghost{background:none;border:1px solid var(--line);font:700 19px 'Barlow Condensed',Arial,sans-serif;padding:14px;letter-spacing:0}
+  .msg{margin-top:18px;padding:14px;border-radius:10px}
+  .ok{background:#173a1f}.err{background:#4a1010}.warn{background:#4a3510}
+  .msg a{color:var(--creme)}
+  .load{text-align:center;padding:40px 0;color:var(--muted)}
+  .spin{width:42px;height:42px;border:4px solid var(--line);border-top-color:var(--red);border-radius:50%;margin:0 auto 14px;animation:r 1s linear infinite}
+  @keyframes r{to{transform:rotate(360deg)}}
+  @media (prefers-reduced-motion:reduce){.spin{animation:none}}
+</style>
+
+<main>
+<h1>MEOW <span>NF</span></h1>
+<p class="sub">Sobe o PDF, confere e pronto. O app renomeia e salva no Arquivo Digital, na pasta do vencimento.</p>
+
+<label class="drop" id="passo1">
+  <b>ESCOLHER PDF</b>
+  <span class="hint">Toque aqui e selecione o PDF da nota</span>
+  <input id="arq" type="file" accept="application/pdf">
+</label>
+
+<div class="load" id="passo2" hidden><div class="spin"></div><span id="loadTxt">Lendo a nota…</span></div>
+
+<form id="passo3" hidden autocomplete="off">
+  <div class="file"><span id="arqNome"></span><button type="button" class="link" id="trocar">Trocar</button></div>
+  <p class="hint" id="aviso"></p>
+
+  <label for="forn">Fornecedor</label>
+  <input id="forn" required autocapitalize="characters">
+  <p class="hint" id="razao"></p>
+
+  <div class="row">
+    <div><label for="nf">Nº da NF</label><input id="nf" inputmode="numeric" required></div>
+    <div><label for="valor">Valor (R$)</label><input id="valor" inputmode="decimal" required></div>
+  </div>
+
+  <label for="venc">Vencimento</label>
+  <input id="venc" type="date" required>
+
+  <div class="preview"><small>Vai salvar como</small><b id="nome">—</b><small style="margin-top:8px">Na pasta</small><b id="pasta">—</b></div>
+
+  <button class="go" id="go" type="submit">CONFIRMAR E SALVAR</button>
+</form>
+
+<div id="msg" class="msg" hidden></div>
+<button class="go ghost" id="outra" hidden>Subir outra nota</button>
+</main>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+<script>
+{
+const ROOT = '1OeCSSDezpvkQgpTROcJzfa4waNLvDaLZ'; // - (Meow) Arquivo Digital
+const DRIVE = 'Google Drive';
+const FOLDER = 'application/vnd.google-apps.folder';
+const MESES = ['Janeiro','Fevereiro','Março','Abril','Maio','Junho','Julho','Agosto','Setembro','Outubro','Novembro','Dezembro'];
+const MEOW = ['44444093','69604358'];
+const APELIDOS = {'43760650':'BEBS','02864417':'HNK','07526557':'AMBEV','18694748':'FG7','09529437':'R2M','48618624':'MAXCLEAN'};
+
+const $ = id => document.getElementById(id);
+let file = null, cnpjRaiz = '', mcp = null, sample = null;
+
+if (window.pdfjsLib) pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+window.claude?.use('mcp').then(m => { mcp = m; });
+window.claude?.use('sample').then(s => { sample = s; });
+
+function apelidos(){ try { return Object.assign({}, APELIDOS, JSON.parse(localStorage.getItem('meowApelidos')||'{}')); } catch(e){ return APELIDOS; } }
+function lembra(raiz, nome){ if(!raiz||!nome) return; try{ const m=JSON.parse(localStorage.getItem('meowApelidos')||'{}'); m[raiz]=nome; localStorage.setItem('meowApelidos',JSON.stringify(m)); }catch(e){} }
+
+function passo(n){ [1,2,3].forEach(i => $('passo'+i).hidden = i !== n); }
+function msg(tipo, partes){ // partes: array de strings ou nós
+  const m=$('msg'); m.hidden=false; m.className='msg '+tipo; m.replaceChildren(...partes.map(p=>typeof p==='string'?document.createTextNode(p):p));
+}
+function el(tag, attrs, txt){ const e=document.createElement(tag); Object.assign(e, attrs||{}); if(txt!=null) e.textContent=txt; return e; }
+function limpaMsg(){ $('msg').hidden=true; }
+
+function valorNum(){ const v=$('valor').value.trim().replace(/[^\d,.]/g,'');
+  return Number(v.includes(',') ? v.replace(/\./g,'').replace(',','.') : v); }
+function dados(){
+  return { forn:$('forn').value.trim().toUpperCase().replace(/\s+/g,' ').replace(/[\/\\:*?"<>|]/g,''),
+    nf:$('nf').value.replace(/\D/g,'').replace(/^0+(?=\d)/,''), v:valorNum(), venc:$('venc').value };
+}
+function nomeArq(){ const {forn,nf,v,venc}=dados(); if(!(forn&&nf&&v>0&&venc)) return '';
+  const [,m,d]=venc.split('-'); return `${forn} NF ${nf} $${v.toFixed(2).replace('.',',')} v${d}.${m}.pdf`; }
+function atualiza(){
+  ['forn','nf','valor','venc'].forEach(id => { if ($(id).value) $(id).classList.remove('falta'); });
+  const n=nomeArq(); $('nome').textContent = n || '—';
+  if(n){ const [a,m,d]=$('venc').value.split('-'); $('pasta').textContent=`${a} / ${MESES[+m-1]} / ${d}`; } else $('pasta').textContent='—';
+}
+['forn','nf','valor','venc'].forEach(id=>$(id).addEventListener('input',atualiza));
+
+function preenche(r, aviso){
+  r = r || {};
+  const raiz = String(r.cnpj_emitente||'').replace(/\D/g,'').slice(0,8);
+  cnpjRaiz = MEOW.includes(raiz) ? '' : raiz;
+  const ap = apelidos();
+  let forn = cnpjRaiz && ap[cnpjRaiz] ? ap[cnpjRaiz] : String(r.razao_social||'').trim().split(/\s+/)[0] || '';
+  $('forn').value = forn.toUpperCase().replace(/[^A-Z0-9 ]/g,'');
+  $('nf').value = r.numero_nf ? String(r.numero_nf).replace(/\D/g,'').replace(/^0+(?=\d)/,'') : '';
+  const v = Number(r.valor); $('valor').value = v > 0 ? v.toFixed(2).replace('.',',') : '';
+  $('venc').value = /^\d{4}-\d{2}-\d{2}$/.test(r.vencimento||'') ? r.vencimento : '';
+  $('razao').textContent = r.razao_social ? String(r.razao_social) : '';
+  const faltam = [['forn','fornecedor'],['nf','número'],['valor','valor'],['venc','vencimento']].filter(([id]) => !$(id).value);
+  faltam.forEach(([id]) => $(id).classList.add('falta'));
+  $('aviso').className = 'hint' + (faltam.length || aviso ? ' falta' : '');
+  $('aviso').textContent = aviso || (faltam.length
+    ? 'Não consegui ler: ' + faltam.map(f=>f[1]).join(', ') + '. Preencha antes de salvar.'
+    : 'Li tudo. Confira os dados antes de salvar.');
+  atualiza();
+}
+
+// ---- leitura ----
+async function paginasComoImagens(f, max){
+  const pdf = await pdfjsLib.getDocument({data: await f.arrayBuffer()}).promise;
+  const out = [];
+  for (let i=1; i<=Math.min(pdf.numPages, max); i++){
+    const pg = await pdf.getPage(i);
+    const v1 = pg.getViewport({scale:1});
+    const vp = pg.getViewport({scale: Math.min(3, 1700/Math.max(v1.width, v1.height))});
+    const c = document.createElement('canvas'); c.width=vp.width; c.height=vp.height;
+    await pg.render({canvasContext:c.getContext('2d'), viewport:vp}).promise;
+    out.push(await new Promise(ok => c.toBlob(ok, 'image/jpeg', 0.85)));
+  }
+  return out;
+}
+
+const PROMPT = `Estas imagens são as páginas de uma nota fiscal (DANFE) brasileira, às vezes com o boleto junto. O destinatário é o bar MEOW (Meow Bar / Meow Maison). Extraia os dados do EMITENTE (o fornecedor, nunca o Meow).
+Responda só com JSON neste formato:
+{"razao_social":"BEBS EXPRESS BEBIDAS LTDA","cnpj_emitente":"43.760.650/0001-48","numero_nf":"33552","valor":7704.78,"vencimento":"2026-12-22"}
+Regras:
+- numero_nf: o número da NF-e, sem zeros à esquerda e sem pontos.
+- valor: o valor a pagar (valor do boleto/duplicata; se não houver, o VALOR TOTAL DA NOTA), em número com ponto decimal.
+- vencimento: a data de vencimento da duplicata ou do boleto, no formato AAAA-MM-DD. Se houver várias parcelas, a primeira. Se não houver vencimento, null.
+- Use null para qualquer campo que não der para ler com segurança.`;
+
+$('arq').addEventListener('change', async e => {
+  const f = e.target.files[0]; if (!f) return;
+  limpaMsg();
+  if (f.type !== 'application/pdf' && !/\.pdf$/i.test(f.name)) { msg('err',['Escolha um arquivo PDF.']); return; }
+  file = f; $('arqNome').textContent = f.name;
+  passo(2); $('loadTxt').textContent = 'Lendo a nota…';
+  try {
+    if (!sample) sample = await window.claude?.use('sample');
+    if (!sample || !window.pdfjsLib) throw {code:'indisponivel'};
+    const lim = await sample.limits().catch(()=>null);
+    if (!lim?.images) throw {code:'images_unavailable'};
+    const imgs = await paginasComoImagens(f, Math.min(3, lim.images.maxCount||1));
+    const r = await sample.json(PROMPT, {images: imgs, cache:false});
+    preenche(r);
+  } catch (err) {
+    const c = err?.code;
+    const txt = c==='not_granted' ? 'Leitura automática não autorizada. Preencha os campos à mão.'
+      : c==='rate_limited' ? 'Limite de uso do Claude atingido agora. Preencha à mão ou tente mais tarde.'
+      : c==='indisponivel' || c==='images_unavailable' || c==='sampling_disabled' ? 'A leitura automática não está disponível aqui. Preencha os campos à mão.'
+      : 'Não consegui ler a nota. Preencha os campos à mão.';
+    preenche({}, txt);
+  }
+  passo(3);
+});
+
+function reinicia(){ file=null; cnpjRaiz=''; $('arq').value=''; $('passo3').reset(); $('outra').hidden=true; limpaMsg(); passo(1); }
+$('trocar').onclick = reinicia; $('outra').onclick = reinicia;
+
+// ---- Drive ----
+const q = s => "'" + String(s).replace(/\\/g,'\\\\').replace(/'/g,"\\'") + "'";
+async function buscar(query){
+  const r = await mcp.callTool(DRIVE, 'search_files', {query, excludeContentSnippets:true, pageSize:100}, {cache:false});
+  return (r.payload && r.payload.files) || [];
+}
+async function pasta(paiId, teste, nomeNovo){
+  const fs = await buscar(`parentId = ${q(paiId)} and mimeType = ${q(FOLDER)} and trashed = false`);
+  const achou = fs.find(f => teste(String(f.title||'').trim()));
+  if (achou) return achou.id;
+  const r = await mcp.callTool(DRIVE, 'create_file', {title:nomeNovo, contentMimeType:FOLDER, parentId:paiId});
+  const id = r.payload && r.payload.id;
+  if (!id) throw new Error('não consegui criar a pasta ' + nomeNovo);
+  return id;
+}
+async function pastaDestino(venc){
+  const [a,m,d] = venc.split('-').map(Number);
+  const ano = await pasta(ROOT, n => n === String(a), String(a));
+  const mes = await pasta(ano, n => { const x=n.match(/^(\d{1,2})\s*[.\-–]/); return x && +x[1]===m; }, String(m).padStart(2,'0')+' - '+MESES[m-1]);
+  return pasta(mes, n => /^\d{1,2}$/.test(n) && +n===d, String(d).padStart(2,'0'));
+}
+function b64(buf){ let s=''; const b=new Uint8Array(buf); for(let i=0;i<b.length;i+=0x8000) s+=String.fromCharCode.apply(null,b.subarray(i,i+0x8000)); return btoa(s); }
+
+function erroDrive(err){
+  const c = err?.code;
+  if (c==='needs_reauth') return 'O Google Drive precisa ser reconectado: claude.ai › Configurações › Conectores.';
+  if (c==='server_not_connected') return 'O Google Drive não está conectado: claude.ai › Configurações › Conectores.';
+  if (c==='not_in_manifest' || c==='approval_required') return 'O acesso ao Google Drive não foi liberado para este app. Toque em salvar de novo e permita.';
+  if (c==='server_unavailable' || c==='upstream_error') return 'O Google Drive não respondeu. Confira no Drive se a nota já entrou antes de tentar de novo.';
+  return 'Erro no Drive: ' + (err?.message || err);
+}
+
+async function salvar(forcar){
+  const nome = nomeArq(); if (!nome || !file) return;
+  if (!mcp) mcp = await window.claude?.use('mcp');
+  if (!mcp) { msg('err',['Este app precisa ser aberto no claude.ai, com o Google Drive conectado.']); return; }
+  $('go').disabled=true; $('go').textContent='SALVANDO…'; limpaMsg();
+  try {
+    const dia = await pastaDestino($('venc').value);
+    if (!forcar){
+      const dup = await buscar(`parentId = ${q(dia)} and title = ${q(nome)} and trashed = false`);
+      if (dup.length){
+        const b = el('button',{className:'go ghost',type:'button'},'Salvar mesmo assim'); b.onclick=()=>salvar(true);
+        msg('warn',['Já existe uma nota com esse nome nessa pasta: ', el('b',{},nome), b]); return;
+      }
+    }
+    const lt = await mcp.listTools().catch(()=>({}));
+    let conteudo;
+    if (lt.fileArgs) conteudo = {$file:{data:file, name:'nota.pdf', type:'application/pdf'}};
+    else if (file.size < 700000) conteudo = b64(await file.arrayBuffer());
+    else throw new Error('este navegador não consegue enviar arquivos grandes. Abra o app pelo claude.ai no computador ou no app do Claude.');
+    const r = await mcp.callTool(DRIVE, 'create_file', {title:nome, base64Content:conteudo, contentMimeType:'application/pdf', disableConversionToGoogleType:true, parentId:dia});
+    lembra(cnpjRaiz, dados().forn);
+    const [a,m,d] = $('venc').value.split('-');
+    const url = r.payload && r.payload.viewUrl;
+    const partes = ['✔ Salva: ', el('b',{},nome), el('br'), `${a} / ${MESES[+m-1]} / ${d}`];
+    if (url && /^https:\/\//.test(url)) partes.push(el('br'), el('a',{href:url,target:'_blank',rel:'noopener'},'Abrir no Drive'));
+    $('passo3').hidden=true; msg('ok',partes); $('outra').hidden=false;
+  } catch (err) {
+    msg('err',[err && err.code ? erroDrive(err) : 'Erro: ' + (err?.message || err)]);
+  } finally {
+    $('go').disabled=false; $('go').textContent='CONFIRMAR E SALVAR';
+  }
+}
+$('passo3').addEventListener('submit', e => { e.preventDefault(); salvar(false); });
+}
+</script>
