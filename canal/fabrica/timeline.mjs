@@ -12,5 +12,6 @@ export function eventosSfx(t){const ev=[];t.cenas.forEach((c,i)=>{const ant=t.ce
  if(c.expressao==='choque')ev.push({sfx:'boing',frame:c.inicio,vol:0.6});
  if(c.expressao==='estrela')ev.push({sfx:'pop',frame:c.inicio,vol:0.7});
  if(c.personagem==='pipoca'&&(!ant||ant.personagem!=='pipoca'))ev.push({sfx:'latido',frame:Math.max(0,c.inicio-8),vol:0.5});
+ for(const s of c.sfx||[])ev.push({sfx:s,frame:i===0?Math.max(0,c.inicio-10):c.inicio+5,vol:0.8});
  if(c.expressao==='risada')ev.push({sfx:'risada',frame:Math.max(c.inicio,c.fim-20),vol:0.35})});
  return ev}

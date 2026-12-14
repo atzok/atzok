@@ -20,12 +20,18 @@ Formato: Caê pergunta em choque → família explica em 3-4 falas com cena que 
 - Feito: "Por que chove?" (`episodios/2026-12-10-por-que-chove`, cenário animado `ciclo`).
 - Feito: "Por que o céu é azul?" (cenário `luz`).
 - Feito: "Por que o gelo boia?" (cenário `gelo`).
-- Fila: de onde vem o trovão, por que o mar é salgado, dia e noite, vulcão, vida sem luz elétrica, pirâmides.
+- Feito: "De onde vem o trovão?" (cenário `tempestade`, som `trovao`, campo `sfx` na cena).
+- Fila: por que o mar é salgado, dia e noite, vulcão, vida sem luz elétrica, pirâmides.
 - Cada tema novo pede um cenário que explica (como `ciclo` em `personagens/cenarios.js`, recebe o quadro `f` para animar).
 
 ## Refino (feedback do dono, 10/12)
 - Feito: câmera com planos (aberto, médio, close com fundo desfocado), cabeça que mexe separada do corpo, olhar para quem fala, boca com 3 aberturas, antecipação antes do pulo, luz e vinheta, render em qualidade maior. Expressões novas: duvida, medo, pensando, convencido; o gancho pode ser qualquer reação forte (não só choque).
 - Vozes: `voz.mjs` tem dois ajustes (`v2` multilíngue mais estável; `v3` com etiqueta de emoção). Escolha em `vozes.json` com `"_modelo"`. Amostra para o dono: `canal/marca/vozes-AB.mp3` (A=v2, B=v3). Escolha do dono: Caê = v2, Vovó = v3 (campo "modelo" em vozes.json); demais em v2.
+
+## Acabamento v3 (14/12)
+- Desenho: contorno mais fino e quente, cabeça arredondada, sombreado em degradê na pele e na roupa, bochecha rosada suave, luz ambiente nos cenários.
+- Movimento: vídeo a 60 quadros por segundo (meio-quadros), boca suavizada, piscada com meio-fechado, sobrancelhas acompanham a fala, tremidas mais suaves.
+- Gemini não funciona aqui: a chave está bloqueada para a API (API_KEY_SERVICE_BLOCKED). Para usar, criar chave no Google AI Studio.
 
 ## Regras de economia
 - Créditos da ElevenLabs: nada de testes repetidos; efeitos gerados uma única vez.

@@ -8,6 +8,7 @@ export const EFEITOS={
  pop:{texto:'bright cartoon pop, bubble pop, single',seg:0.5},
  latido:{texto:'small happy dog barking twice, playful, clean, close',seg:1.2},
  risada:{texto:'short warm family laughter, adults and kids laughing together, sitcom style',seg:2.5},
+ trovao:{texto:'loud rolling thunder clap, close, rumbling tail, no rain',seg:3},
  musica:{texto:'cheerful light ukulele and glockenspiel background music for a family comedy cartoon, simple bouncy loop, no vocals',seg:20,loop:true}};
 export const arquivoSfx=(nome)=>path.join(DIR_SFX,nome+'.mp3');
 export async function gerarSfx({fetchImpl=curlFetch,dir=DIR_SFX}={}){fs.mkdirSync(dir,{recursive:true});const feitos=[];

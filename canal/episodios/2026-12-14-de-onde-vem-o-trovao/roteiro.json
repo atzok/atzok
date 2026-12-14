@@ -1,0 +1,17 @@
+{
+  "tema": "De onde vem o trovão?",
+  "titulo": "De onde vem o TROVÃO?",
+  "capa": {"linha1": "DE ONDE VEM", "linha2": "O TROVÃO?", "personagem": "caetano", "expressao": "medo"},
+  "cenas": [
+    {"personagem": "caetano", "expressao": "medo", "cenario": "quarto", "sfx": ["trovao"], "fala": "Vó! É verdade que o trovão é São Pedro arrastando os móveis?!"},
+    {"personagem": "vovo", "expressao": "risada", "cenario": "quarto", "fala": "Hahaha! Isso é só um ditado, Caê. Quem faz o trovão é o raio."},
+    {"personagem": "duda", "expressao": "pensando", "cenario": "tempestade", "sfx": ["trovao"], "fala": "O raio deixa o ar mais quente que a superfície do Sol!"},
+    {"personagem": "vovo", "expressao": "normal", "cenario": "tempestade", "fala": "O ar esquenta de repente, se estica de uma vez e faz aquele estrondo."},
+    {"personagem": "caetano", "expressao": "duvida", "cenario": "tempestade", "fala": "Mas por que eu vejo o raio antes de ouvir o barulho?"},
+    {"personagem": "duda", "expressao": "convencido", "cenario": "tempestade", "fala": "A luz é muito mais rápida que o som. Conta três segundos: é um quilômetro!"},
+    {"personagem": "caetano", "expressao": "pensando", "cenario": "quarto", "fala": "Um, dois, três, quatro... Ufa! Tá longe, Pipoca!"},
+    {"personagem": "pipoca", "expressao": "choque", "cenario": "quarto", "fala": "Longe nada! Esse último barulho foi a sua barriga roncando!"},
+    {"personagem": "caetano", "expressao": "risada", "cenario": "quarto", "fala": "Comenta TROVÃO se você também conta os segundos!"}
+  ],
+  "comentario": "TROVÃO"
+}

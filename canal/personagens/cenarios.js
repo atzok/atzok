@@ -1,6 +1,6 @@
 // Cenários desenhados em código, 1080x1920, chão em y=1500. Estilo: contorno grosso, cores chapadas.
-const CENARIOS=['rua','sala','cozinha','quarto','parque','escola','ciclo','luz','gelo'];
-const _K='#16161d',_S=8;
+const CENARIOS=['rua','sala','cozinha','quarto','parque','escola','ciclo','luz','gelo','tempestade'];
+const _K='#2a1f33',_S=6;
 const _r=(x,y,w,h,f,rx=0,sw=_S)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${rx}" fill="${f}" stroke="${_K}" stroke-width="${sw}"/>`;
 const _janela=(x,y,w,h,ceu='#8fd8ff')=>_r(x,y,w,h,ceu,10)+`<path d="M${x+w/2} ${y} v${h} M${x} ${y+h/2} h${w}" stroke="${_K}" stroke-width="${_S}"/><path d="M${x+18} ${y+20} l40 -0 M${x+18} ${y+36} l24 0" stroke="#fff" stroke-width="8" stroke-linecap="round" opacity=".7"/>`;
 const _nuvem=(x,y,s=1)=>`<g transform="translate(${x} ${y}) scale(${s})" fill="#fff" stroke="${_K}" stroke-width="6"><rect x="0" y="30" width="200" height="60" rx="30"/><rect x="40" y="0" width="90" height="80" rx="40"/><rect x="100" y="14" width="80" height="70" rx="35"/></g>`;
@@ -65,9 +65,22 @@ gelo:(f=0)=>{const lbl=(x,y,t,c='#fff',fs=44)=>`<text x="${x}" y="${y}" text-anc
  `<g transform="translate(0 ${bob*0.6})"><path d="M760 900 L790 820 L840 840 L870 900Z" fill="#fff" stroke="${_K}" stroke-width="6" stroke-linejoin="round"/><path d="M760 900 L870 900 L960 1060 L920 1300 L760 1360 L640 1220 L660 1020Z" fill="#cfeeff" opacity=".9" stroke="${_K}" stroke-width="6" stroke-linejoin="round"/></g>`+
  `<rect x="-10" y="1500" width="1100" height="430" fill="#fff" stroke="${_K}" stroke-width="${_S}"/>`+
  lbl(225,740,'GELO','#fff')+lbl(270,1150,'ÁGUA','#fff')+lbl(800,670,'ICEBERG','#fff')+lbl(800,1300,'90% EMBAIXO','#ffd23f',40)+lbl(400,940,'← espaço','#ffd23f',34)},
+tempestade:(f=0)=>{const lbl=(x,y,t,c='#fff',fs=44)=>`<text x="${x}" y="${y}" text-anchor="middle" font-family="Arial Black,Arial" font-weight="900" font-size="${fs}" fill="${c}" stroke="${_K}" stroke-width="10" paint-order="stroke">${t}</text>`;
+ const ph=(f+15)%75,on=ph<5,fl=on?(ph<2?0.55:0.25):0,som=Math.min(1,ph/60);
+ const chuva=Array.from({length:40},(_,i)=>{const x=(i*97)%1100,y=((f*14+i*173)%900)+560;return `<path d="M${x} ${y} l-10 34" stroke="#b9d4ff" stroke-width="5" stroke-linecap="round" opacity=".7"/>`}).join('');
+ const ondas=[0,1,2].map(k=>{const r=60+((som*420+k*140)%420);return `<circle cx="760" cy="1300" r="${r.toFixed(0)}" fill="none" stroke="#fff" stroke-width="7" stroke-dasharray="18 14" opacity="${(0.8*(1-r/480)).toFixed(2)}"/>`}).join('');
+ const nuvem=(x,y,s)=>`<g transform="translate(${x} ${y}) scale(${s})" fill="#59628a" stroke="${_K}" stroke-width="6"><rect x="0" y="40" width="300" height="100" rx="50"/><rect x="50" y="0" width="140" height="120" rx="60"/><rect x="150" y="20" width="120" height="100" rx="50"/></g>`;
+ return `<defs><linearGradient id="ct" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1f2546"/><stop offset="1" stop-color="#4d5a8c"/></linearGradient></defs><rect width="1080" height="1500" fill="url(#ct)"/>`+
+ nuvem(40,560,1.1)+nuvem(560,540,1.3)+nuvem(320,640,.9)+chuva+
+ (on?`<path d="M760 760 L700 960 L780 960 L700 1180 L740 1180 L680 1330 L830 1100 L760 1100 L840 900 L770 900 Z" fill="#ffe14d" stroke="${_K}" stroke-width="6" stroke-linejoin="round"/>`:`<path d="M760 760 L700 960 L780 960 L700 1180 L740 1180 L680 1330 L830 1100 L760 1100 L840 900 L770 900 Z" fill="#ffe14d" opacity=".18"/>`)+
+ (on?'':ondas)+
+ `<g transform="translate(110 1170)"><rect x="0" y="120" width="230" height="210" fill="#ffbf5e" stroke="${_K}" stroke-width="6"/><path d="M-20 130 L115 20 L250 130Z" fill="#e8463c" stroke="${_K}" stroke-width="6" stroke-linejoin="round"/><rect x="40" y="170" width="60" height="60" rx="8" fill="#fff36b" stroke="${_K}" stroke-width="5"/><rect x="140" y="220" width="56" height="110" rx="6" fill="#8a5528" stroke="${_K}" stroke-width="5"/></g>`+
+ `<rect x="-10" y="1500" width="1100" height="430" fill="#2f7a4a" stroke="${_K}" stroke-width="${_S}"/>`+
+ lbl(930,860,'RAIO','#ffe14d')+lbl(930,915,'30.000 °C','#ffe14d',38)+lbl(470,1010,'LUZ: rapidinha!','#fff36b',36)+lbl(470,1070,'SOM: devagar...','#fff',36)+
+ `<rect width="1080" height="1920" fill="#fff" opacity="${fl}"/>`},
 escola:()=>`<rect width="1080" height="1500" fill="#bfe8c4"/>`+_r(-10,1100,1100,400,'#9ad3a0',0)+_r(110,360,860,480,'#2f6b4f',14)+_r(90,340,900,520,'none',18)+`<rect x="100" y="350" width="880" height="500" rx="14" fill="none" stroke="#c98a52" stroke-width="22"/>`+
  `<g stroke="#fff" stroke-width="8" fill="none" stroke-linecap="round"><path d="M200 460 h80 M240 460 v120"/><path d="M340 520 q40 -60 80 0 q40 60 80 0"/><circle cx="700" cy="520" r="60"/><path d="M820 470 l40 100 l40 -100"/><path d="M200 700 h300" opacity=".6"/></g>`+_r(400,860,280,20,'#c98a52',6)+
  `<circle cx="920" cy="200" r="70" fill="#fff" stroke="${_K}" stroke-width="${_S}"/><path d="M920 200 v-44 M920 200 h30" stroke="${_K}" stroke-width="8" stroke-linecap="round"/>`+
  [[40,1240],[760,1240]].map(([x,y])=>_r(x,y,280,40,'#ffbf5e',8)+_r(x+20,y+40,24,220,'#8a5528',4)+_r(x+236,y+40,24,220,'#8a5528',4)+_r(x+60,y-40,120,40,'#4f8de8',6,5)).join('')+
  _piso('#e8d29a','#d4bb7d')}
-function cenario(nome,f=0){if(!_CEN[nome])throw new Error('Cenário desconhecido: '+nome);return `<svg viewBox="0 0 1080 1920" width="1080" height="1920" xmlns="http://www.w3.org/2000/svg">${_CEN[nome](f)}</svg>`}
+function cenario(nome,f=0){if(!_CEN[nome])throw new Error('Cenário desconhecido: '+nome);return `<svg viewBox="0 0 1080 1920" width="1080" height="1920" xmlns="http://www.w3.org/2000/svg">${_CEN[nome](f)}<defs><linearGradient id="amb" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".16"/><stop offset=".55" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#1a1030" stop-opacity=".22"/></linearGradient><radialGradient id="chao" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#1a1030" stop-opacity=".22"/><stop offset="1" stop-color="#1a1030" stop-opacity="0"/></radialGradient></defs><rect width="1080" height="1920" fill="url(#amb)"/></svg>`}

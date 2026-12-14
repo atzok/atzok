@@ -8,7 +8,8 @@ function blocos(cenas){const out=[];cenas.forEach((c,i)=>{let b=out.at(-1);
  b.fimCena=i;if(!b.elenco.includes(c.personagem)&&b.elenco.length<3)b.elenco.push(c.personagem);
  for(const o of c.objetos||[])if(!b.objetos.includes(o))b.objetos.push(o)});
  return out.map(b=>({...b,inicio:cenas[b.ini].inicio,fim:cenas[b.fimCena].fim}))}
-window.setup=(d)=>{D=d;B=d.timeline?blocos(d.timeline.cenas):[];D.planos=d.timeline?planos(d.timeline.cenas):[]};
+window.setup=(d)=>{D=d;D.envS=(d.envelopes||[]).map(e=>{let p=0;return e.map(v=>p=v>p?p+(v-p)*0.6:p*0.75)});B=d.timeline?blocos(d.timeline.cenas):[];D.planos=d.timeline?planos(d.timeline.cenas):[]};
+const envAt=(i,t)=>{const a=D.envS[i]||[],k=Math.floor(t),r=t-k;return (a[k]||0)*(1-r)+(a[k+1]||0)*r};
 function desenhar(k,expr,opts){return k==='pipoca'?dog(expr,opts):person(k,expr,opts)}
 function medidas(svg,k){if(k==='pipoca')return {w:216,h:216,pe:282/300*216,cabeca:40/300*216};
  const vb=+svg.match(/viewBox="-30 -40 420 (\d+)"/)[1],cy=+svg.match(/<ellipse cx="180" cy="(\d+)"/)[1],s=0.72;return {w:420*s,h:vb*s,pe:(cy+40)*s,cabeca:(56+40)*s}}
@@ -22,7 +23,7 @@ function caberLegenda(){const e=document.getElementById('legenda');if(!e)return;
 function estado(f){const t=D.timeline;if(f>=t.loop.inicio)return {c:t.loop,i:-1,falando:false,close:true};
  let i=t.cenas.findIndex(c=>f>=c.inicio&&f<c.fim);let falando=i>=0;if(i<0)i=t.cenas.findLastIndex(c=>c.inicio<=f);
  return {c:t.cenas[i],i,falando,close:f<CLOSE}}
-const PEQ={ciclo:0.7,luz:0.7,gelo:0.7};// cenários que explicam algo: elenco menor e mais abaixo, para o desenho aparecer
+const PEQ={ciclo:0.7,luz:0.7,gelo:0.7,tempestade:0.7};// cenários que explicam algo: elenco menor e mais abaixo, para o desenho aparecer
 const SLOTS={1:[540],2:[300,780],3:[210,540,870]},ESC={1:[2.15,3],2:[1.75,2.4],3:[1.5,2.05]};
 // Plano de câmera de cada cena: aberto no começo do bloco, close nas reações fortes, alterna médio/close no resto.
 const FORTES=['choque','medo','estrela','raiva'],REACAO={choque:'choque',risada:'risada',medo:'medo',convencido:'duvida',raiva:'medo',estrela:'risada'};
@@ -33,14 +34,14 @@ const CAM={aberto:{z:1,y:0,blur:0},medioLeve:{z:1.22,y:1150,blur:0},medio:{z:1.3
 // Pose e movimento de um membro do elenco no quadro f. Devolve o HTML e o ponto da cabeça (para a câmera).
 function membro(k,j,n,f,{c,i,falando}){const cenas=D.timeline.cenas,fala=k===c.personagem,ts=f-c.inicio,ph=j*2.1;
  const ant=i>0?cenas[i-1]:null,eraAnt=ant&&ant.personagem===k&&ant.cenario===c.cenario;
- const hl=fala?(eraAnt?1:clamp(ts/DESTAQUE)):(eraAnt?1-clamp(ts/DESTAQUE):0),x=SLOTS[n][j],lado=n===1?0:(x<540?1:-1);
+ const sst=t=>t*t*(3-2*t),hl=fala?(eraAnt?1:sst(clamp(ts/DESTAQUE))):(eraAnt?1-sst(clamp(ts/DESTAQUE)):0),x=SLOTS[n][j],lado=n===1?0:(x<540?1:-1);
  const xFala=SLOTS[n][B.find(b=>i>=b.ini&&i<=b.fimCena).elenco.indexOf(c.personagem)]??540,olhar=fala?(n>1?-lado*0.6:0):Math.sign(xFala-x);
  const expr=fala?c.expressao:(ts>6&&REACAO[c.expressao])||'normal';
- const env=fala&&falando?(D.envelopes[i]||[])[ts]||0:0,base=(E[expr]||E.normal).arm,up=Math.abs(base[0])>90||Math.abs(base[1])>90;
- const amp=fala&&falando?(up?12:30):4,o={boca:env>0.55?'aberta':env>0.2?'media':(fala&&falando?'fechada':'auto'),piscando:(f+45+j*23)%(83+j*11)<4};
+ const env=fala&&falando?envAt(i,ts):0,base=(E[expr]||E.normal).arm,up=Math.abs(base[0])>90||Math.abs(base[1])>90;
+ const amp=fala&&falando?(up?12:30):4,o={boca:env>0.55?'aberta':env>0.2?'media':(fala&&falando?'fechada':'auto'),piscando:false};const pz=(f+45+j*23)%(83+j*11);o.piscando=pz>=1.2&&pz<2.8;o.meioPisc=pz<4&&!o.piscando;
  let cab=fala&&falando?4*Math.sin(f/10+ph)+lado*2:2*Math.sin(f/18+ph)+olhar*3,cabY=fala&&falando?-env*6:0;
  if(expr==='duvida'||expr==='pensando')cab+=9*(lado||1);if(expr==='medo')cab+=Math.sin(f*2.1)*2;
- if(k!=='pipoca')o.pose={bracoE:base[0]+amp*Math.sin(f/6+ph),bracoD:base[1]-amp*Math.sin(f/5+1.3+ph)*(expr==='pensando'?0.2:1),cabeca:cab,cabecaY:cabY,olhar,
+ if(k!=='pipoca')o.pose={bracoE:base[0]+amp*Math.sin(f/6+ph),bracoD:base[1]-amp*Math.sin(f/5+1.3+ph)*(expr==='pensando'?0.2:1),cabeca:cab,cabecaY:cabY,olhar,sobr:fala&&falando?-env*10:0,
   maoD:fala&&falando&&Math.floor(f/12)%2?'aberta':'fechada',maoE:fala&&falando&&Math.floor(f/12+1)%2?'aberta':'fechada'};
  let dx=0,dy=0,rot,sx=1,sy=1;
  if(fala&&falando){rot=lado*3+3*Math.sin(f/8+ph);dy=-Math.abs(Math.sin(f/5))*10;dx=4*Math.sin(f/11)}else{rot=1.5*Math.sin(f/14+ph);sy=1+0.012*Math.sin(f/9+ph)}
@@ -50,7 +51,7 @@ function membro(k,j,n,f,{c,i,falando}){const cenas=D.timeline.cenas,fala=k===c.p
   else if(ts<18){const t=(ts-4)/14;dy-=(c.expressao==='medo'?90:170)*Math.sin(Math.PI*t);sy=1+0.08*Math.sin(Math.PI*t);sx=1-0.05*Math.sin(Math.PI*t)}
   else if(ts<24){const q=Math.sin(Math.PI*(ts-18)/6);sy=1-0.12*q;sx=1+0.1*q}}
  if(expr==='risada')dy-=Math.abs(Math.sin(f/2.6))*(fala?16:8);
- if(expr==='raiva'||expr==='medo')dx+=Math.sin(f*1.9)*(expr==='medo'?4:6);
+ if(expr==='raiva'||expr==='medo')dx+=Math.sin(f*0.9)*(expr==='medo'?3:4);
  if(expr==='choro')rot+=lado*-4;
  const b=B.find(b=>i>=b.ini&&i<=b.fimCena),dir=x<540?-1:1,sai=b&&i===b.fimCena&&i<cenas.length-1&&!falando?clamp((f-c.fim)/D.timeline.gap):0;
  if(b&&b.idx>0){const te=f-b.inicio;if(te<ENTRA)dx+=dir*(1-easeBack(clamp(te/ENTRA)))*700}

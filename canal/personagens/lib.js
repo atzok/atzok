@@ -1,4 +1,4 @@
-const K='#16161d',W=7,SK='#f4bf8e',SKD='#d99a68',HR='#5b3417',HRL='#8a5528',HD='#3d220e';
+const K='#2a1f33',W=6,SK='#f4bf8e',SKD='#d99a68',HR='#5b3417',HRL='#8a5528',HD='#3d220e';
 const star=(cx,cy,r)=>{let p='';for(let i=0;i<10;i++){const a=Math.PI/5*i-Math.PI/2,rr=i%2?r*.45:r;p+=(i?'L':'M')+(cx+rr*Math.cos(a)).toFixed(1)+' '+(cy+rr*Math.sin(a)).toFixed(1)}return p+'Z'};
 function eye(x,y,o={}){const h=o.big?70:60,w=56,py=o.look||0;
  if(o.closed)return `<path d="M${x-30} ${y+38} Q${x} ${y+6} ${x+30} ${y+38}" fill="none" stroke="${K}" stroke-width="10" stroke-linecap="round"/>`;
