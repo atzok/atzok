@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Meow NF</title>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Barlow+Condensed:wght@500;700&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<style>
+  :root{--ink:#0D0A0A;--creme:#FFF0D7;--carmim:#AB1515;--red:#E3242B;--muted:#CDB9A8;--line:#3a2b2b}
+  *{box-sizing:border-box;margin:0}
+  body{background:var(--ink);color:var(--creme);font:500 19px/1.3 'Barlow Condensed',Arial,sans-serif;padding:20px 16px 40px;max-width:520px;margin:0 auto}
+  h1{font:400 44px/1 Anton,Impact,sans-serif;letter-spacing:.5px}
+  h1 span{color:var(--red)}
+  .sub{color:var(--muted);margin:6px 0 22px}
+  label{display:block;font-weight:700;letter-spacing:1px;text-transform:uppercase;font-size:15px;color:var(--muted);margin:16px 0 6px}
+  input{width:100%;background:#1a1414;color:var(--creme);border:1px solid var(--line);border-radius:10px;padding:14px;font:500 21px 'Barlow Condensed',Arial,sans-serif;outline:none}
+  input:focus{border-color:var(--red)}
+  input[type=date]{color-scheme:dark}
+  .row{display:flex;gap:12px}.row>div{flex:1;min-width:0}
+  .file{border:2px dashed var(--line);border-radius:12px;padding:22px 14px;text-align:center;cursor:pointer;color:var(--muted)}
+  .file.ok{border-color:var(--red);color:var(--creme)}
+  .file input{display:none}
+  .preview{margin-top:22px;padding:14px;border-radius:10px;background:#1a1414;border-left:4px solid var(--red)}
+  .preview small{display:block;color:var(--muted);font-size:14px;letter-spacing:1px;text-transform:uppercase}
+  .preview b{font-weight:700;word-break:break-word}
+  button{width:100%;margin-top:20px;padding:18px;border:0;border-radius:12px;background:var(--carmim);color:var(--creme);font:400 26px Anton,Impact,sans-serif;letter-spacing:1px;cursor:pointer}
+  button:disabled{opacity:.45}
+  .msg{margin-top:18px;padding:14px;border-radius:10px;display:none}
+  .msg.ok{display:block;background:#173a1f}
+  .msg.err{display:block;background:#4a1010}
+  .msg.warn{display:block;background:#4a3510}
+  .msg a{color:var(--creme)}
+  .link{background:none;border:1px solid var(--line);font:700 18px 'Barlow Condensed';margin-top:10px;padding:12px}
+</style>
+</head>
+<body>
+<h1>MEOW <span>NF</span></h1>
+<p class="sub">Sobe a nota direto no Arquivo Digital, com o nome certo e na pasta do vencimento.</p>
+
+<form id="f" autocomplete="off">
+  <label for="forn">Fornecedor</label>
+  <input id="forn" list="fornecedores" required placeholder="ex: BEBS" autocapitalize="characters">
+  <datalist id="fornecedores">
+    <option>FRONT</option><option>BEBS</option><option>AGRO</option><option>MAXCLEAN</option>
+    <option>FG7</option><option>R2M</option><option>AMBEV</option><option>NSA</option>
+    <option>CPG GELO</option><option>HIPER GELO</option><option>FFRR</option><option>HNK</option>
+    <option>SPON</option><option>SPAL</option><option>ARENA</option><option>KING</option>
+    <option>CIFAL</option><option>MULTINOX</option><option>DEPOSITO CARDEAL</option>
+    <option>TINTAS MC</option><option>4R AMBIENTAL</option><option>CONSERV</option>
+    <option>LAMEIRINHAS</option><option>EPOCH</option><option>VERISURE</option><option>CLICKSIGN</option>
+  </datalist>
+
+  <div class="row">
+    <div><label for="nf">Nº da NF</label><input id="nf" inputmode="numeric" required placeholder="33552"></div>
+    <div><label for="valor">Valor (R$)</label><input id="valor" inputmode="decimal" required placeholder="7704,78"></div>
+  </div>
+
+  <label for="venc">Vencimento</label>
+  <input id="venc" type="date" required>
+
+  <label>Nota (foto ou PDF)</label>
+  <label class="file" id="drop">
+    <span id="fileTxt">Toque para tirar foto ou escolher arquivo<br><small>Várias fotos viram um PDF só</small></span>
+    <input id="arq" type="file" accept="application/pdf,image/*" multiple>
+  </label>
+
+  <div id="codeBox" style="display:none">
+    <label for="code">Código da equipe</label>
+    <input id="code" placeholder="código">
+  </div>
+
+  <div class="preview"><small>Vai salvar como</small><b id="nome">—</b><small style="margin-top:8px">Na pasta</small><b id="pasta">—</b></div>
+
+  <button id="go" type="submit">ENVIAR NOTA</button>
+</form>
+<div id="msg" class="msg"></div>
+
+<script>
+const $ = id => document.getElementById(id);
+const MESES=['Janeiro','Fevereiro','Março','Abril','Maio','Junho','Julho','Agosto','Setembro','Outubro','Novembro','Dezembro'];
+let pdfB64 = null, pend = null;
+
+try { $('code').value = localStorage.getItem('meowCode') || ''; } catch(e) {}
+if (window.google && google.script) google.script.run.withSuccessHandler(p => { if (p) $('codeBox').style.display='block'; }).precisaCodigo();
+
+function valorNum(){ const v=$('valor').value.trim().replace(/[^\d,.]/g,'');
+  // "7.704,78" ou "7704,78" ou "7704.78"
+  const n = v.includes(',') ? v.replace(/\./g,'').replace(',','.') : v; return Number(n); }
+function dados(){
+  const forn=$('forn').value.trim().toUpperCase().replace(/\s+/g,' ');
+  const nf=$('nf').value.replace(/\D/g,'').replace(/^0+(?=\d)/,'');
+  const v=valorNum(); const venc=$('venc').value;
+  return {forn,nf,v,venc};
+}
+function atualiza(){
+  const {forn,nf,v,venc}=dados();
+  if(forn&&nf&&v>0&&venc){
+    const [a,m,d]=venc.split('-');
+    $('nome').textContent=`${forn} NF ${nf} $${v.toFixed(2).replace('.',',')} v${d}.${m}.pdf`;
+    $('pasta').textContent=`${a} / ${MESES[+m-1]} / ${d}`;
+  } else { $('nome').textContent='—'; $('pasta').textContent='—'; }
+}
+['forn','nf','valor','venc'].forEach(id=>$(id).addEventListener('input',atualiza));
+
+function lerArquivo(f){ return new Promise((ok,err)=>{const r=new FileReader();r.onload=()=>ok(r.result);r.onerror=err;r.readAsDataURL(f);}); }
+function carregaImg(src){ return new Promise((ok,err)=>{const i=new Image();i.onload=()=>ok(i);i.onerror=err;i.src=src;}); }
+
+$('arq').addEventListener('change', async e=>{
+  const fs=[...e.target.files]; pdfB64=null;
+  if(!fs.length){ $('drop').classList.remove('ok'); return; }
+  $('fileTxt').textContent='Preparando…';
+  try{
+    if(fs.length===1 && fs[0].type==='application/pdf'){
+      pdfB64=(await lerArquivo(fs[0])).split(',')[1];
+    } else {
+      const {jsPDF}=window.jspdf; let doc=null;
+      for(const f of fs){
+        if(!f.type.startsWith('image/')) throw new Error('Misture só fotos, ou mande um PDF sozinho.');
+        const img=await carregaImg(await lerArquivo(f));
+        const s=Math.min(1,1800/Math.max(img.width,img.height));
+        const c=document.createElement('canvas'); c.width=img.width*s; c.height=img.height*s;
+        c.getContext('2d').drawImage(img,0,0,c.width,c.height);
+        const jpg=c.toDataURL('image/jpeg',0.8);
+        const o=c.width>c.height?'l':'p';
+        if(!doc) doc=new jsPDF({orientation:o,unit:'px',format:[c.width,c.height]});
+        else doc.addPage([c.width,c.height],o);
+        doc.addImage(jpg,'JPEG',0,0,c.width,c.height);
+      }
+      pdfB64=doc.output('datauristring').split(',')[1];
+    }
+    $('drop').classList.add('ok');
+    $('fileTxt').textContent=fs.length===1?fs[0].name:`${fs.length} fotos → 1 PDF`;
+  }catch(err){ $('drop').classList.remove('ok'); $('fileTxt').textContent='Erro: '+err.message; }
+});
+
+function mostra(tipo,html){ const m=$('msg'); m.className='msg '+tipo; m.innerHTML=html; }
+
+function envia(forcar){
+  const {forn,nf,v,venc}=dados();
+  if(!pdfB64){ mostra('err','Falta a foto ou o PDF da nota.'); return; }
+  try{ localStorage.setItem('meowCode',$('code').value); }catch(e){}
+  $('go').disabled=true; $('go').textContent='ENVIANDO…';
+  google.script.run
+    .withSuccessHandler(r=>{
+      $('go').disabled=false; $('go').textContent='ENVIAR NOTA';
+      if(r.duplicado){
+        mostra('warn',`Já existe <b>${r.nome}</b> em ${r.caminho}.<button class="link" id="dup">Enviar mesmo assim</button>`);
+        $('dup').onclick=()=>envia(true); return;
+      }
+      mostra('ok',`✔ Salva: <b>${r.nome}</b><br>${r.caminho}<br><a href="${r.url}" target="_blank">Abrir no Drive</a>`);
+      $('f').reset(); pdfB64=null; $('drop').classList.remove('ok');
+      $('fileTxt').innerHTML='Toque para tirar foto ou escolher arquivo<br><small>Várias fotos viram um PDF só</small>';
+      try{ $('code').value=localStorage.getItem('meowCode')||''; }catch(e){}
+      atualiza();
+    })
+    .withFailureHandler(err=>{ $('go').disabled=false; $('go').textContent='ENVIAR NOTA'; mostra('err','Erro: '+(err.message||err)); })
+    .enviar({fornecedor:forn,nf,valor:v,vencimento:venc,pdfBase64:pdfB64,codigo:$('code').value,forcar:!!forcar});
+}
+$('f').addEventListener('submit',e=>{e.preventDefault(); envia(false);});
+</script>
+</body>
+</html>
