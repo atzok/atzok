@@ -1,0 +1,51 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; background: #0b0a09; }
+    .full { position: absolute; inset: 0; overflow: hidden; }
+    .cover { position: absolute; object-fit: cover; }
+    .shade { position: absolute; inset: 0; background: radial-gradient(ellipse 85% 60% at 50% 42%, rgba(0,0,0,.1) 0%, rgba(0,0,0,.62) 100%); }
+    .lbl { position: absolute; left: 120px; top: 330px; padding-left: 24px; }
+    .lbl i { position: absolute; left: 0; top: 6px; bottom: 6px; width: 7px; background: #FFD400; transform-origin: 50% 0; }
+    .lbl b { display: block; font-family: Oswald, sans-serif; font-weight: 600; font-size: 50px; letter-spacing: 0.04em; color: #fff; line-height: 1.05; text-shadow: 0 2px 10px rgba(0,0,0,.7); }
+    .lbl span { display: block; font-family: Oswald, sans-serif; font-weight: 500; font-size: 28px; letter-spacing: 0.15em; color: rgba(255,255,255,.85); text-shadow: 0 2px 8px rgba(0,0,0,.7); }
+    .big { position: absolute; left: 0; width: 1080px; text-align: center; font-family: Montserrat, sans-serif; font-weight: 900; line-height: 1; color: #FFD400; text-shadow: 0 8px 40px rgba(0,0,0,.75); }
+    .sub { position: absolute; left: 0; width: 1080px; text-align: center; font-family: Oswald, sans-serif; font-weight: 600; font-size: 40px; letter-spacing: .22em; color: #fff; text-shadow: 0 2px 10px rgba(0,0,0,.85); }
+    .reelbox { position: absolute; left: 0; width: 1080px; text-align: center; }
+    .reelnum { display: inline-flex; font-family: Montserrat, sans-serif; font-weight: 900; font-size: 150px; line-height: 1; color: #fff; text-shadow: 0 6px 24px rgba(0,0,0,.65); }
+    .reel { display: inline-block; height: 150px; overflow: hidden; position: relative; width: 0.72em; }
+    .reel .strip { position: absolute; left: 0; top: 0; width: 100%; display: flex; flex-direction: column; }
+    .reel .strip span { height: 150px; display: block; text-align: center; }
+    #co-svg { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; }
+    #co-pulso { filter: drop-shadow(0 0 14px #ffd400) drop-shadow(0 0 30px #ff9a00); }
+  </style>
+  <div id="root" data-composition-id="correntes" data-width="1080" data-height="1920">
+    <div id="co-w" class="full clip" data-start="0" data-duration="3.8" data-track-index="1">
+      <svg id="co-svg" viewBox="0 0 1080 1920">
+        <defs><linearGradient id="co-ceu" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#05140f"/><stop offset=".55" stop-color="#0f3a2a"/><stop offset="1" stop-color="#1b2a28"/></linearGradient>
+        <linearGradient id="co-chao" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2a2420"/><stop offset="1" stop-color="#0d0b0a"/></linearGradient></defs>
+        <rect width="1080" height="1920" fill="url(#co-ceu)"/>
+        <rect y="1540" width="1080" height="380" fill="url(#co-chao)"/>
+        <g transform="translate(270 1545) scale(1.1)" fill="none" stroke="#0a0a0c" stroke-width="9" stroke-linejoin="round"><path d="M-60 0 L-14 -420 L14 -420 L60 0 M-48 -110 L48 -110 M-36 -220 L36 -220 M-26 -310 L26 -310 M-48 -110 L36 -220 M48 -110 L-36 -220 M-36 -220 L26 -310 M36 -220 L-26 -310"/><path d="M-110 -330 L110 -330 M-80 -380 L80 -380" stroke-width="12"/></g><g transform="translate(810 1545) scale(1.1)" fill="none" stroke="#0a0a0c" stroke-width="9" stroke-linejoin="round"><path d="M-60 0 L-14 -420 L14 -420 L60 0 M-48 -110 L48 -110 M-36 -220 L36 -220 M-26 -310 L26 -310 M-48 -110 L36 -220 M48 -110 L-36 -220 M-36 -220 L26 -310 M36 -220 L-26 -310"/><path d="M-110 -330 L110 -330 M-80 -380 L80 -380" stroke-width="12"/></g>
+        <path d="M-20 1150 Q 270 1290 540 1235 Q 800 1290 1100 1180" fill="none" stroke="#0a0a0c" stroke-width="7"/>
+        <path id="co-pulso" d="M-20 1150 Q 270 1290 540 1235 Q 800 1290 1100 1180" fill="none" stroke="#FFE680" stroke-width="16" stroke-linecap="round" pathLength="100" stroke-dasharray="22 78"/>
+        <path class="ar" id="ar0" d="M120 1760 L120 1560 M90 1600 L120 1560 L150 1600" stroke="#FFD400" stroke-width="14" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path class="ar" id="ar1" d="M260 1760 L260 1560 M230 1600 L260 1560 L290 1600" stroke="#FFD400" stroke-width="14" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path class="ar" id="ar2" d="M420 1760 L420 1560 M390 1600 L420 1560 L450 1600" stroke="#FFD400" stroke-width="14" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path class="ar" id="ar3" d="M560 1760 L560 1560 M530 1600 L560 1560 L590 1600" stroke="#FFD400" stroke-width="14" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path class="ar" id="ar4" d="M700 1760 L700 1560 M670 1600 L700 1560 L730 1600" stroke="#FFD400" stroke-width="14" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path class="ar" id="ar5" d="M860 1760 L860 1560 M830 1600 L860 1560 L890 1600" stroke="#FFD400" stroke-width="14" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path class="ar" id="ar6" d="M990 1760 L990 1560 M960 1600 L990 1560 L1020 1600" stroke="#FFD400" stroke-width="14" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+      <div class="shade"></div>
+    </div>
+    <div id="co-lbl" class="lbl clip" data-start="0.2" data-duration="3.6" data-track-index="9"><i id="co-lbl-i"></i><b>CORRENTE INDUZIDA</b><span>O CAMPO MAGNÉTICO MEXE NO CHÃO</span></div>
+  </div>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true });
+      tl.fromTo("#co-lbl-i",{scaleY:0},{scaleY:1,duration:0.3,ease:"power3.out"},0.22);
+      tl.fromTo("#co-lbl b, #co-lbl span",{opacity:0,x:-14},{opacity:1,x:0,duration:0.3,stagger:0.1,ease:"power3.out"},0.27);
+      tl.fromTo("#co-svg",{scale:1.0},{scale:1.06,duration:3.8,ease:"none"},0);
+      for (let i = 0; i < 7; i++) {
+        tl.fromTo("#ar" + i, { y: 60, opacity: 0 }, { y: -120, opacity: 1, duration: 0.6, ease: "power1.out" }, 1.0 + i * 0.07);
+        tl.to("#ar" + i, { y: -320, opacity: 0, duration: 0.5, ease: "power1.in" }, 1.6 + i * 0.07);
+      }
+      tl.fromTo("#co-pulso",{opacity:0,attr:{"stroke-dashoffset":100}},{opacity:1,attr:{"stroke-dashoffset":-100},duration:1.7,ease:"none"},2.05);
+      window.__timelines["correntes"] = tl;
+    })();
+  </script>
+</template>

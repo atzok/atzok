@@ -1,0 +1,78 @@
+<!doctype html>
+<html
+  lang="pt-BR"
+  data-composition-variables='[
+  {"id":"color-ground","type":"color","label":"Fundo","default":"#0b0a09"},
+  {"id":"color-ink","type":"color","label":"Texto","default":"#ffffff"},
+  {"id":"color-accent","type":"color","label":"Destaque (karaokê)","default":"#FFD400"},
+  {"id":"font-display","type":"string","label":"Fonte das legendas","default":"Montserrat"},
+  {"id":"font-label","type":"string","label":"Fonte dos rótulos","default":"Oswald"},
+  {"id":"handle","type":"string","label":"Perfil","default":"@curiosidades.historicas.ia"}
+]'
+>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <style>
+      :root {
+        --color-ground: #0b0a09;
+        --color-ink: #ffffff;
+        --color-accent: #ffd400;
+        --font-display: "Montserrat";
+        --font-label: "Oswald";
+      }
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { width: 1080px; height: 1920px; overflow: hidden; background: var(--color-ground); }
+      #root { position: relative; width: 100%; height: 100%; overflow: hidden; }
+      #fundo { position: absolute; inset: 0; background: var(--color-ground); }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="53.5" data-width="1080" data-height="1920">
+      <div id="fundo"></div>
+
+      <!-- cenas (trilha 1) -->
+      <div id="s01" data-composition-id="abertura" data-composition-src="compositions/abertura.html"
+        data-start="0" data-duration="5.2" data-track-index="1" data-track-kind="graphics" data-width="1080" data-height="1920" style="z-index:1"></div>
+      <div id="s02" data-composition-id="sol" data-composition-src="compositions/sol.html"
+        data-start="5.2" data-duration="2.15" data-track-index="1" data-track-kind="graphics" data-width="1080" data-height="1920" style="z-index:1"></div>
+      <div id="s03" data-composition-id="correntes" data-composition-src="compositions/correntes.html"
+        data-start="7.35" data-duration="3.8" data-track-index="1" data-track-kind="graphics" data-width="1080" data-height="1920" style="z-index:1"></div>
+      <div id="s04" data-composition-id="apagao" data-composition-src="compositions/apagao.html"
+        data-start="11.15" data-duration="7.55" data-track-index="1" data-track-kind="graphics" data-width="1080" data-height="1920" style="z-index:1"></div>
+      <div id="s05" data-composition-id="aurora" data-composition-src="compositions/aurora.html"
+        data-start="18.7" data-duration="3.6" data-track-index="1" data-track-kind="graphics" data-width="1080" data-height="1920" style="z-index:1"></div>
+      <div id="s06" data-composition-id="quase" data-composition-src="compositions/quase.html"
+        data-start="22.3" data-duration="2.6" data-track-index="1" data-track-kind="graphics" data-width="1080" data-height="1920" style="z-index:1"></div>
+      <div id="s07" data-composition-id="ano2012" data-composition-src="compositions/ano2012.html"
+        data-start="24.9" data-duration="6.0" data-track-index="1" data-track-kind="graphics" data-width="1080" data-height="1920" style="z-index:1"></div>
+      <div id="s08" data-composition-id="orbita" data-composition-src="compositions/orbita.html"
+        data-start="30.9" data-duration="6.15" data-track-index="1" data-track-kind="graphics" data-width="1080" data-height="1920" style="z-index:1"></div>
+      <div id="s09" data-composition-id="stereo" data-composition-src="compositions/stereo.html"
+        data-start="37.05" data-duration="3.5" data-track-index="1" data-track-kind="graphics" data-width="1080" data-height="1920" style="z-index:1"></div>
+      <div id="s10" data-composition-id="chance" data-composition-src="compositions/chance.html"
+        data-start="40.55" data-duration="5.75" data-track-index="1" data-track-kind="graphics" data-width="1080" data-height="1920" style="z-index:1"></div>
+      <div id="s11" data-composition-id="final" data-composition-src="compositions/final.html"
+        data-start="46.3" data-duration="7.2" data-track-index="1" data-track-kind="graphics" data-width="1080" data-height="1920" style="z-index:1"></div>
+
+      <!-- legendas karaokê (trilha 2) -->
+      <div id="legendas" data-composition-id="legendas" data-composition-src="compositions/legendas.html"
+        data-start="0" data-duration="53.5" data-track-index="2" data-track-kind="captions" data-width="1080" data-height="1920" style="z-index:20"></div>
+
+      <!-- granulação de filme sobre tudo (trilha 3) -->
+      <div id="granulacao" data-composition-id="granulacao" data-composition-src="compositions/granulacao.html"
+        data-start="0" data-duration="53.5" data-track-index="3" data-track-kind="graphics" data-width="1080" data-height="1920" style="z-index:30"></div>
+
+      <!-- áudio -->
+      <audio id="narracao" class="clip" src="assets/audio/narracao.mp3"
+        data-start="0" data-duration="50.34" data-track-index="5" data-volume="1"></audio>
+      <audio id="musica" class="clip" src="assets/audio/echoes-of-time-v2.mp3"
+        data-start="0" data-duration="53.5" data-track-index="6" data-volume="0.16" data-fade-in="0.4" data-fade-out="2"></audio>
+    </div>
+    <script>
+      window.__timelines = window.__timelines || {};
+      window.__timelines["main"] = gsap.timeline({ paused: true });
+    </script>
+  </body>
+</html>

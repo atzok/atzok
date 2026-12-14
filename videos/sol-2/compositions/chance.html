@@ -1,0 +1,43 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; background: #0b0a09; }
+    .full { position: absolute; inset: 0; overflow: hidden; }
+    .cover { position: absolute; object-fit: cover; }
+    .shade { position: absolute; inset: 0; background: radial-gradient(ellipse 85% 60% at 50% 42%, rgba(0,0,0,.1) 0%, rgba(0,0,0,.62) 100%); }
+    .lbl { position: absolute; left: 120px; top: 330px; padding-left: 24px; }
+    .lbl i { position: absolute; left: 0; top: 6px; bottom: 6px; width: 7px; background: #FFD400; transform-origin: 50% 0; }
+    .lbl b { display: block; font-family: Oswald, sans-serif; font-weight: 600; font-size: 50px; letter-spacing: 0.04em; color: #fff; line-height: 1.05; text-shadow: 0 2px 10px rgba(0,0,0,.7); }
+    .lbl span { display: block; font-family: Oswald, sans-serif; font-weight: 500; font-size: 28px; letter-spacing: 0.15em; color: rgba(255,255,255,.85); text-shadow: 0 2px 8px rgba(0,0,0,.7); }
+    .big { position: absolute; left: 0; width: 1080px; text-align: center; font-family: Montserrat, sans-serif; font-weight: 900; line-height: 1; color: #FFD400; text-shadow: 0 8px 40px rgba(0,0,0,.75); }
+    .sub { position: absolute; left: 0; width: 1080px; text-align: center; font-family: Oswald, sans-serif; font-weight: 600; font-size: 40px; letter-spacing: .22em; color: #fff; text-shadow: 0 2px 10px rgba(0,0,0,.85); }
+    .reelbox { position: absolute; left: 0; width: 1080px; text-align: center; }
+    .reelnum { display: inline-flex; font-family: Montserrat, sans-serif; font-weight: 900; font-size: 150px; line-height: 1; color: #fff; text-shadow: 0 6px 24px rgba(0,0,0,.65); }
+    .reel { display: inline-block; height: 150px; overflow: hidden; position: relative; width: 0.72em; }
+    .reel .strip { position: absolute; left: 0; top: 0; width: 100%; display: flex; flex-direction: column; }
+    .reel .strip span { height: 150px; display: block; text-align: center; }
+    #ch-img { left: -900px; top: 0; width: 2910px; height: 1920px; opacity: .55; }
+    #ch-anos { position: absolute; left: 140px; top: 560px; width: 800px; display: flex; gap: 12px; }
+    .bx { flex: 1; height: 70px; border: 3px solid rgba(255,255,255,.8); border-radius: 6px; }
+    #ch-anos-t { top: 650px; }
+    #ch-pct { top: 760px; font-size: 230px; }
+  </style>
+  <div id="root" data-composition-id="chance" data-width="1080" data-height="1920">
+    <div id="ch-w" class="full clip" data-start="0" data-duration="5.75" data-track-index="1"><img id="ch-img" class="cover" src="assets/img/aurora-trouvelot.jpg" alt="Aurora boreal, Trouvelot" /><div class="shade"></div></div>
+    <div id="ch-lbl" class="lbl clip" data-start="0.3" data-duration="5.45" data-track-index="9"><i id="ch-lbl-i"></i><b>PETE RILEY · 2012</b><span>CHANCE DE UMA NOVA CARRINGTON</span></div>
+    <div id="ch-anos" class="clip" data-start="3.55" data-duration="2.2" data-track-index="3"><div class="bx" id="bx0"></div><div class="bx" id="bx1"></div><div class="bx" id="bx2"></div><div class="bx" id="bx3"></div><div class="bx" id="bx4"></div><div class="bx" id="bx5"></div><div class="bx" id="bx6"></div><div class="bx" id="bx7"></div><div class="bx" id="bx8"></div><div class="bx" id="bx9"></div></div>
+    <div id="ch-anos-t" class="sub clip" data-start="3.55" data-duration="2.2" data-track-index="4">EM 10 ANOS</div>
+    <div id="ch-pct" class="big clip" data-start="4.6" data-duration="1.15" data-track-index="5">12%</div>
+  </div>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true });
+      tl.fromTo("#ch-img",{scale:1.0,x:0},{scale:1.08,x:-60,duration:5.75,ease:"none"},0);
+      tl.fromTo("#ch-lbl-i",{scaleY:0},{scaleY:1,duration:0.3,ease:"power3.out"},0.32);
+      tl.fromTo("#ch-lbl b, #ch-lbl span",{opacity:0,x:-14},{opacity:1,x:0,duration:0.3,stagger:0.1,ease:"power3.out"},0.37);
+      tl.fromTo(".bx",{opacity:0,y:16},{opacity:1,y:0,duration:0.2,stagger:0.05},3.6);
+      tl.fromTo("#ch-anos-t",{opacity:0},{opacity:1,duration:0.25},3.75);
+      tl.fromTo("#ch-pct",{opacity:0,scale:1.35},{opacity:1,scale:1,duration:0.22,ease:"power3.out"},4.65);
+      window.__timelines["chance"] = tl;
+    })();
+  </script>
+</template>
