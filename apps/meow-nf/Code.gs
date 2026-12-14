@@ -15,6 +15,18 @@ function doGet() {
 
 function precisaCodigo() { return CODIGO !== ''; }
 
+function confere_(codigo) {
+  if (CODIGO && String(codigo || '').trim().toLowerCase() !== CODIGO) {
+    throw new Error('Código incorreto.');
+  }
+}
+
+// Lê o PDF e devolve os campos para conferir (ver Leitor.gs).
+function lerNota(pdfBase64, codigo) {
+  confere_(codigo);
+  return ler(pdfBase64);
+}
+
 // Acha subpasta cujo nome bate com o teste; cria com `novoNome` se não existir.
 function pasta_(pai, teste, novoNome) {
   const it = pai.getFolders();
@@ -48,11 +60,9 @@ function montaNome(d) {
   return forn + ' NF ' + nf + ' $' + valor + ' v' + dd + '.' + mm + '.pdf';
 }
 
-// d: {fornecedor, nf, valor (número), vencimento "AAAA-MM-DD", pdfBase64, codigo, forcar}
+// d: {fornecedor, nf, valor (número), vencimento "AAAA-MM-DD", pdfBase64, codigo, forcar, cnpjRaiz}
 function enviar(d) {
-  if (CODIGO && String(d.codigo || '').trim().toLowerCase() !== CODIGO) {
-    throw new Error('Código da equipe incorreto.');
-  }
+  confere_(d.codigo);
   const nome = montaNome(d);
   const [ano, mes, dia] = String(d.vencimento).split('-').map(Number);
   const pasta = pastaDestino_(ano, mes, dia);
@@ -64,6 +74,7 @@ function enviar(d) {
   if (bytes.length > 40 * 1024 * 1024) throw new Error('Arquivo grande demais (máx. 40 MB).');
   const blob = Utilities.newBlob(bytes, 'application/pdf', nome);
   const file = pasta.createFile(blob);
+  if (d.cnpjRaiz) lembraApelido_(d.cnpjRaiz, String(d.fornecedor).trim().toUpperCase());
   return { ok: true, nome: nome, caminho: caminho_(pasta), url: file.getUrl() };
 }
 
