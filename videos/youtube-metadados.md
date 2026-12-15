@@ -1,0 +1,108 @@
+# Títulos, descrições e hashtags dos Shorts
+
+Texto pronto para colar no YouTube Studio. Não mudei nada no canal.
+
+O bloco de créditos é obrigatório: a licença CC BY 4.0 da música exige crédito, e hoje nenhum Short tem descrição.
+
+---
+
+## 1. Sol: o Evento Carrington (8/dez)
+**Título:** 17 horas depois deste clarão, o telégrafo do mundo enlouqueceu
+
+**Descrição:**
+Em 1º de setembro de 1859, Richard Carrington viu dois clarões brancos sobre as manchas do Sol: foi a primeira erupção solar registrada. Menos de um dia depois, houve auroras até em Cuba e no Havaí, e os fios do telégrafo soltaram faíscas. Entre Boston e Portland, os operadores desligaram as baterias e continuaram mandando mensagens, com energia vinda do próprio Sol.
+
+Curiosidades Históricas · parte 1 da série do Sol. Parte 2: o apagão de Quebec.
+
+Música: "Echoes of Time v2", Kevin MacLeod (incompetech.com). Licença CC BY 4.0: http://creativecommons.org/licenses/by/4.0/
+
+**Hashtags:** #EventoCarrington #TempestadeSolar #Sol #História #Curiosidades #Shorts
+
+---
+
+## 2. Pompeia: o molde do vazio (8/dez)
+**Título:** Os corpos de Pompeia não são corpos. São o vazio que eles deixaram.
+
+**Descrição:**
+Em Pompeia, a cinza endureceu em volta das vítimas. Os corpos se decompuseram e deixaram ocos com o formato exato de cada pessoa. Em 1863, o arqueólogo Giuseppe Fiorelli teve a ideia de encher esses ocos com gesso, e é por isso que hoje vemos as poses dos últimos segundos.
+
+Curiosidades Históricas · parte 1 da série de Pompeia.
+
+Música: [confira o nome da faixa usada no piloto]. Kevin MacLeod (incompetech.com). Licença CC BY 4.0.
+
+**Hashtags:** #Pompeia #Vesúvio #Arqueologia #História #Curiosidades #Shorts
+
+---
+
+## 3. Sol 2: Quebec 1989 e o quase de 2012 (14/dez)
+**Título:** Em 90 segundos, o Sol apagou 6 milhões de pessoas
+
+**Descrição:**
+Em 13 de março de 1989, uma tempestade solar derrubou a rede elétrica de Quebec em 90 segundos: 6 milhões de pessoas ficaram 9 horas no escuro. Em julho de 2012, uma tempestade tão forte quanto a de 1859 errou a Terra por cerca de uma semana. Um estudo estimou em 12% a chance de uma dessas nos atingir em dez anos.
+
+Curiosidades Históricas · parte 2 da série do Sol.
+
+Música: "Echoes of Time v2", Kevin MacLeod (incompetech.com). Licença CC BY 4.0: http://creativecommons.org/licenses/by/4.0/
+
+**Hashtags:** #TempestadeSolar #Quebec #NASA #Ciência #Curiosidades #Shorts
+
+---
+
+## 4. A onda de melaço (Boston, 1919)
+**Título:** Uma onda de MELAÇO de 8 metros matou 21 pessoas em Boston
+
+**Descrição:**
+Em 15 de janeiro de 1919, um tanque com quase 9 milhões de litros de melaço se rompeu no North End de Boston. Uma onda de até 8 metros, a mais de 50 km/h, arrancou casas e entortou o trilho do trem. Foram 21 mortos e 150 feridos. O tanque vazava desde o primeiro dia, e a empresa o pintou de marrom para esconder.
+
+Curiosidades Históricas.
+
+Música: "Lightless Dawn", Kevin MacLeod (incompetech.com). Licença CC BY 4.0: http://creativecommons.org/licenses/by/4.0/
+
+**Hashtags:** #Melaço #Boston #DesastresHistóricos #História #Curiosidades #Shorts
+
+---
+
+## 5. Pompeia 2: dentro das casas
+**Título:** Em Pompeia, acharam até o cão que guardava a casa
+
+**Descrição:**
+A cinza do Vesúvio guardou 81 pães dentro do forno, milhares de rabiscos nas paredes e o molde de um cachorro que morreu preso à corrente. Em 2018, um rabisco a carvão com a data de 17 de outubro sugeriu que a erupção pode não ter sido em agosto, como dizem os livros.
+
+Curiosidades Históricas · parte 2 da série de Pompeia.
+
+Música: "Dark Times", Kevin MacLeod (incompetech.com). Licença CC BY 4.0: http://creativecommons.org/licenses/by/4.0/
+
+**Hashtags:** #Pompeia #Vesúvio #Arqueologia #História #Curiosidades #Shorts
+
+---
+
+## 6. Os 10 dias que sumiram (1582)
+**Título:** Em 1582, o dia seguinte ao dia 4 foi o dia 15
+
+**Descrição:**
+Santa Teresa de Ávila morreu na noite de 4 de outubro de 1582, e o dia seguinte foi 15 de outubro. O calendário de Júlio César tinha 11 minutos a mais por ano, e em séculos isso virou 10 dias. O papa Gregório XIII mandou pular. A Inglaterra só mudou em 1752 e a Rússia em 1918, e por isso a Revolução de Outubro aconteceu em novembro.
+
+Curiosidades Históricas.
+
+Música: "Lightless Dawn", Kevin MacLeod (incompetech.com). Licença CC BY 4.0: http://creativecommons.org/licenses/by/4.0/
+
+**Hashtags:** #Calendário #CalendárioGregoriano #1582 #História #Curiosidades #Shorts
+
+---
+
+## 7. Tunguska, 1908 (ainda não publicado)
+**Título:** Algo explodiu no céu da Sibéria e derrubou 80 milhões de árvores
+
+**Descrição:**
+Em 30 de junho de 1908, uma explosão com a força de cerca de mil bombas de Hiroshima derrubou 80 milhões de árvores numa área de 2.150 km² na Sibéria. Nas noites seguintes, dava para ler jornal à meia-noite em Londres. Quando a primeira expedição chegou, 19 anos depois, não achou cratera. A explicação mais aceita é um asteroide de uns 50 metros que explodiu no ar.
+
+Curiosidades Históricas.
+
+Música: "Dark Times", Kevin MacLeod (incompetech.com). Licença CC BY 4.0: http://creativecommons.org/licenses/by/4.0/
+
+**Hashtags:** #Tunguska #Asteroide #Sibéria #Ciência #Curiosidades #Shorts
+
+---
+
+## Avião abandonado no GTA 6
+Este não fui eu que produzi, então não sei do que trata. Se quiser, me conta o conteúdo e eu escrevo. Ele também foge do tema "curiosidades históricas" do canal, e isso pode confundir o algoritmo sobre o público do canal.
