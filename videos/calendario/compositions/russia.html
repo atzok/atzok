@@ -1,0 +1,49 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; background: #0b0a09; }
+    .full { position: absolute; inset: 0; overflow: hidden; }
+    .cover { position: absolute; object-fit: cover; }
+    .shade { position: absolute; inset: 0; background: radial-gradient(ellipse 85% 60% at 50% 42%, rgba(0,0,0,.1) 0%, rgba(0,0,0,.62) 100%); }
+    .lbl { position: absolute; left: 120px; top: 330px; padding-left: 24px; }
+    .lbl i { position: absolute; left: 0; top: 6px; bottom: 6px; width: 7px; background: #FFD400; transform-origin: 50% 0; }
+    .lbl b { display: block; font-family: Oswald, sans-serif; font-weight: 600; font-size: 50px; letter-spacing: 0.04em; color: #fff; line-height: 1.05; text-shadow: 0 2px 10px rgba(0,0,0,.7); }
+    .lbl span { display: block; font-family: Oswald, sans-serif; font-weight: 500; font-size: 28px; letter-spacing: 0.15em; color: rgba(255,255,255,.85); text-shadow: 0 2px 8px rgba(0,0,0,.7); }
+    .big { position: absolute; left: 0; width: 1080px; text-align: center; font-family: Montserrat, sans-serif; font-weight: 900; line-height: 1; color: #FFD400; text-shadow: 0 8px 40px rgba(0,0,0,.75); }
+    .sub { position: absolute; left: 0; width: 1080px; text-align: center; font-family: Oswald, sans-serif; font-weight: 600; font-size: 40px; letter-spacing: .22em; color: #fff; text-shadow: 0 2px 10px rgba(0,0,0,.85); }
+    .reelbox { position: absolute; left: 0; width: 1080px; text-align: center; }
+    .reelnum { display: inline-flex; font-family: Montserrat, sans-serif; font-weight: 900; font-size: 150px; line-height: 1; color: #fff; text-shadow: 0 6px 24px rgba(0,0,0,.65); }
+    .reel { display: inline-block; height: 150px; overflow: hidden; position: relative; width: 0.72em; }
+    .reel .strip { position: absolute; left: 0; top: 0; width: 100%; display: flex; flex-direction: column; }
+    .reel .strip span { height: 150px; display: block; text-align: center; }
+    #ru-bg { left: -760px; top: 0; width: 2600px; height: 1920px; filter: blur(18px) brightness(.45); }
+    #ru-foto { position: absolute; left: 100px; top: 460px; width: 880px; height: 650px; border: 8px solid #e8dcc2; box-shadow: 0 30px 80px rgba(0,0,0,.8); overflow: hidden; }
+    #ru-foto img { position: absolute; left: 0; top: 0; width: 880px; height: 650px; object-fit: cover; }
+    #ru-leg { position: absolute; left: 100px; top: 420px; width: 880px; font-family: Oswald, sans-serif; font-weight: 500; font-size: 28px; letter-spacing: .12em; color: rgba(255,255,255,.8); }
+    #ru-datas { position: absolute; left: 140px; top: 820px; width: 800px; height: 240px; background: rgba(10,9,8,.82); border-radius: 14px; }
+    .dt { position: absolute; top: 40px; width: 400px; text-align: center; font-family: Montserrat, sans-serif; font-weight: 900; font-size: 96px; line-height: 1; color: #fff; }
+    .dt small { display: block; margin-top: 14px; font-family: Oswald, sans-serif; font-weight: 500; font-size: 28px; letter-spacing: .14em; color: rgba(255,255,255,.75); }
+    #ru-out { left: 0; } #ru-nov { left: 400px; color: #FFD400; }
+  </style>
+  <div id="root" data-composition-id="russia" data-width="1080" data-height="1920">
+    <div id="ru-w" class="full clip" data-start="0" data-duration="5.85" data-track-index="1"><img id="ru-bg" class="cover" src="assets/img/inverno.jpg" alt="" /></div>
+    <div id="ru-lbl" class="lbl clip" data-start="0.1" data-duration="5.75" data-track-index="9" style="top:250px"><i id="ru-lbl-i"></i><b>RÚSSIA · 1918</b><span>ADOTA O CALENDÁRIO GREGORIANO</span></div>
+    <div id="ru-leg" class="clip" data-start="0.2" data-duration="5.65" data-track-index="2">PALÁCIO DE INVERNO · PETROGRADO, 1917</div>
+    <div id="ru-foto" class="clip" data-start="0.2" data-duration="5.65" data-track-index="3"><img id="ru-img" src="assets/img/inverno.jpg" alt="Palácio de Inverno após a tomada, 1917" /></div>
+    <div id="ru-datas" class="clip" data-start="3.85" data-duration="2.0" data-track-index="4">
+      <div id="ru-out" class="dt">25 OUT<small>CALENDÁRIO RUSSO</small></div>
+      <div id="ru-nov" class="dt">7 NOV<small>NO RESTO DO MUNDO</small></div></div>
+  </div>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true });
+      tl.fromTo("#ru-bg",{scale:1.0},{scale:1.08,duration:5.85,ease:"none"},0);
+      tl.fromTo("#ru-lbl-i",{scaleY:0},{scaleY:1,duration:0.3,ease:"power3.out"},0.12);
+      tl.fromTo("#ru-lbl b, #ru-lbl span",{opacity:0,x:-14},{opacity:1,x:0,duration:0.3,stagger:0.1,ease:"power3.out"},0.16999999999999998);
+      tl.fromTo("#ru-foto, #ru-leg",{opacity:0,y:30},{opacity:1,y:0,duration:0.4,ease:"power3.out"},0.2);
+      tl.fromTo("#ru-img",{scale:1.0},{scale:1.1,duration:5.65,ease:"none"},0.2);
+      tl.fromTo("#ru-datas",{opacity:0,y:20},{opacity:1,y:0,duration:0.25,ease:"power3.out"},3.87);
+      tl.fromTo("#ru-nov",{opacity:0,scale:1.4},{opacity:1,scale:1,duration:0.22,ease:"power3.out"},5.17);
+      window.__timelines["russia"] = tl;
+    })();
+  </script>
+</template>

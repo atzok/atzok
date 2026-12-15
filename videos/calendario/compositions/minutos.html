@@ -1,0 +1,51 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; background: #0b0a09; }
+    .full { position: absolute; inset: 0; overflow: hidden; }
+    .cover { position: absolute; object-fit: cover; }
+    .shade { position: absolute; inset: 0; background: radial-gradient(ellipse 85% 60% at 50% 42%, rgba(0,0,0,.1) 0%, rgba(0,0,0,.62) 100%); }
+    .lbl { position: absolute; left: 120px; top: 330px; padding-left: 24px; }
+    .lbl i { position: absolute; left: 0; top: 6px; bottom: 6px; width: 7px; background: #FFD400; transform-origin: 50% 0; }
+    .lbl b { display: block; font-family: Oswald, sans-serif; font-weight: 600; font-size: 50px; letter-spacing: 0.04em; color: #fff; line-height: 1.05; text-shadow: 0 2px 10px rgba(0,0,0,.7); }
+    .lbl span { display: block; font-family: Oswald, sans-serif; font-weight: 500; font-size: 28px; letter-spacing: 0.15em; color: rgba(255,255,255,.85); text-shadow: 0 2px 8px rgba(0,0,0,.7); }
+    .big { position: absolute; left: 0; width: 1080px; text-align: center; font-family: Montserrat, sans-serif; font-weight: 900; line-height: 1; color: #FFD400; text-shadow: 0 8px 40px rgba(0,0,0,.75); }
+    .sub { position: absolute; left: 0; width: 1080px; text-align: center; font-family: Oswald, sans-serif; font-weight: 600; font-size: 40px; letter-spacing: .22em; color: #fff; text-shadow: 0 2px 10px rgba(0,0,0,.85); }
+    .reelbox { position: absolute; left: 0; width: 1080px; text-align: center; }
+    .reelnum { display: inline-flex; font-family: Montserrat, sans-serif; font-weight: 900; font-size: 150px; line-height: 1; color: #fff; text-shadow: 0 6px 24px rgba(0,0,0,.65); }
+    .reel { display: inline-block; height: 150px; overflow: hidden; position: relative; width: 0.72em; }
+    .reel .strip { position: absolute; left: 0; top: 0; width: 100%; display: flex; flex-direction: column; }
+    .reel .strip span { height: 150px; display: block; text-align: center; }
+    #mi-img { left: -271px; top: 0; width: 1623px; height: 1920px; }
+    #mi-11 { top: 560px; font-size: 200px; }
+    #mi-11t { top: 780px; }
+    #mi-ja { top: 530px; } #mi-jn { top: 585px; font-size: 120px; color: #fff; }
+    #mi-sa { top: 740px; } #mi-sn { top: 795px; font-size: 96px; color: #fff; }
+    #mi-dif { top: 930px; font-size: 110px; }
+  </style>
+  <div id="root" data-composition-id="minutos" data-width="1080" data-height="1920">
+    <div id="mi-w" class="full clip" data-start="0" data-duration="9.1" data-track-index="1"><img id="mi-img" class="cover" src="assets/img/cesar.jpg" alt="Busto de Júlio César" /><div class="shade"></div></div>
+    <div id="mi-11" class="big clip" data-start="0.75" data-duration="1.85" data-track-index="2">11 MIN</div>
+    <div id="mi-11t" class="sub clip" data-start="0.9" data-duration="1.7" data-track-index="3">A CULPA</div>
+    <div id="mi-lbl" class="lbl clip" data-start="2.65" data-duration="6.45" data-track-index="9"><i id="mi-lbl-i"></i><b>JÚLIO CÉSAR · 46 a.C.</b><span>CALENDÁRIO JULIANO</span></div>
+    <div id="mi-ja" class="sub clip" data-start="3.7" data-duration="5.4" data-track-index="4">ANO DO CALENDÁRIO</div>
+    <div id="mi-jn" class="big clip" data-start="3.7" data-duration="5.4" data-track-index="5">365d 6h</div>
+    <div id="mi-sa" class="sub clip" data-start="6.85" data-duration="2.25" data-track-index="6">ANO DO SOL</div>
+    <div id="mi-sn" class="big clip" data-start="6.85" data-duration="2.25" data-track-index="7">365d 5h 49min</div>
+    <div id="mi-dif" class="big clip" data-start="7.4" data-duration="1.7" data-track-index="8">+11 MIN</div>
+  </div>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true });
+      tl.fromTo("#mi-img",{scale:1.0,x:0},{scale:1.1,x:-40,duration:9.1,ease:"none"},0);
+      tl.fromTo("#mi-11",{opacity:0,scale:1.4},{opacity:1,scale:1,duration:0.25,ease:"power3.out"},0.78);
+      tl.fromTo("#mi-11t",{opacity:0},{opacity:1,duration:0.25},0.9);
+      tl.to("#mi-11, #mi-11t",{opacity:0,duration:0.2},2.4);
+      tl.fromTo("#mi-lbl-i",{scaleY:0},{scaleY:1,duration:0.3,ease:"power3.out"},2.68);
+      tl.fromTo("#mi-lbl b, #mi-lbl span",{opacity:0,x:-14},{opacity:1,x:0,duration:0.3,stagger:0.1,ease:"power3.out"},2.73);
+      tl.fromTo("#mi-ja, #mi-jn",{opacity:0,y:20},{opacity:1,y:0,duration:0.3,stagger:0.08,ease:"power3.out"},3.72);
+      tl.fromTo("#mi-sa, #mi-sn",{opacity:0,y:20},{opacity:1,y:0,duration:0.3,stagger:0.08,ease:"power3.out"},6.88);
+      tl.fromTo("#mi-dif",{opacity:0,scale:1.4},{opacity:1,scale:1,duration:0.25,ease:"power3.out"},7.42);
+      window.__timelines["minutos"] = tl;
+    })();
+  </script>
+</template>

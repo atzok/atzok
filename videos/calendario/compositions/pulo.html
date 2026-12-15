@@ -1,0 +1,51 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; background: #0b0a09; }
+    .full { position: absolute; inset: 0; overflow: hidden; }
+    .cover { position: absolute; object-fit: cover; }
+    .shade { position: absolute; inset: 0; background: radial-gradient(ellipse 85% 60% at 50% 42%, rgba(0,0,0,.1) 0%, rgba(0,0,0,.62) 100%); }
+    .lbl { position: absolute; left: 120px; top: 330px; padding-left: 24px; }
+    .lbl i { position: absolute; left: 0; top: 6px; bottom: 6px; width: 7px; background: #FFD400; transform-origin: 50% 0; }
+    .lbl b { display: block; font-family: Oswald, sans-serif; font-weight: 600; font-size: 50px; letter-spacing: 0.04em; color: #fff; line-height: 1.05; text-shadow: 0 2px 10px rgba(0,0,0,.7); }
+    .lbl span { display: block; font-family: Oswald, sans-serif; font-weight: 500; font-size: 28px; letter-spacing: 0.15em; color: rgba(255,255,255,.85); text-shadow: 0 2px 8px rgba(0,0,0,.7); }
+    .big { position: absolute; left: 0; width: 1080px; text-align: center; font-family: Montserrat, sans-serif; font-weight: 900; line-height: 1; color: #FFD400; text-shadow: 0 8px 40px rgba(0,0,0,.75); }
+    .sub { position: absolute; left: 0; width: 1080px; text-align: center; font-family: Oswald, sans-serif; font-weight: 600; font-size: 40px; letter-spacing: .22em; color: #fff; text-shadow: 0 2px 10px rgba(0,0,0,.85); }
+    .reelbox { position: absolute; left: 0; width: 1080px; text-align: center; }
+    .reelnum { display: inline-flex; font-family: Montserrat, sans-serif; font-weight: 900; font-size: 150px; line-height: 1; color: #fff; text-shadow: 0 6px 24px rgba(0,0,0,.65); }
+    .reel { display: inline-block; height: 150px; overflow: hidden; position: relative; width: 0.72em; }
+    .reel .strip { position: absolute; left: 0; top: 0; width: 100%; display: flex; flex-direction: column; }
+    .reel .strip span { height: 150px; display: block; text-align: center; }
+    #pu-bg { position: absolute; inset: 0; background: radial-gradient(ellipse 90% 60% at 50% 40%, #2a251f 0%, #12100e 70%, #0b0a09 100%); }
+    #pu-folha { position: absolute; left: 70px; top: 300px; width: 940px; height: 760px; background: #e8dcc2; border-radius: 10px; box-shadow: 0 30px 80px rgba(0,0,0,.7); }
+    #pu-tit { position: absolute; left: 70px; top: 330px; width: 940px; text-align: center; font-family: Oswald, sans-serif; font-weight: 600; font-size: 64px; letter-spacing: .14em; color: #2a2118; }
+    .ds { position: absolute; top: 420px; width: 124px; text-align: center; font-family: Oswald, sans-serif; font-weight: 600; font-size: 30px; color: #8a1f16; }
+    .dd { position: absolute; width: 124px; height: 96px; line-height: 96px; text-align: center; font-family: Montserrat, sans-serif; font-weight: 900; font-size: 52px; color: #2a2118; }
+    .ring { position: absolute; width: 104px; height: 84px; border: 6px solid #b3261e; border-radius: 50%; }
+    #pu-r4 { left: 611px; top: 476px; }
+    #pu-r15 { left: 239px; top: 668px; }
+    #pu-dez { top: 600px; font-size: 230px; }
+    #pu-dez-t { top: 840px; font-size: 52px; }
+  </style>
+  <div id="root" data-composition-id="pulo" data-width="1080" data-height="1920">
+    <div id="pu-w" class="full clip" data-start="0" data-duration="6.45" data-track-index="1"><div id="pu-bg"></div>
+      <div id="pu-folha"></div><div id="pu-tit">OUTUBRO · 1582</div><div class="ds" style="left:105px">D</div><div class="ds" style="left:229px">S</div><div class="ds" style="left:353px">T</div><div class="ds" style="left:477px">Q</div><div class="ds" style="left:601px">Q</div><div class="ds" style="left:725px">S</div><div class="ds" style="left:849px">S</div><div id="pu-d1" class="dd" style="left:229px;top:470px">1</div><div id="pu-d2" class="dd" style="left:353px;top:470px">2</div><div id="pu-d3" class="dd" style="left:477px;top:470px">3</div><div id="pu-d4" class="dd d4" style="left:601px;top:470px">4</div><div id="pu-d5" class="dd some" style="left:725px;top:470px">5</div><div id="pu-d6" class="dd some" style="left:849px;top:470px">6</div><div id="pu-d7" class="dd some" style="left:105px;top:566px">7</div><div id="pu-d8" class="dd some" style="left:229px;top:566px">8</div><div id="pu-d9" class="dd some" style="left:353px;top:566px">9</div><div id="pu-d10" class="dd some" style="left:477px;top:566px">10</div><div id="pu-d11" class="dd some" style="left:601px;top:566px">11</div><div id="pu-d12" class="dd some" style="left:725px;top:566px">12</div><div id="pu-d13" class="dd some" style="left:849px;top:566px">13</div><div id="pu-d14" class="dd some" style="left:105px;top:662px">14</div><div id="pu-d15" class="dd d15" style="left:229px;top:662px">15</div><div id="pu-d16" class="dd" style="left:353px;top:662px">16</div><div id="pu-d17" class="dd" style="left:477px;top:662px">17</div><div id="pu-d18" class="dd" style="left:601px;top:662px">18</div><div id="pu-d19" class="dd" style="left:725px;top:662px">19</div><div id="pu-d20" class="dd" style="left:849px;top:662px">20</div><div id="pu-d21" class="dd" style="left:105px;top:758px">21</div><div id="pu-d22" class="dd" style="left:229px;top:758px">22</div><div id="pu-d23" class="dd" style="left:353px;top:758px">23</div><div id="pu-d24" class="dd" style="left:477px;top:758px">24</div><div id="pu-d25" class="dd" style="left:601px;top:758px">25</div><div id="pu-d26" class="dd" style="left:725px;top:758px">26</div><div id="pu-d27" class="dd" style="left:849px;top:758px">27</div><div id="pu-d28" class="dd" style="left:105px;top:854px">28</div><div id="pu-d29" class="dd" style="left:229px;top:854px">29</div><div id="pu-d30" class="dd" style="left:353px;top:854px">30</div><div id="pu-d31" class="dd" style="left:477px;top:854px">31</div>
+      <div id="pu-r4" class="ring"></div><div id="pu-r15" class="ring"></div></div>
+    <div id="pu-dez" class="big clip" data-start="5.0" data-duration="1.45" data-track-index="2">10 DIAS</div>
+    <div id="pu-dez-t" class="sub clip" data-start="5.2" data-duration="1.25" data-track-index="3">SUMIRAM</div>
+  </div>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true });
+      tl.fromTo("#pu-w",{scale:1.04},{scale:1,duration:6.45,ease:"none"},0);
+      tl.fromTo("#pu-folha, #pu-tit, .ds, .dd",{opacity:0,y:30},{opacity:1,y:0,duration:0.4,ease:"power3.out"},0);
+      tl.fromTo("#pu-r4",{opacity:0,scale:1.6},{opacity:1,scale:1,duration:0.25,ease:"power3.out"},0.15);
+      tl.fromTo("#pu-r15",{opacity:0,scale:1.6},{opacity:1,scale:1,duration:0.25,ease:"power3.out"},1.1);
+      tl.to(".some",{color:"#b3261e",duration:0.2,stagger:0.04},2.3);
+      tl.to(".some",{y:-260,rotation:-25,opacity:0,duration:0.55,stagger:0.05,ease:"power2.in"},4.45);
+      tl.to("#pu-folha, #pu-tit, .ds, .dd, .ring",{opacity:0.25,duration:0.3},5.0);
+      tl.fromTo("#pu-dez",{opacity:0,scale:1.4},{opacity:1,scale:1,duration:0.25,ease:"power3.out"},5.02);
+      tl.fromTo("#pu-dez-t",{opacity:0},{opacity:1,duration:0.25},5.2);
+      window.__timelines["pulo"] = tl;
+    })();
+  </script>
+</template>

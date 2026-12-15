@@ -1,0 +1,854 @@
+[
+{
+"text": "Santa",
+"start": 0.0,
+"end": 0.302,
+"id": "w0"
+},
+{
+"text": "Teresa",
+"start": 0.337,
+"end": 0.627,
+"id": "w1"
+},
+{
+"text": "de",
+"start": 0.673,
+"end": 0.743,
+"id": "w2"
+},
+{
+"text": "Ávila",
+"start": 0.824,
+"end": 1.068,
+"id": "w3"
+},
+{
+"text": "morreu",
+"start": 1.115,
+"end": 1.382,
+"id": "w4"
+},
+{
+"text": "na",
+"start": 1.405,
+"end": 1.463,
+"id": "w5"
+},
+{
+"text": "noite",
+"start": 1.509,
+"end": 1.741,
+"id": "w6"
+},
+{
+"text": "de",
+"start": 1.788,
+"end": 1.858,
+"id": "w7"
+},
+{
+"text": "4",
+"start": 2.009,
+"end": 2.334,
+"id": "w8"
+},
+{
+"text": "de",
+"start": 2.45,
+"end": 2.496,
+"id": "w9"
+},
+{
+"text": "outubro",
+"start": 2.531,
+"end": 2.914,
+"id": "w10"
+},
+{
+"text": "de",
+"start": 2.961,
+"end": 3.03,
+"id": "w11"
+},
+{
+"text": "1582,",
+"start": 3.088,
+"end": 4.481,
+"id": "w12"
+},
+{
+"text": "na",
+"start": 4.54,
+"end": 4.621,
+"id": "w13"
+},
+{
+"text": "Espanha.",
+"start": 4.667,
+"end": 5.399,
+"id": "w14"
+},
+{
+"text": "O",
+"start": 5.48,
+"end": 5.561,
+"id": "w15"
+},
+{
+"text": "dia",
+"start": 5.677,
+"end": 5.828,
+"id": "w16"
+},
+{
+"text": "seguinte",
+"start": 5.875,
+"end": 6.316,
+"id": "w17"
+},
+{
+"text": "foi",
+"start": 6.385,
+"end": 6.536,
+"id": "w18"
+},
+{
+"text": "15",
+"start": 6.56,
+"end": 6.792,
+"id": "w19"
+},
+{
+"text": "de",
+"start": 6.885,
+"end": 6.943,
+"id": "w20"
+},
+{
+"text": "outubro.",
+"start": 6.978,
+"end": 7.616,
+"id": "w21"
+},
+{
+"text": "Não",
+"start": 7.732,
+"end": 7.918,
+"id": "w22"
+},
+{
+"text": "é",
+"start": 7.976,
+"end": 8.034,
+"id": "w23"
+},
+{
+"text": "erro:",
+"start": 8.092,
+"end": 8.557,
+"id": "w24"
+},
+{
+"text": "naquela",
+"start": 8.673,
+"end": 9.137,
+"id": "w25"
+},
+{
+"text": "noite,",
+"start": 9.183,
+"end": 9.729,
+"id": "w26"
+},
+{
+"text": "dez",
+"start": 9.845,
+"end": 10.124,
+"id": "w27"
+},
+{
+"text": "dias",
+"start": 10.205,
+"end": 10.449,
+"id": "w28"
+},
+{
+"text": "sumiram",
+"start": 10.472,
+"end": 10.913,
+"id": "w29"
+},
+{
+"text": "do",
+"start": 10.96,
+"end": 11.029,
+"id": "w30"
+},
+{
+"text": "calendário.",
+"start": 11.076,
+"end": 11.807,
+"id": "w31"
+},
+{
+"text": "A",
+"start": 11.923,
+"end": 11.993,
+"id": "w32"
+},
+{
+"text": "culpa",
+"start": 12.086,
+"end": 12.365,
+"id": "w33"
+},
+{
+"text": "era",
+"start": 12.388,
+"end": 12.516,
+"id": "w34"
+},
+{
+"text": "de",
+"start": 12.574,
+"end": 12.643,
+"id": "w35"
+},
+{
+"text": "onze",
+"start": 12.701,
+"end": 12.887,
+"id": "w36"
+},
+{
+"text": "minutos.",
+"start": 12.922,
+"end": 13.63,
+"id": "w37"
+},
+{
+"text": "O",
+"start": 13.711,
+"end": 13.804,
+"id": "w38"
+},
+{
+"text": "calendário",
+"start": 13.886,
+"end": 14.396,
+"id": "w39"
+},
+{
+"text": "de",
+"start": 14.443,
+"end": 14.512,
+"id": "w40"
+},
+{
+"text": "Júlio",
+"start": 14.571,
+"end": 14.791,
+"id": "w41"
+},
+{
+"text": "César",
+"start": 14.838,
+"end": 15.314,
+"id": "w42"
+},
+{
+"text": "tinha",
+"start": 15.372,
+"end": 15.581,
+"id": "w43"
+},
+{
+"text": "365",
+"start": 15.662,
+"end": 17.009,
+"id": "w44"
+},
+{
+"text": "dias",
+"start": 17.125,
+"end": 17.497,
+"id": "w45"
+},
+{
+"text": "e",
+"start": 17.613,
+"end": 17.694,
+"id": "w46"
+},
+{
+"text": "6",
+"start": 17.81,
+"end": 18.054,
+"id": "w47"
+},
+{
+"text": "horas,",
+"start": 18.17,
+"end": 18.704,
+"id": "w48"
+},
+{
+"text": "uns",
+"start": 18.82,
+"end": 18.983,
+"id": "w49"
+},
+{
+"text": "onze",
+"start": 19.052,
+"end": 19.215,
+"id": "w50"
+},
+{
+"text": "minutos",
+"start": 19.261,
+"end": 19.598,
+"id": "w51"
+},
+{
+"text": "a",
+"start": 19.656,
+"end": 19.679,
+"id": "w52"
+},
+{
+"text": "mais",
+"start": 19.726,
+"end": 20.051,
+"id": "w53"
+},
+{
+"text": "que",
+"start": 20.132,
+"end": 20.225,
+"id": "w54"
+},
+{
+"text": "o",
+"start": 20.271,
+"end": 20.329,
+"id": "w55"
+},
+{
+"text": "ano",
+"start": 20.364,
+"end": 20.492,
+"id": "w56"
+},
+{
+"text": "do",
+"start": 20.538,
+"end": 20.608,
+"id": "w57"
+},
+{
+"text": "Sol.",
+"start": 20.666,
+"end": 20.979,
+"id": "w58"
+},
+{
+"text": "Em",
+"start": 21.014,
+"end": 21.165,
+"id": "w59"
+},
+{
+"text": "mais",
+"start": 21.235,
+"end": 21.548,
+"id": "w60"
+},
+{
+"text": "de",
+"start": 21.606,
+"end": 21.676,
+"id": "w61"
+},
+{
+"text": "mil",
+"start": 21.734,
+"end": 21.873,
+"id": "w62"
+},
+{
+"text": "anos,",
+"start": 21.92,
+"end": 22.315,
+"id": "w63"
+},
+{
+"text": "a",
+"start": 22.349,
+"end": 22.396,
+"id": "w64"
+},
+{
+"text": "sobra",
+"start": 22.489,
+"end": 22.86,
+"id": "w65"
+},
+{
+"text": "virou",
+"start": 22.895,
+"end": 23.127,
+"id": "w66"
+},
+{
+"text": "dez",
+"start": 23.209,
+"end": 23.452,
+"id": "w67"
+},
+{
+"text": "dias,",
+"start": 23.51,
+"end": 23.952,
+"id": "w68"
+},
+{
+"text": "e",
+"start": 23.975,
+"end": 24.056,
+"id": "w69"
+},
+{
+"text": "a",
+"start": 24.114,
+"end": 24.149,
+"id": "w70"
+},
+{
+"text": "Páscoa",
+"start": 24.23,
+"end": 24.567,
+"id": "w71"
+},
+{
+"text": "estava",
+"start": 24.602,
+"end": 24.892,
+"id": "w72"
+},
+{
+"text": "saindo",
+"start": 24.95,
+"end": 25.287,
+"id": "w73"
+},
+{
+"text": "do",
+"start": 25.333,
+"end": 25.38,
+"id": "w74"
+},
+{
+"text": "lugar.",
+"start": 25.426,
+"end": 25.867,
+"id": "w75"
+},
+{
+"text": "Então",
+"start": 25.902,
+"end": 26.401,
+"id": "w76"
+},
+{
+"text": "o",
+"start": 26.471,
+"end": 26.541,
+"id": "w77"
+},
+{
+"text": "papa",
+"start": 26.622,
+"end": 26.901,
+"id": "w78"
+},
+{
+"text": "Gregório",
+"start": 26.935,
+"end": 27.307,
+"id": "w79"
+},
+{
+"text": "Treze",
+"start": 27.353,
+"end": 27.678,
+"id": "w80"
+},
+{
+"text": "mandou",
+"start": 27.725,
+"end": 27.969,
+"id": "w81"
+},
+{
+"text": "pular:",
+"start": 28.015,
+"end": 28.398,
+"id": "w82"
+},
+{
+"text": "depois",
+"start": 28.468,
+"end": 28.828,
+"id": "w83"
+},
+{
+"text": "da",
+"start": 28.874,
+"end": 28.932,
+"id": "w84"
+},
+{
+"text": "quinta-feira,",
+"start": 28.979,
+"end": 29.536,
+"id": "w85"
+},
+{
+"text": "4,",
+"start": 29.652,
+"end": 30.07,
+"id": "w86"
+},
+{
+"text": "veio",
+"start": 30.163,
+"end": 30.407,
+"id": "w87"
+},
+{
+"text": "a",
+"start": 30.453,
+"end": 30.476,
+"id": "w88"
+},
+{
+"text": "sexta-feira,",
+"start": 30.534,
+"end": 31.289,
+"id": "w89"
+},
+{
+"text": "15.",
+"start": 31.324,
+"end": 31.893,
+"id": "w90"
+},
+{
+"text": "Agora,",
+"start": 31.951,
+"end": 32.369,
+"id": "w91"
+},
+{
+"text": "a",
+"start": 32.45,
+"end": 32.485,
+"id": "w92"
+},
+{
+"text": "parte",
+"start": 32.566,
+"end": 32.949,
+"id": "w93"
+},
+{
+"text": "que",
+"start": 33.007,
+"end": 33.077,
+"id": "w94"
+},
+{
+"text": "quase",
+"start": 33.135,
+"end": 33.39,
+"id": "w95"
+},
+{
+"text": "ninguém",
+"start": 33.437,
+"end": 33.715,
+"id": "w96"
+},
+{
+"text": "sabe.",
+"start": 33.785,
+"end": 34.261,
+"id": "w97"
+},
+{
+"text": "Nem",
+"start": 34.296,
+"end": 34.458,
+"id": "w98"
+},
+{
+"text": "todo",
+"start": 34.516,
+"end": 34.702,
+"id": "w99"
+},
+{
+"text": "mundo",
+"start": 34.749,
+"end": 34.934,
+"id": "w100"
+},
+{
+"text": "pulou",
+"start": 34.969,
+"end": 35.19,
+"id": "w101"
+},
+{
+"text": "junto.",
+"start": 35.248,
+"end": 35.724,
+"id": "w102"
+},
+{
+"text": "A",
+"start": 35.77,
+"end": 35.828,
+"id": "w103"
+},
+{
+"text": "Inglaterra",
+"start": 35.886,
+"end": 36.362,
+"id": "w104"
+},
+{
+"text": "só",
+"start": 36.444,
+"end": 36.571,
+"id": "w105"
+},
+{
+"text": "mudou",
+"start": 36.63,
+"end": 36.908,
+"id": "w106"
+},
+{
+"text": "em",
+"start": 36.955,
+"end": 37.024,
+"id": "w107"
+},
+{
+"text": "1752,",
+"start": 37.14,
+"end": 38.684,
+"id": "w108"
+},
+{
+"text": "e",
+"start": 38.719,
+"end": 38.777,
+"id": "w109"
+},
+{
+"text": "teve",
+"start": 38.835,
+"end": 39.021,
+"id": "w110"
+},
+{
+"text": "que",
+"start": 39.068,
+"end": 39.137,
+"id": "w111"
+},
+{
+"text": "cortar",
+"start": 39.184,
+"end": 39.602,
+"id": "w112"
+},
+{
+"text": "onze",
+"start": 39.718,
+"end": 40.136,
+"id": "w113"
+},
+{
+"text": "dias.",
+"start": 40.194,
+"end": 40.751,
+"id": "w114"
+},
+{
+"text": "A",
+"start": 40.786,
+"end": 40.856,
+"id": "w115"
+},
+{
+"text": "Rússia,",
+"start": 40.972,
+"end": 41.494,
+"id": "w116"
+},
+{
+"text": "só",
+"start": 41.564,
+"end": 41.761,
+"id": "w117"
+},
+{
+"text": "em",
+"start": 41.831,
+"end": 41.912,
+"id": "w118"
+},
+{
+"text": "1918.",
+"start": 42.028,
+"end": 43.398,
+"id": "w119"
+},
+{
+"text": "Por",
+"start": 43.456,
+"end": 43.63,
+"id": "w120"
+},
+{
+"text": "isso,",
+"start": 43.688,
+"end": 44.037,
+"id": "w121"
+},
+{
+"text": "a",
+"start": 44.095,
+"end": 44.153,
+"id": "w122"
+},
+{
+"text": "Revolução",
+"start": 44.222,
+"end": 44.722,
+"id": "w123"
+},
+{
+"text": "de",
+"start": 44.745,
+"end": 44.791,
+"id": "w124"
+},
+{
+"text": "Outubro",
+"start": 44.838,
+"end": 45.337,
+"id": "w125"
+},
+{
+"text": "aconteceu",
+"start": 45.407,
+"end": 45.964,
+"id": "w126"
+},
+{
+"text": "em",
+"start": 45.999,
+"end": 46.045,
+"id": "w127"
+},
+{
+"text": "novembro.",
+"start": 46.068,
+"end": 46.719,
+"id": "w128"
+},
+{
+"text": "Quer",
+"start": 46.788,
+"end": 47.009,
+"id": "w129"
+},
+{
+"text": "a",
+"start": 47.067,
+"end": 47.09,
+"id": "w130"
+},
+{
+"text": "parte",
+"start": 47.148,
+"end": 47.45,
+"id": "w131"
+},
+{
+"text": "dois,",
+"start": 47.496,
+"end": 48.019,
+"id": "w132"
+},
+{
+"text": "com",
+"start": 48.077,
+"end": 48.216,
+"id": "w133"
+},
+{
+"text": "o",
+"start": 48.332,
+"end": 48.356,
+"id": "w134"
+},
+{
+"text": "ano",
+"start": 48.39,
+"end": 48.541,
+"id": "w135"
+},
+{
+"text": "que",
+"start": 48.588,
+"end": 48.657,
+"id": "w136"
+},
+{
+"text": "teve",
+"start": 48.704,
+"end": 48.924,
+"id": "w137"
+},
+{
+"text": "445",
+"start": 49.017,
+"end": 50.724,
+"id": "w138"
+},
+{
+"text": "dias?",
+"start": 50.84,
+"end": 51.444,
+"id": "w139"
+},
+{
+"text": "Comenta:",
+"start": 51.467,
+"end": 52.106,
+"id": "w140"
+},
+{
+"text": "calendário.",
+"start": 52.198,
+"end": 53.174,
+"id": "w141"
+}
+]
