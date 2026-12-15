@@ -1,0 +1,57 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; background: #0b0a09; }
+    .full { position: absolute; inset: 0; overflow: hidden; }
+    .cover { position: absolute; object-fit: cover; }
+    .shade { position: absolute; inset: 0; background: radial-gradient(ellipse 85% 60% at 50% 42%, rgba(0,0,0,.1) 0%, rgba(0,0,0,.62) 100%); }
+    .lbl { position: absolute; left: 120px; top: 330px; padding-left: 24px; }
+    .lbl i { position: absolute; left: 0; top: 6px; bottom: 6px; width: 7px; background: #FFD400; transform-origin: 50% 0; }
+    .lbl b { display: block; font-family: Oswald, sans-serif; font-weight: 600; font-size: 50px; letter-spacing: 0.04em; color: #fff; line-height: 1.05; text-shadow: 0 2px 10px rgba(0,0,0,.7); }
+    .lbl span { display: block; font-family: Oswald, sans-serif; font-weight: 500; font-size: 28px; letter-spacing: 0.15em; color: rgba(255,255,255,.85); text-shadow: 0 2px 8px rgba(0,0,0,.7); }
+    .big { position: absolute; left: 0; width: 1080px; text-align: center; font-family: Montserrat, sans-serif; font-weight: 900; line-height: 1; color: #FFD400; text-shadow: 0 8px 40px rgba(0,0,0,.75); }
+    .sub { position: absolute; left: 0; width: 1080px; text-align: center; font-family: Oswald, sans-serif; font-weight: 600; font-size: 40px; letter-spacing: .22em; color: #fff; text-shadow: 0 2px 10px rgba(0,0,0,.85); }
+    .reelbox { position: absolute; left: 0; width: 1080px; text-align: center; }
+    .reelnum { display: inline-flex; font-family: Montserrat, sans-serif; font-weight: 900; font-size: 150px; line-height: 1; color: #fff; text-shadow: 0 6px 24px rgba(0,0,0,.65); }
+    .reel { display: inline-block; height: 150px; overflow: hidden; position: relative; width: 0.72em; }
+    .reel .strip { position: absolute; left: 0; top: 0; width: 100%; display: flex; flex-direction: column; }
+    .reel .strip span { height: 150px; display: block; text-align: center; }
+    #ku-bg { left: -1000px; top: 0; width: 3036px; height: 1920px; filter: sepia(.3); }
+    #ku-foto { position: absolute; left: 348px; top: 430px; width: 384px; height: 600px; border: 8px solid #e8dcc2; box-shadow: 0 30px 80px rgba(0,0,0,.8); overflow: hidden; }
+    #ku-foto img { position: absolute; left: 0; top: 0; width: 384px; height: 600px; object-fit: cover; }
+    #ku-19 { top: 690px; }
+    #ku-n1 { top: 470px; font-size: 130px; color: #fff; }
+    #ku-n2 { top: 610px; font-size: 130px; }
+    #ku-n3 { top: 790px; }
+  </style>
+  <div id="root" data-composition-id="kulik" data-width="1080" data-height="1920">
+    <div id="ku-w" class="full clip" data-start="0" data-duration="6.9" data-track-index="1"><img id="ku-bg" class="cover" src="assets/img/pantano.jpg" alt="Epicentro de Tunguska, 1930" /><div class="shade"></div></div>
+    <div id="ku-lbl" class="lbl clip" data-start="0.45" data-duration="6.45" data-track-index="9" style="top:280px"><i id="ku-lbl-i"></i><b>LEONID KULIK</b><span>PRIMEIRA EXPEDIÇÃO · 1927</span></div>
+    <div id="ku-foto" class="clip" data-start="0.3" data-duration="1.95" data-track-index="2"><img id="ku-img" src="assets/img/kulik.jpg" alt="Leonid Kulik" /></div>
+    <div id="ku-ano" class="reelbox clip" data-start="2.2" data-duration="2.25" data-track-index="3" style="top:520px"><div class="reelnum"><span class="reel"><span class="strip" id="ku-d0"><span>0</span><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span><span>9</span></span></span><span class="reel"><span class="strip" id="ku-d1"><span>0</span><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span><span>9</span></span></span><span class="reel"><span class="strip" id="ku-d2"><span>0</span><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span><span>9</span></span></span><span class="reel"><span class="strip" id="ku-d3"><span>0</span><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span><span>9</span></span></span></div></div>
+    <div id="ku-19" class="sub clip" data-start="2.3" data-duration="2.15" data-track-index="4">19 ANOS DEPOIS</div>
+    <div id="ku-n1" class="big clip" data-start="4.55" data-duration="2.35" data-track-index="5">NENHUMA</div>
+    <div id="ku-n2" class="big clip" data-start="4.55" data-duration="2.35" data-track-index="6">CRATERA</div>
+    <div id="ku-n3" class="sub clip" data-start="6.2" data-duration="0.7" data-track-index="7">NEM UM PEDAÇO DE METEORITO</div>
+  </div>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true });
+      tl.fromTo("#ku-bg",{scale:1.04,x:-60},{scale:1.14,x:-140,duration:6.9,ease:"none"},0);
+      tl.fromTo("#ku-lbl-i",{scaleY:0},{scaleY:1,duration:0.3,ease:"power3.out"},0.47);
+      tl.fromTo("#ku-lbl b, #ku-lbl span",{opacity:0,x:-14},{opacity:1,x:0,duration:0.3,stagger:0.1,ease:"power3.out"},0.52);
+      tl.fromTo("#ku-foto",{opacity:0,y:30},{opacity:1,y:0,duration:0.35,ease:"power3.out"},0.3);
+      tl.to("#ku-foto",{opacity:0,duration:0.2},2.05);
+      tl.fromTo("#ku-ano",{opacity:0},{opacity:1,duration:0.2},2.2);
+      const f_ku_d=[1,9,0,8], t_ku_d=[1,9,2,7];
+      f_ku_d.forEach((f,i)=>tl.fromTo("#ku-d"+i,{y:-150*f},{y:-150*t_ku_d[i],duration:0.8+i*0.12,ease:"power3.out"},2.25));
+      tl.set(".strip[id^=ku-d] span", {visibility:"hidden"}, 3.3);
+      t_ku_d.forEach((t,i)=>tl.set("#ku-d"+i+" > span:nth-child("+(t+1)+")",{visibility:"visible"},3.3));
+      tl.fromTo("#ku-19",{opacity:0,y:14},{opacity:1,y:0,duration:0.25},2.35);
+      tl.to("#ku-ano, #ku-19",{opacity:0,duration:0.15},4.35);
+      tl.fromTo("#ku-n1",{opacity:0,y:20},{opacity:1,y:0,duration:0.22,ease:"power3.out"},4.57);
+      tl.fromTo("#ku-n2",{opacity:0,scale:1.4},{opacity:1,scale:1,duration:0.22,ease:"power3.out"},4.62);
+      tl.fromTo("#ku-n3",{opacity:0},{opacity:1,duration:0.2},6.22);
+      window.__timelines["kulik"] = tl;
+    })();
+  </script>
+</template>

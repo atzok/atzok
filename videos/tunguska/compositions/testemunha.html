@@ -1,0 +1,67 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; background: #0b0a09; }
+    .full { position: absolute; inset: 0; overflow: hidden; }
+    .cover { position: absolute; object-fit: cover; }
+    .shade { position: absolute; inset: 0; background: radial-gradient(ellipse 85% 60% at 50% 42%, rgba(0,0,0,.1) 0%, rgba(0,0,0,.62) 100%); }
+    .lbl { position: absolute; left: 120px; top: 330px; padding-left: 24px; }
+    .lbl i { position: absolute; left: 0; top: 6px; bottom: 6px; width: 7px; background: #FFD400; transform-origin: 50% 0; }
+    .lbl b { display: block; font-family: Oswald, sans-serif; font-weight: 600; font-size: 50px; letter-spacing: 0.04em; color: #fff; line-height: 1.05; text-shadow: 0 2px 10px rgba(0,0,0,.7); }
+    .lbl span { display: block; font-family: Oswald, sans-serif; font-weight: 500; font-size: 28px; letter-spacing: 0.15em; color: rgba(255,255,255,.85); text-shadow: 0 2px 8px rgba(0,0,0,.7); }
+    .big { position: absolute; left: 0; width: 1080px; text-align: center; font-family: Montserrat, sans-serif; font-weight: 900; line-height: 1; color: #FFD400; text-shadow: 0 8px 40px rgba(0,0,0,.75); }
+    .sub { position: absolute; left: 0; width: 1080px; text-align: center; font-family: Oswald, sans-serif; font-weight: 600; font-size: 40px; letter-spacing: .22em; color: #fff; text-shadow: 0 2px 10px rgba(0,0,0,.85); }
+    .reelbox { position: absolute; left: 0; width: 1080px; text-align: center; }
+    .reelnum { display: inline-flex; font-family: Montserrat, sans-serif; font-weight: 900; font-size: 150px; line-height: 1; color: #fff; text-shadow: 0 6px 24px rgba(0,0,0,.65); }
+    .reel { display: inline-block; height: 150px; overflow: hidden; position: relative; width: 0.72em; }
+    .reel .strip { position: absolute; left: 0; top: 0; width: 100%; display: flex; flex-direction: column; }
+    .reel .strip span { height: 150px; display: block; text-align: center; }
+    #te-svg { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; }
+    #te-q1 { top: 430px; font-size: 76px; color: #fff; line-height: 1.05; }
+    #te-q2 { top: 700px; font-size: 40px; }
+    #te-q3 { top: 860px; font-size: 92px; }
+    #te-dist { top: 670px; font-size: 64px; color: #fff; text-align: left; left: 340px; width: 400px; }
+    #te-ep { position: absolute; left: 330px; top: 405px; font-family: Oswald, sans-serif; font-weight: 600; font-size: 32px; letter-spacing: .14em; color: #FFD400; }
+    #te-va { position: absolute; left: 330px; top: 945px; font-family: Oswald, sans-serif; font-weight: 600; font-size: 32px; letter-spacing: .14em; color: #fff; }
+  </style>
+  <div id="root" data-composition-id="testemunha" data-width="1080" data-height="1920">
+    <div id="te-w" class="full clip" data-start="0" data-duration="9.45" data-track-index="1">
+      <svg id="te-svg" viewBox="0 0 1080 1920"><defs>
+        <linearGradient id="te-ceu" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#101626"/><stop offset=".75" stop-color="#2c2f3c"/><stop offset="1" stop-color="#3d3530"/></linearGradient>
+        <linearGradient id="te-fogo" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ff5a14" stop-opacity=".0"/><stop offset=".6" stop-color="#ff7a1a" stop-opacity=".55"/><stop offset="1" stop-color="#ffb347" stop-opacity=".8"/></linearGradient></defs>
+        <rect width="1080" height="1920" fill="url(#te-ceu)"/><circle cx="257" cy="707" r="1.4" fill="#fff" opacity="0.66"/><circle cx="676" cy="85" r="0.8" fill="#fff" opacity="0.80"/><circle cx="280" cy="305" r="2.4" fill="#fff" opacity="0.58"/><circle cx="903" cy="619" r="1.8" fill="#fff" opacity="0.39"/><circle cx="686" cy="1128" r="1.6" fill="#fff" opacity="0.74"/><circle cx="725" cy="83" r="2.0" fill="#fff" opacity="0.65"/><circle cx="325" cy="40" r="2.2" fill="#fff" opacity="0.58"/><circle cx="776" cy="1142" r="1.9" fill="#fff" opacity="0.85"/><circle cx="427" cy="1041" r="1.5" fill="#fff" opacity="0.86"/><circle cx="949" cy="127" r="1.0" fill="#fff" opacity="0.43"/><circle cx="1043" cy="567" r="1.8" fill="#fff" opacity="0.48"/><circle cx="548" cy="502" r="1.4" fill="#fff" opacity="0.65"/><circle cx="631" cy="1175" r="1.9" fill="#fff" opacity="0.86"/><circle cx="925" cy="1288" r="1.9" fill="#fff" opacity="0.40"/><circle cx="929" cy="1254" r="2.2" fill="#fff" opacity="0.64"/><circle cx="771" cy="274" r="2.1" fill="#fff" opacity="0.64"/><circle cx="308" cy="82" r="2.2" fill="#fff" opacity="0.89"/><circle cx="96" cy="1041" r="1.5" fill="#fff" opacity="0.39"/><circle cx="317" cy="999" r="2.2" fill="#fff" opacity="0.33"/><circle cx="664" cy="58" r="1.9" fill="#fff" opacity="0.50"/><circle cx="951" cy="1275" r="1.6" fill="#fff" opacity="0.90"/><circle cx="334" cy="100" r="1.8" fill="#fff" opacity="0.32"/><circle cx="213" cy="530" r="1.8" fill="#fff" opacity="0.39"/><circle cx="46" cy="1128" r="1.3" fill="#fff" opacity="0.88"/><circle cx="968" cy="491" r="1.5" fill="#fff" opacity="0.61"/><circle cx="695" cy="774" r="1.7" fill="#fff" opacity="0.67"/><circle cx="1016" cy="659" r="1.5" fill="#fff" opacity="0.73"/><circle cx="257" cy="391" r="2.4" fill="#fff" opacity="0.61"/><circle cx="592" cy="15" r="1.5" fill="#fff" opacity="0.65"/><circle cx="22" cy="801" r="1.8" fill="#fff" opacity="0.34"/><circle cx="678" cy="606" r="1.9" fill="#fff" opacity="0.51"/><circle cx="764" cy="959" r="0.8" fill="#fff" opacity="0.34"/><circle cx="730" cy="1252" r="1.2" fill="#fff" opacity="0.57"/><circle cx="640" cy="416" r="1.4" fill="#fff" opacity="0.49"/><circle cx="399" cy="774" r="1.3" fill="#fff" opacity="0.53"/><circle cx="834" cy="35" r="1.7" fill="#fff" opacity="0.74"/><circle cx="335" cy="289" r="2.1" fill="#fff" opacity="0.44"/><circle cx="202" cy="566" r="1.9" fill="#fff" opacity="0.36"/><circle cx="348" cy="434" r="2.1" fill="#fff" opacity="0.56"/><circle cx="924" cy="220" r="1.3" fill="#fff" opacity="0.69"/><circle cx="956" cy="586" r="1.2" fill="#fff" opacity="0.37"/><circle cx="572" cy="248" r="2.1" fill="#fff" opacity="0.80"/><circle cx="198" cy="362" r="2.1" fill="#fff" opacity="0.69"/><circle cx="871" cy="449" r="1.0" fill="#fff" opacity="0.48"/><circle cx="857" cy="353" r="1.4" fill="#fff" opacity="0.55"/><circle cx="453" cy="532" r="2.3" fill="#fff" opacity="0.39"/><circle cx="5" cy="1226" r="2.2" fill="#fff" opacity="0.89"/><circle cx="469" cy="1235" r="2.3" fill="#fff" opacity="0.43"/><circle cx="805" cy="1088" r="1.9" fill="#fff" opacity="0.61"/><circle cx="312" cy="443" r="1.2" fill="#fff" opacity="0.34"/><circle cx="636" cy="373" r="2.1" fill="#fff" opacity="0.33"/><circle cx="976" cy="902" r="2.3" fill="#fff" opacity="0.84"/><circle cx="972" cy="750" r="0.8" fill="#fff" opacity="0.75"/><circle cx="186" cy="390" r="1.9" fill="#fff" opacity="0.61"/><circle cx="447" cy="1221" r="1.8" fill="#fff" opacity="0.50"/><circle cx="273" cy="1120" r="1.6" fill="#fff" opacity="0.77"/><circle cx="380" cy="257" r="1.7" fill="#fff" opacity="0.79"/><circle cx="185" cy="1029" r="2.3" fill="#fff" opacity="0.78"/><circle cx="889" cy="10" r="1.8" fill="#fff" opacity="0.82"/><circle cx="54" cy="353" r="1.2" fill="#fff" opacity="0.62"/><circle cx="457" cy="615" r="2.0" fill="#fff" opacity="0.30"/><circle cx="59" cy="165" r="1.0" fill="#fff" opacity="0.34"/><circle cx="1053" cy="1111" r="0.9" fill="#fff" opacity="0.60"/><circle cx="341" cy="409" r="1.4" fill="#fff" opacity="0.69"/><circle cx="634" cy="469" r="1.1" fill="#fff" opacity="0.50"/><circle cx="134" cy="722" r="1.9" fill="#fff" opacity="0.53"/><circle cx="86" cy="232" r="1.4" fill="#fff" opacity="0.66"/><circle cx="845" cy="494" r="2.1" fill="#fff" opacity="0.67"/><circle cx="466" cy="484" r="1.6" fill="#fff" opacity="0.72"/><circle cx="454" cy="902" r="1.5" fill="#fff" opacity="0.45"/>
+        <rect id="te-calor" width="1080" height="1920" fill="url(#te-fogo)" opacity="0"/>
+        <path id="te-rasgo" d="M 980 120 C 820 420 700 700 610 1000 S 520 1340 500 1470" fill="none" stroke="#fff3c4" stroke-width="10" stroke-linecap="round"/>
+        <path id="te-rasgo2" d="M 980 120 C 820 420 700 700 610 1000 S 520 1340 500 1470" fill="none" stroke="#ff8a2a" stroke-width="60" stroke-linecap="round" opacity=".45"/>
+        <g id="te-mapa"><line x1="300" y1="440" x2="300" y2="980" stroke="#fff" stroke-width="5" stroke-dasharray="16 14"/>
+          <circle cx="300" cy="430" r="22" fill="#FFD400"/><circle cx="300" cy="980" r="18" fill="#fff"/></g>
+        <path d="M-20 1480 L-2 1324 L15 1480 Z M1 1480 L23 1333 L46 1480 Z M28 1480 L46 1321 L64 1480 Z M49 1480 L64 1329 L79 1480 Z M67 1480 L87 1301 L106 1480 Z M90 1480 L104 1350 L118 1480 Z M107 1480 L121 1299 L135 1480 Z M124 1480 L144 1376 L164 1480 Z M148 1480 L171 1284 L193 1480 Z M175 1480 L195 1318 L214 1480 Z M199 1480 L213 1378 L228 1480 Z M216 1480 L234 1374 L253 1480 Z M238 1480 L253 1356 L268 1480 Z M256 1480 L269 1334 L282 1480 Z M272 1480 L289 1296 L307 1480 Z M293 1480 L311 1316 L329 1480 Z M315 1480 L333 1314 L351 1480 Z M336 1480 L354 1352 L371 1480 Z M357 1480 L380 1280 L403 1480 Z M385 1480 L406 1309 L428 1480 Z M410 1480 L427 1357 L443 1480 Z M430 1480 L446 1373 L462 1480 Z M449 1480 L470 1340 L490 1480 Z M474 1480 L495 1341 L517 1480 Z M499 1480 L522 1295 L545 1480 Z M527 1480 L540 1359 L553 1480 Z M542 1480 L564 1333 L586 1480 Z M569 1480 L592 1340 L614 1480 Z M596 1480 L610 1317 L624 1480 Z M613 1480 L633 1353 L654 1480 Z M638 1480 L651 1347 L665 1480 Z M654 1480 L677 1304 L699 1480 Z M681 1480 L695 1355 L710 1480 Z M698 1480 L712 1374 L726 1480 Z M715 1480 L736 1362 L757 1480 Z M740 1480 L759 1335 L777 1480 Z M763 1480 L778 1307 L792 1480 Z M781 1480 L795 1316 L809 1480 Z M798 1480 L812 1338 L826 1480 Z M815 1480 L830 1353 L845 1480 Z M833 1480 L856 1300 L878 1480 Z M860 1480 L876 1292 L892 1480 Z M879 1480 L894 1341 L910 1480 Z M897 1480 L919 1316 L941 1480 Z M923 1480 L937 1281 L951 1480 Z M940 1480 L955 1354 L970 1480 Z M958 1480 L979 1347 L1000 1480 Z M983 1480 L999 1373 L1015 1480 Z M1002 1480 L1016 1322 L1030 1480 Z M1019 1480 L1034 1320 L1050 1480 Z M1038 1480 L1054 1335 L1071 1480 Z M1058 1480 L1080 1332 L1103 1480 Z M1085 1480 L1103 1293 L1122 1480 Z" fill="#07080a"/><rect x="0" y="1479" width="1080" height="441" fill="#07080a"/>
+      </svg></div>
+    <div id="te-ep" class="clip" data-start="0.1" data-duration="3.4" data-track-index="2">EPICENTRO</div>
+    <div id="te-va" class="clip" data-start="0.1" data-duration="3.4" data-track-index="3">VANAVARA</div>
+    <div id="te-dist" class="sub clip" data-start="0.2" data-duration="3.3" data-track-index="4">65 KM</div>
+    <div id="te-lbl" class="lbl clip" data-start="2.0" data-duration="1.5" data-track-index="9"><i id="te-lbl-i"></i><b>UMA TESTEMUNHA</b><span>POSTO DE VANAVARA</span></div>
+    <div id="te-q1" class="big clip" data-start="3.6" data-duration="5.85" data-track-index="5">“O CÉU SE<br>PARTIU EM DOIS”</div>
+    <div id="te-q2" class="sub clip" data-start="5.8" data-duration="3.65" data-track-index="6">UM CALOR COMO SE A CAMISA PEGASSE FOGO</div>
+    <div id="te-q3" class="big clip" data-start="8.25" data-duration="1.2" data-track-index="7">JOGADO LONGE</div>
+  </div>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true });
+      tl.fromTo("#te-svg",{scale:1.0},{scale:1.05,duration:9.45,ease:"none"},0);
+      tl.fromTo("#te-mapa",{opacity:0},{opacity:1,duration:0.3},0.05);
+      tl.fromTo("#te-ep, #te-va, #te-dist",{opacity:0,x:-14},{opacity:1,x:0,duration:0.3,stagger:0.08},0.1);
+      tl.fromTo("#te-lbl-i",{scaleY:0},{scaleY:1,duration:0.3,ease:"power3.out"},2.05);
+      tl.fromTo("#te-lbl b, #te-lbl span",{opacity:0,x:-14},{opacity:1,x:0,duration:0.3,stagger:0.1,ease:"power3.out"},2.0999999999999996);
+      tl.to("#te-mapa",{opacity:0,duration:0.3},3.4);
+      tl.fromTo("#te-rasgo, #te-rasgo2",{strokeDasharray:1600,strokeDashoffset:1600},{strokeDashoffset:0,duration:0.7,ease:"power2.in"},3.75);
+      tl.fromTo("#te-q1",{opacity:0,scale:1.25},{opacity:1,scale:1,duration:0.3,ease:"power3.out"},3.8);
+      tl.fromTo("#te-calor",{opacity:0},{opacity:1,duration:1.6},5.6);
+      tl.fromTo("#te-q2",{opacity:0,y:14},{opacity:1,y:0,duration:0.3},5.85);
+      tl.to("#te-q1, #te-q2",{opacity:0,duration:0.15},8.2);
+      tl.fromTo("#te-q3",{opacity:0,scale:1.5},{opacity:1,scale:1,duration:0.2,ease:"power3.out"},8.28);
+      tl.to("#te-w",{x:-26,duration:0.05},8.3); tl.to("#te-w",{x:22,duration:0.06},8.35);
+      tl.to("#te-w",{x:-14,duration:0.06},8.41); tl.to("#te-w",{x:0,duration:0.08},8.47);
+      window.__timelines["testemunha"] = tl;
+    })();
+  </script>
+</template>

@@ -1,0 +1,41 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; background: #0b0a09; }
+    .full { position: absolute; inset: 0; overflow: hidden; }
+    .cover { position: absolute; object-fit: cover; }
+    .shade { position: absolute; inset: 0; background: radial-gradient(ellipse 85% 60% at 50% 42%, rgba(0,0,0,.1) 0%, rgba(0,0,0,.62) 100%); }
+    .lbl { position: absolute; left: 120px; top: 330px; padding-left: 24px; }
+    .lbl i { position: absolute; left: 0; top: 6px; bottom: 6px; width: 7px; background: #FFD400; transform-origin: 50% 0; }
+    .lbl b { display: block; font-family: Oswald, sans-serif; font-weight: 600; font-size: 50px; letter-spacing: 0.04em; color: #fff; line-height: 1.05; text-shadow: 0 2px 10px rgba(0,0,0,.7); }
+    .lbl span { display: block; font-family: Oswald, sans-serif; font-weight: 500; font-size: 28px; letter-spacing: 0.15em; color: rgba(255,255,255,.85); text-shadow: 0 2px 8px rgba(0,0,0,.7); }
+    .big { position: absolute; left: 0; width: 1080px; text-align: center; font-family: Montserrat, sans-serif; font-weight: 900; line-height: 1; color: #FFD400; text-shadow: 0 8px 40px rgba(0,0,0,.75); }
+    .sub { position: absolute; left: 0; width: 1080px; text-align: center; font-family: Oswald, sans-serif; font-weight: 600; font-size: 40px; letter-spacing: .22em; color: #fff; text-shadow: 0 2px 10px rgba(0,0,0,.85); }
+    .reelbox { position: absolute; left: 0; width: 1080px; text-align: center; }
+    .reelnum { display: inline-flex; font-family: Montserrat, sans-serif; font-weight: 900; font-size: 150px; line-height: 1; color: #fff; text-shadow: 0 6px 24px rgba(0,0,0,.65); }
+    .reel { display: inline-block; height: 150px; overflow: hidden; position: relative; width: 0.72em; }
+    .reel .strip { position: absolute; left: 0; top: 0; width: 100%; display: flex; flex-direction: column; }
+    .reel .strip span { height: 150px; display: block; text-align: center; }
+    #lo-img { left: -700px; top: 0; width: 2553px; height: 1920px; }
+    #lo-luz { position: absolute; inset: 0; background: radial-gradient(ellipse 120% 60% at 50% 10%, rgba(255,236,200,.85) 0%, rgba(255,220,170,.35) 45%, rgba(255,200,150,0) 75%); mix-blend-mode: screen; opacity: 0; }
+    #lo-jor { top: 560px; }
+    #lo-h { top: 620px; font-size: 200px; }
+  </style>
+  <div id="root" data-composition-id="londres" data-width="1080" data-height="1920">
+    <div id="lo-w" class="full clip" data-start="0" data-duration="5.85" data-track-index="1"><img id="lo-img" class="cover" src="assets/img/londres.jpg" alt="Whistler, Nocturne: Grey and Gold, Westminster Bridge" /><div class="shade"></div><div id="lo-luz"></div></div>
+    <div id="lo-lbl" class="lbl clip" data-start="0.3" data-duration="5.55" data-track-index="9"><i id="lo-lbl-i"></i><b>LONDRES · VERÃO DE 1908</b><span>NOITES CLARAS NA EUROPA</span></div>
+    <div id="lo-jor" class="sub clip" data-start="4.5" data-duration="1.35" data-track-index="2">LER JORNAL ÀS</div>
+    <div id="lo-h" class="big clip" data-start="5.15" data-duration="0.7" data-track-index="3">00:00</div>
+  </div>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true });
+      tl.fromTo("#lo-img",{scale:1.0,x:0},{scale:1.08,x:-50,duration:5.85,ease:"none"},0);
+      tl.fromTo("#lo-lbl-i",{scaleY:0},{scaleY:1,duration:0.3,ease:"power3.out"},0.32);
+      tl.fromTo("#lo-lbl b, #lo-lbl span",{opacity:0,x:-14},{opacity:1,x:0,duration:0.3,stagger:0.1,ease:"power3.out"},0.37);
+      tl.fromTo("#lo-luz",{opacity:0},{opacity:1,duration:2.6,ease:"power1.inOut"},1.2);
+      tl.fromTo("#lo-jor",{opacity:0,y:14},{opacity:1,y:0,duration:0.25},4.52);
+      tl.fromTo("#lo-h",{opacity:0,scale:1.4},{opacity:1,scale:1,duration:0.2,ease:"power3.out"},5.17);
+      window.__timelines["londres"] = tl;
+    })();
+  </script>
+</template>

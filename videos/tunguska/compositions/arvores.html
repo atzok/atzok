@@ -1,0 +1,54 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; background: #0b0a09; }
+    .full { position: absolute; inset: 0; overflow: hidden; }
+    .cover { position: absolute; object-fit: cover; }
+    .shade { position: absolute; inset: 0; background: radial-gradient(ellipse 85% 60% at 50% 42%, rgba(0,0,0,.1) 0%, rgba(0,0,0,.62) 100%); }
+    .lbl { position: absolute; left: 120px; top: 330px; padding-left: 24px; }
+    .lbl i { position: absolute; left: 0; top: 6px; bottom: 6px; width: 7px; background: #FFD400; transform-origin: 50% 0; }
+    .lbl b { display: block; font-family: Oswald, sans-serif; font-weight: 600; font-size: 50px; letter-spacing: 0.04em; color: #fff; line-height: 1.05; text-shadow: 0 2px 10px rgba(0,0,0,.7); }
+    .lbl span { display: block; font-family: Oswald, sans-serif; font-weight: 500; font-size: 28px; letter-spacing: 0.15em; color: rgba(255,255,255,.85); text-shadow: 0 2px 8px rgba(0,0,0,.7); }
+    .big { position: absolute; left: 0; width: 1080px; text-align: center; font-family: Montserrat, sans-serif; font-weight: 900; line-height: 1; color: #FFD400; text-shadow: 0 8px 40px rgba(0,0,0,.75); }
+    .sub { position: absolute; left: 0; width: 1080px; text-align: center; font-family: Oswald, sans-serif; font-weight: 600; font-size: 40px; letter-spacing: .22em; color: #fff; text-shadow: 0 2px 10px rgba(0,0,0,.85); }
+    .reelbox { position: absolute; left: 0; width: 1080px; text-align: center; }
+    .reelnum { display: inline-flex; font-family: Montserrat, sans-serif; font-weight: 900; font-size: 150px; line-height: 1; color: #fff; text-shadow: 0 6px 24px rgba(0,0,0,.65); }
+    .reel { display: inline-block; height: 150px; overflow: hidden; position: relative; width: 0.72em; }
+    .reel .strip { position: absolute; left: 0; top: 0; width: 100%; display: flex; flex-direction: column; }
+    .reel .strip span { height: 150px; display: block; text-align: center; }
+    #ar-img { left: -404px; top: 0; width: 2827px; height: 1920px; }
+    #ar-80 { top: 520px; font-size: 150px; }
+    #ar-80t { top: 700px; font-size: 52px; }
+    #ar-km { top: 500px; font-size: 180px; }
+    #ar-sp { top: 700px; font-size: 40px; }
+    #ar-dia { position: absolute; inset: 0; background: rgba(8,8,10,.78); }
+    #ar-svg { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; }
+    .ar-tr { stroke: #e8dcc2; stroke-width: 7; stroke-linecap: round; }
+    #ar-cap { top: 330px; color: #FFD400; }
+  </style>
+  <div id="root" data-composition-id="arvores" data-width="1080" data-height="1920">
+    <div id="ar-w" class="full clip" data-start="0" data-duration="8.3" data-track-index="1"><img id="ar-img" class="cover" src="assets/img/arvores.jpg" alt="Árvores derrubadas em Tunguska, expedição Kulik" /><div class="shade"></div></div>
+    <div id="ar-80" class="big clip" data-start="0.55" data-duration="2.2" data-track-index="2">80 MILHÕES</div>
+    <div id="ar-80t" class="sub clip" data-start="0.7" data-duration="2.05" data-track-index="3">DE ÁRVORES NO CHÃO</div>
+    <div id="ar-km" class="big clip" data-start="2.8" data-duration="2.0" data-track-index="4">2.150 km²</div>
+    <div id="ar-sp" class="sub clip" data-start="3.55" data-duration="1.25" data-track-index="5">MAIOR QUE A CIDADE DE SÃO PAULO</div>
+    <div id="ar-d" class="full clip" data-start="4.75" data-duration="3.55" data-track-index="6"><div id="ar-dia"></div>
+      <svg id="ar-svg" viewBox="0 0 1080 1920"><circle id="ar-c" cx="540" cy="760" r="30" fill="#FFD400"/><line class="ar-tr" x1="660" y1="756" x2="730" y2="754"/><line class="ar-tr" x1="770" y1="753" x2="840" y2="751"/><line class="ar-tr" x1="880" y1="750" x2="950" y2="748"/><line class="ar-tr" x1="658" y1="783" x2="727" y2="796"/><line class="ar-tr" x1="766" y1="803" x2="835" y2="817"/><line class="ar-tr" x1="874" y1="824" x2="943" y2="837"/><line class="ar-tr" x1="652" y1="802" x2="718" y2="826"/><line class="ar-tr" x1="756" y1="840" x2="821" y2="864"/><line class="ar-tr" x1="859" y1="878" x2="924" y2="903"/><line class="ar-tr" x1="642" y1="824" x2="701" y2="861"/><line class="ar-tr" x1="735" y1="882" x2="794" y2="919"/><line class="ar-tr" x1="828" y1="941" x2="887" y2="978"/><line class="ar-tr" x1="628" y1="841" x2="680" y2="888"/><line class="ar-tr" x1="710" y1="915" x2="761" y2="963"/><line class="ar-tr" x1="791" y1="990" x2="842" y2="1037"/><line class="ar-tr" x1="614" y1="855" x2="657" y2="910"/><line class="ar-tr" x1="681" y1="942" x2="724" y2="997"/><line class="ar-tr" x1="749" y1="1028" x2="792" y2="1084"/><line class="ar-tr" x1="603" y1="862" x2="640" y2="922"/><line class="ar-tr" x1="661" y1="956" x2="697" y2="1015"/><line class="ar-tr" x1="718" y1="1049" x2="755" y2="1109"/><line class="ar-tr" x1="581" y1="873" x2="604" y2="939"/><line class="ar-tr" x1="618" y1="976" x2="641" y2="1042"/><line class="ar-tr" x1="655" y1="1080" x2="679" y2="1146"/><line class="ar-tr" x1="558" y1="879" x2="569" y2="948"/><line class="ar-tr" x1="575" y1="987" x2="585" y2="1057"/><line class="ar-tr" x1="592" y1="1096" x2="602" y2="1165"/><line class="ar-tr" x1="539" y1="880" x2="538" y2="950"/><line class="ar-tr" x1="538" y1="990" x2="537" y2="1060"/><line class="ar-tr" x1="537" y1="1100" x2="536" y2="1170"/><line class="ar-tr" x1="514" y1="877" x2="499" y2="946"/><line class="ar-tr" x1="491" y1="985" x2="476" y2="1053"/><line class="ar-tr" x1="467" y1="1092" x2="452" y2="1160"/><line class="ar-tr" x1="503" y1="874" x2="481" y2="941"/><line class="ar-tr" x1="469" y1="979" x2="447" y2="1045"/><line class="ar-tr" x1="435" y1="1083" x2="413" y2="1150"/><line class="ar-tr" x1="483" y1="866" x2="450" y2="927"/><line class="ar-tr" x1="431" y1="962" x2="398" y2="1024"/><line class="ar-tr" x1="379" y1="1059" x2="345" y2="1121"/><line class="ar-tr" x1="467" y1="855" x2="424" y2="911"/><line class="ar-tr" x1="400" y1="942" x2="357" y2="998"/><line class="ar-tr" x1="333" y1="1030" x2="290" y2="1085"/><line class="ar-tr" x1="445" y1="834" x2="390" y2="877"/><line class="ar-tr" x1="359" y1="901" x2="303" y2="944"/><line class="ar-tr" x1="272" y1="969" x2="217" y2="1012"/><line class="ar-tr" x1="434" y1="816" x2="372" y2="848"/><line class="ar-tr" x1="336" y1="867" x2="274" y2="899"/><line class="ar-tr" x1="239" y1="918" x2="177" y2="950"/><line class="ar-tr" x1="427" y1="799" x2="360" y2="822"/><line class="ar-tr" x1="322" y1="835" x2="256" y2="858"/><line class="ar-tr" x1="218" y1="871" x2="152" y2="893"/><line class="ar-tr" x1="421" y1="777" x2="352" y2="787"/><line class="ar-tr" x1="312" y1="793" x2="243" y2="803"/><line class="ar-tr" x1="203" y1="808" x2="134" y2="818"/><line class="ar-tr" x1="420" y1="764" x2="350" y2="766"/><line class="ar-tr" x1="310" y1="767" x2="240" y2="770"/><line class="ar-tr" x1="200" y1="771" x2="130" y2="773"/><line class="ar-tr" x1="422" y1="740" x2="353" y2="728"/><line class="ar-tr" x1="313" y1="721" x2="244" y2="710"/><line class="ar-tr" x1="205" y1="703" x2="136" y2="691"/><line class="ar-tr" x1="427" y1="719" x2="361" y2="695"/><line class="ar-tr" x1="324" y1="682" x2="258" y2="658"/><line class="ar-tr" x1="220" y1="644" x2="154" y2="621"/><line class="ar-tr" x1="436" y1="700" x2="375" y2="665"/><line class="ar-tr" x1="341" y1="646" x2="280" y2="611"/><line class="ar-tr" x1="245" y1="591" x2="184" y2="556"/><line class="ar-tr" x1="451" y1="679" x2="400" y2="632"/><line class="ar-tr" x1="370" y1="605" x2="318" y2="558"/><line class="ar-tr" x1="289" y1="531" x2="237" y2="484"/><line class="ar-tr" x1="467" y1="665" x2="424" y2="610"/><line class="ar-tr" x1="400" y1="578" x2="357" y2="522"/><line class="ar-tr" x1="332" y1="491" x2="290" y2="435"/><line class="ar-tr" x1="482" y1="655" x2="448" y2="594"/><line class="ar-tr" x1="429" y1="559" x2="395" y2="498"/><line class="ar-tr" x1="375" y1="463" x2="341" y2="401"/><line class="ar-tr" x1="504" y1="646" x2="482" y2="579"/><line class="ar-tr" x1="470" y1="541" x2="449" y2="474"/><line class="ar-tr" x1="437" y1="436" x2="415" y2="369"/><line class="ar-tr" x1="516" y1="642" x2="503" y2="574"/><line class="ar-tr" x1="495" y1="535" x2="481" y2="466"/><line class="ar-tr" x1="473" y1="427" x2="459" y2="358"/><line class="ar-tr" x1="534" y1="640" x2="530" y2="570"/><line class="ar-tr" x1="528" y1="530" x2="525" y2="460"/><line class="ar-tr" x1="523" y1="420" x2="519" y2="351"/><line class="ar-tr" x1="561" y1="642" x2="573" y2="573"/><line class="ar-tr" x1="580" y1="534" x2="592" y2="465"/><line class="ar-tr" x1="599" y1="425" x2="611" y2="356"/><line class="ar-tr" x1="583" y1="648" x2="609" y2="583"/><line class="ar-tr" x1="623" y1="546" x2="649" y2="480"/><line class="ar-tr" x1="663" y1="443" x2="688" y2="378"/><line class="ar-tr" x1="598" y1="655" x2="632" y2="594"/><line class="ar-tr" x1="651" y1="559" x2="685" y2="497"/><line class="ar-tr" x1="704" y1="462" x2="738" y2="401"/><line class="ar-tr" x1="619" y1="670" x2="665" y2="617"/><line class="ar-tr" x1="692" y1="587" x2="738" y2="534"/><line class="ar-tr" x1="764" y1="504" x2="810" y2="452"/><line class="ar-tr" x1="629" y1="680" x2="681" y2="633"/><line class="ar-tr" x1="711" y1="606" x2="763" y2="559"/><line class="ar-tr" x1="792" y1="532" x2="844" y2="485"/><line class="ar-tr" x1="642" y1="697" x2="702" y2="661"/><line class="ar-tr" x1="736" y1="640" x2="796" y2="603"/><line class="ar-tr" x1="830" y1="582" x2="889" y2="545"/><line class="ar-tr" x1="654" y1="723" x2="721" y2="702"/><line class="ar-tr" x1="759" y1="689" x2="826" y2="668"/><line class="ar-tr" x1="864" y1="656" x2="930" y2="634"/><line class="ar-tr" x1="659" y1="742" x2="728" y2="731"/><line class="ar-tr" x1="767" y1="725" x2="837" y2="715"/><line class="ar-tr" x1="876" y1="709" x2="945" y2="698"/></svg></div>
+    <div id="ar-cap" class="sub clip" data-start="4.8" data-duration="3.5" data-track-index="7">VISTAS DE CIMA: TODAS PARA FORA</div>
+  </div>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true });
+      tl.fromTo("#ar-img",{scale:1.0,x:0},{scale:1.1,x:-60,duration:8.3,ease:"none"},0);
+      tl.fromTo("#ar-80",{opacity:0,scale:1.4},{opacity:1,scale:1,duration:0.25,ease:"power3.out"},0.57);
+      tl.fromTo("#ar-80t",{opacity:0},{opacity:1,duration:0.25},0.75);
+      tl.to("#ar-80, #ar-80t",{opacity:0,duration:0.2},2.55);
+      tl.fromTo("#ar-km",{opacity:0,scale:1.4},{opacity:1,scale:1,duration:0.25,ease:"power3.out"},2.84);
+      tl.fromTo("#ar-sp",{opacity:0,y:14},{opacity:1,y:0,duration:0.3},3.6);
+      tl.fromTo("#ar-d",{opacity:0},{opacity:1,duration:0.35},4.75);
+      tl.fromTo("#ar-c",{scale:0,transformOrigin:"540px 760px"},{scale:1,duration:0.3,ease:"back.out(2)"},4.85);
+      tl.fromTo(".ar-tr",{opacity:0,scale:0.4,transformOrigin:"540px 760px"},{opacity:1,scale:1,duration:0.7,stagger:0.008,ease:"power3.out"},5.0);
+      tl.fromTo("#ar-cap",{opacity:0},{opacity:1,duration:0.3},4.85);
+      window.__timelines["arvores"] = tl;
+    })();
+  </script>
+</template>
