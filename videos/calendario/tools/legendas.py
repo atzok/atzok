@@ -5,7 +5,7 @@ import json, html, re, pathlib
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 words = json.load(open(ROOT / "assets/audio/words.json"))
-DUR = 55.0
+DUR = 57.5
 HIDE = [(31.95, 34.3), (51.4, DUR)]   # cena "quase" e cartela final: sem legenda
 MAXW = 3
 

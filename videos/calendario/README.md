@@ -36,3 +36,14 @@ As cenas são geradas por `tools/cenas.py`, e as legendas por `tools/legendas.py
 - Wikipedia, "Adoption of the Gregorian calendar" e a lista de datas de adoção.
 - catholic.com e Aleteia, sobre a morte e a festa de Santa Teresa.
 - tondering.dk, Calendar FAQ.
+
+## Versão YouTube (inscreva-se + sino)
+
+`compositions/inscreva.html` é um bloco de 4,6 s, reaproveitável em qualquer episódio. Um botão vermelho "INSCREVA-SE" é clicado e vira "INSCRITO ✓"; em seguida o sino é clicado, fica amarelo e balança.
+
+- **Montagem.** O bloco entra no `index.html` por cima da cartela final, cerca de 6 s depois do início dela, com `z-index` 25.
+- **Cartela final.** Foi esticada para 10,75 s, e o vídeo passou a ter 57,5 s.
+- **Sons.** O clique e o "plim" do sino são sintetizados com ffmpeg e mixados antes do loudnorm:
+  - cliques em 54,05 s e 54,95 s;
+  - sino em 55,1 s.
+- **Instagram e TikTok.** Para essas plataformas, sem o CTA, remova o bloco `inscreva` do `index.html` e volte a cartela final para 8,25 s.
