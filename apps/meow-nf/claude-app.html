@@ -82,6 +82,7 @@
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
 <script>
 {
 const ROOT = '1OeCSSDezpvkQgpTROcJzfa4waNLvDaLZ'; // - (Meow) Arquivo Digital
@@ -187,7 +188,9 @@ $('arq').addEventListener('change', async e => {
       : c==='rate_limited' ? 'Limite de uso do Claude atingido agora. Preencha à mão ou tente mais tarde.'
       : c==='indisponivel' || c==='images_unavailable' || c==='sampling_disabled' ? 'A leitura automática não está disponível aqui. Preencha os campos à mão.'
       : 'Não consegui ler a nota. Preencha os campos à mão.';
-    preenche({}, txt);
+    console.warn('leitura', err);
+    $('razao').dataset.erro = (c||'-') + ' · ' + String(err?.message||'').slice(0,200);
+    preenche({}, txt + ' [' + $('razao').dataset.erro + ']');
   }
   passo(3);
 });
@@ -216,6 +219,29 @@ async function pastaDestino(venc){
   const mes = await pasta(ano, n => { const x=n.match(/^(\d{1,2})\s*[.\-–]/); return x && +x[1]===m; }, String(m).padStart(2,'0')+' - '+MESES[m-1]);
   return pasta(mes, n => /^\d{1,2}$/.test(n) && +n===d, String(d).padStart(2,'0'));
 }
+// Refaz o PDF a partir das imagens das páginas, cada vez menor, até caber no limite.
+async function compacta(f, limite){
+  const pdf = await pdfjsLib.getDocument({data: await f.arrayBuffer()}).promise;
+  const n = Math.min(pdf.numPages, 8);
+  for (const [w, qual] of [[1600,.7],[1300,.6],[1100,.5],[900,.45],[750,.4]]){
+    let doc = null;
+    for (let i=1; i<=n; i++){
+      const pg = await pdf.getPage(i);
+      const v1 = pg.getViewport({scale:1});
+      const vp = pg.getViewport({scale: w / v1.width});
+      const c = document.createElement('canvas'); c.width = vp.width; c.height = vp.height;
+      const ctx = c.getContext('2d'); ctx.fillStyle = '#fff'; ctx.fillRect(0,0,c.width,c.height);
+      await pg.render({canvasContext:ctx, viewport:vp}).promise;
+      const o = v1.width > v1.height ? 'l' : 'p';
+      if (!doc) doc = new jspdf.jsPDF({orientation:o, unit:'pt', format:[v1.width, v1.height]});
+      else doc.addPage([v1.width, v1.height], o);
+      doc.addImage(c.toDataURL('image/jpeg', qual), 'JPEG', 0, 0, v1.width, v1.height);
+    }
+    const buf = doc.output('arraybuffer');
+    if (buf.byteLength < limite) return buf;
+  }
+  throw new Error('não consegui deixar o PDF pequeno o bastante para enviar pelo celular. Tente pelo computador.');
+}
 function b64(buf){ let s=''; const b=new Uint8Array(buf); for(let i=0;i<b.length;i+=0x8000) s+=String.fromCharCode.apply(null,b.subarray(i,i+0x8000)); return btoa(s); }
 
 function erroDrive(err){
@@ -242,19 +268,20 @@ async function salvar(forcar){
       }
     }
     const lt = await mcp.listTools().catch(()=>({}));
-    let conteudo;
+    let conteudo, compactado = false;
     if (lt.fileArgs) conteudo = {$file:{data:file, name:'nota.pdf', type:'application/pdf'}};
     else if (file.size < 700000) conteudo = b64(await file.arrayBuffer());
-    else throw new Error('este navegador não consegue enviar arquivos grandes. Abra o app pelo claude.ai no computador ou no app do Claude.');
+    else { $('go').textContent='COMPACTANDO…'; conteudo = b64(await compacta(file, 700000)); compactado = true; $('go').textContent='SALVANDO…'; }
     const r = await mcp.callTool(DRIVE, 'create_file', {title:nome, base64Content:conteudo, contentMimeType:'application/pdf', disableConversionToGoogleType:true, parentId:dia});
     lembra(cnpjRaiz, dados().forn);
     const [a,m,d] = $('venc').value.split('-');
     const url = r.payload && r.payload.viewUrl;
     const partes = ['✔ Salva: ', el('b',{},nome), el('br'), `${a} / ${MESES[+m-1]} / ${d}`];
+    if (compactado) partes.push(el('br'), el('small',{},'O PDF foi compactado para caber no envio pelo celular.'));
     if (url && /^https:\/\//.test(url)) partes.push(el('br'), el('a',{href:url,target:'_blank',rel:'noopener'},'Abrir no Drive'));
     $('passo3').hidden=true; msg('ok',partes); $('outra').hidden=false;
   } catch (err) {
-    msg('err',[err && err.code ? erroDrive(err) : 'Erro: ' + (err?.message || err)]);
+    msg('err',[err && err.code ? erroDrive(err) : 'Erro: ' + (err?.message || err), el('br'), el('small',{},'Detalhe técnico: ' + (err?.code||'-') + ' · ' + String(err?.message||err).slice(0,300))]);
   } finally {
     $('go').disabled=false; $('go').textContent='CONFIRMAR E SALVAR';
   }
