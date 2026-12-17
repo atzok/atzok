@@ -238,45 +238,108 @@ for k in range(30):
 pinta(nerv, PRETO, sig=1.2)
 rosto = nova(); disco(rosto, (HX, HY), 96)
 pinta(rosto, AMARELO, contorno=6)
-# rosto feliz, curtindo o som (o primeiro, de olho vermelho arregalado, parecia sofrendo)
-ROSTO = __import__("os").environ.get("ROSTO", "B")
-fino = nova()
-for sx in (-1, 1):
-    ex, ey = HX + sx * 38, HY - 12
-    if ROSTO == "A":    # olhos fechados de riso (^ ^) com cílio no canto
-        goiva(fino, (ex - sx * 24, ey + 4), (ex, ey - 9), 8, curva=0.12 * sx)
-        goiva(fino, (ex + sx * 24, ey + 4), (ex, ey - 9), 8, curva=-0.12 * sx)
-        goiva(fino, (ex + sx * 22, ey + 1), (ex + sx * 33, ey - 4), 4)
-    elif ROSTO == "B":  # olhos fechados em transe, cílios pra baixo
-        u = np.linspace(-1, 1, 30)
-        poli(fino, fita(np.stack([ex + 24 * u, ey + 8 * (1 - u ** 2)], 1), 7 * (1 - u ** 2) ** 0.5 + 1.5))
-        for j in (-1, 0, 1):
-            goiva(fino, (ex + j * 12, ey + 6 + 2 * (j == 0)), (ex + j * 15, ey + 18), 4)
-    else:               # olho bolinha com brilho e arco por cima (como o cogumelo)
-        disco(fino, (ex, ey), 9)
-        u = np.linspace(-1, 1, 30)
-        poli(fino, fita(np.stack([ex + 22 * u, ey - 4 - 16 * (1 - u ** 2) ** 0.8], 1), 5 * (1 - u ** 2) ** 0.4 + 1))
-pinta(fino, PRETO, espelha=False, sig=1.1)
-if ROSTO == "C":
-    bri = nova()
+# rosto do coqueiro. D = o do primeiro rascunho (olho meio fechado de íris vermelha, cílios,
+# sobrancelha fina, bochecha de pontinhos, sorriso com língua). E = o enviado primeiro (olho
+# vermelho arregalado: "parece que tá sofrendo"). A/B/C = os fofos ("muito fofo").
+ROSTO = __import__("os").environ.get("ROSTO", "D")
+if ROSTO == "D":
+    ex, ey = HX - 37, HY - 11
+    u = np.linspace(-1, 1, 50)
+    amendoa = np.r_[np.stack([ex + 27 * u, ey - 11 * (1 - u ** 2) ** 0.75], 1),
+                    np.stack([ex + 27 * u, ey + 9 * (1 - u ** 2) ** 0.75], 1)[::-1]]
+    op = nova(); poli(op, amendoa)
+    op = treme(np.maximum(op, op[:, ::-1]))
+    k9 = cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (19, 19))
+    img[t.aspero(cv2.dilate(op, k9), 1.3, 0.25)] = PRETO
+    dolho = t.aspero(op, 1.3, 0.25)
+    img[dolho] = AMARELO
+    iris = nova(); disco(iris, (ex + 1, ey + 2), 10.5)
+    img[dolho & t.aspero(treme(np.maximum(iris, iris[:, ::-1])), 1.3, 0.25)] = VERMELHO
+    pup = nova(); cv2.ellipse(pup, tuple(Q((ex + 1, ey + 2))), (7, 12), 0, 0, 360, 255, -1)
+    img[dolho & t.aspero(treme(np.maximum(pup, pup[:, ::-1])), 1.2, 0.25)] = PRETO
+    img[dolho & (yy < (ey - 0.5) * Z)] = PRETO          # pálpebra caída até o meio do olho
+    fino = nova()
+    goiva(fino, (ex + 26, ey - 25), (ex - 30, ey - 27), 6, curva=-0.16)   # sobrancelha fina
+    for k in range(4):                                                     # cílios pra baixo
+        x = ex - 18 + k * 12
+        goiva(fino, (x, ey + 8), (x - 2, ey + 17), 3.5)
+    pinta(fino, PRETO, sig=1.1)
+    boch = nova()
+    for k in range(5):
+        disco(boch, (HX - 64 + (k % 3) * 8 - 8, HY + 24 + (k // 3) * 8), 3)
+    pinta(boch, VERMELHO, sig=1.0)
+    nb = nova()
+    goiva(nb, (HX - 3, HY - 5), (HX - 8, HY + 26), 5, curva=0.05)
+    goiva(nb, (HX - 9, HY + 26), (HX + 8, HY + 27), 5, curva=0.35)
+    pinta(nb, PRETO, espelha=False, sig=1.1)
+    boca = nova()
+    u = np.linspace(-1, 1, 60)
+    poli(boca, np.r_[np.stack([HX + 37 * u, HY + 46 - 4 * (1 - u ** 2) + 5 * u ** 2], 1),
+                     np.stack([HX + 37 * u, HY + 46 + 23 * (1 - u ** 2) ** 0.8], 1)[::-1]])
+    dboca = pinta(boca, PRETO, sig=1.1)
+    labio = nova(); cv2.ellipse(labio, tuple(Q((HX, HY + 62))), (int(20 * Z), int(11 * Z)), 0, 180, 360, 255, -1)
+    img[dboca & t.aspero(treme(labio), 1.0, 0.2)] = VERMELHO
+elif ROSTO == "E":
+    u = np.linspace(-1, 1, 50)
+    ex, ey = HX - 39, HY - 14
+    amendoa = np.r_[np.stack([ex + 28 * u, ey - 15 * (1 - u ** 2) ** 0.85], 1), np.stack([ex + 28 * u, ey + 12 * (1 - u ** 2) ** 0.85], 1)[::-1]]
+    olho = nova(); poli(olho, amendoa)
+    pinta(olho, VERMELHO, contorno=3, sig=1.2)
+    fino = nova()
+    disco(fino, (ex + 2, ey - 2), 8)
+    goiva(fino, (ex + 20, ey - 25), (ex - 32, ey - 33), 8, curva=-0.22)
+    for j in range(3):
+        goiva(fino, (HX - 12 + j * 12, HY - 70), (HX - 12 + j * 12 + 1, HY - 56), 4)
+    pinta(fino, PRETO, sig=1.1)
+    nb = nova()
+    goiva(nb, (HX - 1, HY - 6), (HX - 5, HY + 20), 6, curva=0.1)
+    cv2.ellipse(nb, tuple(Q((HX - 2, HY + 25))), (int(12 * Z), int(6 * Z)), 0, 0, 360, 255, -1)
+    pinta(nb, PRETO, espelha=False, sig=1.1)
+    boca = nova()
+    u = np.linspace(-1, 1, 60)
+    poli(boca, np.r_[np.stack([HX + 38 * u, HY + 46 - 13 * u ** 2], 1),
+                     np.stack([HX + 38 * u, HY + 48 + 16 * (1 - u ** 2) ** 0.8 - 11 * u ** 2], 1)[::-1]])
+    pinta(boca, PRETO, sig=1.1)
+    labio = nova(); cv2.ellipse(labio, tuple(Q((HX, HY + 62))), (int(16 * Z), int(7 * Z)), 0, 180, 360, 255, -1)
+    pinta(labio, VERMELHO, sig=1.0)
+else:
+    fino = nova()
     for sx in (-1, 1):
-        disco(bri, (HX + sx * 38 + 3, HY - 15), 2.6)
-    pinta(bri, AMARELO, espelha=False, sig=0.9)
-boch = nova()
-for sx in (-1, 1):
-    disco(boch, (HX + sx * 58, HY + 20), 13)
-pinta(boch, VERMELHO, espelha=False, sig=1.1)
-# nariz pequeno e sorriso aberto
-nb = nova()
-goiva(nb, (HX + 2, HY + 4), (HX - 6, HY + 22), 6, curva=0.25)
-pinta(nb, PRETO, espelha=False, sig=1.1)
-boca = nova()
-u = np.linspace(-1, 1, 60)
-poli(boca, np.r_[np.stack([HX + 40 * u, HY + 40 - 8 * u ** 2], 1),
-                 np.stack([HX + 40 * u, HY + 41 + 28 * (1 - u ** 2) ** 0.9 - 8 * u ** 2], 1)[::-1]])
-dboca = pinta(boca, PRETO, sig=1.1)
-labio = nova(); cv2.ellipse(labio, tuple(Q((HX, HY + 66))), (int(20 * Z), int(11 * Z)), 0, 180, 360, 255, -1)
-img[dboca & t.aspero(treme(labio), 1.0, 0.2)] = VERMELHO
+        ex, ey = HX + sx * 38, HY - 12
+        if ROSTO == "A":    # olhos fechados de riso (^ ^) com cílio no canto
+            goiva(fino, (ex - sx * 24, ey + 4), (ex, ey - 9), 8, curva=0.12 * sx)
+            goiva(fino, (ex + sx * 24, ey + 4), (ex, ey - 9), 8, curva=-0.12 * sx)
+            goiva(fino, (ex + sx * 22, ey + 1), (ex + sx * 33, ey - 4), 4)
+        elif ROSTO == "B":  # olhos fechados em transe, cílios pra baixo
+            u = np.linspace(-1, 1, 30)
+            poli(fino, fita(np.stack([ex + 24 * u, ey + 8 * (1 - u ** 2)], 1), 7 * (1 - u ** 2) ** 0.5 + 1.5))
+            for j in (-1, 0, 1):
+                goiva(fino, (ex + j * 12, ey + 6 + 2 * (j == 0)), (ex + j * 15, ey + 18), 4)
+        else:               # olho bolinha com brilho e arco por cima (como o cogumelo)
+            disco(fino, (ex, ey), 9)
+            u = np.linspace(-1, 1, 30)
+            poli(fino, fita(np.stack([ex + 22 * u, ey - 4 - 16 * (1 - u ** 2) ** 0.8], 1), 5 * (1 - u ** 2) ** 0.4 + 1))
+    pinta(fino, PRETO, espelha=False, sig=1.1)
+    if ROSTO == "C":
+        bri = nova()
+        for sx in (-1, 1):
+            disco(bri, (HX + sx * 38 + 3, HY - 15), 2.6)
+        pinta(bri, AMARELO, espelha=False, sig=0.9)
+    boch = nova()
+    for sx in (-1, 1):
+        disco(boch, (HX + sx * 58, HY + 20), 13)
+    pinta(boch, VERMELHO, espelha=False, sig=1.1)
+    # nariz pequeno e sorriso aberto
+    nb = nova()
+    goiva(nb, (HX + 2, HY + 4), (HX - 6, HY + 22), 6, curva=0.25)
+    pinta(nb, PRETO, espelha=False, sig=1.1)
+    boca = nova()
+    u = np.linspace(-1, 1, 60)
+    poli(boca, np.r_[np.stack([HX + 40 * u, HY + 40 - 8 * u ** 2], 1),
+                     np.stack([HX + 40 * u, HY + 41 + 28 * (1 - u ** 2) ** 0.9 - 8 * u ** 2], 1)[::-1]])
+    dboca = pinta(boca, PRETO, sig=1.1)
+    labio = nova(); cv2.ellipse(labio, tuple(Q((HX, HY + 66))), (int(20 * Z), int(11 * Z)), 0, 180, 360, 255, -1)
+    img[dboca & t.aspero(treme(labio), 1.0, 0.2)] = VERMELHO
 
 # ——— gaivotas amarelas sobre o mar ———
 gai = nova()

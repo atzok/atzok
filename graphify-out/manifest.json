@@ -5526,9 +5526,9 @@
     "semantic_hash": ""
   },
   "docs/ATZOK.md": {
-    "mtime": 1797528957.8880937,
-    "seen": 1797528961.158804,
-    "ast_hash": "9abe795d9b71e0842b6ae64343c36d30",
+    "mtime": 1797529064.7298079,
+    "seen": 1797529068.1469147,
+    "ast_hash": "e0704004f228089c43b3bc88b4a3f389",
     "semantic_hash": ""
   },
   "docs/figma-design-system-rules.md": {
@@ -8376,9 +8376,9 @@
     "semantic_hash": ""
   },
   "posts/agenda-lino/desenha.py": {
-    "mtime": 1797528943.0904043,
-    "seen": 1797528961.1576753,
-    "ast_hash": "d3f400d595f47ab36b9cfc7245f43668",
+    "mtime": 1797529033.437367,
+    "seen": 1797529068.1458282,
+    "ast_hash": "fcf99337ce693ed934d1edff57f977ed",
     "semantic_hash": ""
   },
   "posts/agenda-lino/texto.html": {
@@ -8388,9 +8388,9 @@
     "semantic_hash": ""
   },
   "posts/agenda-lino/agenda-lino.png": {
-    "mtime": 1797528949.073118,
-    "seen": 1797528961.159151,
-    "ast_hash": "e3343458d2b9d9b512feab8305196b40",
+    "mtime": 1797529064.6731222,
+    "seen": 1797529068.1473105,
+    "ast_hash": "603cbd0d2196753fed7c6d18f85fe181",
     "semantic_hash": ""
   },
   "posts/agenda-lino/texto.png": {
@@ -8403,6 +8403,12 @@
     "mtime": 1797528949.122361,
     "seen": 1797528961.1591535,
     "ast_hash": "3003648cc3bc208511c4d5a0eae7c746",
+    "semantic_hash": ""
+  },
+  "posts/agenda-lino/rostos-primeiros.png": {
+    "mtime": 1797529064.7159276,
+    "seen": 1797529068.1473162,
+    "ast_hash": "90a8f8a9b8807106f6209a476458be96",
     "semantic_hash": ""
   },
   "site/package-lock.json": {
