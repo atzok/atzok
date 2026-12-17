@@ -63,6 +63,15 @@
         ],
         "createdAt": "2026-12-17T16:50:00.000Z",
         "reason": "assistant triage: texto.html is only the type layer of a poster; the yellow .aberta line (#f6d36a) sits on a red ink band (#d2401b) drawn later in desenha.py, so the file scan sees it on the transparent/yellow page. Checked in the rendered 1080x1920 agenda-sol.png"
+      },
+      {
+        "rule": "low-contrast",
+        "value": "*",
+        "files": [
+          "posts/agenda-lino/texto.html"
+        ],
+        "createdAt": "2026-12-17T18:10:00.000Z",
+        "reason": "assistant triage: texto.html is only the transparent type layer of a poster; the light yellow/lilac text sits on the black card and the black .aberta text on a lilac band, both drawn later in desenha.py. The file scan reads them against a white page. Checked in the rendered 1080x1920 agenda-lino.png"
       }
     ]
   }

@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8" />
+<title>Agenda lino · texto</title>
+<style>
+  @font-face { font-family: "Fraunces"; font-weight: 900; src: url("fraunces-latin-900-normal.woff2") format("woff2"); unicode-range: U+0000-00FF, U+2013-2014; }
+  @font-face { font-family: "Fraunces"; font-weight: 900; src: url("fraunces-latin-ext-900-normal.woff2") format("woff2"); unicode-range: U+0100-024F; }
+  @font-face { font-family: "RHD"; font-weight: 300 900; src: url("red-hat-display-latin.woff2") format("woff2"); unicode-range: U+0000-00FF, U+2013-2014; }
+  @font-face { font-family: "RHD"; font-weight: 300 900; src: url("red-hat-display-latin-ext.woff2") format("woff2"); unicode-range: U+0100-024F; }
+  :root { --vermelho: #ec4745; --amarelo: #eef29d; --lilas: #d5caf5; --verde: #5f8963; --preto: #171716; --foi: #8f8c76; }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html, body { width: 1080px; height: 1920px; background: transparent; }
+  body { position: relative; font-family: RHD; color: var(--amarelo); }
+  .a { position: absolute; }
+  .titulo { left: 0; right: 0; top: 1180px; text-align: center; font-family: Fraunces; font-weight: 900; font-size: 112px; letter-spacing: -0.015em; line-height: 0.86; }
+  .sub { left: 0; right: 0; top: 1300px; text-align: center; font-weight: 800; font-size: 20px; letter-spacing: 0.32em; color: var(--lilas); }
+  .datas { left: 128px; right: 128px; top: 1334px; }
+  .linha { display: grid; grid-template-columns: 136px 1fr auto; align-items: baseline; gap: 16px; height: 70px; padding-top: 12px; border-top: 3px solid var(--verde); }
+  .linha:last-child { border-bottom: 3px solid var(--verde); }
+  .linha b { font-family: Fraunces; font-weight: 900; font-size: 46px; letter-spacing: -0.02em; line-height: 1; color: var(--vermelho); }
+  .linha span { font-weight: 800; font-size: 29px; letter-spacing: -0.005em; line-height: 1; text-transform: uppercase; white-space: nowrap; }
+  .linha em { font-style: normal; font-weight: 700; font-size: 18px; letter-spacing: 0.06em; margin-left: 3px; position: relative; top: -3px; color: var(--lilas); }
+  .linha i { white-space: nowrap; font-style: normal; font-weight: 700; font-size: 20px; letter-spacing: 0.06em; text-align: right; text-transform: uppercase; color: var(--lilas); }
+  .foi b, .foi span, .foi i, .foi em { color: var(--foi); }
+  .aberta { left: 128px; right: 128px; top: 1700px; height: 60px; display: flex; align-items: center; justify-content: center; gap: 18px;
+    font-family: Fraunces; font-weight: 900; font-size: 34px; letter-spacing: -0.01em; color: var(--preto); }
+  .rodape { left: 128px; right: 128px; top: 1781px; display: flex; justify-content: space-between; font-weight: 800; font-size: 18px; letter-spacing: 0.16em; color: var(--lilas); }
+</style>
+</head>
+<body>
+  <div class="a titulo">Agenda</div>
+  <div class="a sub">DEZEMBRO · JANEIRO</div>
+  <div class="a datas" id="datas">
+    <div class="linha foi"><b>05.12</b><span>Ferve</span><i>São Paulo</i></div>
+    <div class="linha foi"><b>09.12</b><span>Rádio Veneno <em>(live)</em></span><i>São Paulo</i></div>
+    <div class="linha foi"><b>15.12</b><span>Luci Bar <em>(long set)</em></span><i>São Paulo</i></div>
+    <div class="linha" id="up"><b>27.12</b><span>Universo Paralello <em>(chillout)</em></span><i>Pratigi, BA</i></div>
+    <div class="linha"><b>11.01</b><span>Lhama no Barco</span><i>Itacaré, BA</i></div>
+  </div>
+  <div class="a aberta" id="aberta"><span>Agenda aberta</span><span>Bahia 02—14.01</span></div>
+  <div class="a rodape"><span>BOOKING · LHAMA BOOKINGS</span><span>@_ATZOK</span></div>
+</body>
+</html>

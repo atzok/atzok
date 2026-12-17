@@ -1746,9 +1746,9 @@
     "semantic_hash": ""
   },
   ".impeccable/config.json": {
-    "mtime": 1797525656.6373181,
-    "seen": 1797525673.0271986,
-    "ast_hash": "0ab5fda0c2317f37d3f28bed895e381e",
+    "mtime": 1797528835.8883533,
+    "seen": 1797528840.9373658,
+    "ast_hash": "8e77ff4d6a98cad3c96184ea1476d843",
     "semantic_hash": ""
   },
   "skills-lock.json": {
@@ -5526,9 +5526,9 @@
     "semantic_hash": ""
   },
   "docs/ATZOK.md": {
-    "mtime": 1797527344.2052245,
-    "seen": 1797527357.2976956,
-    "ast_hash": "33ac844803c148875b93cd717c02a4b7",
+    "mtime": 1797528835.8888884,
+    "seen": 1797528840.9381838,
+    "ast_hash": "7a81422ca6155b4379ad2d4ced2ed962",
     "semantic_hash": ""
   },
   "docs/figma-design-system-rules.md": {
@@ -8172,9 +8172,9 @@
     "semantic_hash": ""
   },
   "trabalhos/atzok/01-briefing.md": {
-    "mtime": 1797525656.6301541,
-    "seen": 1797525673.0281143,
-    "ast_hash": "e27ed237c0357f5e2674273f5f27bc33",
+    "mtime": 1797528835.8892407,
+    "seen": 1797528840.9382176,
+    "ast_hash": "86fe665ef8276e7fadf6fc6cc83166f3",
     "semantic_hash": ""
   },
   "posts/agenda-xerox/anima.py": {
@@ -8367,6 +8367,36 @@
     "mtime": 1797527321.2312214,
     "seen": 1797527357.2980597,
     "ast_hash": "bb51cc9d361b166bd0baf71036a39c9d",
+    "semantic_hash": ""
+  },
+  "posts/agenda-lino/caixas.json": {
+    "mtime": 1797528692.5451088,
+    "seen": 1797528840.9373689,
+    "ast_hash": "21fff5e327beb358108ca9c6ffe3772c",
+    "semantic_hash": ""
+  },
+  "posts/agenda-lino/desenha.py": {
+    "mtime": 1797528814.3717756,
+    "seen": 1797528840.9373703,
+    "ast_hash": "bfe5590b553e4b2603fb30be5d2a5574",
+    "semantic_hash": ""
+  },
+  "posts/agenda-lino/texto.html": {
+    "mtime": 1797528691.6459095,
+    "seen": 1797528840.9381888,
+    "ast_hash": "01890631edf1a6b4e0ec51fef5ccdb8b",
+    "semantic_hash": ""
+  },
+  "posts/agenda-lino/agenda-lino.png": {
+    "mtime": 1797528820.6051133,
+    "seen": 1797528840.9383757,
+    "ast_hash": "e6a1d238acb730559ccaa6985042b326",
+    "semantic_hash": ""
+  },
+  "posts/agenda-lino/texto.png": {
+    "mtime": 1797528692.5371087,
+    "seen": 1797528840.9383767,
+    "ast_hash": "62a177301d595f6181198e7143e3fa72",
     "semantic_hash": ""
   },
   "site/package-lock.json": {
