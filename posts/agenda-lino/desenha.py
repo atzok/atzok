@@ -3,7 +3,7 @@
 Refs: cartas em linóleo/serigrafia (flor com rosto, figura-sol, cogumelo). O que vem delas:
 cartão preto que o desenho ocupa inteiro, simetria com um eixo no meio e pares nos lados,
 4 cores chapadas (vermelho, amarelo-claro, lilás, verde), detalhes cavados a goiva (cunhas
-que afinam, não linhas de espessura igual), folhas em fita ondulada, rosto de olhos grandes,
+que afinam, não linhas de espessura igual), folhas em fita ondulada, rosto feliz,
 chão de pedrinhas na base com formas pretas cavadas dentro, falhas brancas da tinta no preto.
 Desenho original: "coqueiro do som". Palmeira com a cabeça de caixa de som e rosto, cocos,
 caixinhas de som nos lados, mar com um barquinho e um peixe, duas luas, estrelas. A agenda
@@ -238,30 +238,45 @@ for k in range(30):
 pinta(nerv, PRETO, sig=1.2)
 rosto = nova(); disco(rosto, (HX, HY), 96)
 pinta(rosto, AMARELO, contorno=6)
-# olhos grandes: amêndoa vermelha de contorno preto, pupila preta, sobrancelha em cunha
-u = np.linspace(-1, 1, 50)
-ex, ey = HX - 39, HY - 14
-amendoa = np.r_[np.stack([ex + 28 * u, ey - 15 * (1 - u ** 2) ** 0.85], 1), np.stack([ex + 28 * u, ey + 12 * (1 - u ** 2) ** 0.85], 1)[::-1]]
-olho = nova(); poli(olho, amendoa)
-pinta(olho, VERMELHO, contorno=3, sig=1.2)
+# rosto feliz, curtindo o som (o primeiro, de olho vermelho arregalado, parecia sofrendo)
+ROSTO = __import__("os").environ.get("ROSTO", "B")
 fino = nova()
-disco(fino, (ex + 2, ey - 2), 8)
-goiva(fino, (ex + 20, ey - 25), (ex - 32, ey - 33), 8, curva=-0.22)     # sobrancelha em arco, grossa por dentro
-for j in range(3):                                                        # risquinhos na testa
-    goiva(fino, (HX - 12 + j * 12, HY - 70), (HX - 12 + j * 12 + 1, HY - 56), 4)
-pinta(fino, PRETO, sig=1.1)
-# nariz e boca
+for sx in (-1, 1):
+    ex, ey = HX + sx * 38, HY - 12
+    if ROSTO == "A":    # olhos fechados de riso (^ ^) com cílio no canto
+        goiva(fino, (ex - sx * 24, ey + 4), (ex, ey - 9), 8, curva=0.12 * sx)
+        goiva(fino, (ex + sx * 24, ey + 4), (ex, ey - 9), 8, curva=-0.12 * sx)
+        goiva(fino, (ex + sx * 22, ey + 1), (ex + sx * 33, ey - 4), 4)
+    elif ROSTO == "B":  # olhos fechados em transe, cílios pra baixo
+        u = np.linspace(-1, 1, 30)
+        poli(fino, fita(np.stack([ex + 24 * u, ey + 8 * (1 - u ** 2)], 1), 7 * (1 - u ** 2) ** 0.5 + 1.5))
+        for j in (-1, 0, 1):
+            goiva(fino, (ex + j * 12, ey + 6 + 2 * (j == 0)), (ex + j * 15, ey + 18), 4)
+    else:               # olho bolinha com brilho e arco por cima (como o cogumelo)
+        disco(fino, (ex, ey), 9)
+        u = np.linspace(-1, 1, 30)
+        poli(fino, fita(np.stack([ex + 22 * u, ey - 4 - 16 * (1 - u ** 2) ** 0.8], 1), 5 * (1 - u ** 2) ** 0.4 + 1))
+pinta(fino, PRETO, espelha=False, sig=1.1)
+if ROSTO == "C":
+    bri = nova()
+    for sx in (-1, 1):
+        disco(bri, (HX + sx * 38 + 3, HY - 15), 2.6)
+    pinta(bri, AMARELO, espelha=False, sig=0.9)
+boch = nova()
+for sx in (-1, 1):
+    disco(boch, (HX + sx * 58, HY + 20), 13)
+pinta(boch, VERMELHO, espelha=False, sig=1.1)
+# nariz pequeno e sorriso aberto
 nb = nova()
-goiva(nb, (HX - 1, HY - 6), (HX - 5, HY + 20), 6, curva=0.1)
-cv2.ellipse(nb, tuple(Q((HX - 2, HY + 25))), (int(12 * Z), int(6 * Z)), 0, 0, 360, 255, -1)
+goiva(nb, (HX + 2, HY + 4), (HX - 6, HY + 22), 6, curva=0.25)
 pinta(nb, PRETO, espelha=False, sig=1.1)
 boca = nova()
 u = np.linspace(-1, 1, 60)
-poli(boca, np.r_[np.stack([HX + 38 * u, HY + 46 - 13 * u ** 2], 1),
-                 np.stack([HX + 38 * u, HY + 48 + 16 * (1 - u ** 2) ** 0.8 - 11 * u ** 2], 1)[::-1]])
-pinta(boca, PRETO, sig=1.1)
-labio = nova(); cv2.ellipse(labio, tuple(Q((HX, HY + 62))), (int(16 * Z), int(7 * Z)), 0, 180, 360, 255, -1)
-pinta(labio, VERMELHO, sig=1.0)
+poli(boca, np.r_[np.stack([HX + 40 * u, HY + 40 - 8 * u ** 2], 1),
+                 np.stack([HX + 40 * u, HY + 41 + 28 * (1 - u ** 2) ** 0.9 - 8 * u ** 2], 1)[::-1]])
+dboca = pinta(boca, PRETO, sig=1.1)
+labio = nova(); cv2.ellipse(labio, tuple(Q((HX, HY + 66))), (int(20 * Z), int(11 * Z)), 0, 180, 360, 255, -1)
+img[dboca & t.aspero(treme(labio), 1.0, 0.2)] = VERMELHO
 
 # ——— gaivotas amarelas sobre o mar ———
 gai = nova()
