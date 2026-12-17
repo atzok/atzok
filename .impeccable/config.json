@@ -54,6 +54,15 @@
         ],
         "createdAt": "2026-12-07T16:59:00.138Z",
         "reason": "assistant triage: texto.html is only the type layer of a poster; the rows are a ruled list (top rules only, no side borders), text sits 12px under each rule and 8px over the next on uppercase type; the colored boxes are drawn later in desenha.py with their own inset. Checked in the rendered 1080x1920 preview"
+      },
+      {
+        "rule": "low-contrast",
+        "value": "*",
+        "files": [
+          "posts/agenda-sol/texto.html"
+        ],
+        "createdAt": "2026-12-17T16:50:00.000Z",
+        "reason": "assistant triage: texto.html is only the type layer of a poster; the yellow .aberta line (#f6d36a) sits on a red ink band (#d2401b) drawn later in desenha.py, so the file scan sees it on the transparent/yellow page. Checked in the rendered 1080x1920 agenda-sol.png"
       }
     ]
   }

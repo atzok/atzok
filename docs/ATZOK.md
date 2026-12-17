@@ -91,18 +91,19 @@ Textos do Caio (2026-12-01), usados no press kit:
 
 Lista do press kit 2026 (revisada pelo Caio em 2026-12-01): VOODOOHOP, Mamba Negra, Veludo Festival, Casa Torta, Galpão Quina, Virada Cultural, Universo Paralelo, Metanol FM, Caldo, SP na Rua, Caracol Bar. Saíram da lista: Na Manteiga e Luci Bar.
 
-## Agenda (atualizada em 2026-12-07)
+## Agenda (atualizada em 2026-12-17)
 
 | Data | Evento | Formato |
 |---|---|---|
 | 5 dez | Ferve (já foi; nas peças, fica riscada) | |
-| 9 dez | Rádio Veneno Live | |
-| 12 dez | Luci Bar | Long set (mudou de 9 para 12 dez, aviso do Caio em 2026-12-07) |
-| 18 dez | Lhama Takeover no Carmem | Hanky Panky |
-| 27 dez | Universo Paralelo | Chillout Stage |
-| 11 jan | Festa no Barco, Lhama Bookings | |
+| 9 dez | Rádio Veneno Live (já foi; riscada) | |
+| 15 dez | Luci Bar (já foi; riscada) | Long set (mudou de 9 para 12 e depois para 15 dez, avisos do Caio em 2026-12-07 e 2026-12-17) |
+| 27 dez | Universo Paralello | Chillout Stage |
+| 11 jan | Festa no Barco, Lhama Bookings | Itacaré, Bahia |
 
 **Agenda aberta na Bahia de 2 a 14 de janeiro** (o Caio pediu sem "sul").
+
+Cancelado: 18 dez, Lhama Takeover no Carmem (Hanky Panky). Saiu das peças e do site.
 
 Saíram da agenda anterior: 4 dez (Hanky Panky, local a anunciar) e "11 jan Bahia, local a anunciar" (virou a Festa no Barco).
 
@@ -312,3 +313,7 @@ Estilo aprovado para posts (v2): foto real, cards brancos, caixa alta condensada
 - Paul!sta: o Caio confirmou 92 BPM e pediu o trecho de 2:00 a 3:00 (ficou 2:00–2:57, 22 compassos). Virada usada em 2:15 (maior mudança do trecho: o grave cresce e os médios abrem). Curiosidades do Caio: 01 "as faixas seguem a viagem do Centro à Vila Sônia, o caminho de volta do Ätzøk"; 02 "scratches e vocais sampleados de Quasimoto, “Jazz Cats Pt. 1”"; 03 "a flauta foi o último elemento a entrar na track, o tempero final" (entra 8 compassos depois da virada). Fato confirmado: o álbum L4 / Amarela é a viagem de volta do Centro à Vila Sônia pela Linha 4. Neste vídeo os rótulos dizem "Até a virada / Virada" (não há respiro no trecho) e as notas numeram sem pular.
 - Paul!sta renderizado: `videos/raio-x-l4-paulista/renders/raio-x-l4-paulista-reels.mp4` (1080×1920, 1 min, com som, 11,7 MB) e `-previa.mp4` (720p, 3,8 MB). Os vídeos ficam fora do Git.
 - Paul!sta: o Caio mudou a ordem das curiosidades: 01 scratches de Quasimoto (começo), 02 flauta (na virada, 2:15), 03 caminho do Centro à Vila Sônia (último quarto do vídeo, ~43 s). Neste projeto a 4ª posição de nota passou a ser 75% da duração do trecho.
+
+### 2026-12-17
+- Agenda mudou: Luci Bar foi no dia 15.12 (não 12.12) e já aconteceu; o Lhama Takeover no Carmem (18.12) foi cancelado e sai de tudo; a Festa no Barco (11.01, Lhama) é em Itacaré, Bahia. Ficam riscadas Ferve, Rádio Veneno e Luci Bar. Site atualizado (`site/index.html` e a prévia publicada).
+- Agenda nova "do sol" (refs do Caio: sóis com rosto em vermelho sobre papel amarelo picotado de cartela, sol em espiral à mão, pôster folk "Stay Warm" com sol laranja sobre verde-oliva; a ref do Om em chamas ficou de fora). Desenho original: cartela de papel amarelo que esquenta para laranja nas bordas, borda de selo picotada e picote em grade, sobre fundo verde-oliva; sol com rosto em tinta vermelha (16 raios em chama ondulada com fenda de papel, pálpebras pesadas, bochechas pontilhadas, boca em dois gomos, anel pontilhado), poucas estrelinhas de 4 pontas, wordmark em vermelho, "Agenda" em Fraunces 900, lista com fios marrons e riscos vermelhos à mão nas datas que já foram, faixa vermelha "Agenda aberta · Bahia 02—14.01". Usa a textura de `posts/agenda-xerox/xerox.py`. Arquivos: `posts/agenda-sol/` (`texto.html` = tipografia, `desenha.py` = ilustração e textura, `agenda-sol.png`). Estático enviado para avaliação; animar só depois do ok.

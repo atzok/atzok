@@ -158,6 +158,7 @@ Ninguém começa do zero. Antes de propor, olhar o que já existe.
 | Carrosséis "Rumo ao UP" v2 (4 posts de 6 cards: foto real, card branco, caixa alta com tarja vermelha, rabiscos) | `posts/rumo-ao-up/out-v2/` |
 | Site v2 (feito, esperando a opinião dele) | `site/` |
 | Agenda dez/jan em estilo xerox/riso, "templo do som" (estática e loop animado de 40 s). Amada pelo Caio em 2026-12-07 | `posts/agenda-xerox/` |
+| Agenda "do sol" (cartela de papel amarelo picotado, sol com rosto em vermelho, fundo verde-oliva). Estático enviado em 2026-12-17, aguardando avaliação | `posts/agenda-sol/` |
 
 **Reprovado: não repetir**
 - RAIO-X com disco e cobra andando, frases demais nos painéis, grão, textura "rusty", manchas. O layout do L4 foi aprovado com grão; pela regra nova o grão sai **(a confirmar)**.
@@ -179,17 +180,18 @@ Lição que vale para tudo: uma ideia por peça.
 - Custo de hospedagem e domínio do site: não informado.
 - Cachê: não informado.
 
-**Datas fixas** (agenda de 2026-11-30; hoje é 03.12)
+**Datas fixas** (agenda atualizada em 2026-12-17)
 
 | Data | Evento | Formato |
 |---|---|---|
-| 05.12 | Ferve | Não informado |
-| 09.12 | Rádio Veneno Live | Não informado |
-| 09.12 | Luci Bar | Long set |
-| 18.12 | Lhama Takeover no Carmem | Hanky Panky |
+| 05.12 | Ferve (já foi) | Não informado |
+| 09.12 | Rádio Veneno Live (já foi) | Não informado |
+| 15.12 | Luci Bar (já foi; mudou de 09.12 para 12.12 e depois 15.12) | Long set |
 | 27.12 | Universo Paralello, Chillout Stage (BA) | Chillout |
 | 02 a 14.01 | Agenda aberta na Bahia ("sem Sul", pedido do Caio) | |
-| 11.01 | Festa no Barco, Lhama Bookings | Não informado |
+| 11.01 | Festa no Barco, Lhama Bookings, Itacaré (BA) | Não informado |
+
+Cancelado: 18.12, Lhama Takeover no Carmem (Hanky Panky).
 
 Dados do UP tirados do template oficial, ainda **(a confirmar)**: 19ª edição, de 27.12.2026 a 04.01.2027, Praia de Pratigi (BA).
 

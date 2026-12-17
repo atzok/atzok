@@ -1746,9 +1746,9 @@
     "semantic_hash": ""
   },
   ".impeccable/config.json": {
-    "mtime": 1796662740.139199,
-    "seen": 1796814783.8124301,
-    "ast_hash": "3eb0b7cba59768fbf8e5bb86dad78b74",
+    "mtime": 1797525656.6373181,
+    "seen": 1797525673.0271986,
+    "ast_hash": "0ab5fda0c2317f37d3f28bed895e381e",
     "semantic_hash": ""
   },
   "skills-lock.json": {
@@ -5526,9 +5526,9 @@
     "semantic_hash": ""
   },
   "docs/ATZOK.md": {
-    "mtime": 1796814746.043719,
-    "seen": 1796814783.8136823,
-    "ast_hash": "96892b272ea5906b0c4748c01364c1eb",
+    "mtime": 1797525647.6633253,
+    "seen": 1797525673.028083,
+    "ast_hash": "5fc62c86cb71714aa736363a95a95f96",
     "semantic_hash": ""
   },
   "docs/figma-design-system-rules.md": {
@@ -5538,9 +5538,9 @@
     "semantic_hash": ""
   },
   "site/index.html": {
-    "mtime": 1796669369.3293135,
-    "seen": 1796814783.8137176,
-    "ast_hash": "36a14b03f3bfeee5a29da288d3654238",
+    "mtime": 1797525628.9800296,
+    "seen": 1797525673.0281117,
+    "ast_hash": "68c1c514635fdd99576e6cc9c2765384",
     "semantic_hash": ""
   },
   "videos/apresentacao/AGENTS.md": {
@@ -8172,9 +8172,9 @@
     "semantic_hash": ""
   },
   "trabalhos/atzok/01-briefing.md": {
-    "mtime": 1796685629.0624392,
-    "seen": 1796814783.8137224,
-    "ast_hash": "6365db520fab846799b0f4148aa6e423",
+    "mtime": 1797525656.6301541,
+    "seen": 1797525673.0281143,
+    "ast_hash": "e27ed237c0357f5e2674273f5f27bc33",
     "semantic_hash": ""
   },
   "posts/agenda-xerox/anima.py": {
@@ -8225,12 +8225,6 @@
     "ast_hash": "79be1c79c23718241a0df34940e5d646",
     "semantic_hash": ""
   },
-  "videos/raio-x-l4-paulista/.hyperframes/video-state.json": {
-    "mtime": 1796814722.1187947,
-    "seen": 1796814783.8125408,
-    "ast_hash": "156bded2c2ee28f84069806a7668c512",
-    "semantic_hash": ""
-  },
   "videos/raio-x-l4-paulista/hyperframes.json": {
     "mtime": 1796814670.5974798,
     "seen": 1796814783.8125424,
@@ -8256,15 +8250,15 @@
     "semantic_hash": ""
   },
   "videos/raio-x-l4-paulista/compositions/painel.html": {
-    "mtime": 1796814685.427989,
-    "seen": 1796814783.813754,
-    "ast_hash": "33e0681271adf8fce82393fc8e777f7a",
+    "mtime": 1796817482.539093,
+    "seen": 1797525673.0281398,
+    "ast_hash": "a17c7fa2edddb484f806ff333b9c8df5",
     "semantic_hash": ""
   },
   "videos/raio-x-l4-paulista/index.html": {
-    "mtime": 1796814694.6715758,
-    "seen": 1796814783.813756,
-    "ast_hash": "be0624cab19b85832327841a687b9a99",
+    "mtime": 1796817482.5434039,
+    "seen": 1797525673.0281415,
+    "ast_hash": "bbd96cd608d51c380f3593ea1f5ce4a5",
     "semantic_hash": ""
   },
   "posts/agenda-xerox/agenda-xerox-a-v1-v2.jpg": {
@@ -8334,15 +8328,45 @@
     "semantic_hash": ""
   },
   "videos/raio-x-l4-paulista/renders/previa-estatica.jpg": {
-    "mtime": 1796814735.9157605,
-    "seen": 1796814783.8142946,
-    "ast_hash": "8760c65eaf145599b7f3d42b2b123394",
+    "mtime": 1796816944.4857578,
+    "seen": 1797525673.028532,
+    "ast_hash": "257e1e29f6350a591bc5a89bdb27467d",
     "semantic_hash": ""
   },
   "posts/agenda-xerox/agenda-xerox-loop-previa.mp4": {
     "mtime": 1796669855.975719,
     "seen": 1796814783.8143423,
     "ast_hash": "5acec33fbec28128e5ea4d03798cc60b",
+    "semantic_hash": ""
+  },
+  "posts/agenda-sol/caixas.json": {
+    "mtime": 1797525445.0261924,
+    "seen": 1797525673.027201,
+    "ast_hash": "5ce46cc5722a66b377b46b9e21d07425",
+    "semantic_hash": ""
+  },
+  "posts/agenda-sol/desenha.py": {
+    "mtime": 1797525595.5371802,
+    "seen": 1797525673.0272036,
+    "ast_hash": "6335a8a8bc551f0f43f7b905ffd2117d",
+    "semantic_hash": ""
+  },
+  "posts/agenda-sol/texto.html": {
+    "mtime": 1797525444.42412,
+    "seen": 1797525673.0280888,
+    "ast_hash": "8fca7fca8f2601e53dba0804394e0d4b",
+    "semantic_hash": ""
+  },
+  "posts/agenda-sol/agenda-sol.png": {
+    "mtime": 1797525602.426198,
+    "seen": 1797525673.028303,
+    "ast_hash": "e042cffc5b95206bcee8c46e41f143eb",
+    "semantic_hash": ""
+  },
+  "posts/agenda-sol/texto.png": {
+    "mtime": 1797525445.0181923,
+    "seen": 1797525673.028304,
+    "ast_hash": "caf953e11edb8987ffd30585e5ee5973",
     "semantic_hash": ""
   },
   "site/package-lock.json": {
