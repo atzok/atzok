@@ -33,3 +33,4 @@ As operações administrativas e financeiras passam pela Matuzza (adm/financeiro
 - [Gasto artístico mar–nov 2026](financeiro-artistico-2026.md)
 - [Reuniões de tráfego e campanhas, 08/12](reunioes/2026-12-08-trafego.md)
 - Apresentação de fim de ano: https://claude.ai/artifact/JvwP7ABzhTa6SCkuJebeaP
+- [Apresentação de fechamento 2026](apresentacao-fechamento-2026.md): deck em ganchos, com o digital da retrospectiva
