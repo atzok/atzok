@@ -98,8 +98,8 @@ Lista do press kit 2026 (revisada pelo Caio em 2026-12-01): VOODOOHOP, Mamba Neg
 | 5 dez | Ferve (já foi; nas peças, fica riscada) | |
 | 9 dez | Rádio Veneno Live (já foi; riscada) | |
 | 15 dez | Luci Bar (já foi; riscada) | Long set (mudou de 9 para 12 e depois para 15 dez, avisos do Caio em 2026-12-07 e 2026-12-17) |
-| 27 dez | Universo Paralello | Chillout Stage |
-| 11 jan | Festa no Barco, Lhama Bookings | Itacaré, Bahia |
+| 27 dez | Universo Paralello | Chillout Stage · Praia de Pratigi, BA |
+| 11 jan | Lhama no Barco (Festa no Barco da Lhama Bookings) | Itacaré, Bahia |
 
 **Agenda aberta na Bahia de 2 a 14 de janeiro** (o Caio pediu sem "sul").
 
@@ -317,3 +317,4 @@ Estilo aprovado para posts (v2): foto real, cards brancos, caixa alta condensada
 ### 2026-12-17
 - Agenda mudou: Luci Bar foi no dia 15.12 (não 12.12) e já aconteceu; o Lhama Takeover no Carmem (18.12) foi cancelado e sai de tudo; a Festa no Barco (11.01, Lhama) é em Itacaré, Bahia. Ficam riscadas Ferve, Rádio Veneno e Luci Bar. Site atualizado (`site/index.html` e a prévia publicada).
 - Agenda nova "do sol" (refs do Caio: sóis com rosto em vermelho sobre papel amarelo picotado de cartela, sol em espiral à mão, pôster folk "Stay Warm" com sol laranja sobre verde-oliva; a ref do Om em chamas ficou de fora). Desenho original: cartela de papel amarelo que esquenta para laranja nas bordas, borda de selo picotada e picote em grade, sobre fundo verde-oliva; sol com rosto em tinta vermelha (16 raios em chama ondulada com fenda de papel, pálpebras pesadas, bochechas pontilhadas, boca em dois gomos, anel pontilhado), poucas estrelinhas de 4 pontas, wordmark em vermelho, "Agenda" em Fraunces 900, lista com fios marrons e riscos vermelhos à mão nas datas que já foram, faixa vermelha "Agenda aberta · Bahia 02—14.01". Usa a textura de `posts/agenda-xerox/xerox.py`. Arquivos: `posts/agenda-sol/` (`texto.html` = tipografia, `desenha.py` = ilustração e textura, `agenda-sol.png`). Estático enviado para avaliação; animar só depois do ok.
+- Agenda do sol v2 (o Caio não gostou muito da v1): tirou a borda de selo picotada (agora corte reto com cantos gastos) e o sol foi refeito perto das cartelas: coroa vermelha cheia, 16 labaredas em onda (S) com rasgo de papel dentro e labaredas finas entre elas, rosto claro em negativo (olhos pesados com fresta, nariz com traço de sombra, boca cheia), sem anel pontilhado e sem estrelinhas; um corte do picote cruza o rosto como nas cartelas. Texto das datas no formato que o Caio pediu: nome, formato entre parênteses e cidade no fim: "Universo Paralello (chillout) · Pratigi, BA" e "Lhama no Barco · Itacaré, BA" (Rádio Veneno (live) e Luci Bar (long set) no mesmo formato, todos de São Paulo). Site: "Festa no Barco" virou "Lhama no Barco".

@@ -5526,9 +5526,9 @@
     "semantic_hash": ""
   },
   "docs/ATZOK.md": {
-    "mtime": 1797525647.6633253,
-    "seen": 1797525673.028083,
-    "ast_hash": "5fc62c86cb71714aa736363a95a95f96",
+    "mtime": 1797527344.2052245,
+    "seen": 1797527357.2976956,
+    "ast_hash": "33ac844803c148875b93cd717c02a4b7",
     "semantic_hash": ""
   },
   "docs/figma-design-system-rules.md": {
@@ -5538,9 +5538,9 @@
     "semantic_hash": ""
   },
   "site/index.html": {
-    "mtime": 1797525628.9800296,
-    "seen": 1797525673.0281117,
-    "ast_hash": "68c1c514635fdd99576e6cc9c2765384",
+    "mtime": 1797527344.20455,
+    "seen": 1797527357.2977507,
+    "ast_hash": "b97407ddf85172ca6b8244aef924eaa7",
     "semantic_hash": ""
   },
   "videos/apresentacao/AGENTS.md": {
@@ -8340,33 +8340,33 @@
     "semantic_hash": ""
   },
   "posts/agenda-sol/caixas.json": {
-    "mtime": 1797525445.0261924,
-    "seen": 1797525673.027201,
+    "mtime": 1797527321.2392216,
+    "seen": 1797527357.2963622,
     "ast_hash": "5ce46cc5722a66b377b46b9e21d07425",
     "semantic_hash": ""
   },
   "posts/agenda-sol/desenha.py": {
-    "mtime": 1797525595.5371802,
-    "seen": 1797525673.0272036,
-    "ast_hash": "6335a8a8bc551f0f43f7b905ffd2117d",
+    "mtime": 1797527321.3110378,
+    "seen": 1797527357.296366,
+    "ast_hash": "18568e5a536a0ea1d50fc044f131cb01",
     "semantic_hash": ""
   },
   "posts/agenda-sol/texto.html": {
-    "mtime": 1797525444.42412,
-    "seen": 1797525673.0280888,
-    "ast_hash": "8fca7fca8f2601e53dba0804394e0d4b",
+    "mtime": 1797527313.5918481,
+    "seen": 1797527357.297707,
+    "ast_hash": "ca18b034eaffc70d3cb1faec95b977cc",
     "semantic_hash": ""
   },
   "posts/agenda-sol/agenda-sol.png": {
-    "mtime": 1797525602.426198,
-    "seen": 1797525673.028303,
-    "ast_hash": "e042cffc5b95206bcee8c46e41f143eb",
+    "mtime": 1797527328.8232217,
+    "seen": 1797527357.2980576,
+    "ast_hash": "5efe3fb2764d3db3d13ab10d33e8964f",
     "semantic_hash": ""
   },
   "posts/agenda-sol/texto.png": {
-    "mtime": 1797525445.0181923,
-    "seen": 1797525673.028304,
-    "ast_hash": "caf953e11edb8987ffd30585e5ee5973",
+    "mtime": 1797527321.2312214,
+    "seen": 1797527357.2980597,
+    "ast_hash": "bb51cc9d361b166bd0baf71036a39c9d",
     "semantic_hash": ""
   },
   "site/package-lock.json": {
