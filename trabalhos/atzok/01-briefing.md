@@ -159,7 +159,7 @@ Ninguém começa do zero. Antes de propor, olhar o que já existe.
 | Site v2 (feito, esperando a opinião dele) | `site/` |
 | Agenda dez/jan em estilo xerox/riso, "templo do som" (estática e loop animado de 40 s). Amada pelo Caio em 2026-12-07 | `posts/agenda-xerox/` |
 | Agenda "gravura", coqueiro do som em cartão preto (refs de cartas em linóleo). Rosto D aprovado e animado em loop de 122 BPM (31,5 s) em 2026-12-17 | `posts/agenda-lino/` |
-| Série ÄTZØK UNRELEASED: vídeo psicodélico (estilo A, marmorizado em gravura + tag) que reage às frequências; #001 Trip Hopped (Gravura) e #002 Trip Hopped pt. 2 (Noite) em avaliação; 6 paletas | `videos/trip-hopped/` |
+| Série ÄTZØK UNRELEASED: vídeo psicodélico (estilo A, marmorizado em gravura + tag) que reage às frequências; #001 Trip Hopped (Gravura) e #002 Trip Hopped pt. 2 (Noite) aprovados em 2026-12-18; 6 paletas | `videos/trip-hopped/` |
 
 **Reprovado: não repetir**
 - RAIO-X com disco e cobra andando, frases demais nos painéis, grão, textura "rusty", manchas. O layout do L4 foi aprovado com grão; pela regra nova o grão sai **(a confirmar)**.

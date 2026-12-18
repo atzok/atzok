@@ -172,7 +172,7 @@ Ideia do Caio: uma série de episódios com faixas inéditas dele, título "ÄTZ
 - Texto (área segura do Reels): "ÄTZØK UNRELEASED" (Space Mono 700), "#00N" grande (Fraunces 900, na tinta de destaque), nome da faixa (Fraunces 900), cada um numa tarja do corte com borda de goiva.
 - Formato: 1080×1920, 30 fps, 1 min, com o som (faixa própria), volume acertado só no ganho para -14 LUFS e o fim descendo em 2,5 s. Prévia 720p para o app.
 - Paletas (`videos/trip-hopped/paletas.jpg`, em `psico.py`): Gravura, Maré, Ferrugem, Ácido, Noite, Mate. Mesma estrutura em todas (4 tintas + corte + papel), por isso conversam como série.
-- Episódios: #001 Trip Hopped (Gravura), #002 Trip Hopped pt. 2 (Noite). Primeiro minuto de cada demo.
+- Episódios: #001 Trip Hopped (Gravura), #002 Trip Hopped pt. 2 (Noite). Primeiro minuto de cada demo. Aprovados pelo Caio em 2026-12-18 ("gosto").
 - Novo episódio: criar `episodios/NNN.json` (n, faixa, início, duração, paleta, destaque) e rodar `python3 episodio.py episodios/NNN.json AUDIO --previa`.
 
 ## Padrão RAIO-X (fixado a partir da Kitchen v3, vale para todo vídeo de faixa)
@@ -213,7 +213,7 @@ Estilo aprovado para posts (v2): foto real, cards brancos, caixa alta condensada
 | Vídeo vertical de apresentação (60 s, 1080×1920, HyperFrames) | `videos/apresentacao/` | Cenas prontas, narração feminina pt-BR sincronizada |
 | Roteiro da narração | `videos/apresentacao/narracao.txt` | Grafia fonética para TTS |
 | Regras de design | `docs/figma-design-system-rules.md` | |
-| Série ÄTZØK UNRELEASED (vídeo psicodélico que reage às frequências, 1 min por faixa inédita) | `videos/trip-hopped/` (`episodio.py` + `episodios/NNN.json`; motor em `analisa.py` + `psico.py`; paletas em `paletas.jpg`) | #001 Trip Hopped e #002 Trip Hopped pt. 2 renderizados para avaliação |
+| Série ÄTZØK UNRELEASED (vídeo psicodélico que reage às frequências, 1 min por faixa inédita) | `videos/trip-hopped/` (`episodio.py` + `episodios/NNN.json`; motor em `analisa.py` + `psico.py`; paletas em `paletas.jpg`) | #001 Trip Hopped e #002 Trip Hopped pt. 2 aprovados (2026-12-18); alta em `episodios/*.mp4` (fora do Git), prévias de 8 MB |
 | Press kit 2026 (7 páginas 1920×1080, PDF, fotos P&B) | `posts/presskit-2026/` | v2 pronta; versão leve no Drive, pasta "ÄTZØK - PRESS KIT" |
 
 ## Diário
@@ -341,3 +341,4 @@ Estilo aprovado para posts (v2): foto real, cards brancos, caixa alta condensada
 ### 2026-12-18
 - O Caio pediu um vídeo psicodélico com a Trip Hopped, "com reação às frequências sonoras". O arquivo da faixa não está aqui nem no Drive (pedido de volta ao Caio). Motor feito em `videos/trip-hopped/`: `analisa.py` tira do áudio, quadro a quadro, a energia de 5 bandas (sub, grave, médio-grave, médio, agudo), as batidas (pelo ataque no grave, então segue a quebrada do breakbeat) e um espectro de 48 faixas; `psico.py` faz uma gravura psicodélica: um campo com realimentação (cada quadro é o anterior empurrado para fora, girado e ondulado) pintado em faixas chapadas com as 4 tintas da agenda gravura separadas por cortes pretos, borda de goiva e falhas brancas. Começa no cartão preto e floresce com a música. Grave e bumbo empurram os anéis e apertam as faixas, médio-grave ondula e torce, médio gira, agudo arranha as bordas. Três estilos de teste (15 s cada, com a Kitchen no lugar da faixa, `videos/trip-hopped/estilos-teste.mp4`): A marmorizado (óleo, sem centro), B coqueiro (a cabeça de caixa de som com o rosto D em transe soltando os anéis, pisca a cada ~6 s), C caleidoscópio do espectro com o logo. Primeiros testes corrigidos antes de mandar: bordas chuviscadas, bolas nos emissores (o Caio não gosta de bolhas), faixas muito finas. Aguardando a faixa e a escolha.
 - Caio escolheu o estilo A (marmorizado) e pediu juntar com a tag dele; definiu a série "ÄTZØK UNRELEASED" (#001, #002…, uma paleta por episódio) e mandou a pasta de demos no Drive com Trip Hopped 1 e 2 (a transcrição de voz escreveu "WhatsApp" no lugar de Ätzøk). Feito: tag no centro soltando anéis (emissor = casco convexo da tag, para os escorridos não virarem rachaduras), contorno duro na tag, tarjas de texto, 6 paletas (`paletas.jpg`), #001 em Gravura e #002 em Noite, 1 min cada com áudio.
+- #001 e #002 da UNRELEASED aprovados pelo Caio ("gosto"). Prévias com 8 MB (540×960, duas passadas); as versões em alta têm ~110 MB cada, porque a tela inteira se mexe com borda nítida. Falta combinar como levar a alta para o celular dele.
