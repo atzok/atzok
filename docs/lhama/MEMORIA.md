@@ -328,6 +328,8 @@ As três variações:
 - **Lição:** quando a arte vem pronta e "chapada" (sem camadas), evitar recortar personagens; preferir animar o fundo ou pedir as camadas (PSD).
 
 - **Letterings do line-up (2026-12-18):** a usuária montou a arte da festa no barco e pediu o line-up no mesmo lettering do "FESTA NO BARCO!", em PNG transparente pra aplicar ela mesma. A fonte original não existe, então a base é a **Bagel Fat One** (OFL), condensada a 86 %, com kerning, cantos arredondados e contorno rosa `#EC40B6` sobre amarelo `#F6E85C`. Gerada em dobro e reduzida. Os nomes: ARTHUR ROOTS, ÄTZØK, PHONO KUSH, RE-SURGE, PLANTASY e DIZA. Arquivos e script (`bubble.py`) em `flyers/lhama-nurio/lineup-letterings/`. **Aprovados** ("ficou certo assim").
+  - **v2 "menos bolha" (2026-12-18):** depois pediram mais fidelidade à referência: a v1 ficou bolhuda demais, e o "FESTA NO BARCO!" tem pontas gordinhas e meio mais fino. A v2 parte da **Mochiy Pop One** (OFL) com inflação que varia pela altura: afina no meio (r −8) e incha nas pontas (r +16, curva 2,6). O trema do Ä é feito à parte (bolinhas separadas). Arquivos em `lineup-letterings/v2-menos-bolha/` (PNGs, zip, `groovy.py`, `names_v2.py`). Aguardando retorno.
+  - **Pendente: versão B no estilo "NURIO" verde** (2ª referência: traço anos 70 fluido, U encaracolado, R com perna em curva). A usuária pediu "os dois": a bolha mais fiel e o line-up nesse estilo NURIO.
 
 ## 9. Proposta "Lhama Sessions 2027" (PDF, 2026-12-12)
 - Pasta: `docs/lhama/propostas/lhama-sessions-2027/`. `proposta.html` vira PDF com `node render.js <pasta-saida>` (Playwright, A4, checa overflow). PDF final no mesmo lugar.
