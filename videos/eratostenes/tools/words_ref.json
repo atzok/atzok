@@ -1,0 +1,698 @@
+[
+{
+"text": "Há",
+"start": 0.0,
+"end": 0.197,
+"id": "w0"
+},
+{
+"text": "2.200",
+"start": 0.313,
+"end": 1.498,
+"id": "w1"
+},
+{
+"text": "anos,",
+"start": 1.672,
+"end": 2.159,
+"id": "w2"
+},
+{
+"text": "um",
+"start": 2.276,
+"end": 2.38,
+"id": "w3"
+},
+{
+"text": "homem",
+"start": 2.415,
+"end": 2.67,
+"id": "w4"
+},
+{
+"text": "mediu",
+"start": 2.694,
+"end": 2.995,
+"id": "w5"
+},
+{
+"text": "o",
+"start": 3.03,
+"end": 3.053,
+"id": "w6"
+},
+{
+"text": "tamanho",
+"start": 3.111,
+"end": 3.506,
+"id": "w7"
+},
+{
+"text": "da",
+"start": 3.541,
+"end": 3.646,
+"id": "w8"
+},
+{
+"text": "Terra",
+"start": 3.727,
+"end": 3.982,
+"id": "w9"
+},
+{
+"text": "usando",
+"start": 4.017,
+"end": 4.331,
+"id": "w10"
+},
+{
+"text": "só",
+"start": 4.389,
+"end": 4.551,
+"id": "w11"
+},
+{
+"text": "uma",
+"start": 4.586,
+"end": 4.737,
+"id": "w12"
+},
+{
+"text": "sombra.",
+"start": 4.818,
+"end": 5.306,
+"id": "w13"
+},
+{
+"text": "Eratóstenes,",
+"start": 5.329,
+"end": 6.269,
+"id": "w14"
+},
+{
+"text": "em",
+"start": 6.293,
+"end": 6.351,
+"id": "w15"
+},
+{
+"text": "Alexandria,",
+"start": 6.397,
+"end": 7.163,
+"id": "w16"
+},
+{
+"text": "ouviu",
+"start": 7.21,
+"end": 7.512,
+"id": "w17"
+},
+{
+"text": "falar",
+"start": 7.581,
+"end": 7.918,
+"id": "w18"
+},
+{
+"text": "de",
+"start": 7.964,
+"end": 8.046,
+"id": "w19"
+},
+{
+"text": "um",
+"start": 8.081,
+"end": 8.139,
+"id": "w20"
+},
+{
+"text": "poço",
+"start": 8.231,
+"end": 8.568,
+"id": "w21"
+},
+{
+"text": "em",
+"start": 8.591,
+"end": 8.649,
+"id": "w22"
+},
+{
+"text": "Siena,",
+"start": 8.731,
+"end": 9.195,
+"id": "w23"
+},
+{
+"text": "no",
+"start": 9.218,
+"end": 9.323,
+"id": "w24"
+},
+{
+"text": "sul",
+"start": 9.392,
+"end": 9.636,
+"id": "w25"
+},
+{
+"text": "do",
+"start": 9.671,
+"end": 9.741,
+"id": "w26"
+},
+{
+"text": "Egito:",
+"start": 9.776,
+"end": 10.205,
+"id": "w27"
+},
+{
+"text": "ao",
+"start": 10.263,
+"end": 10.379,
+"id": "w28"
+},
+{
+"text": "meio-dia",
+"start": 10.426,
+"end": 10.82,
+"id": "w29"
+},
+{
+"text": "do",
+"start": 10.879,
+"end": 10.96,
+"id": "w30"
+},
+{
+"text": "solstício,",
+"start": 11.018,
+"end": 11.773,
+"id": "w31"
+},
+{
+"text": "o",
+"start": 11.819,
+"end": 11.935,
+"id": "w32"
+},
+{
+"text": "Sol",
+"start": 12.005,
+"end": 12.19,
+"id": "w33"
+},
+{
+"text": "iluminava",
+"start": 12.214,
+"end": 12.771,
+"id": "w34"
+},
+{
+"text": "o",
+"start": 12.794,
+"end": 12.817,
+"id": "w35"
+},
+{
+"text": "fundo.",
+"start": 12.899,
+"end": 13.317,
+"id": "w36"
+},
+{
+"text": "Nenhuma",
+"start": 13.351,
+"end": 13.746,
+"id": "w37"
+},
+{
+"text": "sombra.",
+"start": 13.827,
+"end": 14.257,
+"id": "w38"
+},
+{
+"text": "No",
+"start": 14.292,
+"end": 14.385,
+"id": "w39"
+},
+{
+"text": "mesmo",
+"start": 14.443,
+"end": 14.745,
+"id": "w40"
+},
+{
+"text": "dia",
+"start": 14.803,
+"end": 15.012,
+"id": "w41"
+},
+{
+"text": "e",
+"start": 15.035,
+"end": 15.128,
+"id": "w42"
+},
+{
+"text": "hora,",
+"start": 15.151,
+"end": 15.43,
+"id": "w43"
+},
+{
+"text": "em",
+"start": 15.476,
+"end": 15.557,
+"id": "w44"
+},
+{
+"text": "Alexandria,",
+"start": 15.604,
+"end": 16.37,
+"id": "w45"
+},
+{
+"text": "uma",
+"start": 16.417,
+"end": 16.614,
+"id": "w46"
+},
+{
+"text": "vara",
+"start": 16.672,
+"end": 16.893,
+"id": "w47"
+},
+{
+"text": "fazia",
+"start": 16.951,
+"end": 17.345,
+"id": "w48"
+},
+{
+"text": "uma",
+"start": 17.369,
+"end": 17.543,
+"id": "w49"
+},
+{
+"text": "sombra",
+"start": 17.612,
+"end": 18.019,
+"id": "w50"
+},
+{
+"text": "de",
+"start": 18.065,
+"end": 18.158,
+"id": "w51"
+},
+{
+"text": "sete",
+"start": 18.228,
+"end": 18.634,
+"id": "w52"
+},
+{
+"text": "graus.",
+"start": 18.692,
+"end": 19.099,
+"id": "w53"
+},
+{
+"text": "Sete",
+"start": 19.157,
+"end": 19.517,
+"id": "w54"
+},
+{
+"text": "graus",
+"start": 19.575,
+"end": 19.853,
+"id": "w55"
+},
+{
+"text": "é",
+"start": 19.9,
+"end": 19.934,
+"id": "w56"
+},
+{
+"text": "um",
+"start": 19.981,
+"end": 20.027,
+"id": "w57"
+},
+{
+"text": "cinquenta",
+"start": 20.074,
+"end": 20.608,
+"id": "w58"
+},
+{
+"text": "avos",
+"start": 20.666,
+"end": 20.933,
+"id": "w59"
+},
+{
+"text": "de",
+"start": 20.991,
+"end": 21.049,
+"id": "w60"
+},
+{
+"text": "um",
+"start": 21.095,
+"end": 21.154,
+"id": "w61"
+},
+{
+"text": "círculo.",
+"start": 21.212,
+"end": 21.711,
+"id": "w62"
+},
+{
+"text": "A",
+"start": 21.746,
+"end": 21.815,
+"id": "w63"
+},
+{
+"text": "distância",
+"start": 21.897,
+"end": 22.465,
+"id": "w64"
+},
+{
+"text": "entre",
+"start": 22.523,
+"end": 22.756,
+"id": "w65"
+},
+{
+"text": "as",
+"start": 22.779,
+"end": 22.837,
+"id": "w66"
+},
+{
+"text": "duas",
+"start": 22.895,
+"end": 23.139,
+"id": "w67"
+},
+{
+"text": "cidades:",
+"start": 23.162,
+"end": 23.777,
+"id": "w68"
+},
+{
+"text": "cinco",
+"start": 23.824,
+"end": 24.16,
+"id": "w69"
+},
+{
+"text": "mil",
+"start": 24.219,
+"end": 24.358,
+"id": "w70"
+},
+{
+"text": "estádios.",
+"start": 24.428,
+"end": 25.101,
+"id": "w71"
+},
+{
+"text": "Vezes",
+"start": 25.136,
+"end": 25.484,
+"id": "w72"
+},
+{
+"text": "cinquenta:",
+"start": 25.507,
+"end": 26.239,
+"id": "w73"
+},
+{
+"text": "duzentos",
+"start": 26.262,
+"end": 26.842,
+"id": "w74"
+},
+{
+"text": "e",
+"start": 26.912,
+"end": 26.935,
+"id": "w75"
+},
+{
+"text": "cinquenta",
+"start": 26.97,
+"end": 27.527,
+"id": "w76"
+},
+{
+"text": "mil.",
+"start": 27.585,
+"end": 27.794,
+"id": "w77"
+},
+{
+"text": "Dependendo",
+"start": 27.818,
+"end": 28.34,
+"id": "w78"
+},
+{
+"text": "do",
+"start": 28.398,
+"end": 28.468,
+"id": "w79"
+},
+{
+"text": "estádio",
+"start": 28.526,
+"end": 28.956,
+"id": "w80"
+},
+{
+"text": "que",
+"start": 29.002,
+"end": 29.095,
+"id": "w81"
+},
+{
+"text": "ele",
+"start": 29.118,
+"end": 29.246,
+"id": "w82"
+},
+{
+"text": "usou,",
+"start": 29.269,
+"end": 29.641,
+"id": "w83"
+},
+{
+"text": "chegou",
+"start": 29.675,
+"end": 30.012,
+"id": "w84"
+},
+{
+"text": "muito",
+"start": 30.059,
+"end": 30.36,
+"id": "w85"
+},
+{
+"text": "perto",
+"start": 30.418,
+"end": 30.72,
+"id": "w86"
+},
+{
+"text": "dos",
+"start": 30.778,
+"end": 30.906,
+"id": "w87"
+},
+{
+"text": "quarenta",
+"start": 30.976,
+"end": 31.336,
+"id": "w88"
+},
+{
+"text": "mil",
+"start": 31.394,
+"end": 31.51,
+"id": "w89"
+},
+{
+"text": "quilômetros",
+"start": 31.545,
+"end": 32.032,
+"id": "w90"
+},
+{
+"text": "de",
+"start": 32.079,
+"end": 32.137,
+"id": "w91"
+},
+{
+"text": "hoje.",
+"start": 32.16,
+"end": 32.45,
+"id": "w92"
+},
+{
+"text": "Parte",
+"start": 32.497,
+"end": 32.81,
+"id": "w93"
+},
+{
+"text": "dois",
+"start": 32.857,
+"end": 33.031,
+"id": "w94"
+},
+{
+"text": "amanhã:",
+"start": 33.089,
+"end": 33.507,
+"id": "w95"
+},
+{
+"text": "o",
+"start": 33.553,
+"end": 33.6,
+"id": "w96"
+},
+{
+"text": "erro",
+"start": 33.681,
+"end": 33.843,
+"id": "w97"
+},
+{
+"text": "de",
+"start": 33.89,
+"end": 33.96,
+"id": "w98"
+},
+{
+"text": "conta",
+"start": 34.029,
+"end": 34.273,
+"id": "w99"
+},
+{
+"text": "que",
+"start": 34.308,
+"end": 34.377,
+"id": "w100"
+},
+{
+"text": "fez",
+"start": 34.401,
+"end": 34.575,
+"id": "w101"
+},
+{
+"text": "Colombo",
+"start": 34.645,
+"end": 35.039,
+"id": "w102"
+},
+{
+"text": "achar",
+"start": 35.074,
+"end": 35.329,
+"id": "w103"
+},
+{
+"text": "que",
+"start": 35.399,
+"end": 35.504,
+"id": "w104"
+},
+{
+"text": "a",
+"start": 35.55,
+"end": 35.573,
+"id": "w105"
+},
+{
+"text": "Ásia",
+"start": 35.666,
+"end": 36.003,
+"id": "w106"
+},
+{
+"text": "era",
+"start": 36.119,
+"end": 36.328,
+"id": "w107"
+},
+{
+"text": "logo",
+"start": 36.374,
+"end": 36.607,
+"id": "w108"
+},
+{
+"text": "ali.",
+"start": 36.641,
+"end": 36.85,
+"id": "w109"
+},
+{
+"text": "Segue",
+"start": 36.897,
+"end": 37.175,
+"id": "w110"
+},
+{
+"text": "o",
+"start": 37.199,
+"end": 37.222,
+"id": "w111"
+},
+{
+"text": "canal",
+"start": 37.257,
+"end": 37.489,
+"id": "w112"
+},
+{
+"text": "pra",
+"start": 37.524,
+"end": 37.651,
+"id": "w113"
+},
+{
+"text": "não",
+"start": 37.698,
+"end": 37.791,
+"id": "w114"
+},
+{
+"text": "perder.",
+"start": 37.837,
+"end": 38.267,
+"id": "w115"
+}
+]

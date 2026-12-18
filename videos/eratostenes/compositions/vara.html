@@ -21,7 +21,7 @@
     #va-50t { top: 990px; font-size: 76px; }
   </style>
   <div id="root" data-composition-id="vara" data-width="1080" data-height="1920">
-    <div id="va-w" class="full clip" data-start="0" data-duration="7.46" data-track-index="1">
+    <div id="va-w" class="full clip" data-start="0.0" data-duration="8.296" data-track-index="1">
       <svg id="va-svg" viewBox="0 0 1080 1920"><defs>
         <linearGradient id="va-ceu" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2a6fa8"/><stop offset="1" stop-color="#e9c98f"/></linearGradient>
         <linearGradient id="va-terra" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8a6a43"/><stop offset="1" stop-color="#3b2b1a"/></linearGradient></defs>
@@ -34,25 +34,25 @@
         <g id="va-pie"><circle cx="540" cy="720" r="250" fill="rgba(10,9,8,.8)" stroke="#fff" stroke-width="6"/>
           <path d="M 540 720 L 540 470 A 250 250 0 0 1 571.3 472.0 Z" fill="#FFD400"/></g>
       </svg></div>
-    <div id="va-lbl" class="lbl clip" data-start="0.3" data-duration="4.5" data-track-index="9"><i id="va-lbl-i"></i><b>ALEXANDRIA</b><span>MESMO DIA, MESMA HORA</span></div>
-    <div id="va-7" class="clip" data-start="3.9" data-duration="1.3" data-track-index="2">7°</div>
-    <div id="va-50t" class="big clip" data-start="5.3" data-duration="2.16" data-track-index="3">1/50 DO CÍRCULO</div>
+    <div id="va-lbl" class="lbl clip" data-start="0.32" data-duration="4.95" data-track-index="9"><i id="va-lbl-i"></i><b>ALEXANDRIA</b><span>MESMO DIA, MESMA HORA</span></div>
+    <div id="va-7" class="clip" data-start="4.295" data-duration="1.349" data-track-index="2">7°</div>
+    <div id="va-50t" class="big clip" data-start="5.741" data-duration="2.555" data-track-index="3">1/50 DO CÍRCULO</div>
   </div>
   <script>
     (function () {
       const tl = gsap.timeline({ paused: true });
-      tl.fromTo("#va-svg",{scale:1.0},{scale:1.04,duration:7.46,ease:"none"},0);
-      tl.fromTo("#va-lbl-i",{scaleY:0},{scaleY:1,duration:0.3,ease:"power3.out"},0.32);
-      tl.fromTo("#va-lbl b, #va-lbl span",{opacity:0,x:-14},{opacity:1,x:0,duration:0.3,stagger:0.1,ease:"power3.out"},0.37);
-      tl.fromTo(".va-r",{opacity:0},{opacity:0.6,duration:0.5},0.4);
-      tl.fromTo("#va-vara",{scaleY:0,svgOrigin:"540 1000"},{scaleY:1,duration:0.35,ease:"power3.out"},2.38);
-      tl.fromTo("#va-somb",{scaleX:0,svgOrigin:"540 1000"},{scaleX:1,duration:0.6,ease:"power2.out"},2.68);
-      tl.fromTo("#va-ext",{opacity:0},{opacity:1,duration:0.3},3.3);
-      tl.fromTo("#va-arc",{opacity:0},{opacity:1,duration:0.3},3.85);
-      tl.fromTo("#va-7",{opacity:0,scale:1.4},{opacity:1,scale:1,duration:0.22,ease:"power3.out"},3.94);
-      tl.to("#va-cena",{opacity:0.25,duration:0.3},5.0);
-      tl.fromTo("#va-pie",{opacity:0,scale:0.6,svgOrigin:"540 720"},{opacity:1,scale:1,duration:0.35,ease:"back.out(1.6)"},5.05);
-      tl.fromTo("#va-50t",{opacity:0,y:14},{opacity:1,y:0,duration:0.25},5.32);
+      tl.fromTo("#va-svg",{scale:1.0},{scale:1.04,duration:7.46,ease:"none"},0.0);
+      tl.fromTo("#va-lbl-i",{scaleY:0},{scaleY:1,duration:0.3,ease:"power3.out"},0.339);
+      tl.fromTo("#va-lbl b, #va-lbl span",{opacity:0,x:-14},{opacity:1,x:0,duration:0.3,stagger:0.1,ease:"power3.out"},0.387);
+      tl.fromTo(".va-r",{opacity:0},{opacity:0.6,duration:0.5},0.417);
+      tl.fromTo("#va-vara",{scaleY:0,svgOrigin:"540 1000"},{scaleY:1,duration:0.35,ease:"power3.out"},2.741);
+      tl.fromTo("#va-somb",{scaleX:0,svgOrigin:"540 1000"},{scaleX:1,duration:0.6,ease:"power2.out"},3.03);
+      tl.fromTo("#va-ext",{opacity:0},{opacity:1,duration:0.3},3.705);
+      tl.fromTo("#va-arc",{opacity:0},{opacity:1,duration:0.3},4.246);
+      tl.fromTo("#va-7",{opacity:0,scale:1.4},{opacity:1,scale:1,duration:0.22,ease:"power3.out"},4.335);
+      tl.to("#va-cena",{opacity:0.25,duration:0.3},5.478);
+      tl.fromTo("#va-pie",{opacity:0,scale:0.6,svgOrigin:"540 720"},{opacity:1,scale:1,duration:0.35,ease:"back.out(1.6)"},5.519);
+      tl.fromTo("#va-50t",{opacity:0,y:14},{opacity:1,y:0,duration:0.25},5.776);
       window.__timelines["vara"] = tl;
     })();
   </script>

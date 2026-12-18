@@ -24,25 +24,25 @@
     #ma-si { left: 640px; top: 965px; color: #FFD400; }
   </style>
   <div id="root" data-composition-id="mapa" data-width="1080" data-height="1920">
-    <div id="ma-w" class="full clip" data-start="0" data-duration="4.93" data-track-index="1"><img id="ma-img" class="cover" src="assets/img/pharos.jpg" alt="Alexandria e o farol, gravura de Philips Galle, 1572" /><div id="ma-esc"></div>
+    <div id="ma-w" class="full clip" data-start="0.0" data-duration="5.289" data-track-index="1"><img id="ma-img" class="cover" src="assets/img/pharos.jpg" alt="Alexandria e o farol, gravura de Philips Galle, 1572" /><div id="ma-esc"></div>
       <svg id="ma-svg" viewBox="0 0 1080 1920">
         <path id="ma-nilo" d="M 600 1000 C 560 900, 640 820, 590 720 S 520 600, 520 500" fill="none" stroke="#5fa8d3" stroke-width="10" stroke-linecap="round"/>
         <circle id="ma-pa" cx="520" cy="500" r="20" fill="#fff"/><circle id="ma-ps" cx="600" cy="1000" r="22" fill="#FFD400"/></svg></div>
-    <div id="ma-lbl" class="lbl clip" data-start="0.1" data-duration="4.83" data-track-index="9"><i id="ma-lbl-i"></i><b>ERATÓSTENES</b><span>BIBLIOTECA DE ALEXANDRIA · ~240 a.C.</span></div>
-    <div id="ma-al" class="ma-t clip" data-start="1.0" data-duration="3.93" data-track-index="2">ALEXANDRIA</div>
-    <div id="ma-si" class="ma-t clip" data-start="3.35" data-duration="1.58" data-track-index="3">SIENA<small>HOJE, ASSUÃ</small></div>
+    <div id="ma-lbl" class="lbl clip" data-start="0.095" data-duration="5.194" data-track-index="9"><i id="ma-lbl-i"></i><b>ERATÓSTENES</b><span>BIBLIOTECA DE ALEXANDRIA · ~240 a.C.</span></div>
+    <div id="ma-al" class="ma-t clip" data-start="0.953" data-duration="4.336" data-track-index="2">ALEXANDRIA</div>
+    <div id="ma-si" class="ma-t clip" data-start="3.342" data-duration="1.947" data-track-index="3">SIENA<small>HOJE, ASSUÃ</small></div>
   </div>
   <script>
     (function () {
       const tl = gsap.timeline({ paused: true });
-      tl.fromTo("#ma-img",{scale:1.0},{scale:1.08,duration:4.93,ease:"none"},0);
-      tl.fromTo("#ma-lbl-i",{scaleY:0},{scaleY:1,duration:0.3,ease:"power3.out"},0.12);
-      tl.fromTo("#ma-lbl b, #ma-lbl span",{opacity:0,x:-14},{opacity:1,x:0,duration:0.3,stagger:0.1,ease:"power3.out"},0.16999999999999998);
-      tl.fromTo("#ma-pa",{scale:0,svgOrigin:"520 500"},{scale:1,duration:0.3,ease:"back.out(2)"},1.07);
-      tl.fromTo("#ma-al",{opacity:0,x:-12},{opacity:1,x:0,duration:0.25},1.1);
-      tl.fromTo("#ma-nilo",{strokeDasharray:700,strokeDashoffset:700},{strokeDashoffset:0,duration:1.6,ease:"power2.inOut"},1.6);
-      tl.fromTo("#ma-ps",{scale:0,svgOrigin:"600 1000"},{scale:1,duration:0.3,ease:"back.out(2)"},3.4);
-      tl.fromTo("#ma-si",{opacity:0,x:-12},{opacity:1,x:0,duration:0.25},3.42);
+      tl.fromTo("#ma-img",{scale:1.0},{scale:1.08,duration:4.93,ease:"none"},0.0);
+      tl.fromTo("#ma-lbl-i",{scaleY:0},{scaleY:1,duration:0.3,ease:"power3.out"},0.114);
+      tl.fromTo("#ma-lbl b, #ma-lbl span",{opacity:0,x:-14},{opacity:1,x:0,duration:0.3,stagger:0.1,ease:"power3.out"},0.162);
+      tl.fromTo("#ma-pa",{scale:0,svgOrigin:"520 500"},{scale:1,duration:0.3,ease:"back.out(2)"},1.023);
+      tl.fromTo("#ma-al",{opacity:0,x:-12},{opacity:1,x:0,duration:0.25},1.057);
+      tl.fromTo("#ma-nilo",{strokeDasharray:700,strokeDashoffset:700},{strokeDashoffset:0,duration:1.6,ease:"power2.inOut"},1.622);
+      tl.fromTo("#ma-ps",{scale:0,svgOrigin:"600 1000"},{scale:1,duration:0.3,ease:"back.out(2)"},3.388);
+      tl.fromTo("#ma-si",{opacity:0,x:-12},{opacity:1,x:0,duration:0.25},3.414);
       window.__timelines["mapa"] = tl;
     })();
   </script>

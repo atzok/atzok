@@ -5,12 +5,12 @@ Primeiro episódio no formato novo:
 - selo da série na capa;
 - fecha com "Parte 2 amanhã".
 
-Narração: voz **Caio Costa 2** da ElevenLabs (id `wBCO52maBy5k5IuA8AJN`), modelo eleven_multilingual_v2.
+Narração: voz "Ätzøk" da ElevenLabs (id uryfaA1hk373NdUgXjsg), modelo eleven_multilingual_v2, velocidade 1,07. Uma primeira versão com a voz "Caio Costa 2" foi descartada. `tools/cenas.py` converte os tempos escritos para ela (`tools/words_ref.json`) para os tempos da narração atual.
 
 | Versão | Duração | Arquivo |
 |---|---|---|
-| YouTube, com inscreva-se + sino | 41,6 s | `curiosidades_eratostenes_yt.mp4` |
-| Instagram/TikTok | 40 s | `curiosidades_eratostenes.mp4` |
+| YouTube, com inscreva-se + sino | 44,5 s | `curiosidades_eratostenes_yt.mp4` |
+| Instagram/TikTok | 42,9 s | `curiosidades_eratostenes.mp4` |
 
 O áudio está em -14 LUFS.
 

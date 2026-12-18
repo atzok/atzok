@@ -22,8 +22,30 @@ def label_js(id_, at):
     return (f'tl.fromTo("#{id_}-i",{{scaleY:0}},{{scaleY:1,duration:0.3,ease:"power3.out"}},{at});\n'
             f'      tl.fromTo("#{id_} b, #{id_} span",{{opacity:0,x:-14}},{{opacity:1,x:0,duration:0.3,stagger:0.1,ease:"power3.out"}},{at+0.05});')
 
+
+# ---- retiming: os números deste arquivo foram escritos para tools/words_ref.json;
+# write() converte para os tempos de assets/audio/words.json (interpolação por palavra).
+import json, re as _re, bisect
+_OLD = [w["start"] for w in json.load(open(ROOT / "tools/words_ref.json"))]
+_NEW = [w["start"] for w in json.load(open(ROOT / "assets/audio/words.json"))]
+assert len(_OLD) == len(_NEW)
+def W(t):
+    if t <= _OLD[0]: return t
+    if t >= _OLD[-1]: return _NEW[-1] + (t - _OLD[-1])
+    i = bisect.bisect_right(_OLD, t) - 1
+    a, b = _OLD[i], _OLD[i+1]
+    return _NEW[i] + (t - a) * (_NEW[i+1] - _NEW[i]) / (b - a)
+CENA0 = {"gancho": 0, "mapa": 5.33, "poco": 10.26, "vara": 14.29, "conta": 21.75}
+def _retime(cid, html):
+    if cid not in CENA0: return html
+    S = CENA0[cid]; m = lambda t: round(W(S + t) - W(S), 3)
+    html = _re.sub(r'data-start="([\d.]+)" data-duration="([\d.]+)"',
+        lambda g: f'data-start="{m(float(g.group(1)))}" data-duration="{round(m(float(g.group(1))+float(g.group(2))) - m(float(g.group(1))),3)}"', html)
+    html = _re.sub(r'(\}\s*,\s*)([\d.]+)(\s*\)+;)', lambda g: f'{g.group(1)}{m(float(g.group(2)))}{g.group(3)}', html)
+    return html
+
 def write(cid, css, body, js):
-    P.joinpath(cid + ".html").write_text(f"""<template>
+    P.joinpath(cid + ".html").write_text(_retime(cid, f"""<template>
   <style>
 {COMMON}{css}
   </style>
@@ -38,7 +60,7 @@ def write(cid, css, body, js):
     }})();
   </script>
 </template>
-""")
+"""))
 
 
 import math, random
