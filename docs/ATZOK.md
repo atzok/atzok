@@ -80,6 +80,8 @@ Drive: zip "Tha_Guts, Atzok - Jazzy [DSRPTV003]" em ALBUNS, EPS & SINGLES (AIFF 
 
 Próximas faixas em fase de master (não mencionar na bio).
 
+**Trip Hopped** (faixa do Caio, trip hop): o arquivo se chamava `tripeddhopedd.wav` e foi a trilha do vídeo de apresentação (`videos/apresentacao/`, 2026-11-20). O áudio não fica no Git e não está no Drive com esse nome: pedir o arquivo de novo quando for usar.
+
 ## Formatos de show
 
 Textos do Caio (2026-12-01), usados no press kit:
@@ -200,6 +202,7 @@ Estilo aprovado para posts (v2): foto real, cards brancos, caixa alta condensada
 | Vídeo vertical de apresentação (60 s, 1080×1920, HyperFrames) | `videos/apresentacao/` | Cenas prontas, narração feminina pt-BR sincronizada |
 | Roteiro da narração | `videos/apresentacao/narracao.txt` | Grafia fonética para TTS |
 | Regras de design | `docs/figma-design-system-rules.md` | |
+| Vídeo psicodélico da Trip Hopped (reage às frequências) | `videos/trip-hopped/` (`analisa.py` + `psico.py`) | 3 estilos de teste com a Kitchen no lugar; falta o áudio da faixa e a escolha do estilo |
 | Press kit 2026 (7 páginas 1920×1080, PDF, fotos P&B) | `posts/presskit-2026/` | v2 pronta; versão leve no Drive, pasta "ÄTZØK - PRESS KIT" |
 
 ## Diário
@@ -323,3 +326,6 @@ Estilo aprovado para posts (v2): foto real, cards brancos, caixa alta condensada
 - Agenda gravura: o Caio odiou o rosto do coqueiro ("parece que o bicho tá sofrendo"; olhos vermelhos arregalados, sobrancelha marota). Rosto refeito feliz, curtindo o som: olhos fechados com cílios pra baixo (como as luas), bochechas vermelhas, nariz pequeno e sorriso aberto com língua vermelha. Três opções de rosto em `posts/agenda-lino/rostos-opcoes.png` (A olhos de riso ^ ^, B olhos fechados em transe, escolhida, C olho bolinha); trocar com `ROSTO=A|B|C python3 desenha.py`. Aprendizado: rosto nas peças do Ätzøk tem que parecer feliz/em transe bom, nunca tenso ou assustado.
 - Agenda gravura: os rostos fofos (A/B/C) foram reprovados ("muito fofo"); o Caio disse que "aquele primeiro tava melhor". Voltou o rosto do primeiro rascunho (D): olho meio fechado de íris vermelha, cílios, sobrancelha fina, bochecha de pontinhos vermelhos, boca aberta com língua vermelha (cara de transe, nem fofa nem tensa). Comparação com o rosto E (o primeiro enviado, olho vermelho arregalado) em `posts/agenda-lino/rostos-primeiros.png`; aguardando o Caio confirmar qual dos dois ele quis dizer. Aprendizado: nem fofo nem sofrendo; o tom certo é chapado/em transe, meio debochado.
 - Agenda gravura: o Caio escolheu o rosto D (o da esquerda em `rostos-primeiros.png`) e pediu a animação "em 122 bpm, sutil mas com moving". Código separado em partes: `posts/agenda-lino/cartao.py` desenha cada elemento sozinho (o estático continua idêntico, `desenha.py` só chama `cartao.tudo()`), e `anima.py` monta as camadas e gera o loop. Loop exato de 64 batidas em 944 quadros a 30 fps (122 BPM, 31,5 s). Movimentos: coqueiro balança devagar (8 batidas) curvando mais no alto, folhas ondulando em cascata com um toque no bumbo, cabeça pulsando no bumbo, rosto acompanha e pisca 4 vezes (olho fechado vira arco com cílios), woofers pulsando no bumbo e tweeters no contratempo, uma estrela acende por batida, luas balançando, ondas correndo, barquinho e peixe boiando, gaivotas batendo asa. Arquivos: `agenda-lino-loop.mp4` (alta, fora do Git) e `agenda-lino-loop-previa.mp4` (720p, para o app).
+
+### 2026-12-18
+- O Caio pediu um vídeo psicodélico com a Trip Hopped, "com reação às frequências sonoras". O arquivo da faixa não está aqui nem no Drive (pedido de volta ao Caio). Motor feito em `videos/trip-hopped/`: `analisa.py` tira do áudio, quadro a quadro, a energia de 5 bandas (sub, grave, médio-grave, médio, agudo), as batidas (pelo ataque no grave, então segue a quebrada do breakbeat) e um espectro de 48 faixas; `psico.py` faz uma gravura psicodélica: um campo com realimentação (cada quadro é o anterior empurrado para fora, girado e ondulado) pintado em faixas chapadas com as 4 tintas da agenda gravura separadas por cortes pretos, borda de goiva e falhas brancas. Começa no cartão preto e floresce com a música. Grave e bumbo empurram os anéis e apertam as faixas, médio-grave ondula e torce, médio gira, agudo arranha as bordas. Três estilos de teste (15 s cada, com a Kitchen no lugar da faixa, `videos/trip-hopped/estilos-teste.mp4`): A marmorizado (óleo, sem centro), B coqueiro (a cabeça de caixa de som com o rosto D em transe soltando os anéis, pisca a cada ~6 s), C caleidoscópio do espectro com o logo. Primeiros testes corrigidos antes de mandar: bordas chuviscadas, bolas nos emissores (o Caio não gosta de bolhas), faixas muito finas. Aguardando a faixa e a escolha.

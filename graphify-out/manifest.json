@@ -5526,9 +5526,9 @@
     "semantic_hash": ""
   },
   "docs/ATZOK.md": {
-    "mtime": 1797531655.9314694,
-    "seen": 1797532000.2121012,
-    "ast_hash": "2ac98de92bf0c7abe03dc866ac83aa44",
+    "mtime": 1797621328.3129032,
+    "seen": 1797621337.451673,
+    "ast_hash": "3437664b73fc7329188f6beb31683b21",
     "semantic_hash": ""
   },
   "docs/figma-design-system-rules.md": {
@@ -8172,9 +8172,9 @@
     "semantic_hash": ""
   },
   "trabalhos/atzok/01-briefing.md": {
-    "mtime": 1797531655.931756,
-    "seen": 1797532000.2121336,
-    "ast_hash": "ab9c623987bb2f1209fcf729023cdaa6",
+    "mtime": 1797621328.3133054,
+    "seen": 1797621337.4517283,
+    "ast_hash": "7e93b89f960d250b9f3b68e77b2bcb75",
     "semantic_hash": ""
   },
   "posts/agenda-xerox/anima.py": {
@@ -8427,6 +8427,18 @@
     "mtime": 1797531915.2044036,
     "seen": 1797532000.2125463,
     "ast_hash": "ea927dad60a8c36804b13bae5aae9e06",
+    "semantic_hash": ""
+  },
+  "videos/trip-hopped/analisa.py": {
+    "mtime": 1797620456.6995528,
+    "seen": 1797621337.450481,
+    "ast_hash": "917b35604d5a22d6663dcf1e1374a40f",
+    "semantic_hash": ""
+  },
+  "videos/trip-hopped/psico.py": {
+    "mtime": 1797621085.2811635,
+    "seen": 1797621337.4504857,
+    "ast_hash": "ab4a284621e942c0312058df411b1a55",
     "semantic_hash": ""
   },
   "site/package-lock.json": {
