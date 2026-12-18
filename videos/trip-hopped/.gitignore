@@ -6,3 +6,8 @@
 trip-hopped.mp4
 __pycache__/
 estilos-teste.mp4
+episodios/*.mp4
+episodios/*-audio.wav
+episodios/*-texto.png
+episodios/*-texto.json
+episodios/*-prova-*.png

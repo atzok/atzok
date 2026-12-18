@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="pt-BR"><head><meta charset="utf-8">
+<style>
+  @font-face { font-family: "Fraunces"; font-weight: 900; src: url(fonts/fraunces-latin-900-normal.woff2) format("woff2"); }
+  @font-face { font-family: "Fraunces"; font-weight: 900; src: url(fonts/fraunces-latin-ext-900-normal.woff2) format("woff2");
+               unicode-range: U+0100-024F, U+1E00-1EFF; }
+  @font-face { font-family: "Space Mono"; font-weight: 700; src: url(fonts/space-mono-700.woff2) format("woff2"); }
+  :root { --papel: #F8F6EE; --tinta: #EC4745; }
+  html, body { margin: 0; width: 1080px; height: 1920px; background: transparent; overflow: hidden; }
+  .bloco { position: absolute; left: 130px; white-space: nowrap; }
+  #rotulo { top: 300px; font: 700 30px/1 "Space Mono", monospace; letter-spacing: .24em; color: var(--papel); }
+  #num { top: 352px; font: 900 168px/.86 "Fraunces", serif; letter-spacing: -.02em; color: var(--tinta);
+         font-variation-settings: "SOFT" 100, "WONK" 1; }
+  #faixa { top: 1132px; font: 900 64px/1 "Fraunces", serif; color: var(--papel); }
+  #faixa em { font-style: normal; color: var(--tinta); }
+</style></head>
+<body>
+  <div class="bloco" id="rotulo">ÄTZØK UNRELEASED</div>
+  <div class="bloco" id="num">#001</div>
+  <div class="bloco" id="faixa">Trip Hopped</div>
+<script>
+  const q = new URLSearchParams(location.search);
+  const r = document.documentElement.style;
+  if (q.get("papel")) r.setProperty("--papel", q.get("papel"));
+  if (q.get("tinta")) r.setProperty("--tinta", q.get("tinta"));
+  if (q.get("n")) document.getElementById("num").textContent = "#" + q.get("n");
+  if (q.get("faixa")) document.getElementById("faixa").innerHTML = q.get("faixa");
+</script>
+</body></html>

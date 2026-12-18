@@ -39,22 +39,41 @@ AMARELO = (238, 242, 157)
 LILAS = (213, 202, 245)
 VERDE = (95, 137, 99)
 
-# ——— tinta: faixas chapadas, cada cor separada por um corte preto ———
-FAIXAS = [(VERMELHO, 1.0), (PRETO, 0.8), (AMARELO, 1.0), (PRETO, 0.8),
-          (LILAS, 1.0), (PRETO, 0.8), (VERDE, 1.0), (PRETO, 0.8)]
+
+def hx(c):
+    return tuple(int(c[i:i + 2], 16) for i in (1, 3, 5))
 
 
-def lut(n=2048):
-    larg = np.array([w for _, w in FAIXAS])
+# ——— paletas da série: 4 tintas, o corte (o "preto" de cada uma) e o papel (falhas e tag) ———
+PALETAS = {
+    "gravura": (["#EC4745", "#EEF29D", "#D5CAF5", "#5F8963"], "#171716", "#F8F6EE"),
+    "mare": (["#F07F5F", "#F3E2BE", "#79C7BD", "#2E6E8E"], "#0F1B26", "#F6EBD3"),
+    "ferrugem": (["#C9553A", "#EBB54A", "#E6C3BA", "#7E8C5A"], "#24160F", "#F2E6D8"),
+    "acido": (["#FF4FA0", "#D9F84A", "#6A5CFF", "#FF9A2E"], "#150B22", "#F6F0FF"),
+    "noite": (["#5FE3D1", "#B58CFF", "#FF6F61", "#FFE56B"], "#0B0D26", "#E9F3FF"),
+    "mate": (["#9CBF5E", "#F2E8C9", "#D9893F", "#3F6F5E"], "#18201A", "#F7F0DA"),
+}
+LARG_TINTA, LARG_CORTE = 1.0, 0.8
+
+
+def faixas(paleta):
+    tintas, corte, _ = PALETAS[paleta]
+    f = []
+    for t in tintas:
+        f += [(hx(t), LARG_TINTA), (hx(corte), LARG_CORTE)]
+    return f
+
+
+def lut(paleta="gravura", n=2048):
+    fx = faixas(paleta)
+    larg = np.array([w for _, w in fx])
     bordas = np.r_[0, np.cumsum(larg)] / larg.sum()
     u = (np.arange(n) + 0.5) / n
     k = np.searchsorted(bordas, u, side="right") - 1
-    return np.array([FAIXAS[j][0] for j in k], np.float32)
+    return np.array([fx[j][0] for j in k], np.float32)
 
 
-LUT = lut()
-_larg = np.array([w for _, w in FAIXAS])
-INICIO = float((_larg[0] + _larg[1] / 2) / _larg.sum())
+INICIO = (LARG_TINTA + LARG_CORTE / 2) / (4 * (LARG_TINTA + LARG_CORTE))   # meio do primeiro corte
 
 _rg = np.random.default_rng(7)
 
@@ -75,11 +94,31 @@ X, Y = np.meshgrid(np.arange(LW, dtype=np.float32), np.arange(LH, dtype=np.float
 
 
 class Motor:
-    def __init__(self, modo, a):
+    def __init__(self, modo, a, paleta="gravura", tag=None):
+        """tag: None ou (largura_px, centro_y_px) da tag Ätzøk no meio, que solta os próprios anéis"""
         self.modo, self.a = modo, a
+        self.lut = lut(paleta)
+        _, corte, papel = PALETAS[paleta]
+        self.corte, self.papel = np.array(hx(corte), np.float32), np.array(hx(papel), np.float32)
         self.fase = INICIO                     # começa no meio de um corte preto: o cartão preto
         self.F = np.full((LH, LW), INICIO, np.float32)
         self.cx, self.cy = LW / 2, LH * (0.46 if modo == "coqueiro" else 0.5)
+        self.tag = None
+        if tag:
+            larg, cy = tag
+            self.cy = cy / 2
+            self.tag = carrega_logo(larg)
+            th, tw = self.tag.shape
+            m = np.zeros((LH, LW), np.float32)
+            pq = cv2.resize(self.tag, (tw // 2, th // 2), interpolation=cv2.INTER_AREA)
+            y0, x0 = int(self.cy - th / 4), int(self.cx - tw / 4)
+            m[y0:y0 + pq.shape[0], x0:x0 + pq.shape[1]] = pq
+            # emissor = silhueta cheia da tag (escorridos e pingos somem dentro dela), senão os
+            # detalhes finos viram rachaduras compridas na correnteza
+            pts = cv2.findNonZero((m > 0.1).astype(np.uint8))
+            casco = np.zeros_like(m)
+            cv2.fillPoly(casco, [cv2.convexHull(pts)], 1.0, cv2.LINE_AA)
+            self.tag_msk = cv2.GaussianBlur(casco, (0, 0), 3)
         if modo == "coqueiro":
             self.cabeca = Cabeca()
         if modo == "espectro":
@@ -115,6 +154,11 @@ class Motor:
             w = 0.5 + 0.5 * (np.cos(t * 0.21) * MARM[0] + np.sin(t * 0.21) * MARM[1] + 0.6 * np.sin(t * 0.13) * MARM[2])
             self.F += (0.007 + 0.010 * g + 0.035 * k) * np.clip(w, 0, 1.4)
             self.F += 0.08 * (cv2.GaussianBlur(self.F, (0, 0), 5) - self.F)
+            if self.tag is not None:                   # a tag solta anéis no formato dela
+                e = 1 + 0.05 * k + 0.015 * g
+                M = np.float32([[e, 0, self.cx * (1 - e)], [0, e, self.cy * (1 - e)]])
+                msk = cv2.warpAffine(self.tag_msk, M, (LW, LH), flags=cv2.INTER_LINEAR)
+                self.F += (self.fase - self.F) * msk * 0.9
             return
         msk = self.emissor(i, t, g, mg, m, ag, k)
         self.F += (self.fase - self.F) * msk
@@ -154,14 +198,16 @@ class Motor:
         gx, gy = cv2.Sobel(F, cv2.CV_32F, 1, 0, ksize=3) / 8, cv2.Sobel(F, cv2.CV_32F, 0, 1, ksize=3) / 8
         incl = cv2.resize(np.sqrt(gx * gx + gy * gy), (W, H), interpolation=cv2.INTER_LINEAR) / 2
         u = Fa + ASPERO * incl * (1.6 + 2.4 * ag)
-        q = LUT[(np.mod(u, 1.0) * (len(LUT) - 1)).astype(np.int32)]
-        preto = np.abs(q - PRETO).sum(2) < 1
+        q = self.lut[(np.mod(u, 1.0) * (len(self.lut) - 1)).astype(np.int32)]
+        preto = np.abs(q - self.corte).sum(2) < 1
         falha = (FALHA_A if (i // 10) % 2 else FALHA_B) > (3.0 - 0.45 * ag)
-        q[preto & falha] = PAPEL * 0.92
+        q[preto & falha] = self.papel * 0.92 + self.corte * 0.08
         if self.modo == "coqueiro":
             self.cabeca.poe(q, i, 1 + 0.05 * k + 0.015 * g, self.cx * 2, self.cy * 2)
         if self.modo == "espectro":
             poe_logo(q, self.logo, 1 + 0.05 * k)
+        if self.tag is not None:
+            poe_logo(q, self.tag, 1 + 0.05 * k + 0.015 * g, self.cy * 2, self.papel, self.corte)
         return q
 
 
@@ -244,31 +290,28 @@ def constroi_cabeca(destino):
 
 
 # ——— logo (wordmark) para o modo espectro ———
-def carrega_logo():
+def carrega_logo(larg=300):
     im = Image.open(os.path.join(RAIZ, "videos", "apresentacao", "assets", "wordmark-branco.png")).convert("RGBA")
-    a = np.asarray(im).astype(np.float32) / 255
-    al = a[..., 3]
+    al = np.asarray(im).astype(np.float32)[..., 3] / 255
     ys, xs = np.where(al > 0.02)
     al = al[ys.min():ys.max() + 1, xs.min():xs.max() + 1]
-    larg = 300
-    al = cv2.resize(al, (larg, int(al.shape[0] * larg / al.shape[1])), interpolation=cv2.INTER_AREA)
-    return al
+    return cv2.resize(al, (larg, int(al.shape[0] * larg / al.shape[1])), interpolation=cv2.INTER_AREA)
 
 
-def poe_logo(q, al, esc):
+def poe_logo(q, al, esc, cy=H / 2, cor=AMARELO, halo_cor=PRETO):
     h, w = al.shape
-    M = np.float32([[esc, 0, W / 2 - esc * w / 2], [0, esc, H / 2 - esc * h / 2]])
+    M = np.float32([[esc, 0, W / 2 - esc * w / 2], [0, esc, cy - esc * h / 2]])
     a = cv2.warpAffine(al, M, (W, H), flags=cv2.INTER_LINEAR)
-    k = cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (31, 31))
-    halo = cv2.GaussianBlur(cv2.dilate(a, k), (0, 0), 2)
-    q[:] = q * (1 - halo[..., None]) + PRETO * halo[..., None]
-    q[:] = q * (1 - a[..., None]) + np.array(AMARELO, np.float32) * a[..., None]
+    k = cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (25, 25))
+    halo = cv2.GaussianBlur(cv2.dilate((a > 0.5).astype(np.float32), k), (0, 0), 0.8)    # contorno duro, de goiva
+    q[:] = q * (1 - halo[..., None]) + np.asarray(halo_cor, np.float32) * halo[..., None]
+    q[:] = q * (1 - a[..., None]) + np.asarray(cor, np.float32) * a[..., None]
 
 
 if __name__ == "__main__":
     modo = sys.argv[1]
     a = dict(np.load(os.path.join(AQUI, "analise.npz")))
-    m = Motor(modo, a)
+    m = Motor(modo, a)  # (paleta e tag: ver episodio.py)
     if "--quadro" in sys.argv:
         n = int(sys.argv[sys.argv.index("--quadro") + 1])
         saida = sys.argv[-1] if sys.argv[-1].endswith(".png") else "prova-%s-%04d.png" % (modo, n)

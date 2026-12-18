@@ -4,7 +4,7 @@ Bandas (energia normalizada 0..1 na própria faixa, com ataque rápido e soltura
   sub 20-60 Hz · grave 60-200 · medio_grave 200-800 · medio 800-3k · agudo 3k-12k
   bumbo: pico de fluxo espectral no grave (as batidas), 1 no ataque e caindo
   espectro: 48 faixas em escala logarítmica de 40 Hz a 12 kHz (para desenhar)
-Uso: python3 analisa.py FAIXA [inicio_s] [duracao_s] -> analise.npz
+Uso: python3 analisa.py FAIXA [inicio_s] [duracao_s] [saida.npz]  (padrão: analise.npz)
 """
 import subprocess
 import sys
@@ -45,7 +45,10 @@ def analisa(x):
     out = {}
     for nome, (a, b) in BANDAS.items():
         e = 20 * np.log10(np.sqrt((mag[:, (f >= a) & (f < b)] ** 2).mean(1)) + 1e-6)
-        out[nome] = envelope(normaliza(e), 0.7, 0.12).astype(np.float32)
+        # por posição (rank): toda faixa usa a escala inteira do mesmo jeito, então o vídeo tem a
+        # mesma densidade em qualquer música (uma faixa de grave sempre alto não "lota" a tela)
+        rank = np.argsort(np.argsort(e)).astype(np.float32) / max(len(e) - 1, 1)
+        out[nome] = envelope(rank, 0.7, 0.12).astype(np.float32)
     lg = np.log1p(mag[:, (f >= 40) & (f < 200)])
     fluxo = np.maximum(np.diff(lg, axis=0, prepend=lg[:1]), 0).sum(1)
     fluxo = normaliza(fluxo, 50, 99.5)
@@ -71,6 +74,6 @@ if __name__ == "__main__":
     ini = float(sys.argv[2]) if len(sys.argv) > 2 else 0.0
     dur = float(sys.argv[3]) if len(sys.argv) > 3 else None
     a = analisa(carrega(sys.argv[1], ini, dur))
-    np.savez("analise.npz", **a)
+    np.savez(sys.argv[4] if len(sys.argv) > 4 else "analise.npz", **a)
     print(a["n"], "quadros;", "bumbos:", int((a["bumbo"] > 0.99 * a["bumbo"].max()).sum()),
           {k: round(float(a[k].mean()), 2) for k in BANDAS})

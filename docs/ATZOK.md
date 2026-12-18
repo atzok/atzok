@@ -80,7 +80,7 @@ Drive: zip "Tha_Guts, Atzok - Jazzy [DSRPTV003]" em ALBUNS, EPS & SINGLES (AIFF 
 
 Próximas faixas em fase de master (não mencionar na bio).
 
-**Trip Hopped** (faixa do Caio, trip hop): o arquivo se chamava `tripeddhopedd.wav` e foi a trilha do vídeo de apresentação (`videos/apresentacao/`, 2026-11-20). O áudio não fica no Git e não está no Drive com esse nome: pedir o arquivo de novo quando for usar.
+**Demos inéditas** (pasta de demos do Caio no Drive, link mandado em 2026-12-18: https://drive.google.com/drive/folders/1_W7dnjnOxADN-bKCWfla7jZKLnI9vZhn ; baixa direto pelo link). Trip Hopped = `tripeddhopedd (DEMO).wav` (2:08, trilha do vídeo de apresentação) e Trip Hopped pt. 2 = `tripehopped pt 2(DEMO).wav` (1:30, ~86 BPM). Outras na pasta, candidatas à série UNRELEASED: iron tariffs (DEMO), smiles (DEMO), seshh creme de la creme (DEMO), ultima do disco 2 / 3 / 4, 陳秋霞 - A5 (Hong Kong 1979) Ätzøk unfinished edit, f:s smith grind, nights at jd. jaqueline, primeiro do dia, zaina remikz remix boneca de porcelana, ATZOK DESISTE (arquivo longo, 740 MB) e as subpastas BLISS e DSRPTV.
 
 ## Formatos de show
 
@@ -164,6 +164,17 @@ Formatos:
 3. **Brasil no drum'n'bass** (ideia): os pioneiros brasileiros que estão no set.
 4. **Véspera e depois** (ideia): tracklist revelada no dia 26; pós-show com trecho gravado.
 
+## Série ÄTZØK UNRELEASED (desde 2026-12-18)
+
+Ideia do Caio: uma série de episódios com faixas inéditas dele, título "ÄTZØK UNRELEASED" e numeração #001, #002, #003…, cada episódio com uma paleta diferente.
+- Visual: estilo A (marmorizado em gravura), escolhido pelo Caio ("gostei muito das formas, da textura e do movimento"), com a tag Ätzøk no meio como assinatura. Faixas chapadas de 4 tintas separadas por cortes escuros, borda de goiva, falhas claras; começa no cartão escuro e floresce com a música. A tag solta anéis no formato da silhueta dela.
+- Reação ao som: grave e bumbo empurram e apertam os anéis, médio-grave ondula e torce, médio gira, agudo arranha as bordas e acende falhas. Bandas normalizadas por posição (rank), então toda faixa dá a mesma densidade.
+- Texto (área segura do Reels): "ÄTZØK UNRELEASED" (Space Mono 700), "#00N" grande (Fraunces 900, na tinta de destaque), nome da faixa (Fraunces 900), cada um numa tarja do corte com borda de goiva.
+- Formato: 1080×1920, 30 fps, 1 min, com o som (faixa própria), volume acertado só no ganho para -14 LUFS e o fim descendo em 2,5 s. Prévia 720p para o app.
+- Paletas (`videos/trip-hopped/paletas.jpg`, em `psico.py`): Gravura, Maré, Ferrugem, Ácido, Noite, Mate. Mesma estrutura em todas (4 tintas + corte + papel), por isso conversam como série.
+- Episódios: #001 Trip Hopped (Gravura), #002 Trip Hopped pt. 2 (Noite). Primeiro minuto de cada demo.
+- Novo episódio: criar `episodios/NNN.json` (n, faixa, início, duração, paleta, destaque) e rodar `python3 episodio.py episodios/NNN.json AUDIO --previa`.
+
 ## Padrão RAIO-X (fixado a partir da Kitchen v3, vale para todo vídeo de faixa)
 
 - Formato: vertical 1080×1920, ~1 min em volta da virada, sem áudio no arquivo final só se for pro Instagram usar a música dele; caso contrário com o trecho da faixa.
@@ -202,7 +213,7 @@ Estilo aprovado para posts (v2): foto real, cards brancos, caixa alta condensada
 | Vídeo vertical de apresentação (60 s, 1080×1920, HyperFrames) | `videos/apresentacao/` | Cenas prontas, narração feminina pt-BR sincronizada |
 | Roteiro da narração | `videos/apresentacao/narracao.txt` | Grafia fonética para TTS |
 | Regras de design | `docs/figma-design-system-rules.md` | |
-| Vídeo psicodélico da Trip Hopped (reage às frequências) | `videos/trip-hopped/` (`analisa.py` + `psico.py`) | 3 estilos de teste com a Kitchen no lugar; falta o áudio da faixa e a escolha do estilo |
+| Série ÄTZØK UNRELEASED (vídeo psicodélico que reage às frequências, 1 min por faixa inédita) | `videos/trip-hopped/` (`episodio.py` + `episodios/NNN.json`; motor em `analisa.py` + `psico.py`; paletas em `paletas.jpg`) | #001 Trip Hopped e #002 Trip Hopped pt. 2 renderizados para avaliação |
 | Press kit 2026 (7 páginas 1920×1080, PDF, fotos P&B) | `posts/presskit-2026/` | v2 pronta; versão leve no Drive, pasta "ÄTZØK - PRESS KIT" |
 
 ## Diário
@@ -329,3 +340,4 @@ Estilo aprovado para posts (v2): foto real, cards brancos, caixa alta condensada
 
 ### 2026-12-18
 - O Caio pediu um vídeo psicodélico com a Trip Hopped, "com reação às frequências sonoras". O arquivo da faixa não está aqui nem no Drive (pedido de volta ao Caio). Motor feito em `videos/trip-hopped/`: `analisa.py` tira do áudio, quadro a quadro, a energia de 5 bandas (sub, grave, médio-grave, médio, agudo), as batidas (pelo ataque no grave, então segue a quebrada do breakbeat) e um espectro de 48 faixas; `psico.py` faz uma gravura psicodélica: um campo com realimentação (cada quadro é o anterior empurrado para fora, girado e ondulado) pintado em faixas chapadas com as 4 tintas da agenda gravura separadas por cortes pretos, borda de goiva e falhas brancas. Começa no cartão preto e floresce com a música. Grave e bumbo empurram os anéis e apertam as faixas, médio-grave ondula e torce, médio gira, agudo arranha as bordas. Três estilos de teste (15 s cada, com a Kitchen no lugar da faixa, `videos/trip-hopped/estilos-teste.mp4`): A marmorizado (óleo, sem centro), B coqueiro (a cabeça de caixa de som com o rosto D em transe soltando os anéis, pisca a cada ~6 s), C caleidoscópio do espectro com o logo. Primeiros testes corrigidos antes de mandar: bordas chuviscadas, bolas nos emissores (o Caio não gosta de bolhas), faixas muito finas. Aguardando a faixa e a escolha.
+- Caio escolheu o estilo A (marmorizado) e pediu juntar com a tag dele; definiu a série "ÄTZØK UNRELEASED" (#001, #002…, uma paleta por episódio) e mandou a pasta de demos no Drive com Trip Hopped 1 e 2 (a transcrição de voz escreveu "WhatsApp" no lugar de Ätzøk). Feito: tag no centro soltando anéis (emissor = casco convexo da tag, para os escorridos não virarem rachaduras), contorno duro na tag, tarjas de texto, 6 paletas (`paletas.jpg`), #001 em Gravura e #002 em Noite, 1 min cada com áudio.
