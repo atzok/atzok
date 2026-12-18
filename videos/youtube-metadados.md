@@ -106,3 +106,17 @@ Música: "Dark Times", Kevin MacLeod (incompetech.com). Licença CC BY 4.0: http
 
 ## Avião abandonado no GTA 6
 Este não fui eu que produzi, então não sei do que trata. Se quiser, me conta o conteúdo e eu escrevo. Ele também foge do tema "curiosidades históricas" do canal, e isso pode confundir o algoritmo sobre o público do canal.
+
+---
+
+## 8. Eratóstenes (#08)
+**Título:** Ele mediu a Terra inteira com uma sombra, há 2.200 anos
+
+**Descrição:**
+Por volta de 240 a.C., Eratóstenes soube que em Siena, no sul do Egito, o Sol do meio-dia do solstício iluminava o fundo de um poço. No mesmo dia, em Alexandria, uma vara fazia uma sombra de 7°, ou seja, 1/50 de um círculo. Ele multiplicou por 50 a distância entre as cidades, 5.000 estádios, e chegou a 250.000 estádios. Dependendo do estádio que ele usou, o resultado fica muito perto dos 40 mil km reais.
+
+Curiosidades Históricas #08 · Parte 2 amanhã: o erro que enganou Colombo.
+
+Música: "Echoes of Time v2", Kevin MacLeod (incompetech.com). Licença CC BY 4.0: http://creativecommons.org/licenses/by/4.0/
+
+**Hashtags:** #Eratóstenes #Ciência #Matemática #História #Curiosidades #Shorts

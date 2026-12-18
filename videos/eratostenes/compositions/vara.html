@@ -1,0 +1,59 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; background: #0b0a09; }
+    .full { position: absolute; inset: 0; overflow: hidden; }
+    .cover { position: absolute; object-fit: cover; }
+    .shade { position: absolute; inset: 0; background: radial-gradient(ellipse 85% 60% at 50% 42%, rgba(0,0,0,.1) 0%, rgba(0,0,0,.62) 100%); }
+    .lbl { position: absolute; left: 120px; top: 330px; padding-left: 24px; }
+    .lbl i { position: absolute; left: 0; top: 6px; bottom: 6px; width: 7px; background: #FFD400; transform-origin: 50% 0; }
+    .lbl b { display: block; font-family: Oswald, sans-serif; font-weight: 600; font-size: 50px; letter-spacing: 0.04em; color: #fff; line-height: 1.05; text-shadow: 0 2px 10px rgba(0,0,0,.7); }
+    .lbl span { display: block; font-family: Oswald, sans-serif; font-weight: 500; font-size: 28px; letter-spacing: 0.15em; color: rgba(255,255,255,.85); text-shadow: 0 2px 8px rgba(0,0,0,.7); }
+    .big { position: absolute; left: 0; width: 1080px; text-align: center; font-family: Montserrat, sans-serif; font-weight: 900; line-height: 1; color: #FFD400; text-shadow: 0 8px 40px rgba(0,0,0,.75); }
+    .sub { position: absolute; left: 0; width: 1080px; text-align: center; font-family: Oswald, sans-serif; font-weight: 600; font-size: 40px; letter-spacing: .22em; color: #fff; text-shadow: 0 2px 10px rgba(0,0,0,.85); }
+    .reelbox { position: absolute; left: 0; width: 1080px; text-align: center; }
+    .reelnum { display: inline-flex; font-family: Montserrat, sans-serif; font-weight: 900; font-size: 150px; line-height: 1; color: #fff; text-shadow: 0 6px 24px rgba(0,0,0,.65); }
+    .reel { display: inline-block; height: 150px; overflow: hidden; position: relative; width: 0.72em; }
+    .reel .strip { position: absolute; left: 0; top: 0; width: 100%; display: flex; flex-direction: column; }
+    .reel .strip span { height: 150px; display: block; text-align: center; }
+    #va-svg { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; }
+    #va-7 { position: absolute; left: 610px; top: 560px; font-family: Montserrat, sans-serif; font-weight: 900; font-size: 110px; color: #FFD400; text-shadow: 0 4px 18px rgba(0,0,0,.7); }
+    #va-50 { top: 1000px; font-size: 76px; }
+    #va-50t { top: 990px; font-size: 76px; }
+  </style>
+  <div id="root" data-composition-id="vara" data-width="1080" data-height="1920">
+    <div id="va-w" class="full clip" data-start="0" data-duration="7.46" data-track-index="1">
+      <svg id="va-svg" viewBox="0 0 1080 1920"><defs>
+        <linearGradient id="va-ceu" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2a6fa8"/><stop offset="1" stop-color="#e9c98f"/></linearGradient>
+        <linearGradient id="va-terra" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8a6a43"/><stop offset="1" stop-color="#3b2b1a"/></linearGradient></defs>
+        <g id="va-cena"><rect width="1080" height="1000" fill="url(#va-ceu)"/><rect y="1000" width="1080" height="920" fill="url(#va-terra)"/>
+        <line class="va-r" x1="327" y1="80" x2="443" y2="1000" stroke="#ffe08a" stroke-width="5" opacity=".6"/><line class="va-r" x1="407" y1="80" x2="523" y2="1000" stroke="#ffe08a" stroke-width="5" opacity=".6"/><line class="va-r" x1="487" y1="80" x2="603" y2="1000" stroke="#ffe08a" stroke-width="5" opacity=".6"/><line class="va-r" x1="567" y1="80" x2="683" y2="1000" stroke="#ffe08a" stroke-width="5" opacity=".6"/><line class="va-r" x1="647" y1="80" x2="763" y2="1000" stroke="#ffe08a" stroke-width="5" opacity=".6"/>
+        <line id="va-vara" x1="540" y1="1000" x2="540" y2="500" stroke="#2a1d10" stroke-width="16" stroke-linecap="round"/>
+        <line id="va-somb" x1="540" y1="1000" x2="603" y2="1000" stroke="#1a130c" stroke-width="18" stroke-linecap="round"/>
+        <path id="va-arc" d="M 540 620 A 120 120 0 0 1 555.0 619.1" fill="none" stroke="#FFD400" stroke-width="8"/>
+        <line id="va-ext" x1="540" y1="500" x2="603" y2="1000" stroke="#FFD400" stroke-width="5" stroke-dasharray="14 10"/></g>
+        <g id="va-pie"><circle cx="540" cy="720" r="250" fill="rgba(10,9,8,.8)" stroke="#fff" stroke-width="6"/>
+          <path d="M 540 720 L 540 470 A 250 250 0 0 1 571.3 472.0 Z" fill="#FFD400"/></g>
+      </svg></div>
+    <div id="va-lbl" class="lbl clip" data-start="0.3" data-duration="4.5" data-track-index="9"><i id="va-lbl-i"></i><b>ALEXANDRIA</b><span>MESMO DIA, MESMA HORA</span></div>
+    <div id="va-7" class="clip" data-start="3.9" data-duration="1.3" data-track-index="2">7°</div>
+    <div id="va-50t" class="big clip" data-start="5.3" data-duration="2.16" data-track-index="3">1/50 DO CÍRCULO</div>
+  </div>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true });
+      tl.fromTo("#va-svg",{scale:1.0},{scale:1.04,duration:7.46,ease:"none"},0);
+      tl.fromTo("#va-lbl-i",{scaleY:0},{scaleY:1,duration:0.3,ease:"power3.out"},0.32);
+      tl.fromTo("#va-lbl b, #va-lbl span",{opacity:0,x:-14},{opacity:1,x:0,duration:0.3,stagger:0.1,ease:"power3.out"},0.37);
+      tl.fromTo(".va-r",{opacity:0},{opacity:0.6,duration:0.5},0.4);
+      tl.fromTo("#va-vara",{scaleY:0,svgOrigin:"540 1000"},{scaleY:1,duration:0.35,ease:"power3.out"},2.38);
+      tl.fromTo("#va-somb",{scaleX:0,svgOrigin:"540 1000"},{scaleX:1,duration:0.6,ease:"power2.out"},2.68);
+      tl.fromTo("#va-ext",{opacity:0},{opacity:1,duration:0.3},3.3);
+      tl.fromTo("#va-arc",{opacity:0},{opacity:1,duration:0.3},3.85);
+      tl.fromTo("#va-7",{opacity:0,scale:1.4},{opacity:1,scale:1,duration:0.22,ease:"power3.out"},3.94);
+      tl.to("#va-cena",{opacity:0.25,duration:0.3},5.0);
+      tl.fromTo("#va-pie",{opacity:0,scale:0.6,svgOrigin:"540 720"},{opacity:1,scale:1,duration:0.35,ease:"back.out(1.6)"},5.05);
+      tl.fromTo("#va-50t",{opacity:0,y:14},{opacity:1,y:0,duration:0.25},5.32);
+      window.__timelines["vara"] = tl;
+    })();
+  </script>
+</template>

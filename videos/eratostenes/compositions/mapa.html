@@ -1,0 +1,49 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; background: #0b0a09; }
+    .full { position: absolute; inset: 0; overflow: hidden; }
+    .cover { position: absolute; object-fit: cover; }
+    .shade { position: absolute; inset: 0; background: radial-gradient(ellipse 85% 60% at 50% 42%, rgba(0,0,0,.1) 0%, rgba(0,0,0,.62) 100%); }
+    .lbl { position: absolute; left: 120px; top: 330px; padding-left: 24px; }
+    .lbl i { position: absolute; left: 0; top: 6px; bottom: 6px; width: 7px; background: #FFD400; transform-origin: 50% 0; }
+    .lbl b { display: block; font-family: Oswald, sans-serif; font-weight: 600; font-size: 50px; letter-spacing: 0.04em; color: #fff; line-height: 1.05; text-shadow: 0 2px 10px rgba(0,0,0,.7); }
+    .lbl span { display: block; font-family: Oswald, sans-serif; font-weight: 500; font-size: 28px; letter-spacing: 0.15em; color: rgba(255,255,255,.85); text-shadow: 0 2px 8px rgba(0,0,0,.7); }
+    .big { position: absolute; left: 0; width: 1080px; text-align: center; font-family: Montserrat, sans-serif; font-weight: 900; line-height: 1; color: #FFD400; text-shadow: 0 8px 40px rgba(0,0,0,.75); }
+    .sub { position: absolute; left: 0; width: 1080px; text-align: center; font-family: Oswald, sans-serif; font-weight: 600; font-size: 40px; letter-spacing: .22em; color: #fff; text-shadow: 0 2px 10px rgba(0,0,0,.85); }
+    .reelbox { position: absolute; left: 0; width: 1080px; text-align: center; }
+    .reelnum { display: inline-flex; font-family: Montserrat, sans-serif; font-weight: 900; font-size: 150px; line-height: 1; color: #fff; text-shadow: 0 6px 24px rgba(0,0,0,.65); }
+    .reel { display: inline-block; height: 150px; overflow: hidden; position: relative; width: 0.72em; }
+    .reel .strip { position: absolute; left: 0; top: 0; width: 100%; display: flex; flex-direction: column; }
+    .reel .strip span { height: 150px; display: block; text-align: center; }
+    #ma-img { left: -660px; top: 0; width: 2401px; height: 1920px; }
+    #ma-esc { position: absolute; inset: 0; background: rgba(8,8,10,.62); }
+    #ma-svg { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; }
+    .ma-t { position: absolute; font-family: Oswald, sans-serif; font-weight: 600; font-size: 40px; letter-spacing: .1em; color: #fff; text-shadow: 0 2px 10px rgba(0,0,0,.9); }
+    .ma-t small { display: block; font-size: 28px; color: rgba(255,255,255,.8); letter-spacing: .12em; }
+    #ma-al { left: 560px; top: 488px; }
+    #ma-si { left: 640px; top: 965px; color: #FFD400; }
+  </style>
+  <div id="root" data-composition-id="mapa" data-width="1080" data-height="1920">
+    <div id="ma-w" class="full clip" data-start="0" data-duration="4.93" data-track-index="1"><img id="ma-img" class="cover" src="assets/img/pharos.jpg" alt="Alexandria e o farol, gravura de Philips Galle, 1572" /><div id="ma-esc"></div>
+      <svg id="ma-svg" viewBox="0 0 1080 1920">
+        <path id="ma-nilo" d="M 600 1000 C 560 900, 640 820, 590 720 S 520 600, 520 500" fill="none" stroke="#5fa8d3" stroke-width="10" stroke-linecap="round"/>
+        <circle id="ma-pa" cx="520" cy="500" r="20" fill="#fff"/><circle id="ma-ps" cx="600" cy="1000" r="22" fill="#FFD400"/></svg></div>
+    <div id="ma-lbl" class="lbl clip" data-start="0.1" data-duration="4.83" data-track-index="9"><i id="ma-lbl-i"></i><b>ERATÓSTENES</b><span>BIBLIOTECA DE ALEXANDRIA · ~240 a.C.</span></div>
+    <div id="ma-al" class="ma-t clip" data-start="1.0" data-duration="3.93" data-track-index="2">ALEXANDRIA</div>
+    <div id="ma-si" class="ma-t clip" data-start="3.35" data-duration="1.58" data-track-index="3">SIENA<small>HOJE, ASSUÃ</small></div>
+  </div>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true });
+      tl.fromTo("#ma-img",{scale:1.0},{scale:1.08,duration:4.93,ease:"none"},0);
+      tl.fromTo("#ma-lbl-i",{scaleY:0},{scaleY:1,duration:0.3,ease:"power3.out"},0.12);
+      tl.fromTo("#ma-lbl b, #ma-lbl span",{opacity:0,x:-14},{opacity:1,x:0,duration:0.3,stagger:0.1,ease:"power3.out"},0.16999999999999998);
+      tl.fromTo("#ma-pa",{scale:0,svgOrigin:"520 500"},{scale:1,duration:0.3,ease:"back.out(2)"},1.07);
+      tl.fromTo("#ma-al",{opacity:0,x:-12},{opacity:1,x:0,duration:0.25},1.1);
+      tl.fromTo("#ma-nilo",{strokeDasharray:700,strokeDashoffset:700},{strokeDashoffset:0,duration:1.6,ease:"power2.inOut"},1.6);
+      tl.fromTo("#ma-ps",{scale:0,svgOrigin:"600 1000"},{scale:1,duration:0.3,ease:"back.out(2)"},3.4);
+      tl.fromTo("#ma-si",{opacity:0,x:-12},{opacity:1,x:0,duration:0.25},3.42);
+      window.__timelines["mapa"] = tl;
+    })();
+  </script>
+</template>

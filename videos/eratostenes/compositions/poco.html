@@ -1,0 +1,49 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; background: #0b0a09; }
+    .full { position: absolute; inset: 0; overflow: hidden; }
+    .cover { position: absolute; object-fit: cover; }
+    .shade { position: absolute; inset: 0; background: radial-gradient(ellipse 85% 60% at 50% 42%, rgba(0,0,0,.1) 0%, rgba(0,0,0,.62) 100%); }
+    .lbl { position: absolute; left: 120px; top: 330px; padding-left: 24px; }
+    .lbl i { position: absolute; left: 0; top: 6px; bottom: 6px; width: 7px; background: #FFD400; transform-origin: 50% 0; }
+    .lbl b { display: block; font-family: Oswald, sans-serif; font-weight: 600; font-size: 50px; letter-spacing: 0.04em; color: #fff; line-height: 1.05; text-shadow: 0 2px 10px rgba(0,0,0,.7); }
+    .lbl span { display: block; font-family: Oswald, sans-serif; font-weight: 500; font-size: 28px; letter-spacing: 0.15em; color: rgba(255,255,255,.85); text-shadow: 0 2px 8px rgba(0,0,0,.7); }
+    .big { position: absolute; left: 0; width: 1080px; text-align: center; font-family: Montserrat, sans-serif; font-weight: 900; line-height: 1; color: #FFD400; text-shadow: 0 8px 40px rgba(0,0,0,.75); }
+    .sub { position: absolute; left: 0; width: 1080px; text-align: center; font-family: Oswald, sans-serif; font-weight: 600; font-size: 40px; letter-spacing: .22em; color: #fff; text-shadow: 0 2px 10px rgba(0,0,0,.85); }
+    .reelbox { position: absolute; left: 0; width: 1080px; text-align: center; }
+    .reelnum { display: inline-flex; font-family: Montserrat, sans-serif; font-weight: 900; font-size: 150px; line-height: 1; color: #fff; text-shadow: 0 6px 24px rgba(0,0,0,.65); }
+    .reel { display: inline-block; height: 150px; overflow: hidden; position: relative; width: 0.72em; }
+    .reel .strip { position: absolute; left: 0; top: 0; width: 100%; display: flex; flex-direction: column; }
+    .reel .strip span { height: 150px; display: block; text-align: center; }
+    #po-svg { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; }
+    #po-a { top: 440px; color: #FFD400; }
+    #po-b { top: 500px; font-size: 100px; color: #fff; }
+  </style>
+  <div id="root" data-composition-id="poco" data-width="1080" data-height="1920">
+    <div id="po-w" class="full clip" data-start="0" data-duration="4.03" data-track-index="1">
+      <svg id="po-svg" viewBox="0 0 1080 1920"><defs>
+        <linearGradient id="po-ceu" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2a6fa8"/><stop offset="1" stop-color="#e9c98f"/></linearGradient>
+        <linearGradient id="po-terra" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8a6a43"/><stop offset="1" stop-color="#3b2b1a"/></linearGradient></defs>
+        <rect width="1080" height="900" fill="url(#po-ceu)"/>
+        <circle id="po-sol" cx="540" cy="250" r="80" fill="#fff3c4"/><circle cx="540" cy="250" r="130" fill="#fff3c4" opacity=".25"/>
+        <rect x="0" y="900" width="1080" height="1020" fill="url(#po-terra)"/>
+        <rect x="430" y="900" width="220" height="580" fill="#1a130c"/>
+        <rect x="410" y="880" width="40" height="40" fill="#b8a07a"/><rect x="630" y="880" width="40" height="40" fill="#b8a07a"/>
+        <rect id="po-agua" x="430" y="1420" width="220" height="60" fill="#2d4f6b"/>
+        <line class="po-r" x1="470" y1="360" x2="470" y2="1440" stroke="#ffe08a" stroke-width="6" opacity=".7"/><line class="po-r" x1="505" y1="360" x2="505" y2="1440" stroke="#ffe08a" stroke-width="6" opacity=".7"/><line class="po-r" x1="540" y1="360" x2="540" y2="1440" stroke="#ffe08a" stroke-width="6" opacity=".7"/><line class="po-r" x1="575" y1="360" x2="575" y2="1440" stroke="#ffe08a" stroke-width="6" opacity=".7"/><line class="po-r" x1="610" y1="360" x2="610" y2="1440" stroke="#ffe08a" stroke-width="6" opacity=".7"/>
+      </svg></div>
+    <div id="po-a" class="sub clip" data-start="0.15" data-duration="3.88" data-track-index="2">SOLSTÍCIO · MEIO-DIA</div>
+    <div id="po-b" class="big clip" data-start="3.05" data-duration="0.98" data-track-index="3">NENHUMA SOMBRA</div>
+  </div>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true });
+      tl.fromTo("#po-svg",{scale:1.06},{scale:1.0,duration:4.03,ease:"none"},0);
+      tl.fromTo("#po-a",{opacity:0},{opacity:1,duration:0.25},0.15);
+      tl.fromTo(".po-r",{scaleY:0,transformOrigin:"50% 0%"},{scaleY:1,duration:0.9,stagger:0.06,ease:"power2.in"},0.9);
+      tl.to("#po-agua",{fill:"#fff3c4",duration:0.3},2.5);
+      tl.fromTo("#po-b",{opacity:0,scale:1.3},{opacity:1,scale:1,duration:0.22,ease:"power3.out"},3.09);
+      window.__timelines["poco"] = tl;
+    })();
+  </script>
+</template>

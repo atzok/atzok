@@ -1,0 +1,67 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; background: #0b0a09; }
+    .full { position: absolute; inset: 0; overflow: hidden; }
+    .cover { position: absolute; object-fit: cover; }
+    .shade { position: absolute; inset: 0; background: radial-gradient(ellipse 85% 60% at 50% 42%, rgba(0,0,0,.1) 0%, rgba(0,0,0,.62) 100%); }
+    .lbl { position: absolute; left: 120px; top: 330px; padding-left: 24px; }
+    .lbl i { position: absolute; left: 0; top: 6px; bottom: 6px; width: 7px; background: #FFD400; transform-origin: 50% 0; }
+    .lbl b { display: block; font-family: Oswald, sans-serif; font-weight: 600; font-size: 50px; letter-spacing: 0.04em; color: #fff; line-height: 1.05; text-shadow: 0 2px 10px rgba(0,0,0,.7); }
+    .lbl span { display: block; font-family: Oswald, sans-serif; font-weight: 500; font-size: 28px; letter-spacing: 0.15em; color: rgba(255,255,255,.85); text-shadow: 0 2px 8px rgba(0,0,0,.7); }
+    .big { position: absolute; left: 0; width: 1080px; text-align: center; font-family: Montserrat, sans-serif; font-weight: 900; line-height: 1; color: #FFD400; text-shadow: 0 8px 40px rgba(0,0,0,.75); }
+    .sub { position: absolute; left: 0; width: 1080px; text-align: center; font-family: Oswald, sans-serif; font-weight: 600; font-size: 40px; letter-spacing: .22em; color: #fff; text-shadow: 0 2px 10px rgba(0,0,0,.85); }
+    .reelbox { position: absolute; left: 0; width: 1080px; text-align: center; }
+    .reelnum { display: inline-flex; font-family: Montserrat, sans-serif; font-weight: 900; font-size: 150px; line-height: 1; color: #fff; text-shadow: 0 6px 24px rgba(0,0,0,.65); }
+    .reel { display: inline-block; height: 150px; overflow: hidden; position: relative; width: 0.72em; }
+    .reel .strip { position: absolute; left: 0; top: 0; width: 100%; display: flex; flex-direction: column; }
+    .reel .strip span { height: 150px; display: block; text-align: center; }
+    #co-svg { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; }
+    .co-n { top: 260px; font-size: 100px; }
+    #co-dep { top: 378px; font-size: 34px; }
+    #co-km { top: 730px; font-size: 130px; }
+    #co-hoje { top: 880px; font-size: 38px; }
+    .co-t { position: absolute; font-family: Oswald, sans-serif; font-weight: 600; font-size: 30px; letter-spacing: .1em; color: #fff; }
+    #co-esc { position: absolute; left: 0; width: 1080px; top: 1240px; text-align: center; font-family: Oswald, sans-serif; font-size: 24px; letter-spacing: .2em; color: rgba(255,255,255,.55); }
+  </style>
+  <div id="root" data-composition-id="conta" data-width="1080" data-height="1920">
+    <div id="co-w" class="full clip" data-start="0" data-duration="10.75" data-track-index="1">
+      <svg id="co-svg" viewBox="0 0 1080 1920"><defs><radialGradient id="co-terra" cx=".4" cy=".35"><stop offset="0" stop-color="#3f7fb0"/><stop offset="1" stop-color="#0f2f4a"/></radialGradient></defs>
+        <rect width="1080" height="1920" fill="#0b0d14"/><circle cx="245" cy="1848" r="1.0" fill="#fff" opacity="0.72"/><circle cx="92" cy="475" r="2.4" fill="#fff" opacity="0.43"/><circle cx="693" cy="882" r="1.5" fill="#fff" opacity="0.60"/><circle cx="208" cy="1595" r="0.9" fill="#fff" opacity="0.44"/><circle cx="22" cy="512" r="1.5" fill="#fff" opacity="0.84"/><circle cx="409" cy="218" r="1.2" fill="#fff" opacity="0.89"/><circle cx="68" cy="1191" r="1.4" fill="#fff" opacity="0.70"/><circle cx="366" cy="1327" r="1.6" fill="#fff" opacity="0.69"/><circle cx="973" cy="1117" r="1.0" fill="#fff" opacity="0.34"/><circle cx="1022" cy="938" r="1.1" fill="#fff" opacity="0.87"/><circle cx="625" cy="1400" r="2.2" fill="#fff" opacity="0.47"/><circle cx="385" cy="1686" r="1.0" fill="#fff" opacity="0.76"/><circle cx="105" cy="1325" r="1.9" fill="#fff" opacity="0.87"/><circle cx="911" cy="967" r="1.1" fill="#fff" opacity="0.39"/><circle cx="571" cy="979" r="0.9" fill="#fff" opacity="0.84"/><circle cx="548" cy="1346" r="1.2" fill="#fff" opacity="0.45"/><circle cx="13" cy="659" r="1.2" fill="#fff" opacity="0.55"/><circle cx="407" cy="1602" r="2.2" fill="#fff" opacity="0.41"/><circle cx="428" cy="319" r="1.9" fill="#fff" opacity="0.88"/><circle cx="218" cy="1472" r="1.3" fill="#fff" opacity="0.31"/><circle cx="825" cy="656" r="1.1" fill="#fff" opacity="0.56"/><circle cx="250" cy="787" r="1.5" fill="#fff" opacity="0.55"/><circle cx="636" cy="554" r="1.0" fill="#fff" opacity="0.35"/><circle cx="115" cy="1000" r="1.4" fill="#fff" opacity="0.78"/><circle cx="545" cy="1360" r="2.4" fill="#fff" opacity="0.34"/><circle cx="18" cy="270" r="1.4" fill="#fff" opacity="0.64"/><circle cx="803" cy="675" r="2.3" fill="#fff" opacity="0.30"/><circle cx="903" cy="403" r="2.2" fill="#fff" opacity="0.32"/><circle cx="1042" cy="1458" r="2.4" fill="#fff" opacity="0.65"/><circle cx="192" cy="1862" r="1.5" fill="#fff" opacity="0.35"/><circle cx="654" cy="955" r="1.6" fill="#fff" opacity="0.39"/><circle cx="132" cy="1115" r="1.5" fill="#fff" opacity="0.38"/><circle cx="475" cy="1393" r="1.9" fill="#fff" opacity="0.58"/><circle cx="425" cy="693" r="1.2" fill="#fff" opacity="0.42"/><circle cx="482" cy="208" r="2.0" fill="#fff" opacity="0.72"/><circle cx="660" cy="43" r="1.4" fill="#fff" opacity="0.56"/><circle cx="101" cy="1858" r="2.0" fill="#fff" opacity="0.60"/><circle cx="762" cy="385" r="1.2" fill="#fff" opacity="0.62"/><circle cx="803" cy="1243" r="0.8" fill="#fff" opacity="0.67"/><circle cx="982" cy="1427" r="2.3" fill="#fff" opacity="0.89"/><circle cx="242" cy="569" r="1.7" fill="#fff" opacity="0.89"/><circle cx="399" cy="1808" r="2.2" fill="#fff" opacity="0.61"/><circle cx="675" cy="1838" r="2.1" fill="#fff" opacity="0.48"/><circle cx="913" cy="376" r="1.4" fill="#fff" opacity="0.88"/><circle cx="915" cy="599" r="1.3" fill="#fff" opacity="0.67"/><circle cx="910" cy="1314" r="2.3" fill="#fff" opacity="0.74"/><circle cx="887" cy="1161" r="1.4" fill="#fff" opacity="0.56"/><circle cx="529" cy="1016" r="2.1" fill="#fff" opacity="0.46"/><circle cx="74" cy="1408" r="1.2" fill="#fff" opacity="0.55"/><circle cx="126" cy="1592" r="1.2" fill="#fff" opacity="0.47"/><circle cx="869" cy="968" r="1.2" fill="#fff" opacity="0.83"/><circle cx="445" cy="694" r="2.3" fill="#fff" opacity="0.77"/><circle cx="807" cy="480" r="2.1" fill="#fff" opacity="0.66"/><circle cx="896" cy="706" r="2.0" fill="#fff" opacity="0.78"/><circle cx="419" cy="1257" r="2.0" fill="#fff" opacity="0.90"/><circle cx="994" cy="1510" r="1.0" fill="#fff" opacity="0.67"/><circle cx="740" cy="167" r="1.5" fill="#fff" opacity="0.82"/><circle cx="978" cy="1777" r="0.9" fill="#fff" opacity="0.66"/><circle cx="934" cy="1253" r="1.3" fill="#fff" opacity="0.32"/><circle cx="993" cy="1649" r="1.8" fill="#fff" opacity="0.52"/>
+        <g id="co-raios"><line x1="426" y1="80" x2="426" y2="544" stroke="#ffe08a" stroke-width="4" opacity=".55"/><line x1="400" y1="80" x2="400" y2="558" stroke="#ffe08a" stroke-width="4" opacity=".55"/><line x1="470" y1="80" x2="470" y2="529" stroke="#ffe08a" stroke-width="4" opacity=".55"/><line x1="540" y1="80" x2="540" y2="520" stroke="#ffe08a" stroke-width="4" opacity=".55"/><line x1="610" y1="80" x2="610" y2="529" stroke="#ffe08a" stroke-width="4" opacity=".55"/><line x1="680" y1="80" x2="680" y2="558" stroke="#ffe08a" stroke-width="4" opacity=".55"/></g>
+        <circle id="co-t" cx="540" cy="800" r="280" fill="url(#co-terra)" stroke="#9cc7e6" stroke-width="4"/>
+        <g id="co-g"><line x1="540" y1="800" x2="540" y2="520" stroke="#fff" stroke-width="5"/>
+          <line x1="540" y1="800" x2="426.1" y2="544.2" stroke="#fff" stroke-width="5"/>
+          <path d="M 540 710 A 90 90 0 0 0 503.4 717.8" fill="none" stroke="#FFD400" stroke-width="7"/>
+          <text x="478" y="695" font-family="Montserrat" font-weight="900" font-size="44" fill="#FFD400">7°</text>
+          <circle cx="540" cy="520" r="12" fill="#FFD400"/><circle cx="426.1" cy="544.2" r="12" fill="#fff"/></g>
+        <path id="co-arco" d="M 426.1 544.2 A 280 280 0 0 1 540 520" fill="none" stroke="#FFD400" stroke-width="16" stroke-linecap="round"/>
+      </svg></div>
+    <div class="co-t clip" data-start="0.3" data-duration="8.9" data-track-index="2" style="left:560px;top:460px;color:#FFD400">SIENA</div>
+    <div class="co-t clip" data-start="0.3" data-duration="8.9" data-track-index="3" style="left:216px;top:484px">ALEXANDRIA</div>
+    <div id="co-esc" class="clip" data-start="0.3" data-duration="8.9" data-track-index="4">ÂNGULO FORA DE ESCALA</div>
+    <div id="co-n1" class="big co-n clip" data-start="2.05" data-duration="1.32" data-track-index="5">5.000 ESTÁDIOS</div>
+    <div id="co-n2" class="big co-n clip" data-start="3.37" data-duration="1.12" data-track-index="6">× 50</div>
+    <div id="co-n3" class="big co-n clip" data-start="4.49" data-duration="6.26" data-track-index="7">250.000 ESTÁDIOS</div>
+    <div id="co-dep" class="sub clip" data-start="6.05" data-duration="4.7" data-track-index="8">DEPENDENDO DO ESTÁDIO QUE ELE USOU</div>
+    <div id="co-km" class="big clip" data-start="9.2" data-duration="1.55" data-track-index="9">≈ 40.000 KM</div>
+    <div id="co-hoje" class="sub clip" data-start="9.6" data-duration="1.15" data-track-index="10">HOJE: 40.075 KM</div>
+  </div>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true });
+      tl.fromTo("#co-svg",{scale:1.0},{scale:1.05,duration:10.75,ease:"none"},0);
+      tl.fromTo("#co-t",{scale:0.6,opacity:0,svgOrigin:"540 800"},{scale:1,opacity:1,duration:0.45,ease:"power3.out"},0);
+      tl.fromTo("#co-raios",{opacity:0},{opacity:1,duration:0.4},0.15);
+      tl.fromTo("#co-g",{opacity:0},{opacity:1,duration:0.35},0.35);
+      tl.fromTo("#co-arco",{strokeDasharray:200,strokeDashoffset:200},{strokeDashoffset:0,duration:0.5,ease:"power2.out"},2.07);
+      tl.fromTo("#co-n1",{opacity:0,scale:1.3},{opacity:1,scale:1,duration:0.22,ease:"power3.out"},2.07);
+      tl.fromTo("#co-n2",{opacity:0,scale:1.3},{opacity:1,scale:1,duration:0.22,ease:"power3.out"},3.39);
+      tl.fromTo("#co-n3",{opacity:0,scale:1.3},{opacity:1,scale:1,duration:0.22,ease:"power3.out"},4.51);
+      tl.fromTo("#co-dep",{opacity:0},{opacity:1,duration:0.25},6.07);
+      tl.to("#co-t, #co-g, #co-arco, #co-raios",{opacity:0.25,duration:0.3},9.0);
+      tl.fromTo("#co-km",{opacity:0,scale:1.4},{opacity:1,scale:1,duration:0.25,ease:"power3.out"},9.23);
+      tl.fromTo("#co-hoje",{opacity:0},{opacity:1,duration:0.25},9.62);
+      window.__timelines["conta"] = tl;
+    })();
+  </script>
+</template>
