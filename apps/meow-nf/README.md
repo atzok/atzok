@@ -35,3 +35,6 @@ Para atualizar depois de mudar o código, use **Implantar › Gerenciar implanta
 - Para salvar, usa o conector Google Drive de quem abre o app. Busca a pasta Ano / Mês / Dia, cria a que faltar, avisa se a nota já existe e sobe o PDF.
 - Os apelidos aprendidos ficam guardados no navegador de quem usa o app.
 - A versão Apps Script acima continua como alternativa para quem não usa o claude.ai.
+
+## Várias notas (v4)
+No app do Claude dá para escolher vários PDFs de uma vez. Cada nota vira um cartão, lido uma por vez; confere e salva uma a uma ou em "SALVAR TODAS".

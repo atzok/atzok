@@ -41,44 +41,52 @@
   .spin{width:42px;height:42px;border:4px solid var(--line);border-top-color:var(--red);border-radius:50%;margin:0 auto 14px;animation:r 1s linear infinite}
   @keyframes r{to{transform:rotate(360deg)}}
   @media (prefers-reduced-motion:reduce){.spin{animation:none}}
+  .card{background:#140e0e;border:1px solid var(--line);border-radius:14px;padding:14px;margin-top:16px}
+  .card.salva{border-color:#2f6b3a;background:#0f1a11}
+  .card.salva form{display:none}
+  .card .top{display:flex;justify-content:space-between;align-items:center;gap:10px}
+  .card .top span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--muted);font-size:16px}
+  .card label{margin:10px 0 4px}
+  .card input{padding:11px;font-size:20px}
+  .st{font-weight:700;font-size:15px;flex:none}
+  .s-lendo{color:var(--muted)}.s-ok{color:#6fd07f}.s-err{color:#ff7a7a}
+  .card .preview{margin-top:12px;padding:10px}
+  .card .go{margin-top:12px;padding:12px;font-size:20px}
+  .card .msg{margin-top:10px;padding:10px;font-size:17px}
+  .barra{position:sticky;bottom:0;padding:12px 0 calc(8px + env(safe-area-inset-bottom,0px));background:linear-gradient(transparent,var(--ink) 30%)}
 </style>
 
 <main>
 <h1>MEOW <span>NF</span></h1>
-<p class="sub">Sobe o PDF, confere e pronto. O app renomeia e salva no Arquivo Digital, na pasta do vencimento.</p>
+<p class="sub">Sobe um ou vários PDFs, confere e pronto. O app renomeia e salva no Arquivo Digital, na pasta do vencimento.</p>
 
-<label class="drop" id="passo1">
-  <b>ESCOLHER PDF</b>
-  <span class="hint">Toque aqui e selecione o PDF da nota</span>
-  <input id="arq" type="file" accept="application/pdf">
+<label class="drop" id="drop">
+  <b>ESCOLHER PDFs</b>
+  <span class="hint">Toque aqui e selecione uma ou várias notas</span>
+  <input id="arq" type="file" accept="application/pdf" multiple>
 </label>
 
-<div class="load" id="passo2" hidden><div class="spin"></div><span id="loadTxt">Lendo a nota…</span></div>
-
-<form id="passo3" hidden autocomplete="off">
-  <div class="file"><span id="arqNome"></span><button type="button" class="link" id="trocar">Trocar</button></div>
-  <p class="hint" id="aviso"></p>
-
-  <label for="forn">Fornecedor</label>
-  <input id="forn" required autocapitalize="characters">
-  <p class="hint" id="razao"></p>
-
-  <div class="row">
-    <div><label for="nf">Nº da NF</label><input id="nf" inputmode="numeric" required></div>
-    <div><label for="valor">Valor (R$)</label><input id="valor" inputmode="decimal" required></div>
-  </div>
-
-  <label for="venc">Vencimento</label>
-  <input id="venc" type="date" required>
-
-  <div class="preview"><small>Vai salvar como</small><b id="nome">—</b><small style="margin-top:8px">Na pasta</small><b id="pasta">—</b></div>
-
-  <button class="go" id="go" type="submit">CONFIRMAR E SALVAR</button>
-</form>
-
+<div id="lista"></div>
 <div id="msg" class="msg" hidden></div>
-<button class="go ghost" id="outra" hidden>Subir outra nota</button>
+<div class="barra" id="barra" hidden><button class="go" id="todas" type="button">SALVAR TODAS</button></div>
 </main>
+
+<template id="tpl">
+<div class="card">
+  <div class="top"><span class="fn"></span><b class="st s-lendo">Lendo…</b><button type="button" class="link rm" aria-label="Remover nota">Remover</button></div>
+  <form autocomplete="off">
+    <p class="hint aviso"></p>
+    <label>Fornecedor</label><input name="forn" required autocapitalize="characters">
+    <p class="hint razao"></p>
+    <div class="row"><div><label>Nº da NF</label><input name="nf" inputmode="numeric" required></div>
+    <div><label>Valor (R$)</label><input name="valor" inputmode="decimal" required></div></div>
+    <label>Vencimento</label><input name="venc" type="date" required>
+    <div class="preview"><small>Vai salvar como</small><b class="nome">—</b><small style="margin-top:6px">Na pasta</small><b class="pasta">—</b></div>
+    <button class="go salvar" type="submit">CONFIRMAR E SALVAR</button>
+  </form>
+  <div class="msg" hidden></div>
+</div>
+</template>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
@@ -92,8 +100,10 @@ const MESES = ['Janeiro','Fevereiro','Março','Abril','Maio','Junho','Julho','Ag
 const MEOW = ['44444093','69604358'];
 const APELIDOS = {'43760650':'BEBS','02864417':'HNK','07526557':'AMBEV','18694748':'FG7','09529437':'R2M','48618624':'MAXCLEAN'};
 
+
 const $ = id => document.getElementById(id);
-let file = null, cnpjRaiz = '', mcp = null, sample = null;
+let mcp = null, sample = null;
+const notas = []; // {file, card, raiz, estado: lendo|pronta|salvando|salva}
 
 if (window.pdfjsLib) pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
 window.claude?.use('mcp').then(m => { mcp = m; });
@@ -101,50 +111,48 @@ window.claude?.use('sample').then(s => { sample = s; });
 
 function apelidos(){ try { return Object.assign({}, APELIDOS, JSON.parse(localStorage.getItem('meowApelidos')||'{}')); } catch(e){ return APELIDOS; } }
 function lembra(raiz, nome){ if(!raiz||!nome) return; try{ const m=JSON.parse(localStorage.getItem('meowApelidos')||'{}'); m[raiz]=nome; localStorage.setItem('meowApelidos',JSON.stringify(m)); }catch(e){} }
-
-function passo(n){ [1,2,3].forEach(i => $('passo'+i).hidden = i !== n); }
-function msg(tipo, partes){ // partes: array de strings ou nós
-  const m=$('msg'); m.hidden=false; m.className='msg '+tipo; m.replaceChildren(...partes.map(p=>typeof p==='string'?document.createTextNode(p):p));
-}
 function el(tag, attrs, txt){ const e=document.createElement(tag); Object.assign(e, attrs||{}); if(txt!=null) e.textContent=txt; return e; }
-function limpaMsg(){ $('msg').hidden=true; }
+function msgEm(box, tipo, partes){ box.hidden=false; box.className='msg '+tipo; box.replaceChildren(...partes.map(p=>typeof p==='string'?document.createTextNode(p):p)); }
 
-function valorNum(){ const v=$('valor').value.trim().replace(/[^\d,.]/g,'');
+const F = (n, k) => n.card.querySelector(`[name=${k}]`);
+function valorNum(n){ const v=F(n,'valor').value.trim().replace(/[^\d,.]/g,'');
   return Number(v.includes(',') ? v.replace(/\./g,'').replace(',','.') : v); }
-function dados(){
-  return { forn:$('forn').value.trim().toUpperCase().replace(/\s+/g,' ').replace(/[\/\\:*?"<>|]/g,''),
-    nf:$('nf').value.replace(/\D/g,'').replace(/^0+(?=\d)/,''), v:valorNum(), venc:$('venc').value };
+function dados(n){
+  return { forn:F(n,'forn').value.trim().toUpperCase().replace(/\s+/g,' ').replace(/[\/\\:*?"<>|]/g,''),
+    nf:F(n,'nf').value.replace(/\D/g,'').replace(/^0+(?=\d)/,''), v:valorNum(n), venc:F(n,'venc').value };
 }
-function nomeArq(){ const {forn,nf,v,venc}=dados(); if(!(forn&&nf&&v>0&&venc)) return '';
+function nomeArq(n){ const {forn,nf,v,venc}=dados(n); if(!(forn&&nf&&v>0&&venc)) return '';
   const [,m,d]=venc.split('-'); return `${forn} NF ${nf} $${v.toFixed(2).replace('.',',')} v${d}.${m}.pdf`; }
-function atualiza(){
-  ['forn','nf','valor','venc'].forEach(id => { if ($(id).value) $(id).classList.remove('falta'); });
-  const n=nomeArq(); $('nome').textContent = n || '—';
-  if(n){ const [a,m,d]=$('venc').value.split('-'); $('pasta').textContent=`${a} / ${MESES[+m-1]} / ${d}`; } else $('pasta').textContent='—';
+function atualiza(n){
+  ['forn','nf','valor','venc'].forEach(k => { if (F(n,k).value) F(n,k).classList.remove('falta'); });
+  const nome=nomeArq(n); n.card.querySelector('.nome').textContent = nome || '—';
+  const pt=n.card.querySelector('.pasta');
+  if(nome){ const [a,m,d]=F(n,'venc').value.split('-'); pt.textContent=`${a} / ${MESES[+m-1]} / ${d}`; } else pt.textContent='—';
+  barra();
 }
-['forn','nf','valor','venc'].forEach(id=>$(id).addEventListener('input',atualiza));
+function status(n, txt, cls){ const s=n.card.querySelector('.st'); s.textContent=txt; s.className='st s-'+cls; }
 
-function preenche(r, aviso){
+function preenche(n, r, aviso){
   r = r || {};
   const raiz = String(r.cnpj_emitente||'').replace(/\D/g,'').slice(0,8);
-  cnpjRaiz = MEOW.includes(raiz) ? '' : raiz;
+  n.raiz = MEOW.includes(raiz) ? '' : raiz;
   const ap = apelidos();
-  let forn = cnpjRaiz && ap[cnpjRaiz] ? ap[cnpjRaiz] : String(r.razao_social||'').trim().split(/\s+/)[0] || '';
-  $('forn').value = forn.toUpperCase().replace(/[^A-Z0-9 ]/g,'');
-  $('nf').value = r.numero_nf ? String(r.numero_nf).replace(/\D/g,'').replace(/^0+(?=\d)/,'') : '';
-  const v = Number(r.valor); $('valor').value = v > 0 ? v.toFixed(2).replace('.',',') : '';
-  $('venc').value = /^\d{4}-\d{2}-\d{2}$/.test(r.vencimento||'') ? r.vencimento : '';
-  $('razao').textContent = r.razao_social ? String(r.razao_social) : '';
-  const faltam = [['forn','fornecedor'],['nf','número'],['valor','valor'],['venc','vencimento']].filter(([id]) => !$(id).value);
-  faltam.forEach(([id]) => $(id).classList.add('falta'));
-  $('aviso').className = 'hint' + (faltam.length || aviso ? ' falta' : '');
-  $('aviso').textContent = aviso || (faltam.length
-    ? 'Não consegui ler: ' + faltam.map(f=>f[1]).join(', ') + '. Preencha antes de salvar.'
-    : 'Li tudo. Confira os dados antes de salvar.');
-  atualiza();
+  const forn = n.raiz && ap[n.raiz] ? ap[n.raiz] : String(r.razao_social||'').trim().split(/\s+/)[0] || '';
+  F(n,'forn').value = forn.toUpperCase().replace(/[^A-Z0-9 ]/g,'');
+  F(n,'nf').value = r.numero_nf ? String(r.numero_nf).replace(/\D/g,'').replace(/^0+(?=\d)/,'') : '';
+  const v = Number(r.valor); F(n,'valor').value = v > 0 ? v.toFixed(2).replace('.',',') : '';
+  F(n,'venc').value = /^\d{4}-\d{2}-\d{2}$/.test(r.vencimento||'') ? r.vencimento : '';
+  n.card.querySelector('.razao').textContent = r.razao_social ? String(r.razao_social) : '';
+  const faltam = [['forn','fornecedor'],['nf','número'],['valor','valor'],['venc','vencimento']].filter(([k]) => !F(n,k).value);
+  faltam.forEach(([k]) => F(n,k).classList.add('falta'));
+  const av = n.card.querySelector('.aviso');
+  av.className = 'hint aviso' + (faltam.length || aviso ? ' falta' : '');
+  av.textContent = aviso || (faltam.length ? 'Não consegui ler: ' + faltam.map(f=>f[1]).join(', ') + '. Preencha antes de salvar.' : 'Li tudo. Confira os dados.');
+  n.estado = 'pronta';
+  status(n, faltam.length||aviso ? 'Conferir' : 'Lida', faltam.length||aviso ? 'err' : 'ok');
+  atualiza(n);
 }
 
-// ---- leitura ----
 async function paginasComoImagens(f, max){
   const pdf = await pdfjsLib.getDocument({data: await f.arrayBuffer()}).promise;
   const out = [];
@@ -168,35 +176,60 @@ Regras:
 - vencimento: a data de vencimento da duplicata ou do boleto, no formato AAAA-MM-DD. Se houver várias parcelas, a primeira. Se não houver vencimento, null.
 - Use null para qualquer campo que não der para ler com segurança.`;
 
-$('arq').addEventListener('change', async e => {
-  const f = e.target.files[0]; if (!f) return;
-  limpaMsg();
-  if (f.type !== 'application/pdf' && !/\.pdf$/i.test(f.name)) { msg('err',['Escolha um arquivo PDF.']); return; }
-  file = f; $('arqNome').textContent = f.name;
-  passo(2); $('loadTxt').textContent = 'Lendo a nota…';
+
+async function ler(n){
   try {
     if (!sample) sample = await window.claude?.use('sample');
     if (!sample || !window.pdfjsLib) throw {code:'indisponivel'};
     const lim = await sample.limits().catch(()=>null);
     if (!lim?.images) throw {code:'images_unavailable'};
-    const imgs = await paginasComoImagens(f, Math.min(3, lim.images.maxCount||1));
-    const r = await sample.json(PROMPT, {images: imgs, cache:false});
-    preenche(r);
+    const imgs = await paginasComoImagens(n.file, Math.min(3, lim.images.maxCount||1));
+    preenche(n, await sample.json(PROMPT, {images: imgs, cache:false}));
   } catch (err) {
     const c = err?.code;
-    const txt = c==='not_granted' ? 'Leitura automática não autorizada. Preencha os campos à mão.'
+    const txt = c==='not_granted' ? 'Leitura automática não autorizada. Preencha à mão.'
       : c==='rate_limited' ? 'Limite de uso do Claude atingido agora. Preencha à mão ou tente mais tarde.'
-      : c==='indisponivel' || c==='images_unavailable' || c==='sampling_disabled' ? 'A leitura automática não está disponível aqui. Preencha os campos à mão.'
-      : 'Não consegui ler a nota. Preencha os campos à mão.';
+      : c==='indisponivel' || c==='images_unavailable' || c==='sampling_disabled' ? 'A leitura automática não está disponível aqui. Preencha à mão.'
+      : 'Não consegui ler a nota. Preencha à mão.';
     console.warn('leitura', err);
-    $('razao').dataset.erro = (c||'-') + ' · ' + String(err?.message||'').slice(0,200);
-    preenche({}, txt + ' [' + $('razao').dataset.erro + ']');
+    preenche(n, {}, txt + ' [' + (c||'-') + ' · ' + String(err?.message||'').slice(0,200) + ']');
   }
-  passo(3);
+}
+
+let fila = Promise.resolve();
+function adiciona(f){
+  const card = $('tpl').content.firstElementChild.cloneNode(true);
+  const n = {file:f, card, raiz:'', estado:'lendo'};
+  card.querySelector('.fn').textContent = f.name;
+  card.querySelectorAll('input').forEach(i => i.addEventListener('input', () => atualiza(n)));
+  card.querySelector('form').addEventListener('submit', e => { e.preventDefault(); salvar(n, false); });
+  card.querySelector('.rm').onclick = () => { const i=notas.indexOf(n); if(i>=0) notas.splice(i,1); card.remove(); barra(); };
+  $('lista').append(card); notas.push(n); barra();
+  fila = fila.then(() => notas.includes(n) ? ler(n) : null); // uma por vez
+}
+
+$('arq').addEventListener('change', e => {
+  const fs = [...e.target.files]; $('arq').value=''; $('msg').hidden=true;
+  const ruins = fs.filter(f => f.type !== 'application/pdf' && !/\.pdf$/i.test(f.name));
+  fs.filter(f => !ruins.includes(f)).forEach(adiciona);
+  if (ruins.length) msgEm($('msg'),'err',['Ignorei o que não é PDF: ' + ruins.map(f=>f.name).join(', ')]);
 });
 
-function reinicia(){ file=null; cnpjRaiz=''; $('arq').value=''; $('passo3').reset(); $('outra').hidden=true; limpaMsg(); passo(1); }
-$('trocar').onclick = reinicia; $('outra').onclick = reinicia;
+function prontas(){ return notas.filter(n => n.estado==='pronta' && nomeArq(n)); }
+function barra(){
+  const p = prontas().length, pend = notas.filter(n=>n.estado!=='salva').length;
+  $('barra').hidden = pend < 2;
+  $('todas').disabled = !p || salvandoTodas;
+  $('todas').textContent = salvandoTodas ? 'SALVANDO…' : `SALVAR TODAS (${p})`;
+}
+let salvandoTodas = false;
+$('todas').onclick = async () => {
+  salvandoTodas = true; barra();
+  for (const n of prontas()) await salvar(n, false);
+  salvandoTodas = false; barra();
+  const falta = notas.filter(n=>n.estado!=='salva').length;
+  msgEm($('msg'), falta ? 'warn' : 'ok', [falta ? `Faltam ${falta} nota(s): veja o aviso em cada uma.` : '✔ Todas as notas foram salvas.']);
+};
 
 // ---- Drive ----
 const q = s => "'" + String(s).replace(/\\/g,'\\\\').replace(/'/g,"\\'") + "'";
@@ -213,7 +246,9 @@ async function pasta(paiId, teste, nomeNovo){
   if (!id) throw new Error('não consegui criar a pasta ' + nomeNovo);
   return id;
 }
-async function pastaDestino(venc){
+const cachePasta = {};
+function pastaDestino(venc){ return cachePasta[venc] ||= pastaDestino0(venc).catch(e => { delete cachePasta[venc]; throw e; }); }
+async function pastaDestino0(venc){
   const [a,m,d] = venc.split('-').map(Number);
   const ano = await pasta(ROOT, n => n === String(a), String(a));
   const mes = await pasta(ano, n => { const x=n.match(/^(\d{1,2})\s*[.\-–]/); return x && +x[1]===m; }, String(m).padStart(2,'0')+' - '+MESES[m-1]);
@@ -253,39 +288,44 @@ function erroDrive(err){
   return 'Erro no Drive: ' + (err?.message || err);
 }
 
-async function salvar(forcar){
-  const nome = nomeArq(); if (!nome || !file) return;
+
+async function salvar(n, forcar){
+  const nome = nomeArq(n); if (!nome || n.estado==='salvando' || n.estado==='salva') return;
+  const box = n.card.querySelector('.msg'), bt = n.card.querySelector('.salvar');
   if (!mcp) mcp = await window.claude?.use('mcp');
-  if (!mcp) { msg('err',['Este app precisa ser aberto no claude.ai, com o Google Drive conectado.']); return; }
-  $('go').disabled=true; $('go').textContent='SALVANDO…'; limpaMsg();
+  if (!mcp) { msgEm(box,'err',['Este app precisa ser aberto no claude.ai, com o Google Drive conectado.']); return; }
+  n.estado='salvando'; bt.disabled=true; bt.textContent='SALVANDO…'; box.hidden=true; status(n,'Salvando…','lendo');
   try {
-    const dia = await pastaDestino($('venc').value);
+    const venc = F(n,'venc').value;
+    const dia = await pastaDestino(venc);
     if (!forcar){
       const dup = await buscar(`parentId = ${q(dia)} and title = ${q(nome)} and trashed = false`);
       if (dup.length){
-        const b = el('button',{className:'go ghost',type:'button'},'Salvar mesmo assim'); b.onclick=()=>salvar(true);
-        msg('warn',['Já existe uma nota com esse nome nessa pasta: ', el('b',{},nome), b]); return;
+        const b = el('button',{className:'go ghost',type:'button'},'Salvar mesmo assim'); b.onclick=()=>salvar(n,true);
+        n.estado='pronta'; status(n,'Duplicada?','err');
+        msgEm(box,'warn',['Já existe uma nota com esse nome nessa pasta: ', el('b',{},nome), b]); return;
       }
     }
     const lt = await mcp.listTools().catch(()=>({}));
     let conteudo, compactado = false;
-    if (lt.fileArgs) conteudo = {$file:{data:file, name:'nota.pdf', type:'application/pdf'}};
-    else if (file.size < 700000) conteudo = b64(await file.arrayBuffer());
-    else { $('go').textContent='COMPACTANDO…'; conteudo = b64(await compacta(file, 700000)); compactado = true; $('go').textContent='SALVANDO…'; }
+    if (lt.fileArgs) conteudo = {$file:{data:n.file, name:'nota.pdf', type:'application/pdf'}};
+    else if (n.file.size < 700000) conteudo = b64(await n.file.arrayBuffer());
+    else { bt.textContent='COMPACTANDO…'; conteudo = b64(await compacta(n.file, 700000)); compactado = true; bt.textContent='SALVANDO…'; }
     const r = await mcp.callTool(DRIVE, 'create_file', {title:nome, base64Content:conteudo, contentMimeType:'application/pdf', disableConversionToGoogleType:true, parentId:dia});
-    lembra(cnpjRaiz, dados().forn);
-    const [a,m,d] = $('venc').value.split('-');
+    lembra(n.raiz, dados(n).forn);
+    const [a,m,d] = venc.split('-');
     const url = r.payload && r.payload.viewUrl;
-    const partes = ['✔ Salva: ', el('b',{},nome), el('br'), `${a} / ${MESES[+m-1]} / ${d}`];
-    if (compactado) partes.push(el('br'), el('small',{},'O PDF foi compactado para caber no envio pelo celular.'));
+    const partes = ['✔ ', el('b',{},nome), el('br'), `${a} / ${MESES[+m-1]} / ${d}`];
+    if (compactado) partes.push(el('br'), el('small',{},'PDF compactado para caber no envio pelo celular.'));
     if (url && /^https:\/\//.test(url)) partes.push(el('br'), el('a',{href:url,target:'_blank',rel:'noopener'},'Abrir no Drive'));
-    $('passo3').hidden=true; msg('ok',partes); $('outra').hidden=false;
+    n.estado='salva'; n.card.classList.add('salva'); status(n,'Salva','ok'); n.card.querySelector('.rm').style.display='none';
+    msgEm(box,'ok',partes);
   } catch (err) {
-    msg('err',[err && err.code ? erroDrive(err) : 'Erro: ' + (err?.message || err), el('br'), el('small',{},'Detalhe técnico: ' + (err?.code||'-') + ' · ' + String(err?.message||err).slice(0,300))]);
+    n.estado='pronta'; status(n,'Erro','err');
+    msgEm(box,'err',[err && err.code ? erroDrive(err) : 'Erro: ' + (err?.message || err), el('br'), el('small',{},'Detalhe técnico: ' + (err?.code||'-') + ' · ' + String(err?.message||err).slice(0,300))]);
   } finally {
-    $('go').disabled=false; $('go').textContent='CONFIRMAR E SALVAR';
+    bt.disabled=false; bt.textContent='CONFIRMAR E SALVAR'; barra();
   }
 }
-$('passo3').addEventListener('submit', e => { e.preventDefault(); salvar(false); });
 }
 </script>
