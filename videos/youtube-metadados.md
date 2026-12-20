@@ -120,3 +120,17 @@ Curiosidades Históricas #08 · Parte 2 amanhã: o erro que enganou Colombo.
 Música: "Echoes of Time v2", Kevin MacLeod (incompetech.com). Licença CC BY 4.0: http://creativecommons.org/licenses/by/4.0/
 
 **Hashtags:** #Eratóstenes #Ciência #Matemática #História #Curiosidades #Shorts
+
+---
+
+## 9. Colombo, o erro de conta (#09)
+**Título:** Colombo achou que o Japão ficava a 3.700 km. Errou por 16 mil
+
+**Descrição:**
+Colombo não provou que a Terra era redonda: os estudiosos da época já sabiam disso. O erro dele foi achar a Terra pequena demais. Ele usou a medida de um grau do astrônomo Alfragano, escrita em milhas árabes (cerca de 1.830 m), mas leu como se fossem milhas italianas (cerca de 1.480 m). O planeta dele ficou uns 25% menor. Pelas contas de Colombo, o Japão estaria a uns 3.700 km das Canárias. Na verdade são quase 20 mil. Os especialistas de Portugal e da Espanha que recusaram o plano estavam certos. Ele só se salvou porque havia a América no meio do caminho.
+
+Curiosidades Históricas #09 · Parte 3 amanhã: por que a América não se chama Colômbia.
+
+Música: "Lightless Dawn", Kevin MacLeod (incompetech.com). Licença CC BY 4.0: http://creativecommons.org/licenses/by/4.0/
+
+**Hashtags:** #Colombo #CristóvãoColombo #1492 #História #Curiosidades #Shorts

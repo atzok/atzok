@@ -1,0 +1,45 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; background: #0b0a09; }
+    .full { position: absolute; inset: 0; overflow: hidden; }
+    .cover { position: absolute; object-fit: cover; }
+    .shade { position: absolute; inset: 0; background: radial-gradient(ellipse 85% 60% at 50% 42%, rgba(0,0,0,.1) 0%, rgba(0,0,0,.62) 100%); }
+    .lbl { position: absolute; left: 120px; top: 330px; padding-left: 24px; }
+    .lbl i { position: absolute; left: 0; top: 6px; bottom: 6px; width: 7px; background: #FFD400; transform-origin: 50% 0; }
+    .lbl b { display: block; font-family: Oswald, sans-serif; font-weight: 600; font-size: 50px; letter-spacing: 0.04em; color: #fff; line-height: 1.05; text-shadow: 0 2px 10px rgba(0,0,0,.7); }
+    .lbl span { display: block; font-family: Oswald, sans-serif; font-weight: 500; font-size: 28px; letter-spacing: 0.15em; color: rgba(255,255,255,.85); text-shadow: 0 2px 8px rgba(0,0,0,.7); }
+    .big { position: absolute; left: 0; width: 1080px; text-align: center; font-family: Montserrat, sans-serif; font-weight: 900; line-height: 1; color: #FFD400; text-shadow: 0 8px 40px rgba(0,0,0,.75); }
+    .sub { position: absolute; left: 0; width: 1080px; text-align: center; font-family: Oswald, sans-serif; font-weight: 600; font-size: 40px; letter-spacing: .22em; color: #fff; text-shadow: 0 2px 10px rgba(0,0,0,.85); }
+    .reelbox { position: absolute; left: 0; width: 1080px; text-align: center; }
+    .reelnum { display: inline-flex; font-family: Montserrat, sans-serif; font-weight: 900; font-size: 150px; line-height: 1; color: #fff; text-shadow: 0 6px 24px rgba(0,0,0,.65); }
+    .reel { display: inline-block; height: 150px; overflow: hidden; position: relative; width: 0.72em; }
+    .reel .strip { position: absolute; left: 0; top: 0; width: 100%; display: flex; flex-direction: column; }
+    .reel .strip span { height: 150px; display: block; text-align: center; }
+    #ct-esc { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(8,8,10,.95) 0%, rgba(8,8,10,.35) 32%, rgba(8,8,10,.2) 60%, rgba(8,8,10,.85) 100%); }
+    #ct-a { top: 100px; font-size: 140px; }
+    #ct-b { top: 248px; font-size: 44px; }
+    .ct-t { position: absolute; font-family: Oswald, sans-serif; font-weight: 600; font-size: 34px; letter-spacing: .1em; color: #fff; text-shadow: 0 2px 10px rgba(0,0,0,.95), 0 0 4px rgba(0,0,0,.9); }
+  </style>
+  <div id="root" data-composition-id="continente" data-width="1080" data-height="1920">
+    <div id="ct-w" class="full clip" data-start="0" data-duration="4.3" data-track-index="1">
+      <div id="ct-map" style="position:absolute;left:-354px;top:300px;width:1536px;height:938px"><img style="position:absolute;inset:0;width:100%;height:100%" src="assets/img/toscanelli.jpg" alt="O Atlântico segundo Toscanelli, 1474 (reconstituição de Bartholomew)" /><svg viewBox="0 0 1280 782" style="position:absolute;inset:0;width:100%;height:100%;overflow:visible"><defs><radialGradient id="ct-gl"><stop offset="0" stop-color="#FFD400" stop-opacity=".45"/><stop offset="1" stop-color="#FFD400" stop-opacity="0"/></radialGradient></defs><ellipse id="ct-glow" cx="520" cy="330" rx="360" ry="300" fill="url(#ct-gl)" opacity="0"/><path id="ct-rota" d="M 1050 445 Q 822.5 355 595 455" fill="none" stroke="#FFD400" stroke-width="7" stroke-linecap="round"/><g id="ct-pc"><circle cx="1050" cy="445" r="16" fill="none" stroke="#FFD400" stroke-width="4"/><circle cx="1050" cy="445" r="8" fill="#FFD400"/></g><g id="ct-pb"><circle cx="595" cy="455" r="16" fill="none" stroke="#FFD400" stroke-width="4"/><circle cx="595" cy="455" r="8" fill="#FFD400"/></g><circle id="ct-ring" cx="595" cy="455" r="20" fill="none" stroke="#FFD400" stroke-width="4" opacity="0"/></svg></div>
+      <div id="ct-esc"></div></div>
+    <div id="ct-data" class="ct-t clip" data-start="1.6" data-duration="2.7" data-track-index="2" style="left:280px;top:876px;color:#FFD400">12 OUT 1492</div>
+    <div id="ct-a" class="big clip" data-start="2.05" data-duration="2.25" data-track-index="3">AMÉRICA</div>
+    <div id="ct-b" class="sub clip" data-start="3.0" data-duration="1.3" data-track-index="4">NO MEIO DO CAMINHO</div>
+  </div>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true });
+      tl.fromTo("#ct-map",{scale:1.0},{scale:1.12,transformOrigin:"45% 0%",duration:4.3,ease:"none"},0);
+      tl.fromTo("#ct-pc",{scale:0,svgOrigin:"1050 445"},{scale:1,duration:0.3,ease:"back.out(2.5)"},0.1);
+      tl.fromTo("#ct-rota",{strokeDasharray:800,strokeDashoffset:800},{strokeDashoffset:0,duration:1.4,ease:"power2.inOut"},0.2);
+      tl.fromTo("#ct-pb",{scale:0,svgOrigin:"595 455"},{scale:1,duration:0.3,ease:"back.out(2.5)"},1.55);
+      tl.fromTo("#ct-ring",{opacity:1,scale:1,svgOrigin:"595 455"},{opacity:0,scale:4,duration:0.9,ease:"power2.out"},1.6);
+      tl.to("#ct-glow",{opacity:1,duration:0.6},2.05);
+      tl.fromTo("#ct-a",{opacity:0,scale:1.4},{opacity:1,scale:1,duration:0.25,ease:"power3.out"},2.07);
+      tl.fromTo("#ct-b",{opacity:0},{opacity:1,duration:0.25},3.02);
+      window.__timelines["continente"] = tl;
+    })();
+  </script>
+</template>

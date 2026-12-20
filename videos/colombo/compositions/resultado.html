@@ -1,0 +1,44 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; background: #0b0a09; }
+    .full { position: absolute; inset: 0; overflow: hidden; }
+    .cover { position: absolute; object-fit: cover; }
+    .shade { position: absolute; inset: 0; background: radial-gradient(ellipse 85% 60% at 50% 42%, rgba(0,0,0,.1) 0%, rgba(0,0,0,.62) 100%); }
+    .lbl { position: absolute; left: 120px; top: 330px; padding-left: 24px; }
+    .lbl i { position: absolute; left: 0; top: 6px; bottom: 6px; width: 7px; background: #FFD400; transform-origin: 50% 0; }
+    .lbl b { display: block; font-family: Oswald, sans-serif; font-weight: 600; font-size: 50px; letter-spacing: 0.04em; color: #fff; line-height: 1.05; text-shadow: 0 2px 10px rgba(0,0,0,.7); }
+    .lbl span { display: block; font-family: Oswald, sans-serif; font-weight: 500; font-size: 28px; letter-spacing: 0.15em; color: rgba(255,255,255,.85); text-shadow: 0 2px 8px rgba(0,0,0,.7); }
+    .big { position: absolute; left: 0; width: 1080px; text-align: center; font-family: Montserrat, sans-serif; font-weight: 900; line-height: 1; color: #FFD400; text-shadow: 0 8px 40px rgba(0,0,0,.75); }
+    .sub { position: absolute; left: 0; width: 1080px; text-align: center; font-family: Oswald, sans-serif; font-weight: 600; font-size: 40px; letter-spacing: .22em; color: #fff; text-shadow: 0 2px 10px rgba(0,0,0,.85); }
+    .reelbox { position: absolute; left: 0; width: 1080px; text-align: center; }
+    .reelnum { display: inline-flex; font-family: Montserrat, sans-serif; font-weight: 900; font-size: 150px; line-height: 1; color: #fff; text-shadow: 0 6px 24px rgba(0,0,0,.65); }
+    .reel { display: inline-block; height: 150px; overflow: hidden; position: relative; width: 0.72em; }
+    .reel .strip { position: absolute; left: 0; top: 0; width: 100%; display: flex; flex-direction: column; }
+    .reel .strip span { height: 150px; display: block; text-align: center; }
+    #re-svg { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; }
+    #re-n { top: 230px; font-size: 150px; color: #e0463a; }
+    .re-t { position: absolute; left: 0; width: 1080px; text-align: center; font-family: Oswald, sans-serif; font-weight: 600; font-size: 32px; letter-spacing: .14em; color: #fff; text-shadow: 0 2px 10px rgba(0,0,0,.8); }
+  </style>
+  <div id="root" data-composition-id="resultado" data-width="1080" data-height="1920">
+    <div id="re-w" class="full clip" data-start="0" data-duration="3.45" data-track-index="1">
+      <svg id="re-svg" viewBox="0 0 1080 1920"><defs><radialGradient id="re-terra" cx=".4" cy=".35"><stop offset="0" stop-color="#3f7fb0"/><stop offset="1" stop-color="#0f2f4a"/></radialGradient></defs>
+        <rect width="1080" height="1920" fill="#0b0d14"/><circle cx="513" cy="1262" r="1.9" fill="#fff" opacity="0.39"/><circle cx="12" cy="720" r="1.2" fill="#fff" opacity="0.79"/><circle cx="746" cy="1155" r="1.7" fill="#fff" opacity="0.70"/><circle cx="157" cy="845" r="1.1" fill="#fff" opacity="0.84"/><circle cx="64" cy="1572" r="0.9" fill="#fff" opacity="0.71"/><circle cx="364" cy="777" r="2.1" fill="#fff" opacity="0.31"/><circle cx="66" cy="1757" r="1.6" fill="#fff" opacity="0.35"/><circle cx="1066" cy="1818" r="1.0" fill="#fff" opacity="0.55"/><circle cx="146" cy="600" r="1.8" fill="#fff" opacity="0.40"/><circle cx="753" cy="99" r="1.1" fill="#fff" opacity="0.79"/><circle cx="433" cy="804" r="1.8" fill="#fff" opacity="0.59"/><circle cx="415" cy="59" r="2.0" fill="#fff" opacity="0.88"/><circle cx="1054" cy="1274" r="1.4" fill="#fff" opacity="0.52"/><circle cx="745" cy="1294" r="1.0" fill="#fff" opacity="0.44"/><circle cx="392" cy="982" r="2.1" fill="#fff" opacity="0.60"/><circle cx="30" cy="1579" r="1.5" fill="#fff" opacity="0.61"/><circle cx="240" cy="820" r="1.4" fill="#fff" opacity="0.76"/><circle cx="111" cy="1056" r="1.1" fill="#fff" opacity="0.72"/><circle cx="40" cy="531" r="1.4" fill="#fff" opacity="0.68"/><circle cx="56" cy="882" r="1.1" fill="#fff" opacity="0.47"/><circle cx="514" cy="1841" r="1.6" fill="#fff" opacity="0.87"/><circle cx="181" cy="1775" r="1.4" fill="#fff" opacity="0.41"/><circle cx="808" cy="1751" r="0.8" fill="#fff" opacity="0.46"/><circle cx="832" cy="656" r="1.2" fill="#fff" opacity="0.31"/><circle cx="43" cy="1189" r="2.4" fill="#fff" opacity="0.90"/><circle cx="544" cy="46" r="1.3" fill="#fff" opacity="0.77"/><circle cx="899" cy="1228" r="1.2" fill="#fff" opacity="0.62"/><circle cx="516" cy="1204" r="1.2" fill="#fff" opacity="0.87"/><circle cx="966" cy="311" r="1.3" fill="#fff" opacity="0.82"/><circle cx="301" cy="1812" r="1.6" fill="#fff" opacity="0.72"/><circle cx="761" cy="411" r="1.3" fill="#fff" opacity="0.45"/><circle cx="738" cy="1333" r="1.0" fill="#fff" opacity="0.83"/><circle cx="454" cy="463" r="1.5" fill="#fff" opacity="0.89"/><circle cx="605" cy="1199" r="2.3" fill="#fff" opacity="0.88"/><circle cx="821" cy="802" r="1.7" fill="#fff" opacity="0.84"/><circle cx="852" cy="1114" r="1.4" fill="#fff" opacity="0.52"/><circle cx="795" cy="1082" r="0.8" fill="#fff" opacity="0.73"/><circle cx="976" cy="1532" r="2.2" fill="#fff" opacity="0.85"/><circle cx="578" cy="1515" r="1.4" fill="#fff" opacity="0.36"/><circle cx="381" cy="599" r="2.3" fill="#fff" opacity="0.71"/><circle cx="585" cy="1194" r="1.0" fill="#fff" opacity="0.62"/><circle cx="757" cy="757" r="1.2" fill="#fff" opacity="0.54"/><circle cx="349" cy="1316" r="1.0" fill="#fff" opacity="0.35"/><circle cx="337" cy="1336" r="2.0" fill="#fff" opacity="0.70"/><circle cx="1009" cy="702" r="0.8" fill="#fff" opacity="0.59"/><circle cx="479" cy="344" r="1.9" fill="#fff" opacity="0.50"/><circle cx="257" cy="629" r="2.3" fill="#fff" opacity="0.30"/><circle cx="389" cy="537" r="1.1" fill="#fff" opacity="0.56"/><circle cx="238" cy="1764" r="1.6" fill="#fff" opacity="0.72"/><circle cx="175" cy="892" r="1.8" fill="#fff" opacity="0.81"/><circle cx="270" cy="882" r="2.2" fill="#fff" opacity="0.80"/><circle cx="246" cy="1033" r="2.0" fill="#fff" opacity="0.54"/><circle cx="727" cy="1273" r="2.4" fill="#fff" opacity="0.63"/><circle cx="735" cy="672" r="2.0" fill="#fff" opacity="0.49"/><circle cx="540" cy="693" r="1.3" fill="#fff" opacity="0.38"/><circle cx="244" cy="1045" r="1.2" fill="#fff" opacity="0.33"/><circle cx="868" cy="548" r="2.3" fill="#fff" opacity="0.66"/><circle cx="420" cy="1676" r="2.2" fill="#fff" opacity="0.49"/><circle cx="136" cy="1231" r="2.1" fill="#fff" opacity="0.67"/><circle cx="847" cy="792" r="1.8" fill="#fff" opacity="0.46"/>
+        <circle id="re-real" cx="540" cy="760" r="300" fill="none" stroke="#9cc7e6" stroke-width="5" stroke-dasharray="18 14"/>
+        <circle id="re-col" cx="540" cy="760" r="300" fill="url(#re-terra)" stroke="#FFD400" stroke-width="6"/>
+      </svg></div>
+    <div id="re-t1" class="re-t clip" data-start="1.4" data-duration="2.05" data-track-index="2" style="top:410px;color:#9cc7e6">TERRA REAL</div>
+    <div id="re-t2" class="re-t clip" data-start="1.4" data-duration="2.05" data-track-index="3" style="top:740px;color:#FFD400">A DE COLOMBO</div>
+    <div id="re-n" class="big clip" data-start="1.9" data-duration="1.55" data-track-index="4">−25%</div>
+  </div>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true });
+      tl.fromTo("#re-svg",{scale:1.0},{scale:1.04,duration:3.45,ease:"none"},0);
+      tl.fromTo("#re-col",{scale:0.6,opacity:0,svgOrigin:"540 760"},{scale:1,opacity:1,duration:0.4,ease:"power3.out"},0.05);
+      tl.to("#re-col",{scale:0.75,svgOrigin:"540 760",duration:0.9,ease:"power2.inOut"},1.3);
+      tl.fromTo("#re-t1, #re-t2",{opacity:0},{opacity:1,duration:0.3},1.45);
+      tl.fromTo("#re-n",{opacity:0,scale:1.4},{opacity:1,scale:1,duration:0.25,ease:"power3.out"},1.92);
+      window.__timelines["resultado"] = tl;
+    })();
+  </script>
+</template>
