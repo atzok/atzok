@@ -1,0 +1,151 @@
+<template>
+  <style>
+    @font-face { font-family: "Caveat Brush"; src: url("assets/fonts/caveat-brush.woff2") format("woff2"); }
+    @font-face { font-family: "Permanent Marker"; src: url("assets/fonts/permanent-marker.woff2") format("woff2"); }
+    #root { position: absolute; inset: 0; overflow: hidden; background: #0C1411; }
+    .lousa { position: absolute; inset: 0; background: radial-gradient(ellipse 75% 70% at 45% 40%, #24372F 0%, #15221D 55%, #0A110E 100%); }
+    .mancha { position: absolute; border-radius: 50%; background: rgba(239,236,226,.035); }
+    .titulo { font-family: Montserrat, sans-serif; font-weight: 900; line-height: .95; color: #fff; text-shadow: 0 6px 30px rgba(0,0,0,.55); }
+    .rotulo { font-family: Oswald, sans-serif; font-weight: 600; letter-spacing: .14em; color: #fff; }
+    .mao { font-family: "Caveat Brush", cursive; color: #EFECE2; }
+    .marker { font-family: "Permanent Marker", cursive; }
+    .pilula { position: absolute; height: 64px; padding: 0 30px; border-radius: 32px; font-family: Oswald, sans-serif; font-weight: 600; font-size: 32px; line-height: 64px; letter-spacing: .14em; color: #0C1411; white-space: nowrap; }
+    .prof { position: absolute; }
+    .leg { position: absolute; left: 0; width: 1920px; top: 950px; text-align: center; font-family: Montserrat, sans-serif; font-weight: 900; font-size: 56px; color: #fff; text-shadow: 0 3px 0 rgba(0,0,0,.6), 0 6px 22px rgba(0,0,0,.85); }
+    #qu-card { position: absolute; left: 90px; top: 70px; width: 1240px; height: 940px; background: #F7F3E8; border-radius: 26px; box-shadow: 0 30px 70px rgba(0,0,0,.55); }
+    #qu-h { position: absolute; left: 140px; top: 110px; font-family: Oswald, sans-serif; font-weight: 600; font-size: 34px; letter-spacing: .2em; color: #FF5A36; }
+    #qu-e { position: absolute; left: 140px; top: 170px; width: 1140px; font-family: Montserrat, sans-serif; font-weight: 700; font-size: 38px; line-height: 1.3; color: #1B1512; }
+    .qu-alt { position: absolute; left: 140px; width: 1140px; height: 92px; border-radius: 46px; background: #fff; border: 4px solid #d8d2c2; }
+    .qu-alt b { position: absolute; left: 16px; top: 12px; width: 60px; height: 60px; border-radius: 50%; background: #1B1512; color: #fff; font-family: Montserrat, sans-serif; font-weight: 900; font-size: 34px; line-height: 60px; text-align: center; }
+    .qu-alt span { position: absolute; left: 100px; top: 0; line-height: 84px; font-family: Montserrat, sans-serif; font-weight: 600; font-size: 33px; color: #1B1512; white-space: nowrap; }
+    #qu-a0 { top: 430px; }#qu-a1 { top: 542px; }#qu-a2 { top: 654px; }#qu-a3 { top: 766px; }#qu-a4 { top: 878px; }
+    #qu-pausa { position: absolute; left: 1380px; top: 90px; width: 470px; text-align: center; font-size: 76px; color: #FFD400; line-height: 1; transform: rotate(-4deg); }
+    #qu-timer { position: absolute; left: 1525px; top: 270px; width: 180px; height: 180px; }
+    #qu-n { position: absolute; left: 1525px; top: 270px; width: 180px; text-align: center; font-family: Montserrat, sans-serif; font-weight: 900; font-size: 90px; line-height: 180px; color: #fff; }
+    #qu-ok { position: absolute; left: 1210px; top: 668px; width: 70px; height: 70px; }
+    #qu-pw { left: 1380px; top: 470px; }
+  </style>
+  <div id="root" data-composition-id="questao" data-width="1920" data-height="1080">
+    <div id="qu-bg" class="lousa clip" data-start="0" data-duration="8" data-track-index="1"><div class="mancha" style="left:1075px;top:323px;width:679px;height:211px;transform:rotate(20deg)"></div><div class="mancha" style="left:1214px;top:885px;width:314px;height:239px;transform:rotate(19deg)"></div><div class="mancha" style="left:310px;top:-94px;width:380px;height:148px;transform:rotate(-7deg)"></div><div class="mancha" style="left:760px;top:304px;width:494px;height:259px;transform:rotate(-24deg)"></div><div class="mancha" style="left:975px;top:310px;width:306px;height:175px;transform:rotate(-4deg)"></div><div class="mancha" style="left:372px;top:172px;width:692px;height:219px;transform:rotate(-20deg)"></div><div class="mancha" style="left:1360px;top:-53px;width:371px;height:278px;transform:rotate(9deg)"></div></div>
+    <div id="qu-card" class="clip" data-start="0" data-duration="8" data-track-index="2"></div>
+    <div id="qu-h" class="clip" data-start="0.2" data-duration="7.8" data-track-index="3">QUESTÃO ESTILO ENEM</div>
+    <div id="qu-e" class="clip" data-start="0.3" data-duration="7.7" data-track-index="4">“Nossa constituição se chama democracia porque o poder está nas mãos da maioria, e não de poucos.” (Péricles, segundo Tucídides)<br><br>Comparada à democracia atual, a democracia ateniense:</div>
+    <div id="qu-a0" class="qu-alt clip" data-start="0.90" data-duration="7.10" data-track-index="5"><b>A</b><span>permitia o voto de todos os moradores da cidade.</span></div><div id="qu-a1" class="qu-alt clip" data-start="0.98" data-duration="7.02" data-track-index="6"><b>B</b><span>escolhia os governantes por eleição indireta.</span></div><div id="qu-a2" class="qu-alt clip" data-start="1.06" data-duration="6.94" data-track-index="7"><b>C</b><span>restringia a cidadania a uma minoria de homens livres.</span></div><div id="qu-a3" class="qu-alt clip" data-start="1.14" data-duration="6.86" data-track-index="8"><b>D</b><span>proibia a participação dos cidadãos mais pobres.</span></div><div id="qu-a4" class="qu-alt clip" data-start="1.22" data-duration="6.78" data-track-index="9"><b>E</b><span>era exercida por representantes eleitos a cada ano.</span></div>
+    <div id="qu-pausa" class="marker clip" data-start="2.0" data-duration="3.4" data-track-index="10">PAUSA<br>O VÍDEO!</div>
+    <svg id="qu-timer" class="clip" data-start="2.2" data-duration="3.2" data-track-index="11" viewBox="0 0 180 180"><circle cx="90" cy="90" r="76" fill="rgba(0,0,0,.35)" stroke="rgba(255,255,255,.18)" stroke-width="14"/><circle id="qu-arco" cx="90" cy="90" r="76" fill="none" stroke="#FFD400" stroke-width="14" stroke-linecap="round" transform="rotate(-90 90 90)"/></svg>
+    <div id="qu-n" class="clip" data-start="2.2" data-duration="3.2" data-track-index="12"><span id="qu-n3">3</span><span id="qu-n2" style="position:absolute;left:0;width:100%;opacity:0">2</span><span id="qu-n1" style="position:absolute;left:0;width:100%;opacity:0">1</span></div>
+    <svg id="qu-ok" class="clip" data-start="5.5" data-duration="2.5" data-track-index="13" viewBox="0 0 70 70"><circle cx="35" cy="35" r="33" fill="#22B573"/><path id="qu-ok-p" d="M 18 36 L 30 48 L 53 24" fill="none" stroke="#fff" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    <div id="qu-pw" class="prof clip" data-start="0" data-duration="8" data-track-index="14"><div id="qu-wrap"><svg viewBox="0 0 600 900" width="420" height="630" style="overflow:visible">
+  <g id="qp-corpo">
+    <!-- tronco -->
+    <path d="M 110 900 C 112 730 170 620 300 600 C 430 620 488 730 490 900 Z" fill="#6B4423" stroke="#1B1512" stroke-width="6" stroke-linejoin="round"/>
+    <path d="M 252 606 L 300 760 L 348 606 Z" fill="#FBF7EE" stroke="#1B1512" stroke-width="5" stroke-linejoin="round"/>
+    <path d="M 238 610 L 300 800 L 214 700 Z M 362 610 L 300 800 L 386 700 Z" fill="#4E3018" stroke="#1B1512" stroke-width="5" stroke-linejoin="round"/>
+    <path d="M 150 760 L 160 860 M 450 760 L 440 860" stroke="#4E3018" stroke-width="5" stroke-dasharray="4 10"/>
+    <!-- gravata-borboleta -->
+    <path d="M 300 622 L 250 596 L 254 654 Z M 300 622 L 350 596 L 346 654 Z" fill="#FFD400" stroke="#1B1512" stroke-width="5" stroke-linejoin="round"/>
+    <circle cx="300" cy="624" r="13" fill="#FFD400" stroke="#1B1512" stroke-width="5"/>
+    <!-- medalhão do tempo -->
+    <g id="qp-moeda">
+      <path d="M 300 636 L 300 690" stroke="#B8860B" stroke-width="5" stroke-dasharray="6 5"/>
+      <image href="assets/img/moeda.png" x="262" y="684" width="76" height="76"/>
+    </g>
+    <!-- braço do giz -->
+    <g id="qp-bracoE">
+      <path d="M 176 646 C 128 700 118 772 150 828 L 210 806 C 192 768 196 716 222 684 Z" fill="#4E3018" stroke="#1B1512" stroke-width="6" stroke-linejoin="round"/>
+      <rect x="196" y="790" width="66" height="18" rx="7" fill="#fff" stroke="#1B1512" stroke-width="4" transform="rotate(-30 196 800)"/>
+      <circle cx="186" cy="824" r="32" fill="#F5C9A0" stroke="#1B1512" stroke-width="6"/>
+    </g>
+    <g id="qp-bracoD">
+          <path d="M 430 640 C 480 610 520 560 540 520 L 596 540 C 575 600 520 670 470 700 Z" fill="#6B4423" stroke="#1B1512" stroke-width="6" stroke-linejoin="round"/>
+          <path d="M 528 520 C 520 470 530 420 548 420 C 552 400 572 398 578 418 C 584 400 604 402 606 424 C 616 412 634 420 630 444 C 640 470 630 520 600 540 Z" fill="#F5C9A0" stroke="#1B1512" stroke-width="6" stroke-linejoin="round"/>
+        </g>
+    <!-- pescoço -->
+    <rect x="262" y="540" width="76" height="70" fill="#E3A47C" stroke="#1B1512" stroke-width="6"/>
+    <!-- cabeça -->
+    <g transform="translate(0 30)"><g id="qp-cab">
+      <path d="M 205 300 C 160 230 80 240 96 300 C 40 300 38 372 96 382 C 40 410 70 478 132 456 C 110 500 170 520 196 470 C 200 430 190 360 205 300 Z" fill="#F6F2E8" stroke="#1B1512" stroke-width="6" stroke-linejoin="round"/><path d="M 205 300 C 160 230 80 240 96 300 C 40 300 38 372 96 382 C 40 410 70 478 132 456 C 110 500 170 520 196 470 C 200 430 190 360 205 300 Z" fill="#F6F2E8" stroke="#1B1512" stroke-width="6" stroke-linejoin="round" transform="translate(600 0) scale(-1 1)"/>
+      <circle cx="176" cy="398" r="28" fill="#F5C9A0" stroke="#1B1512" stroke-width="6"/>
+      <circle cx="424" cy="398" r="28" fill="#F5C9A0" stroke="#1B1512" stroke-width="6"/>
+      <ellipse cx="300" cy="380" rx="128" ry="150" fill="#F5C9A0" stroke="#1B1512" stroke-width="6"/>
+      <path d="M 196 300 C 230 230 370 230 404 300" fill="none" stroke="#E3A47C" stroke-width="10" stroke-linecap="round" opacity=".6"/>
+      <!-- topete em mola -->
+      <path d="M 300 236 C 270 170 330 140 344 182 C 356 218 300 222 312 186 C 320 160 372 150 380 196" fill="none" stroke="#1B1512" stroke-width="20" stroke-linecap="round"/>
+      <path d="M 300 236 C 270 170 330 140 344 182 C 356 218 300 222 312 186 C 320 160 372 150 380 196" fill="none" stroke="#F6F2E8" stroke-width="10" stroke-linecap="round"/>
+      <!-- sobrancelhas -->
+      <path id="qp-sobE" d="M 196 306 C 214 278 262 274 288 300 C 262 296 228 300 200 318 Z" fill="#F6F2E8" stroke="#1B1512" stroke-width="5" stroke-linejoin="round"/>
+      <path id="qp-sobD" d="M 404 306 C 386 278 338 274 312 300 C 338 296 372 300 400 318 Z" fill="#F6F2E8" stroke="#1B1512" stroke-width="5" stroke-linejoin="round"/>
+      <!-- óculos -->
+      <circle cx="246" cy="368" r="50" fill="#EAF5FF" stroke="#1B1512" stroke-width="10"/>
+      <circle cx="354" cy="368" r="50" fill="#EAF5FF" stroke="#1B1512" stroke-width="10"/>
+      <path d="M 294 362 C 298 352 302 352 306 362" fill="none" stroke="#1B1512" stroke-width="8"/>
+      <path d="M 214 342 L 228 334 M 322 342 L 336 334" stroke="#fff" stroke-width="7" stroke-linecap="round"/>
+      <g id="qp-olhos">
+        <g id="qp-olhoE"><circle cx="252" cy="374" r="16" fill="#1B1512"/><circle cx="257" cy="368" r="5" fill="#fff"/></g>
+        <g id="qp-olhoD"><circle cx="348" cy="374" r="16" fill="#1B1512"/><circle cx="353" cy="368" r="5" fill="#fff"/></g>
+      </g>
+      <g id="qp-esp" opacity="0">
+        <path d="M 246 368 m -4 0 a 4 4 0 1 1 8 0 a 9 9 0 1 1 -18 0 a 14 14 0 1 1 28 0 a 20 20 0 1 1 -40 0 a 26 26 0 1 1 52 0" fill="none" stroke="#1B1512" stroke-width="5"/>
+        <path d="M 354 368 m -4 0 a 4 4 0 1 1 8 0 a 9 9 0 1 1 -18 0 a 14 14 0 1 1 28 0 a 20 20 0 1 1 -40 0 a 26 26 0 1 1 52 0" fill="none" stroke="#1B1512" stroke-width="5"/>
+      </g>
+      <!-- nariz -->
+      <ellipse cx="300" cy="430" rx="28" ry="24" fill="#E3A47C" stroke="#1B1512" stroke-width="6"/>
+      <!-- bocas (uma visível por vez) -->
+      <g id="qp-b0"><path d="M 262 488 C 280 506 320 506 338 488" fill="none" stroke="#1B1512" stroke-width="7" stroke-linecap="round"/></g>
+      <g id="qp-b1" opacity="0"><path d="M 262 482 C 270 520 330 520 338 482 Z" fill="#7A1F1F" stroke="#1B1512" stroke-width="6" stroke-linejoin="round"/><path d="M 282 506 C 292 498 308 498 318 506" fill="#E86A6A"/></g>
+      <g id="qp-b2" opacity="0"><path d="M 252 478 C 258 548 342 548 348 478 Z" fill="#7A1F1F" stroke="#1B1512" stroke-width="6" stroke-linejoin="round"/><path d="M 272 520 C 288 506 312 506 328 520 C 318 534 282 534 272 520 Z" fill="#E86A6A"/><rect x="270" y="478" width="60" height="12" fill="#fff"/></g>
+      <!-- bigodão -->
+      <path d="M 300 452 C 270 440 228 446 210 478 C 200 496 176 492 178 474 C 186 510 250 500 300 470 C 350 500 414 510 422 474 C 424 492 400 496 390 478 C 372 446 330 440 300 452 Z" fill="#F6F2E8" stroke="#1B1512" stroke-width="6" stroke-linejoin="round"/>
+    </g></g>
+  </g>
+</svg></div></div>
+  </div>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true });
+      tl.fromTo("#qu-card",{y:50,opacity:0},{y:0,opacity:1,duration:0.4,ease:"power3.out"},0);
+      tl.fromTo("#qu-h, #qu-e",{opacity:0,y:16},{opacity:1,y:0,duration:0.3,stagger:0.1,ease:"power2.out"},0.2);
+      tl.fromTo(".qu-alt",{opacity:0,x:-30},{opacity:1,x:0,duration:0.25,stagger:0.08,ease:"back.out(1.6)"},0.9);
+      tl.fromTo("#qu-pausa",{scale:1.8,opacity:0},{scale:1,opacity:1,duration:0.2,ease:"back.out(2.5)"},2.0);
+      tl.fromTo("#qu-arco",{strokeDasharray:478,strokeDashoffset:0},{strokeDashoffset:478,duration:3.0,ease:"none"},2.2);
+      tl.set("#qu-n3",{opacity:0},3.2);tl.set("#qu-n2",{opacity:1},3.2);tl.set("#qu-n2",{opacity:0},4.2);tl.set("#qu-n1",{opacity:1},4.2);
+      tl.fromTo("#qu-n",{scale:1.25},{scale:1,duration:0.3,ease:"back.out(2)"},3.2);
+      tl.to("#qu-a0, #qu-a1, #qu-a3, #qu-a4",{opacity:0.35,duration:0.3},5.4);
+      tl.to("#qu-a2",{backgroundColor:"#E3F8EC",borderColor:"#22B573",scale:1.03,duration:0.3,ease:"back.out(2)"},5.4);
+      tl.fromTo("#qu-ok",{scale:0},{scale:1,duration:0.25,ease:"back.out(2.5)"},5.5);
+      tl.fromTo("#qu-ok-p",{strokeDasharray:60,strokeDashoffset:60},{strokeDashoffset:0,duration:0.25,ease:"power2.out"},5.65);
+      tl.fromTo("#qp-wrap",{y:700},{y:0,duration:0.42,ease:"back.out(1.6)"},1.9);tl.fromTo("#qp-wrap",{scaleX:0.86,scaleY:1.18,transformOrigin:"50% 100%"},{scaleX:1,scaleY:1,duration:0.5,ease:"elastic.out(1,0.45)"},2.2);tl.fromTo("#qp-cab",{rotation:-10,svgOrigin:"300 540"},{rotation:0,svgOrigin:"300 540",duration:0.7,ease:"elastic.out(1,0.4)"},2.25);
+      tl.to("#qp-olhoE, #qp-olhoD",{scaleY:0.1,transformOrigin:"50% 50%",duration:0.06,ease:"power1.in"},3.4);tl.to("#qp-olhoE, #qp-olhoD",{scaleY:1,duration:0.09,ease:"power1.out"},3.48);
+      tl.to("#qp-olhoE, #qp-olhoD",{scaleY:0.1,transformOrigin:"50% 50%",duration:0.06,ease:"power1.in"},6.8);tl.to("#qp-olhoE, #qp-olhoD",{scaleY:1,duration:0.09,ease:"power1.out"},6.88);
+      tl.set("#qp-b0",{opacity:0},2.0);
+      tl.set("#qp-b1",{opacity:1},2.0);
+      tl.set("#qp-b2",{opacity:0},2.0);
+      tl.set("#qp-b0",{opacity:1},2.123);
+      tl.set("#qp-b1",{opacity:0},2.123);
+      tl.set("#qp-b2",{opacity:0},2.123);
+      tl.set("#qp-b0",{opacity:0},2.223);
+      tl.set("#qp-b1",{opacity:1},2.223);
+      tl.set("#qp-b2",{opacity:0},2.223);
+      tl.set("#qp-b0",{opacity:0},2.322);
+      tl.set("#qp-b1",{opacity:1},2.322);
+      tl.set("#qp-b2",{opacity:0},2.322);
+      tl.set("#qp-b0",{opacity:0},2.45);
+      tl.set("#qp-b1",{opacity:1},2.45);
+      tl.set("#qp-b2",{opacity:0},2.45);
+      tl.set("#qp-b0",{opacity:0},2.593);
+      tl.set("#qp-b1",{opacity:0},2.593);
+      tl.set("#qp-b2",{opacity:1},2.593);
+      tl.set("#qp-b0",{opacity:0},2.752);
+      tl.set("#qp-b1",{opacity:1},2.752);
+      tl.set("#qp-b2",{opacity:0},2.752);
+      tl.set("#qp-b0",{opacity:0},2.888);
+      tl.set("#qp-b1",{opacity:0},2.888);
+      tl.set("#qp-b2",{opacity:1},2.888);
+      tl.set("#qp-b0",{opacity:1},2.9);
+      tl.set("#qp-b1",{opacity:0},2.9);
+      tl.set("#qp-b2",{opacity:0},2.9);
+      tl.to("#qp-olhos",{opacity:0,duration:0.05},5.5);tl.to("#qp-esp",{opacity:1,duration:0.05},5.5);tl.fromTo("#qp-esp",{rotation:0,svgOrigin:"300 368"},{rotation:20,svgOrigin:"300 368",duration:0.25,ease:"sine.inOut",yoyo:true,repeat:5},5.5);tl.to("#qp-sobE",{y:-22,rotation:-8,svgOrigin:"240 300",duration:0.15,ease:"back.out(3)"},5.5);tl.to("#qp-sobD",{y:-22,rotation:8,svgOrigin:"360 300",duration:0.15,ease:"back.out(3)"},5.5);tl.fromTo("#qp-bracoD",{rotation:0,svgOrigin:"450 650"},{rotation:-14,svgOrigin:"450 650",duration:0.12,ease:"power2.out",yoyo:true,repeat:3},5.5);
+      window.__timelines["questao"] = tl;
+    })();
+  </script>
+</template>

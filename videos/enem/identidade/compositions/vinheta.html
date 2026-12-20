@@ -1,0 +1,169 @@
+<template>
+  <style>
+    @font-face { font-family: "Caveat Brush"; src: url("assets/fonts/caveat-brush.woff2") format("woff2"); }
+    @font-face { font-family: "Permanent Marker"; src: url("assets/fonts/permanent-marker.woff2") format("woff2"); }
+    #root { position: absolute; inset: 0; overflow: hidden; background: #0C1411; }
+    .lousa { position: absolute; inset: 0; background: radial-gradient(ellipse 75% 70% at 45% 40%, #24372F 0%, #15221D 55%, #0A110E 100%); }
+    .mancha { position: absolute; border-radius: 50%; background: rgba(239,236,226,.035); }
+    .titulo { font-family: Montserrat, sans-serif; font-weight: 900; line-height: .95; color: #fff; text-shadow: 0 6px 30px rgba(0,0,0,.55); }
+    .rotulo { font-family: Oswald, sans-serif; font-weight: 600; letter-spacing: .14em; color: #fff; }
+    .mao { font-family: "Caveat Brush", cursive; color: #EFECE2; }
+    .marker { font-family: "Permanent Marker", cursive; }
+    .pilula { position: absolute; height: 64px; padding: 0 30px; border-radius: 32px; font-family: Oswald, sans-serif; font-weight: 600; font-size: 32px; line-height: 64px; letter-spacing: .14em; color: #0C1411; white-space: nowrap; }
+    .prof { position: absolute; }
+    .leg { position: absolute; left: 0; width: 1920px; top: 950px; text-align: center; font-family: Montserrat, sans-serif; font-weight: 900; font-size: 56px; color: #fff; text-shadow: 0 3px 0 rgba(0,0,0,.6), 0 6px 22px rgba(0,0,0,.85); }
+    #vi-circ { position: absolute; left: 160px; top: 170px; width: 1100px; height: 560px; }
+    #vi-moeda { position: absolute; left: 860px; top: 340px; width: 200px; height: 200px; }
+    #vi-lw { position: absolute; left: 180px; top: 300px; }
+    #vi-com { position: absolute; left: 200px; top: 640px; font-size: 64px; }
+    #vi-pil { left: 200px; top: 760px; background: #FF5A36; }
+    #vi-pw { left: 1240px; top: 140px; }
+  </style>
+  <div id="root" data-composition-id="vinheta" data-width="1920" data-height="1080">
+    <div id="vi-bg" class="lousa clip" data-start="0" data-duration="5" data-track-index="1"><div class="mancha" style="left:75px;top:-71px;width:430px;height:150px;transform:rotate(1deg)"></div><div class="mancha" style="left:1358px;top:720px;width:541px;height:286px;transform:rotate(-6deg)"></div><div class="mancha" style="left:1415px;top:229px;width:348px;height:244px;transform:rotate(-29deg)"></div><div class="mancha" style="left:1629px;top:598px;width:521px;height:275px;transform:rotate(18deg)"></div><div class="mancha" style="left:1371px;top:-196px;width:656px;height:234px;transform:rotate(-13deg)"></div><div class="mancha" style="left:1277px;top:268px;width:602px;height:146px;transform:rotate(27deg)"></div><div class="mancha" style="left:450px;top:-138px;width:311px;height:126px;transform:rotate(11deg)"></div><i id="vi-d0" style="position:absolute;left:457px;top:679px;width:3.1px;height:3.1px;border-radius:50%;background:#EFECE2;opacity:0.33"></i><i id="vi-d1" style="position:absolute;left:1608px;top:428px;width:2.7px;height:2.7px;border-radius:50%;background:#EFECE2;opacity:0.45"></i><i id="vi-d2" style="position:absolute;left:1227px;top:333px;width:3.9px;height:3.9px;border-radius:50%;background:#EFECE2;opacity:0.41"></i><i id="vi-d3" style="position:absolute;left:123px;top:867px;width:3.8px;height:3.8px;border-radius:50%;background:#EFECE2;opacity:0.24"></i><i id="vi-d4" style="position:absolute;left:1380px;top:973px;width:4.1px;height:4.1px;border-radius:50%;background:#EFECE2;opacity:0.43"></i><i id="vi-d5" style="position:absolute;left:1796px;top:973px;width:2.3px;height:2.3px;border-radius:50%;background:#EFECE2;opacity:0.19"></i><i id="vi-d6" style="position:absolute;left:1203px;top:465px;width:3.5px;height:3.5px;border-radius:50%;background:#EFECE2;opacity:0.27"></i><i id="vi-d7" style="position:absolute;left:1736px;top:800px;width:4.8px;height:4.8px;border-radius:50%;background:#EFECE2;opacity:0.41"></i><i id="vi-d8" style="position:absolute;left:1652px;top:1049px;width:4.7px;height:4.7px;border-radius:50%;background:#EFECE2;opacity:0.32"></i><i id="vi-d9" style="position:absolute;left:1101px;top:451px;width:2.2px;height:2.2px;border-radius:50%;background:#EFECE2;opacity:0.41"></i><i id="vi-d10" style="position:absolute;left:788px;top:333px;width:2.9px;height:2.9px;border-radius:50%;background:#EFECE2;opacity:0.38"></i><i id="vi-d11" style="position:absolute;left:86px;top:832px;width:3.0px;height:3.0px;border-radius:50%;background:#EFECE2;opacity:0.41"></i><i id="vi-d12" style="position:absolute;left:595px;top:268px;width:3.8px;height:3.8px;border-radius:50%;background:#EFECE2;opacity:0.16"></i><i id="vi-d13" style="position:absolute;left:300px;top:237px;width:4.6px;height:4.6px;border-radius:50%;background:#EFECE2;opacity:0.24"></i><i id="vi-d14" style="position:absolute;left:884px;top:658px;width:3.9px;height:3.9px;border-radius:50%;background:#EFECE2;opacity:0.33"></i><i id="vi-d15" style="position:absolute;left:973px;top:579px;width:4.2px;height:4.2px;border-radius:50%;background:#EFECE2;opacity:0.22"></i><i id="vi-d16" style="position:absolute;left:1053px;top:210px;width:3.2px;height:3.2px;border-radius:50%;background:#EFECE2;opacity:0.32"></i><i id="vi-d17" style="position:absolute;left:115px;top:752px;width:3.4px;height:3.4px;border-radius:50%;background:#EFECE2;opacity:0.35"></i><i id="vi-d18" style="position:absolute;left:43px;top:253px;width:4.0px;height:4.0px;border-radius:50%;background:#EFECE2;opacity:0.44"></i><i id="vi-d19" style="position:absolute;left:614px;top:520px;width:2.9px;height:2.9px;border-radius:50%;background:#EFECE2;opacity:0.26"></i><i id="vi-d20" style="position:absolute;left:1483px;top:224px;width:3.7px;height:3.7px;border-radius:50%;background:#EFECE2;opacity:0.37"></i><i id="vi-d21" style="position:absolute;left:458px;top:365px;width:3.3px;height:3.3px;border-radius:50%;background:#EFECE2;opacity:0.36"></i></div>
+    <svg id="vi-circ" class="clip" data-start="0" data-duration="5" data-track-index="2" viewBox="0 0 1100 560" style="overflow:visible"><defs><filter id="vi-gf"><feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" seed="4"/><feDisplacementMap in="SourceGraphic" scale="4"/></filter></defs>
+      <path id="vi-risco" filter="url(#vi-gf)" d="M 120 300 C 80 120 420 40 640 70 C 900 110 1060 220 990 380 C 920 520 540 560 300 500 C 120 450 60 330 160 230" fill="none" stroke="#EFECE2" stroke-width="7" stroke-linecap="round" opacity=".5"/></svg>
+    <img id="vi-moeda" class="clip" data-start="0.3" data-duration="0.9" data-track-index="3" src="assets/img/moeda.png" alt="Moeda do canal" />
+    <div id="vi-lw" class="clip" data-start="0.95" data-duration="4.05" data-track-index="4"><div id="vi-logo" style="position:absolute;transform-origin:0 0;transform:scale(1.0)">
+      <div id="vi-l1" class="titulo" style="position:absolute;left:0;top:0;font-size:150px;white-space:nowrap">HUMANAS</div>
+      <div id="vi-l2" class="titulo" style="position:absolute;left:6px;top:150px;font-size:150px;color:#FFD400;white-space:nowrap">SEM SONO</div>
+      <div id="vi-z" class="mao" data-layout-allow-occlusion style="position:absolute;left:930px;top:-50px;font-size:110px;transform:rotate(-12deg)">zzz</div>
+      <svg id="vi-x" style="position:absolute;left:920px;top:-40px;overflow:visible" width="190" height="130" viewBox="0 0 190 130"><path id="vi-x1" d="M 10 20 L 180 110" stroke="#FF5A36" stroke-width="14" stroke-linecap="round"/><path id="vi-x2" d="M 175 15 L 15 115" stroke="#FF5A36" stroke-width="14" stroke-linecap="round"/></svg>
+    </div></div>
+    <div id="vi-com" class="mao clip" data-start="1.9" data-duration="3.1" data-track-index="5">com o Prof. Anacrônico</div>
+    <div id="vi-pil" class="pilula clip" data-start="2.5" data-duration="2.5" data-track-index="6">AULA 01 · HISTÓRIA</div>
+    <div id="vi-pw" class="prof clip" data-start="1.25" data-duration="3.75" data-track-index="7"><div id="vi-wrap"><svg viewBox="0 0 600 900" width="600" height="900" style="overflow:visible">
+  <g id="vp-corpo">
+    <!-- tronco -->
+    <path d="M 110 900 C 112 730 170 620 300 600 C 430 620 488 730 490 900 Z" fill="#6B4423" stroke="#1B1512" stroke-width="6" stroke-linejoin="round"/>
+    <path d="M 252 606 L 300 760 L 348 606 Z" fill="#FBF7EE" stroke="#1B1512" stroke-width="5" stroke-linejoin="round"/>
+    <path d="M 238 610 L 300 800 L 214 700 Z M 362 610 L 300 800 L 386 700 Z" fill="#4E3018" stroke="#1B1512" stroke-width="5" stroke-linejoin="round"/>
+    <path d="M 150 760 L 160 860 M 450 760 L 440 860" stroke="#4E3018" stroke-width="5" stroke-dasharray="4 10"/>
+    <!-- gravata-borboleta -->
+    <path d="M 300 622 L 250 596 L 254 654 Z M 300 622 L 350 596 L 346 654 Z" fill="#FFD400" stroke="#1B1512" stroke-width="5" stroke-linejoin="round"/>
+    <circle cx="300" cy="624" r="13" fill="#FFD400" stroke="#1B1512" stroke-width="5"/>
+    <!-- medalhão do tempo -->
+    <g id="vp-moeda">
+      <path d="M 300 636 L 300 690" stroke="#B8860B" stroke-width="5" stroke-dasharray="6 5"/>
+      <image href="assets/img/moeda.png" x="262" y="684" width="76" height="76"/>
+    </g>
+    <!-- braço do giz -->
+    <g id="vp-bracoE">
+      <path d="M 176 646 C 128 700 118 772 150 828 L 210 806 C 192 768 196 716 222 684 Z" fill="#4E3018" stroke="#1B1512" stroke-width="6" stroke-linejoin="round"/>
+      <rect x="196" y="790" width="66" height="18" rx="7" fill="#fff" stroke="#1B1512" stroke-width="4" transform="rotate(-30 196 800)"/>
+      <circle cx="186" cy="824" r="32" fill="#F5C9A0" stroke="#1B1512" stroke-width="6"/>
+    </g>
+    <g id="vp-bracoD">
+          <path d="M 430 640 C 470 600 520 520 545 470 L 600 492 C 575 560 520 650 470 700 Z" fill="#6B4423" stroke="#1B1512" stroke-width="6" stroke-linejoin="round"/>
+          <circle cx="572" cy="468" r="34" fill="#F5C9A0" stroke="#1B1512" stroke-width="6"/>
+          <rect x="560" y="370" width="22" height="80" rx="11" fill="#F5C9A0" stroke="#1B1512" stroke-width="6"/>
+        </g>
+    <!-- pescoço -->
+    <rect x="262" y="540" width="76" height="70" fill="#E3A47C" stroke="#1B1512" stroke-width="6"/>
+    <!-- cabeça -->
+    <g transform="translate(0 30)"><g id="vp-cab">
+      <path d="M 205 300 C 160 230 80 240 96 300 C 40 300 38 372 96 382 C 40 410 70 478 132 456 C 110 500 170 520 196 470 C 200 430 190 360 205 300 Z" fill="#F6F2E8" stroke="#1B1512" stroke-width="6" stroke-linejoin="round"/><path d="M 205 300 C 160 230 80 240 96 300 C 40 300 38 372 96 382 C 40 410 70 478 132 456 C 110 500 170 520 196 470 C 200 430 190 360 205 300 Z" fill="#F6F2E8" stroke="#1B1512" stroke-width="6" stroke-linejoin="round" transform="translate(600 0) scale(-1 1)"/>
+      <circle cx="176" cy="398" r="28" fill="#F5C9A0" stroke="#1B1512" stroke-width="6"/>
+      <circle cx="424" cy="398" r="28" fill="#F5C9A0" stroke="#1B1512" stroke-width="6"/>
+      <ellipse cx="300" cy="380" rx="128" ry="150" fill="#F5C9A0" stroke="#1B1512" stroke-width="6"/>
+      <path d="M 196 300 C 230 230 370 230 404 300" fill="none" stroke="#E3A47C" stroke-width="10" stroke-linecap="round" opacity=".6"/>
+      <!-- topete em mola -->
+      <path d="M 300 236 C 270 170 330 140 344 182 C 356 218 300 222 312 186 C 320 160 372 150 380 196" fill="none" stroke="#1B1512" stroke-width="20" stroke-linecap="round"/>
+      <path d="M 300 236 C 270 170 330 140 344 182 C 356 218 300 222 312 186 C 320 160 372 150 380 196" fill="none" stroke="#F6F2E8" stroke-width="10" stroke-linecap="round"/>
+      <!-- sobrancelhas -->
+      <path id="vp-sobE" d="M 196 306 C 214 278 262 274 288 300 C 262 296 228 300 200 318 Z" fill="#F6F2E8" stroke="#1B1512" stroke-width="5" stroke-linejoin="round"/>
+      <path id="vp-sobD" d="M 404 306 C 386 278 338 274 312 300 C 338 296 372 300 400 318 Z" fill="#F6F2E8" stroke="#1B1512" stroke-width="5" stroke-linejoin="round"/>
+      <!-- óculos -->
+      <circle cx="246" cy="368" r="50" fill="#EAF5FF" stroke="#1B1512" stroke-width="10"/>
+      <circle cx="354" cy="368" r="50" fill="#EAF5FF" stroke="#1B1512" stroke-width="10"/>
+      <path d="M 294 362 C 298 352 302 352 306 362" fill="none" stroke="#1B1512" stroke-width="8"/>
+      <path d="M 214 342 L 228 334 M 322 342 L 336 334" stroke="#fff" stroke-width="7" stroke-linecap="round"/>
+      <g id="vp-olhos">
+        <g id="vp-olhoE"><circle cx="252" cy="374" r="16" fill="#1B1512"/><circle cx="257" cy="368" r="5" fill="#fff"/></g>
+        <g id="vp-olhoD"><circle cx="348" cy="374" r="16" fill="#1B1512"/><circle cx="353" cy="368" r="5" fill="#fff"/></g>
+      </g>
+      <g id="vp-esp" opacity="0">
+        <path d="M 246 368 m -4 0 a 4 4 0 1 1 8 0 a 9 9 0 1 1 -18 0 a 14 14 0 1 1 28 0 a 20 20 0 1 1 -40 0 a 26 26 0 1 1 52 0" fill="none" stroke="#1B1512" stroke-width="5"/>
+        <path d="M 354 368 m -4 0 a 4 4 0 1 1 8 0 a 9 9 0 1 1 -18 0 a 14 14 0 1 1 28 0 a 20 20 0 1 1 -40 0 a 26 26 0 1 1 52 0" fill="none" stroke="#1B1512" stroke-width="5"/>
+      </g>
+      <!-- nariz -->
+      <ellipse cx="300" cy="430" rx="28" ry="24" fill="#E3A47C" stroke="#1B1512" stroke-width="6"/>
+      <!-- bocas (uma visível por vez) -->
+      <g id="vp-b0"><path d="M 262 488 C 280 506 320 506 338 488" fill="none" stroke="#1B1512" stroke-width="7" stroke-linecap="round"/></g>
+      <g id="vp-b1" opacity="0"><path d="M 262 482 C 270 520 330 520 338 482 Z" fill="#7A1F1F" stroke="#1B1512" stroke-width="6" stroke-linejoin="round"/><path d="M 282 506 C 292 498 308 498 318 506" fill="#E86A6A"/></g>
+      <g id="vp-b2" opacity="0"><path d="M 252 478 C 258 548 342 548 348 478 Z" fill="#7A1F1F" stroke="#1B1512" stroke-width="6" stroke-linejoin="round"/><path d="M 272 520 C 288 506 312 506 328 520 C 318 534 282 534 272 520 Z" fill="#E86A6A"/><rect x="270" y="478" width="60" height="12" fill="#fff"/></g>
+      <!-- bigodão -->
+      <path d="M 300 452 C 270 440 228 446 210 478 C 200 496 176 492 178 474 C 186 510 250 500 300 470 C 350 500 414 510 422 474 C 424 492 400 496 390 478 C 372 446 330 440 300 452 Z" fill="#F6F2E8" stroke="#1B1512" stroke-width="6" stroke-linejoin="round"/>
+    </g></g>
+  </g>
+</svg></div></div>
+  </div>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true });
+      tl.fromTo("#vi-d0",{y:0,x:0},{y:-103,x:-26,duration:4.1,ease:"sine.inOut"},0);
+      tl.fromTo("#vi-d1",{y:0,x:0},{y:-87,x:20,duration:5.9,ease:"sine.inOut"},0);
+      tl.fromTo("#vi-d2",{y:0,x:0},{y:-92,x:14,duration:6.7,ease:"sine.inOut"},0);
+      tl.fromTo("#vi-d3",{y:0,x:0},{y:-43,x:22,duration:5.9,ease:"sine.inOut"},0);
+      tl.fromTo("#vi-d4",{y:0,x:0},{y:-79,x:18,duration:5.8,ease:"sine.inOut"},0);
+      tl.fromTo("#vi-d5",{y:0,x:0},{y:-62,x:28,duration:5.7,ease:"sine.inOut"},0);
+      tl.fromTo("#vi-d6",{y:0,x:0},{y:-75,x:5,duration:6.3,ease:"sine.inOut"},0);
+      tl.fromTo("#vi-d7",{y:0,x:0},{y:-139,x:10,duration:4.7,ease:"sine.inOut"},0);
+      tl.fromTo("#vi-d8",{y:0,x:0},{y:-111,x:-17,duration:7.3,ease:"sine.inOut"},0);
+      tl.fromTo("#vi-d9",{y:0,x:0},{y:-139,x:-25,duration:7.2,ease:"sine.inOut"},0);
+      tl.fromTo("#vi-d10",{y:0,x:0},{y:-127,x:-27,duration:6.5,ease:"sine.inOut"},0);
+      tl.fromTo("#vi-d11",{y:0,x:0},{y:-138,x:0,duration:8.0,ease:"sine.inOut"},0);
+      tl.fromTo("#vi-d12",{y:0,x:0},{y:-60,x:-6,duration:6.4,ease:"sine.inOut"},0);
+      tl.fromTo("#vi-d13",{y:0,x:0},{y:-136,x:24,duration:5.5,ease:"sine.inOut"},0);
+      tl.fromTo("#vi-d14",{y:0,x:0},{y:-96,x:7,duration:7.8,ease:"sine.inOut"},0);
+      tl.fromTo("#vi-d15",{y:0,x:0},{y:-70,x:29,duration:6.1,ease:"sine.inOut"},0);
+      tl.fromTo("#vi-d16",{y:0,x:0},{y:-42,x:7,duration:6.5,ease:"sine.inOut"},0);
+      tl.fromTo("#vi-d17",{y:0,x:0},{y:-75,x:12,duration:7.0,ease:"sine.inOut"},0);
+      tl.fromTo("#vi-d18",{y:0,x:0},{y:-65,x:-3,duration:6.4,ease:"sine.inOut"},0);
+      tl.fromTo("#vi-d19",{y:0,x:0},{y:-100,x:-12,duration:5.5,ease:"sine.inOut"},0);
+      tl.fromTo("#vi-d20",{y:0,x:0},{y:-71,x:-17,duration:7.2,ease:"sine.inOut"},0);
+      tl.fromTo("#vi-d21",{y:0,x:0},{y:-50,x:-11,duration:5.3,ease:"sine.inOut"},0);
+      tl.fromTo("#vi-risco",{strokeDasharray:2600,strokeDashoffset:2600},{strokeDashoffset:0,duration:0.9,ease:"power2.inOut"},0);
+      tl.fromTo("#vi-moeda",{scale:0.2,rotationY:-540,opacity:0},{scale:1.15,rotationY:0,opacity:1,duration:0.5,ease:"back.out(1.6)"},0.3);
+      tl.to("#vi-moeda",{scale:0,rotation:180,duration:0.22,ease:"back.in(2)"},0.95);
+      tl.fromTo("#vi-l1",{opacity:0,scale:1.6,transformOrigin:"0% 50%"},{opacity:1,scale:1,duration:0.28,ease:"back.out(1.8)"},0.98);tl.fromTo("#vi-l2",{opacity:0,scale:1.6,rotation:-4,transformOrigin:"0% 50%"},{opacity:1,scale:1,rotation:0,duration:0.3,ease:"back.out(1.8)"},1.20);tl.fromTo("#vi-z",{opacity:0,y:20},{opacity:1,y:0,duration:0.3,ease:"power2.out"},1.48);tl.fromTo("#vi-x1",{strokeDasharray:200,strokeDashoffset:200},{strokeDashoffset:0,duration:0.16,ease:"power2.in"},1.83);tl.fromTo("#vi-x2",{strokeDasharray:200,strokeDashoffset:200},{strokeDashoffset:0,duration:0.16,ease:"power2.in"},1.98);
+      tl.fromTo("#vp-wrap",{y:700},{y:0,duration:0.42,ease:"back.out(1.6)"},1.25);tl.fromTo("#vp-wrap",{scaleX:0.86,scaleY:1.18,transformOrigin:"50% 100%"},{scaleX:1,scaleY:1,duration:0.5,ease:"elastic.out(1,0.45)"},1.55);tl.fromTo("#vp-cab",{rotation:-10,svgOrigin:"300 540"},{rotation:0,svgOrigin:"300 540",duration:0.7,ease:"elastic.out(1,0.4)"},1.6);
+      tl.fromTo("#vi-com",{clipPath:"inset(0 100% 0 0)"},{clipPath:"inset(0 0% 0 0)",duration:0.6,ease:"power2.out"},1.92);
+      tl.fromTo("#vi-pil",{y:40,opacity:0},{y:0,opacity:1,duration:0.3,ease:"back.out(2)"},2.52);
+      tl.set("#vp-b0",{opacity:1},2.0);
+      tl.set("#vp-b1",{opacity:0},2.0);
+      tl.set("#vp-b2",{opacity:0},2.0);
+      tl.set("#vp-b0",{opacity:1},2.151);
+      tl.set("#vp-b1",{opacity:0},2.151);
+      tl.set("#vp-b2",{opacity:0},2.151);
+      tl.set("#vp-b0",{opacity:0},2.272);
+      tl.set("#vp-b1",{opacity:0},2.272);
+      tl.set("#vp-b2",{opacity:1},2.272);
+      tl.set("#vp-b0",{opacity:0},2.376);
+      tl.set("#vp-b1",{opacity:0},2.376);
+      tl.set("#vp-b2",{opacity:1},2.376);
+      tl.set("#vp-b0",{opacity:0},2.499);
+      tl.set("#vp-b1",{opacity:0},2.499);
+      tl.set("#vp-b2",{opacity:1},2.499);
+      tl.set("#vp-b0",{opacity:0},2.644);
+      tl.set("#vp-b1",{opacity:1},2.644);
+      tl.set("#vp-b2",{opacity:0},2.644);
+      tl.set("#vp-b0",{opacity:0},2.766);
+      tl.set("#vp-b1",{opacity:0},2.766);
+      tl.set("#vp-b2",{opacity:1},2.766);
+      tl.set("#vp-b0",{opacity:0},2.862);
+      tl.set("#vp-b1",{opacity:1},2.862);
+      tl.set("#vp-b2",{opacity:0},2.862);
+      tl.set("#vp-b0",{opacity:0},2.996);
+      tl.set("#vp-b1",{opacity:0},2.996);
+      tl.set("#vp-b2",{opacity:1},2.996);
+      tl.set("#vp-b0",{opacity:1},3.0);
+      tl.set("#vp-b1",{opacity:0},3.0);
+      tl.set("#vp-b2",{opacity:0},3.0);
+      tl.to("#vp-olhoE, #vp-olhoD",{scaleY:0.1,transformOrigin:"50% 50%",duration:0.06,ease:"power1.in"},2.2);tl.to("#vp-olhoE, #vp-olhoD",{scaleY:1,duration:0.09,ease:"power1.out"},2.28);
+      tl.to("#vp-olhoE, #vp-olhoD",{scaleY:0.1,transformOrigin:"50% 50%",duration:0.06,ease:"power1.in"},4.3);tl.to("#vp-olhoE, #vp-olhoD",{scaleY:1,duration:0.09,ease:"power1.out"},4.38);
+      tl.to("#vp-olhos",{opacity:0,duration:0.05},3.2);tl.to("#vp-esp",{opacity:1,duration:0.05},3.2);tl.fromTo("#vp-esp",{rotation:0,svgOrigin:"300 368"},{rotation:20,svgOrigin:"300 368",duration:0.25,ease:"sine.inOut",yoyo:true,repeat:5},3.2);tl.to("#vp-sobE",{y:-22,rotation:-8,svgOrigin:"240 300",duration:0.15,ease:"back.out(3)"},3.2);tl.to("#vp-sobD",{y:-22,rotation:8,svgOrigin:"360 300",duration:0.15,ease:"back.out(3)"},3.2);tl.fromTo("#vp-bracoD",{rotation:0,svgOrigin:"450 650"},{rotation:-14,svgOrigin:"450 650",duration:0.12,ease:"power2.out",yoyo:true,repeat:3},3.2);
+      window.__timelines["vinheta"] = tl;
+    })();
+  </script>
+</template>
