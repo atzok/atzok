@@ -1,6 +1,6 @@
 # HUMANAS SEM SONO: plano de aulas
 
-As aulas são horizontais, de 6 a 8 minutos, no canal principal, na playlist "Humanas Sem Sono · ENEM". Quem apresenta é o Prof. Anacrônico, com a voz Ätzøk. A identidade visual está em `IDENTIDADE.md`.
+As aulas são horizontais, de 6 a 8 minutos, no canal principal, na playlist "Humanas Sem Sono · ENEM". Quem apresenta é o Prof. Anacrônico, com a voz própria dele (ver `IDENTIDADE.md`). A identidade visual está em `IDENTIDADE.md`.
 
 O ritmo é de cursinho: três aulas por semana, uma de cada frente.
 - **H:** História, em ordem cronológica, da Geral ao Brasil.

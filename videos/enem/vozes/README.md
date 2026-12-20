@@ -11,3 +11,5 @@ As cinco amostras usam a mesma fala (`fala.txt`), no modelo eleven_multilingual_
 | 3-voz-nova-c.mp3 | voz desenhada, prévia `QnhNGieZpPyepbqrXQyz` | mesma descrição |
 
 As vozes desenhadas ainda são só prévias. Para usar uma delas nas aulas, ela precisa ser salva na conta da ElevenLabs.
+
+**Escolhida: 3-voz-nova-b.** Foi salva na conta como "Prof. Anacrônico" (id `Rqta1OpE5KCTk1dyFBWk`). Com o mesmo id da prévia, ela foi gerada de novo em `prof-anacronico-teste.mp3`, por `tools/tts_prof.py` na velocidade 1,12.

@@ -47,7 +47,7 @@ Um professor de história que se perdeu no tempo. O medalhão no peito é a moed
 - `respira_js`: respiração e pêndulo do medalhão.
 - `eureka_js`: olhos em espiral, sobrancelhas para cima e braço dando um tranco.
 
-**A voz:** Ätzøk (ElevenLabs), a mesma dos Shorts, em tom de aula.
+**A voz:** "Prof. Anacrônico", uma voz própria criada na ElevenLabs (id `Rqta1OpE5KCTk1dyFBWk`) e escolhida entre 5 amostras (`vozes/`). Modelo eleven_multilingual_v2, velocidade 1,12. A narração sai de `tools/tts_prof.py`. Os Shorts continuam com a voz Ätzøk.
 
 ## Paleta
 
