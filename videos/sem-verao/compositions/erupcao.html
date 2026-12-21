@@ -1,0 +1,45 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; background: #0b0a09; }
+    .full { position: absolute; inset: 0; overflow: hidden; }
+    .cover { position: absolute; object-fit: cover; }
+    .shade { position: absolute; inset: 0; background: radial-gradient(ellipse 85% 60% at 50% 42%, rgba(0,0,0,.1) 0%, rgba(0,0,0,.62) 100%); }
+    .lbl { position: absolute; left: 120px; top: 330px; padding-left: 24px; }
+    .lbl i { position: absolute; left: 0; top: 6px; bottom: 6px; width: 7px; background: #FFD400; transform-origin: 50% 0; }
+    .lbl b { display: block; font-family: Oswald, sans-serif; font-weight: 600; font-size: 50px; letter-spacing: 0.04em; color: #fff; line-height: 1.05; text-shadow: 0 2px 10px rgba(0,0,0,.7); }
+    .lbl span { display: block; font-family: Oswald, sans-serif; font-weight: 500; font-size: 28px; letter-spacing: 0.15em; color: rgba(255,255,255,.85); text-shadow: 0 2px 8px rgba(0,0,0,.7); }
+    .big { position: absolute; left: 0; width: 1080px; text-align: center; font-family: Montserrat, sans-serif; font-weight: 900; line-height: 1; color: #FFD400; text-shadow: 0 8px 40px rgba(0,0,0,.75); }
+    .sub { position: absolute; left: 0; width: 1080px; text-align: center; font-family: Oswald, sans-serif; font-weight: 600; font-size: 40px; letter-spacing: .22em; color: #fff; text-shadow: 0 2px 10px rgba(0,0,0,.85); }
+    .reelbox { position: absolute; left: 0; width: 1080px; text-align: center; }
+    .reelnum { display: inline-flex; font-family: Montserrat, sans-serif; font-weight: 900; font-size: 150px; line-height: 1; color: #fff; text-shadow: 0 6px 24px rgba(0,0,0,.65); }
+    .reel { display: inline-block; height: 150px; overflow: hidden; position: relative; width: 0.72em; }
+    .reel .strip { position: absolute; left: 0; top: 0; width: 100%; display: flex; flex-direction: column; }
+    .reel .strip span { height: 150px; display: block; text-align: center; }
+
+  </style>
+  <div id="root" data-composition-id="erupcao" data-width="1080" data-height="1920">
+    <div id="er-w" class="full clip" data-start="0" data-duration="6.14" data-track-index="1"><img id="er-img" src="assets/img/vesuvio.jpg" alt="The Eruption of Vesuvius, Pierre-Jacques Volaire (1771), Art Institute of Chicago" style="position:absolute;left:-554px;top:120px;width:3259px;height:1500px" /><div style="position:absolute;inset:0;background:linear-gradient(180deg, #0b0a09 0%, rgba(11,10,9,0) 14%, rgba(11,10,9,0) 62%, #0b0a09 86%)"></div></div>
+    <div id="er-flash" class=" clip" data-start="0" data-duration="0.5" data-track-index="2" style="position:absolute;inset:0;background:#fff4d6"></div>
+    <div id="er-a" class="big clip" data-start="1.08" data-duration="2.24" data-track-index="3" style="top:300px;font-size:100px;color:#fff">A MAIOR ERUPÇÃO</div>
+    <div id="er-b" class="sub clip" data-start="1.58" data-duration="1.74" data-track-index="4" style="top:420px">DA HISTÓRIA REGISTRADA</div>
+    <div id="er-c" class="sub clip" data-start="3.42" data-duration="2.72" data-track-index="5" style="top:300px">O ESTRONDO FOI OUVIDO A</div>
+    <div id="er-d" class="big clip" data-start="5.0" data-duration="1.14" data-track-index="6" style="top:370px;font-size:170px">+2.000 KM</div>
+    <svg id="er-ondas" class="clip" data-start="3.42" data-duration="2.72" data-track-index="20" viewBox="0 0 1080 1920" style="position:absolute;inset:0;width:1080px;height:1920px"><circle id="er-o0" cx="400" cy="800" r="60" fill="none" stroke="#ffd9a0" stroke-width="6"/><circle id="er-o1" cx="400" cy="800" r="60" fill="none" stroke="#ffd9a0" stroke-width="6"/><circle id="er-o2" cx="400" cy="800" r="60" fill="none" stroke="#ffd9a0" stroke-width="6"/></svg>
+  </div>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true });
+      tl.fromTo("#er-img",{scale:1.15,transformOrigin:"22% 45%"},{scale:1.0,duration:6.14,ease:"power1.out"},0);
+      tl.fromTo("#er-img",{x:-14,y:8},{x:14,y:-8,duration:0.05,ease:"none",yoyo:true,repeat:11},0);
+      tl.fromTo("#er-flash",{opacity:1},{opacity:0,duration:0.45,ease:"power2.out"},0);
+      tl.fromTo("#er-a",{opacity:0,scale:1.4},{opacity:1,scale:1,duration:0.24,ease:"power3.out"},1.08);
+      tl.fromTo("#er-b",{opacity:0,y:16},{opacity:1,y:0,duration:0.28,ease:"power3.out"},1.58);
+      tl.fromTo("#er-c",{opacity:0,y:16},{opacity:1,y:0,duration:0.28,ease:"power3.out"},3.42);
+      tl.fromTo("#er-d",{opacity:0,scale:1.6},{opacity:1,scale:1,duration:0.24,ease:"power3.out"},5.0);
+      tl.fromTo("#er-o0",{scale:0.3,opacity:0.9,svgOrigin:"400 800"},{scale:12,opacity:0,duration:1.6,ease:"power2.out"},3.42);
+      tl.fromTo("#er-o1",{scale:0.3,opacity:0.9,svgOrigin:"400 800"},{scale:12,opacity:0,duration:1.6,ease:"power2.out"},3.87);
+      tl.fromTo("#er-o2",{scale:0.3,opacity:0.9,svgOrigin:"400 800"},{scale:12,opacity:0,duration:1.6,ease:"power2.out"},4.32);
+      window.__timelines["erupcao"] = tl;
+    })();
+  </script>
+</template>

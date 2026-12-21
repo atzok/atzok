@@ -181,3 +181,18 @@ Curiosidades Históricas #10 · Parte 3, a última da série (Eratóstenes → C
 Música: "Investigations", Kevin MacLeod (incompetech.com). Licença CC BY 4.0: http://creativecommons.org/licenses/by/4.0/
 
 **Hashtags:** #Colombo #América #AméricoVespúcio #História #Curiosidades #Shorts
+
+---
+
+## 12. O ano sem verão, Parte 1 (#11)
+**Título:** Nevou em junho de 1816. O culpado estava do outro lado do mundo
+
+**Descrição:**
+Em junho de 1816 caiu neve na Nova Inglaterra, nos Estados Unidos, em pleno verão. A causa veio de um ano antes, na Indonésia: em abril de 1815 o vulcão Tambora, na ilha de Sumbawa, teve a maior erupção da história registrada. O estrondo foi ouvido a mais de 2.000 km. A cinza e o enxofre lançados na estratosfera enfraqueceram a luz do sol no planeta inteiro. Na Europa as colheitas se perderam, o preço do pão disparou e veio a fome. 1816 ficou conhecido como "o ano sem verão".
+
+Curiosidades Históricas #11 · Parte 1. Amanhã, na Parte 2: o monstro famoso que nasceu desse frio. Você sabe qual é? Comenta aí!
+
+Música: "Ice Flow", Kevin MacLeod (incompetech.com). Licença CC BY 4.0: http://creativecommons.org/licenses/by/4.0/
+Imagens: John La Farge, Pierre-Jacques Volaire, Claude Monet e Sanford R. Gifford (Art Institute of Chicago, domínio público); cratera do Tambora vista do espaço (NASA, domínio público).
+
+**Hashtags:** #AnoSemVerão #Tambora #1816 #Vulcão #História #Curiosidades #Shorts
