@@ -167,3 +167,17 @@ Imagens: "Akropolis", Leo von Klenze (domínio público); "Discurso fúnebre de 
 #ENEM #Vestibular #HumanasSemSono #DemocraciaAteniense #GréciaAntiga #História
 
 **Tags (campo de tags do YouTube):** enem, vestibular, história enem, democracia ateniense, grécia antiga, atenas, sólon, clístenes, péricles, ostracismo, eclésia, isonomia, aula de história, humanas sem sono
+
+---
+
+## 11. Colombo Parte 3: o nome da América (#10)
+**Título:** A América devia se chamar Colômbia. Um mapa de 1507 mudou tudo
+
+**Descrição:**
+Colombo morreu em 1506 jurando que tinha chegado à Ásia. Quem defendeu que aquelas terras eram um "mundo novo" foi o florentino Américo Vespúcio, nas cartas que viraram sucesso na Europa. Em 1507, o cartógrafo alemão Martin Waldseemüller desenhou o continente e o batizou "America", o nome de Vespúcio em latim, no feminino, como Europa e Ásia. Anos depois ele tirou o nome dos mapas, mas já era tarde. Colombo só virou nome de país em 1819, com a Colômbia. A única cópia do mapa que sobreviveu foi comprada pela Biblioteca do Congresso dos EUA por 10 milhões de dólares.
+
+Curiosidades Históricas #10 · Parte 3, a última da série (Eratóstenes → Colombo → América). Qual tema você quer na próxima? Comenta aí!
+
+Música: "Investigations", Kevin MacLeod (incompetech.com). Licença CC BY 4.0: http://creativecommons.org/licenses/by/4.0/
+
+**Hashtags:** #Colombo #América #AméricoVespúcio #História #Curiosidades #Shorts

@@ -1,0 +1,46 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; background: #0b0a09; }
+    .full { position: absolute; inset: 0; overflow: hidden; }
+    .cover { position: absolute; object-fit: cover; }
+    .shade { position: absolute; inset: 0; background: radial-gradient(ellipse 85% 60% at 50% 42%, rgba(0,0,0,.1) 0%, rgba(0,0,0,.62) 100%); }
+    .lbl { position: absolute; left: 120px; top: 330px; padding-left: 24px; }
+    .lbl i { position: absolute; left: 0; top: 6px; bottom: 6px; width: 7px; background: #FFD400; transform-origin: 50% 0; }
+    .lbl b { display: block; font-family: Oswald, sans-serif; font-weight: 600; font-size: 50px; letter-spacing: 0.04em; color: #fff; line-height: 1.05; text-shadow: 0 2px 10px rgba(0,0,0,.7); }
+    .lbl span { display: block; font-family: Oswald, sans-serif; font-weight: 500; font-size: 28px; letter-spacing: 0.15em; color: rgba(255,255,255,.85); text-shadow: 0 2px 8px rgba(0,0,0,.7); }
+    .big { position: absolute; left: 0; width: 1080px; text-align: center; font-family: Montserrat, sans-serif; font-weight: 900; line-height: 1; color: #FFD400; text-shadow: 0 8px 40px rgba(0,0,0,.75); }
+    .sub { position: absolute; left: 0; width: 1080px; text-align: center; font-family: Oswald, sans-serif; font-weight: 600; font-size: 40px; letter-spacing: .22em; color: #fff; text-shadow: 0 2px 10px rgba(0,0,0,.85); }
+    .reelbox { position: absolute; left: 0; width: 1080px; text-align: center; }
+    .reelnum { display: inline-flex; font-family: Montserrat, sans-serif; font-weight: 900; font-size: 150px; line-height: 1; color: #fff; text-shadow: 0 6px 24px rgba(0,0,0,.65); }
+    .reel { display: inline-block; height: 150px; overflow: hidden; position: relative; width: 0.72em; }
+    .reel .strip { position: absolute; left: 0; top: 0; width: 100%; display: flex; flex-direction: column; }
+    .reel .strip span { height: 150px; display: block; text-align: center; }
+    #fi-bal { position:absolute; left:120px; top:620px; width:840px; height:200px; border-radius:40px; background:#fff; box-shadow:0 18px 50px rgba(0,0,0,.55); }
+    #fi-bal::after { content:""; position:absolute; left:120px; bottom:-34px; border-left:0 solid transparent; border-right:44px solid transparent; border-top:36px solid #fff; }
+    #fi-bal small { position:absolute; left:50px; top:28px; font-family:Oswald,sans-serif; font-weight:600; font-size:30px; letter-spacing:.14em; color:#8a847a; }
+    #fi-bal b { position:absolute; left:50px; top:76px; font-family:Montserrat,sans-serif; font-weight:900; font-size:52px; line-height:1.05; color:#121110; white-space:nowrap; }
+    #fi-moeda { position:absolute; left:440px; top:900px; width:200px; height:200px; }
+    #fi-h { position:absolute; left:0; width:1080px; top:1500px; text-align:center; font-family:Oswald,sans-serif; font-weight:600; font-size:38px; letter-spacing:.06em; color:#fff; text-shadow:0 2px 12px rgba(0,0,0,.8); }
+  </style>
+  <div id="root" data-composition-id="final" data-width="1080" data-height="1920">
+    <img id="fi-bg" class="clip" src="assets/img/fundo-final.jpg" alt="" data-start="0" data-duration="9.14" data-track-index="1" style="position:absolute;left:0;top:0;width:1080px;height:1920px" />
+    <div id="fi-sh" class="clip" data-start="0" data-duration="9.14" data-track-index="9" style="position:absolute;inset:0;background:radial-gradient(ellipse 90% 70% at 50% 40%, rgba(0,0,0,.25) 0%, rgba(0,0,0,.65) 100%)"></div>
+    <div id="fi-a" class="big clip" data-start="0.05" data-duration="9.09" data-track-index="2" style="top:330px;font-size:108px">FIM DA SÉRIE</div>
+    <div id="fi-b" class="sub clip" data-start="0.4" data-duration="8.74" data-track-index="3" style="top:480px;font-size:34px">ERATÓSTENES · COLOMBO · AMÉRICA</div>
+    <div id="fi-bal" class=" clip" data-start="1.02" data-duration="8.12" data-track-index="4" style=""><small>COMENTA AÍ</small><b>QUAL TEMA NA PRÓXIMA?</b></div>
+    <img id="fi-moeda" class="clip" src="assets/img/moeda.png" alt="Moeda Curiosidades Históricas IA" data-start="2.65" data-duration="6.49" data-track-index="12" />
+    <div id="fi-h" class=" clip" data-start="2.65" data-duration="6.49" data-track-index="5" style="">@curiosidades.historicas.ia</div>
+  </div>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true });
+      tl.fromTo("#fi-bg",{scale:1.06},{scale:1.14,duration:9.14,ease:"none"},0);
+      tl.fromTo("#fi-a",{opacity:0,scale:1.4},{opacity:1,scale:1,duration:0.24,ease:"power3.out"},0.05);
+      tl.fromTo("#fi-b",{opacity:0,y:16},{opacity:1,y:0,duration:0.28,ease:"power3.out"},0.4);
+      tl.fromTo("#fi-bal",{opacity:0,scale:0.6,y:30},{opacity:1,scale:1,y:0,duration:0.4,ease:"back.out(2)"},1.02);
+      tl.fromTo("#fi-moeda",{opacity:0,scale:0.5,rotationY:-160},{opacity:1,scale:1,rotationY:0,duration:0.7,ease:"power3.out"},2.65);
+      tl.fromTo("#fi-h",{opacity:0,y:16},{opacity:1,y:0,duration:0.28,ease:"power3.out"},2.75);
+      window.__timelines["final"] = tl;
+    })();
+  </script>
+</template>
