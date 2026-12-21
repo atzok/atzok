@@ -61,8 +61,8 @@ function boneco(k){const c=CFG[k],a=c.a,root=new THREE.Group(),corpo=new THREE.G
  if(c.tipo==='vo')[.98,.86,.74].forEach(y=>{const b=bola(.03,massa('#f0c43c'));b.position.set(0,y*a,.27);corpo.add(b)});
  else{const est=bola(.09,massa('#f0c43c'),[1,1,.3]);est.position.set(0,.85*a,.27);corpo.add(est)}
  // braços com luvinha
- const bracos=[-1,1].map(s=>{const piv=new THREE.Group();piv.position.set(s*.3,1.05*a,0);corpo.add(piv);const b=salsicha(.075,.28*a,top);b.position.y=-.2*a;piv.add(b);
-  const m=bola(.09,sk,[1,1.1,.8]);m.position.y=-.42*a;piv.add(m);const pol=bola(.035,sk,[1,1.4,1]);pol.position.set(-s*.07,-.39*a,.02);pol.rotation.z=s*.6;piv.add(pol);return piv});
+ const bracos=[-1,1].map(s=>{const piv=new THREE.Group();piv.position.set(s*.33,1.06*a,0);corpo.add(piv);const omb=bola(.1,top);piv.add(omb);const b=salsicha(.085,.3*a,top);b.position.y=-.22*a;piv.add(b);
+  const m=bola(.11,sk,[1,1.1,.85]);m.position.y=-.46*a;piv.add(m);const pol=bola(.042,sk,[1,1.4,1]);pol.position.set(-s*.09,-.42*a,.03);pol.rotation.z=s*.6;piv.add(pol);return piv});
  const pesc=new THREE.Group();pesc.position.y=1.12*a;corpo.add(pesc);
  const cab=new THREE.Group();cab.position.y=.38;pesc.add(cab);
  // cabeça em ovo, nariz redondo, orelhas
@@ -75,12 +75,9 @@ function boneco(k){const c=CFG[k],a=c.a,root=new THREE.Group(),corpo=new THREE.G
   const pal=new THREE.Mesh(amassar(new THREE.SphereGeometry(.108,32,16,0,Math.PI*2,0,Math.PI/2),.02),sk);pal.castShadow=true;pal.scale.set(1,1.15,.75);g.add(pal);
   g.userData={pu,pal};return g});
  const sobr=[-1,1].map(s=>{const b=salsicha(.025,.12,massa(c.tipo==='vo'?'#b0aeb8':'#3a2210',{b:2.5}));b.rotation.z=Math.PI/2;b.position.set(s*.11,.29,.31);cab.add(b);return b});
- // boca larga: cavidade escura + dentes + lábio
- const boca=new THREE.Group();boca.position.set(0,-.17,.31);cab.add(boca);
- const cav=bola(.13,massa('#3a1218',{b:.6,r:.6}),[1.25,.35,.5],.02);boca.add(cav);
- const dentes=bola(.1,massa('#f6f2ea',{b:.3}),[1.2,.18,.4],.0);dentes.position.set(0,.03,.03);boca.add(dentes);
- const lingua=bola(.07,massa('#d85a6a'),[1.2,.5,.5]);lingua.position.set(0,-.03,.02);boca.add(lingua);
- const labio=new THREE.Mesh(amassar(new THREE.TorusGeometry(.15,.022,12,40),.03),sk);labio.scale.set(1.05,.4,1);boca.add(labio);
+ // boca esculpida (refeita a cada pose): cavidade escura, dentes de cima e língua
+ const boca=new THREE.Group();boca.position.set(0,-.15,.3);boca.rotation.x=-.28;cab.add(boca);
+ const bm={cav:massa('#3a1218',{b:.3,r:.5}),den:massa('#f7f3ea',{b:.2,r:.45}),lin:massa('#d85a6a',{b:.4}),lab:massa(c.sk,{b:1})};
  // cabelo em tufos
  const hm=massa(c.hair,{b:3});
  if(c.tipo==='kid'){[[0,.33,0,.22],[-.18,.28,.08,.15],[.18,.29,.07,.16],[-.05,.3,.2,.14],[.1,.36,-.1,.17],[-.2,.2,-.12,.15],[.22,.2,-.1,.15]].forEach(([x,y,z,r])=>{const t=bola(r,hm,[1,.7,1],.08);t.position.set(x,y,z);cab.add(t)});
@@ -90,7 +87,17 @@ function boneco(k){const c=CFG[k],a=c.a,root=new THREE.Group(),corpo=new THREE.G
   const ouro=new THREE.MeshStandardMaterial({color:'#b8892a',metalness:.5,roughness:.35});
   [-1,1].forEach(s=>{const t=new THREE.Mesh(new THREE.TorusGeometry(.1,.012,10,32),ouro);t.position.set(s*.105,.12,.39);cab.add(t)});
   const colar=new THREE.Group();colar.position.y=1.1*a;corpo.add(colar);for(let i=0;i<11;i++){const ang=-1.2+i*.24,p=bola(.024,massa('#f8f6f0',{b:.3}));p.position.set(Math.sin(ang)*.2,-Math.cos(ang)*.04-.02,Math.cos(ang)*.17);colar.add(p)}}
- return {root,corpo,pesc,cab,bracos,olhos,sobr,boca:{cav,dentes,lingua,labio},cfg:c}}
+ return {root,corpo,pesc,cab,bracos,olhos,sobr,boca,bm,cfg:c}}
+function formaBoca(w,h,sorr){const sh=new THREE.Shape();sh.moveTo(-w/2,sorr);sh.quadraticCurveTo(0,-sorr*.4,w/2,sorr);sh.quadraticCurveTo(0,-2*h-sorr*.3,-w/2,sorr);return sh}
+const EXT=(d,bv)=>({depth:d,bevelEnabled:true,bevelThickness:bv,bevelSize:bv,bevelSegments:3,curveSegments:20});
+function bocaPose(p,ab,larg){const g=p.boca;g.children.forEach(m=>m.geometry.dispose());g.clear();
+ const w=.24*larg,h=.012+ab*.11,sorr=.035;
+ const cav=new THREE.Mesh(new THREE.ExtrudeGeometry(formaBoca(w,h,sorr),EXT(.03,.012)),p.bm.cav);cav.position.z=-.02;g.add(cav);
+ // lábio: contorno de massa da cor da pele
+ const lab=new THREE.Mesh(new THREE.ExtrudeGeometry(formaBoca(w+.03,h+.012,sorr+.006),EXT(.012,.01)),p.bm.lab);lab.position.z=-.03;lab.castShadow=true;g.add(lab);
+ if(ab>.12){const td=Math.min(.035,h*.45),t=new THREE.Shape();t.moveTo(-w*.4,sorr*.75);t.quadraticCurveTo(0,-sorr*.35,w*.4,sorr*.75);t.lineTo(w*.38,sorr*.7-td);t.quadraticCurveTo(0,-sorr*.4-td,-w*.38,sorr*.7-td);t.closePath();
+  const d=new THREE.Mesh(new THREE.ExtrudeGeometry(t,EXT(.01,.006)),p.bm.den);d.position.z=.012;g.add(d)}
+ if(ab>.3){const l=new THREE.Mesh(new THREE.SphereGeometry(1,24,14),p.bm.lin);l.scale.set(w*.24,h*.26,.02);l.position.set(0,-h*.78,.006);g.add(l)}}
 // ---------- montagem ----------
 const Q=quarto();S.add(Q.g);
 S.add(new THREE.HemisphereLight('#ffe8cc','#5a4030',.7));
@@ -114,18 +121,18 @@ function animar(p,k,f,cena,i,boil){const fala=cena.personagem===k,ts=f-cena.inic
  p.pesc.rotation.y=fala?ang*.3+Math.sin(f/13)*.08:ang*.85;
  p.pesc.rotation.x=(fal?-env*.14+Math.sin(f/7)*.05:Math.sin(f/20)*.02)+(expr==='risada'?-.15-Math.abs(Math.sin(f/3.5))*.1:0)+(expr==='medo'?.08:0)+boil()*.01;
  p.pesc.rotation.z=(fal?Math.sin(f/11)*.08:Math.sin(f/23)*.03)+boil()*.01;
- const amp=fal?.5:.05;let bE=.2+amp*Math.sin(f/6),bD=-.2-amp*Math.sin(f/5+1.3);
+ const amp=fal?.5:.05;let bE=.42+amp*Math.sin(f/6),bD=-.42-amp*Math.sin(f/5+1.3);
  if(expr==='medo'){bE=2.7+Math.sin(f*.7)*.06;bD=-2.7-Math.sin(f*.7)*.06}if(expr==='risada'){bE=.5+Math.abs(Math.sin(f/3.5))*.3;bD=-bE}
  p.bracos[0].rotation.z=bE;p.bracos[1].rotation.z=bD;p.bracos[0].rotation.x=fal?Math.sin(f/8)*.35:0;p.bracos[1].rotation.x=fal?Math.sin(f/7+1)*.35:0;
  // pálpebras: piscar, susto (bem abertas), risada (fechadas, olhos espremidos)
  const pz=(f+(k==='vovo'?37:0))%84,pisc=pz<2?1:pz<4?.5:0;
- const fech=expr==='risada'?.95:expr==='medo'?-.25:Math.max(.25,pisc);// 0 aberto .. 1 fechado
- p.olhos.forEach((o,j)=>{const {pu,pal}=o.userData;pal.rotation.x=-0.9+fech*(Math.PI/2+0.9);pal.visible=fech>-.2;
+ const fech=expr==='medo'?Math.max(-.3,pisc):expr==='risada'?Math.max(.55,pisc):Math.max(.05,pisc);// 0 aberto .. 1 fechado
+ p.olhos.forEach((o,j)=>{const {pu,pal}=o.userData;pal.rotation.x=-0.9+fech*(Math.PI/2+0.9);pal.visible=true;
   o.scale.setScalar(expr==='medo'?1.18:1);o.scale.y*=expr==='risada'?.75:1;pu.position.x=Math.sin(ang)*.035;pu.scale.setScalar(expr==='medo'?.7:1)});
  p.sobr.forEach((b,j)=>{const s=j?1:-1;b.position.y=.29+(expr==='medo'?.07:0)+env*.05;b.rotation.z=Math.PI/2+(expr==='medo'?s*.4:expr==='risada'?s*-.15:s*.05)});
  // boca: abre com a voz; risada aberta; medo em "o"
  const ab=expr==='risada'?.8+env*.4:fal?cl(env*1.4):expr==='medo'?.45:.05,larg=expr==='medo'?.75:expr==='risada'?1.15:1;
- const b=p.boca;b.cav.scale.set(1.25*larg,.12+ab*.75,.5);b.labio.scale.set(1.05*larg,.18+ab*.6,1);b.dentes.visible=ab>.15;b.dentes.position.y=.02+ab*.06;b.lingua.visible=ab>.3;b.lingua.position.y=-.03-ab*.05}
+ bocaPose(p,ab,larg)}
 function camera(f){const t=D.timeline,c1=t.cenas[0],c2=t.cenas[1];let pos,alvo,foco;
  const A=new THREE.Vector3(.05,1.75,8.4),A2=new THREE.Vector3(-.1,1.75,7.2),AL=new THREE.Vector3(.05,1.65,0);
  if(f<c1.inicio+28){pos=A.clone().lerp(A2,ease(cl(f/40)));alvo=AL;foco=7}
