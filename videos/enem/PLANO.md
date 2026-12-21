@@ -91,3 +91,9 @@ Os números de todos os ganchos serão checados de novo, com fontes, no roteiro 
 | Resumão e próxima | 6:45–7:10 | Quatro tópicos e "Aula 02: o mapa mente pra você" | Resumão e próxima aula |
 
 Imagens previstas, de domínio público: *A Oração Fúnebre de Péricles* (Philipp Foltz, 1852), Partenon, óstracos do Museu da Ágora e kleroterion.
+
+## Produzidas
+
+| Aula | Duração | Arquivos |
+|---|---|---|
+| 01 · Atenas inventou a democracia… mas só 10% podia votar | 4:55 | `aula01/renders/aula01_humanas_sem_sono.mp4`, `aula01/renders/capa_aula01.jpg` |

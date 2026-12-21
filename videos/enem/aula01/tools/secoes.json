@@ -1,0 +1,74 @@
+[
+ {
+  "nome": "gancho",
+  "ini": 0.25,
+  "fim": 26.024,
+  "dur_audio": 25.809
+ },
+ {
+  "nome": "vinheta",
+  "ini": 26.959,
+  "fim": 36.061,
+  "dur_audio": 9.143
+ },
+ {
+  "nome": "crise",
+  "ini": 37.502,
+  "fim": 63.091,
+  "dur_audio": 25.626
+ },
+ {
+  "nome": "tres",
+  "ini": 63.728,
+  "fim": 109.518,
+  "dur_audio": 45.819
+ },
+ {
+  "nome": "funciona",
+  "ini": 110.147,
+  "fim": 158.352,
+  "dur_audio": 48.248
+ },
+ {
+  "nome": "anota",
+  "ini": 158.895,
+  "fim": 173.849,
+  "dur_audio": 14.994
+ },
+ {
+  "nome": "fora",
+  "ini": 174.489,
+  "fim": 203.189,
+  "dur_audio": 28.735
+ },
+ {
+  "nome": "pegadinha",
+  "ini": 203.824,
+  "fim": 228.066,
+  "dur_audio": 24.268
+ },
+ {
+  "nome": "questao",
+  "ini": 228.692,
+  "fim": 243.831,
+  "dur_audio": 15.177
+ },
+ {
+  "nome": "resposta",
+  "ini": 250.069,
+  "fim": 263.769,
+  "dur_audio": 13.74
+ },
+ {
+  "nome": "resumo",
+  "ini": 264.509,
+  "fim": 282.249,
+  "dur_audio": 17.789
+ },
+ {
+  "nome": "proxima",
+  "ini": 282.799,
+  "fim": 292.737,
+  "dur_audio": 9.979
+ }
+]

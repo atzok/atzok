@@ -134,3 +134,36 @@ Curiosidades Históricas #09 · Parte 3 amanhã: por que a América não se cham
 Música: "Lightless Dawn", Kevin MacLeod (incompetech.com). Licença CC BY 4.0: http://creativecommons.org/licenses/by/4.0/
 
 **Hashtags:** #Colombo #CristóvãoColombo #1492 #História #Curiosidades #Shorts
+
+---
+
+## 10. Humanas Sem Sono · Aula 01 (vídeo horizontal, playlist "Humanas Sem Sono · ENEM")
+**Título:** Atenas inventou a democracia… mas só 10% podia votar | Aula 01 · Humanas Sem Sono
+
+**Descrição:**
+Em Atenas, ser sorteado para governar era normal. Votar, quase ninguém podia. Nesta aula: a crise da pólis, Sólon, Clístenes e Péricles, como funcionavam a Eclésia, a Bulé e o ostracismo, quem ficava de fora e a pegadinha que o ENEM sempre usa. No fim, uma questão estilo ENEM comentada.
+
+Capítulos:
+0:00 Você foi sorteado!
+0:26 Abertura
+0:37 A pólis em crise
+1:03 Os 3 caras: Sólon, Clístenes e Péricles
+1:49 Como funcionava: Eclésia, Bulé e ostracismo
+2:38 Anota aí: isonomia e isegoria
+2:54 Quem ficava de fora
+3:23 A pegadinha do ENEM
+3:48 Questão estilo ENEM
+4:24 Resumão
+4:42 Próxima aula
+
+Macetes: SÓ CLICA PÉ (Sólon → Clístenes → Péricles) · Eclésia → igreja · ISO = igual · ME, ME, ESQUECE (mulheres, metecos, escravizados).
+
+Humanas Sem Sono é o curso de humanas para o ENEM e os vestibulares do @curiosidades.historicas.ia, com o Prof. Anacrônico.
+Próxima aula: O mapa que você estudou a vida toda mente pra você.
+
+Música: "Sneaky Snitch", Kevin MacLeod (incompetech.com). Licença CC BY 4.0: http://creativecommons.org/licenses/by/4.0/
+Imagens: "Akropolis", Leo von Klenze (domínio público); "Discurso fúnebre de Péricles", a partir de Philipp Foltz (Rijksmuseum, CC0).
+
+#ENEM #Vestibular #HumanasSemSono #DemocraciaAteniense #GréciaAntiga #História
+
+**Tags (campo de tags do YouTube):** enem, vestibular, história enem, democracia ateniense, grécia antiga, atenas, sólon, clístenes, péricles, ostracismo, eclésia, isonomia, aula de história, humanas sem sono
