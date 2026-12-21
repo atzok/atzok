@@ -1794,9 +1794,9 @@
     "semantic_hash": ""
   },
   "canal/fabrica/roteiro.mjs": {
-    "mtime": 1797831017.5968628,
-    "seen": 1797831699.8375208,
-    "ast_hash": "1465800ebbd88432edb15cad2c27c954",
+    "mtime": 1797891524.4091928,
+    "seen": 1797893333.363039,
+    "ast_hash": "0c2dba52e4b507fbcafcc7ba6b5eff3d",
     "semantic_hash": ""
   },
   "canal/fabrica/timeline.mjs": {
@@ -8454,9 +8454,9 @@
     "semantic_hash": ""
   },
   "canal/plano/plano.js": {
-    "mtime": 1797831051.1214983,
-    "seen": 1797831699.8375459,
-    "ast_hash": "b37b87bae8dfa0b5addccd91cab81ff7",
+    "mtime": 1797891549.1813948,
+    "seen": 1797893333.36306,
+    "ast_hash": "fee750dde8b08a048589fc4df28a2f91",
     "semantic_hash": ""
   },
   "canal/teste3d/cena3d.js": {
@@ -8484,9 +8484,9 @@
     "semantic_hash": ""
   },
   "canal/plano/plano.html": {
-    "mtime": 1797831051.125892,
-    "seen": 1797831699.8394501,
-    "ast_hash": "848e80709f8bf2101bcfd65fb169608b",
+    "mtime": 1797891474.1045625,
+    "seen": 1797893333.3644028,
+    "ast_hash": "4ecf6c63e08836c224b87d198520954e",
     "semantic_hash": ""
   },
   "canal/plano/previa-anim.html": {
@@ -8547,6 +8547,30 @@
     "mtime": 1797280648.5993412,
     "seen": 1797831699.8400483,
     "ast_hash": "2984d6db7318b17eaa73c7f23c5d3051",
+    "semantic_hash": ""
+  },
+  "canal/episodios/2026-12-21-pra-onde-o-sol-vai-a-noite/roteiro.json": {
+    "mtime": 1797891524.4141877,
+    "seen": 1797893333.3630307,
+    "ast_hash": "b0ca15b36aa1459172a5df79ba937b68",
+    "semantic_hash": ""
+  },
+  "canal/plano/cenarios-terra.js": {
+    "mtime": 1797892584.0438998,
+    "seen": 1797893333.3630557,
+    "ast_hash": "b379e092a3b34673d6dc606aa2afc6df",
+    "semantic_hash": ""
+  },
+  "canal/episodios/2026-12-21-por-que-o-mar-e-salgado/checklist.md": {
+    "mtime": 1797831644.5859022,
+    "seen": 1797893333.3643212,
+    "ast_hash": "cb4ba45ce1adc0d862261facf4764000",
+    "semantic_hash": ""
+  },
+  "canal/episodios/2026-12-21-por-que-o-mar-e-salgado/titulo.txt": {
+    "mtime": 1797831644.5859022,
+    "seen": 1797893333.3643901,
+    "ast_hash": "d2e4eb8210253a142338dffa6235611d",
     "semantic_hash": ""
   },
   "canal/package-lock.json": {
