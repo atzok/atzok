@@ -1770,9 +1770,9 @@
     "semantic_hash": ""
   },
   "canal/fabrica/cena.js": {
-    "mtime": 1796878880.9364145,
-    "seen": 1796878919.3218036,
-    "ast_hash": "91ae5816d3a58dd4326cf5791ce10f72",
+    "mtime": 1797280646.9677489,
+    "seen": 1797831699.8375123,
+    "ast_hash": "1fec6975dff6684dacb2d66c9b070bd2",
     "semantic_hash": ""
   },
   "canal/fabrica/checklist.mjs": {
@@ -1782,57 +1782,57 @@
     "semantic_hash": ""
   },
   "canal/fabrica/episodio.mjs": {
-    "mtime": 1796878845.140451,
-    "seen": 1796878919.3218062,
-    "ast_hash": "94e251d689d41c5b204053d5fb6fdd82",
+    "mtime": 1796917046.286873,
+    "seen": 1797831699.8375168,
+    "ast_hash": "8571ad63eb08b79aead8dc3965880462",
     "semantic_hash": ""
   },
   "canal/fabrica/render.mjs": {
-    "mtime": 1796878476.8431532,
-    "seen": 1796878919.3218074,
-    "ast_hash": "5203ad9988ffe0c759b943318e025851",
+    "mtime": 1797831017.622453,
+    "seen": 1797831699.837519,
+    "ast_hash": "744c00dda89cc632646e32cb92ef0cce",
     "semantic_hash": ""
   },
   "canal/fabrica/roteiro.mjs": {
-    "mtime": 1796878845.1409447,
-    "seen": 1796878919.321808,
-    "ast_hash": "1467bf72d2d01ba4889bb4bbb081898b",
+    "mtime": 1797831017.5968628,
+    "seen": 1797831699.8375208,
+    "ast_hash": "1465800ebbd88432edb15cad2c27c954",
     "semantic_hash": ""
   },
   "canal/fabrica/timeline.mjs": {
-    "mtime": 1796878845.118474,
-    "seen": 1796878919.3218105,
-    "ast_hash": "3a8a963c400245ba43199d7ff9ba47d8",
+    "mtime": 1797280698.4511483,
+    "seen": 1797831699.8375247,
+    "ast_hash": "df57f2d1c09e1466cdbe4ddc3fdf2270",
     "semantic_hash": ""
   },
   "canal/fabrica/voz.mjs": {
-    "mtime": 1796878845.1399255,
-    "seen": 1796878919.3218117,
-    "ast_hash": "69f0e62024b07f7fffcfb8d922027470",
+    "mtime": 1796918818.0557904,
+    "seen": 1797831699.8375273,
+    "ast_hash": "7c726a528d143b9bffbf9bd67ad3069c",
     "semantic_hash": ""
   },
   "canal/fabrica/vozes.json": {
-    "mtime": 1796878476.8431532,
-    "seen": 1796878919.3218126,
-    "ast_hash": "f48433b9722d3a547408040ea29c3409",
+    "mtime": 1796918818.052876,
+    "seen": 1797831699.8375301,
+    "ast_hash": "f315315bdc572409ce061693e3bc6e61",
     "semantic_hash": ""
   },
   "canal/personagens/cenarios.js": {
-    "mtime": 1796878476.8448582,
-    "seen": 1796878919.3218138,
-    "ast_hash": "57aa9b1ca9b57327533101ec173e71a4",
+    "mtime": 1797280698.4508798,
+    "seen": 1797831699.8375347,
+    "ast_hash": "6a17aee2411a4c7ec1465c6257d6a864",
     "semantic_hash": ""
   },
   "canal/personagens/lib.js": {
-    "mtime": 1796878476.8504522,
-    "seen": 1796878919.3218145,
-    "ast_hash": "00dbea178ab07cce56bbdf7dc278eac9",
+    "mtime": 1797280594.629457,
+    "seen": 1797831699.8375368,
+    "ast_hash": "02a1d7437e6c4a1817d5e57e9e0c99bf",
     "semantic_hash": ""
   },
   "canal/personagens/personagens.js": {
-    "mtime": 1796878476.8504522,
-    "seen": 1796878919.321817,
-    "ast_hash": "2bd5a4bcab29434e5944c9060017cdaf",
+    "mtime": 1797280629.2090008,
+    "seen": 1797831699.8375413,
+    "ast_hash": "bd14e4280a8077adaed4aa8ca139c478",
     "semantic_hash": ""
   },
   "canal/test/analise.test.mjs": {
@@ -1848,9 +1848,9 @@
     "semantic_hash": ""
   },
   "canal/test/cenarios.test.mjs": {
-    "mtime": 1796878476.8557131,
-    "seen": 1796878919.3218195,
-    "ast_hash": "f5460093363e60b1011e3c8ba6e14040",
+    "mtime": 1797280646.9672809,
+    "seen": 1797831699.8375523,
+    "ast_hash": "af0043d03693abe389343867afd17c20",
     "semantic_hash": ""
   },
   "canal/test/episodio.test.mjs": {
@@ -1860,9 +1860,9 @@
     "semantic_hash": ""
   },
   "canal/test/personagens.test.mjs": {
-    "mtime": 1796878476.8557131,
-    "seen": 1796878919.3218217,
-    "ast_hash": "3c9c0b644495191add2fdad75ba1978b",
+    "mtime": 1796916989.5758152,
+    "seen": 1797831699.8375561,
+    "ast_hash": "9c40999195c43844ec7bf309e9d56b94",
     "semantic_hash": ""
   },
   "canal/test/render.test.mjs": {
@@ -1872,9 +1872,9 @@
     "semantic_hash": ""
   },
   "canal/test/roteiro.test.mjs": {
-    "mtime": 1796878891.2744768,
-    "seen": 1796878919.3218238,
-    "ast_hash": "985f9467c94ddd7bac35f1c5475dcb7a",
+    "mtime": 1796916989.5717108,
+    "seen": 1797831699.8375607,
+    "ast_hash": "256d4db3830f96c49ba07587afbacd4e",
     "semantic_hash": ""
   },
   "canal/test/timeline.test.mjs": {
@@ -6870,9 +6870,9 @@
     "semantic_hash": ""
   },
   "canal/fabrica/cena.html": {
-    "mtime": 1796878832.317832,
-    "seen": 1796878919.3228252,
-    "ast_hash": "b2edbb62365e2a670619f5675d8f84f2",
+    "mtime": 1796916959.2859495,
+    "seen": 1797831699.839443,
+    "ast_hash": "688d81384fdaeb6be9dec2891acd977a",
     "semantic_hash": ""
   },
   "canal/personagens/familia.html": {
@@ -8328,9 +8328,9 @@
     "semantic_hash": ""
   },
   "canal/fabrica/sfx.mjs": {
-    "mtime": 1796878713.9224663,
-    "seen": 1796878919.3218093,
-    "ast_hash": "c25460c70f39867d221183899571f559",
+    "mtime": 1797280646.9681067,
+    "seen": 1797831699.837523,
+    "ast_hash": "517f8b2710d66dba0c60bba3d998923d",
     "semantic_hash": ""
   },
   "canal/personagens/objetos.js": {
@@ -8346,9 +8346,9 @@
     "semantic_hash": ""
   },
   "canal/PROXIMOS-PASSOS.md": {
-    "mtime": 1796878913.4361315,
-    "seen": 1796878919.3228235,
-    "ast_hash": "53b5749fcc0ddb92dff27943bea11621",
+    "mtime": 1797831685.528672,
+    "seen": 1797831699.83944,
+    "ast_hash": "c6ea5a0d66f92c9eece75c3de62e60d1",
     "semantic_hash": ""
   },
   "canal/marca/avatar.html": {
@@ -8409,6 +8409,150 @@
     "mtime": 1796878716.7984664,
     "seen": 1796878919.323137,
     "ast_hash": "523c813a65daa38f24b63b20de3a6511",
+    "semantic_hash": ""
+  },
+  "canal/episodios/2026-12-10-por-que-chove/roteiro.json": {
+    "mtime": 1796915959.827198,
+    "seen": 1797831699.8374994,
+    "ast_hash": "6246630ff0dd7bae96fe18f08fc190c7",
+    "semantic_hash": ""
+  },
+  "canal/episodios/2026-12-10-por-que-o-ceu-e-azul/roteiro.json": {
+    "mtime": 1796918818.068157,
+    "seen": 1797831699.8375032,
+    "ast_hash": "a2abf7cb9b207491a6f877a1e24dbd32",
+    "semantic_hash": ""
+  },
+  "canal/episodios/2026-12-11-por-que-o-gelo-boia/roteiro.json": {
+    "mtime": 1797016642.620183,
+    "seen": 1797831699.8375056,
+    "ast_hash": "80c4e7fb3dba298745e22ef385352527",
+    "semantic_hash": ""
+  },
+  "canal/episodios/2026-12-14-de-onde-vem-o-trovao/roteiro.json": {
+    "mtime": 1797280660.3978553,
+    "seen": 1797831699.8375075,
+    "ast_hash": "d2834e474dcff8acea3c767439b75615",
+    "semantic_hash": ""
+  },
+  "canal/episodios/2026-12-21-por-que-o-mar-e-salgado/roteiro.json": {
+    "mtime": 1797831017.5927866,
+    "seen": 1797831699.8375096,
+    "ast_hash": "d80708debcbeb3ebdff1a0b11182151d",
+    "semantic_hash": ""
+  },
+  "canal/package.json": {
+    "mtime": 1797830046.9060986,
+    "seen": 1797831699.837532,
+    "ast_hash": "02d4952367d871cc9f90d6be0581e57a",
+    "semantic_hash": ""
+  },
+  "canal/plano/estilo.js": {
+    "mtime": 1797830895.0378578,
+    "seen": 1797831699.837544,
+    "ast_hash": "d905427bc2053a065446738ec8c79c17",
+    "semantic_hash": ""
+  },
+  "canal/plano/plano.js": {
+    "mtime": 1797831051.1214983,
+    "seen": 1797831699.8375459,
+    "ast_hash": "b37b87bae8dfa0b5addccd91cab81ff7",
+    "semantic_hash": ""
+  },
+  "canal/teste3d/cena3d.js": {
+    "mtime": 1797825698.8138962,
+    "seen": 1797831699.83757,
+    "ast_hash": "df3a45adc518a51a4cd24e855ae94de4",
+    "semantic_hash": ""
+  },
+  "canal/teste3d/massinha.js": {
+    "mtime": 1797826939.4529555,
+    "seen": 1797831699.8375728,
+    "ast_hash": "fb67a524628eaa79c7ad8e1a94bafabb",
+    "semantic_hash": ""
+  },
+  "canal/teste3d/plano.js": {
+    "mtime": 1797827318.6067536,
+    "seen": 1797831699.8375747,
+    "ast_hash": "4880faa0eea8d889a70bb30873eb6475",
+    "semantic_hash": ""
+  },
+  "canal/teste3d/render3d.mjs": {
+    "mtime": 1797827306.5848808,
+    "seen": 1797831699.8375764,
+    "ast_hash": "d10ffebc9675df44ee0426936d9f6d84",
+    "semantic_hash": ""
+  },
+  "canal/plano/plano.html": {
+    "mtime": 1797831051.125892,
+    "seen": 1797831699.8394501,
+    "ast_hash": "848e80709f8bf2101bcfd65fb169608b",
+    "semantic_hash": ""
+  },
+  "canal/plano/previa-anim.html": {
+    "mtime": 1797830322.3727217,
+    "seen": 1797831699.8394525,
+    "ast_hash": "395847e98a865657153200f682f7f270",
+    "semantic_hash": ""
+  },
+  "canal/plano/previa-estilo.html": {
+    "mtime": 1797830152.8700173,
+    "seen": 1797831699.8394544,
+    "ast_hash": "db121d3e273482216b797750d78f2271",
+    "semantic_hash": ""
+  },
+  "canal/referencia-estilo-plano.md": {
+    "mtime": 1797829895.9554336,
+    "seen": 1797831699.8394566,
+    "ast_hash": "0363c615e2bcb5c46f35d81736979a42",
+    "semantic_hash": ""
+  },
+  "canal/teste3d/cena3d.html": {
+    "mtime": 1797825657.2662003,
+    "seen": 1797831699.8394587,
+    "ast_hash": "cd51fab00b2dfbe1ec9d275e955420c8",
+    "semantic_hash": ""
+  },
+  "canal/teste3d/massinha.html": {
+    "mtime": 1797826045.751443,
+    "seen": 1797831699.8394608,
+    "ast_hash": "0cc5f98b529e73bbeb2be47319158f48",
+    "semantic_hash": ""
+  },
+  "canal/teste3d/plano.html": {
+    "mtime": 1797827306.5676851,
+    "seen": 1797831699.839463,
+    "ast_hash": "5908bc6bd0299ac7931b1ef7a1ebf2d9",
+    "semantic_hash": ""
+  },
+  "canal/plano/previa-estilo.jpg": {
+    "mtime": 1797830147.6541045,
+    "seen": 1797831699.8398833,
+    "ast_hash": "c4cb28338b159d84fd70a6fb35ed4691",
+    "semantic_hash": ""
+  },
+  "canal/marca/vozes-AB.mp3": {
+    "mtime": 1796917034.3969162,
+    "seen": 1797831699.8400345,
+    "ast_hash": "1b7a3e3fbfdd70ba58d816398b014349",
+    "semantic_hash": ""
+  },
+  "canal/plano/previa-animada.mp4": {
+    "mtime": 1797830402.5981197,
+    "seen": 1797831699.8400364,
+    "ast_hash": "0b5d5f3c7a9034c42fb2a6e526233291",
+    "semantic_hash": ""
+  },
+  "canal/sfx/trovao.mp3": {
+    "mtime": 1797280648.5993412,
+    "seen": 1797831699.8400483,
+    "ast_hash": "2984d6db7318b17eaa73c7f23c5d3051",
+    "semantic_hash": ""
+  },
+  "canal/package-lock.json": {
+    "mtime": 1797830046.9060986,
+    "seen": 1797831699.8400524,
+    "ast_hash": "dec26a88c874e2e30f2ca0f8e6d70e9f",
     "semantic_hash": ""
   }
 }

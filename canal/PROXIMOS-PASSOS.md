@@ -38,3 +38,9 @@ Formato: Caê pergunta em choque → família explica em 3-4 falas com cena que 
 - Tokens do Claude: respostas curtas; roteiros em lote quando possível.
 - Gemini para roteiros: o dono ainda vai pôr a chave no ambiente (Network secrets, site `generativelanguage.googleapis.com`, cabeçalho `x-goog-api-key`, ou variável `GEMINI_API_KEY`). `tools/ia.sh` já tenta o Gemini primeiro.
 - Banner do canal: oferecido, não feito.
+
+
+## Estilo plano (desde 21/12)
+- Vídeo "Por que o mar é salgado?" feito no estilo plano (`canal/plano/`). Para usar: `"estilo": "plano"` no roteiro.json.
+- Cenários do estilo plano: praia (conversa) e rochas, rio, evapora, sal (explicam; só quem fala aparece, pequeno no canto).
+- Para um tema novo no estilo plano, é preciso desenhar os cenários explicativos dele em `plano/plano.js` (objeto CEN).
