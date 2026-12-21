@@ -22,12 +22,12 @@ function relogio(x,y,R,ang,t,ini){const p=back((t-ini)/.4);if(t<ini)return '';
  <rect x="-7" y="${-R*.55}" width="14" height="${R*.6}" rx="7" fill="#2a1a3a" transform="rotate(${ang/12})"/><rect x="-5" y="${-R*.75}" width="10" height="${R*.8}" rx="5" fill="#ff2f4f" transform="rotate(${ang})"/><circle r="12" fill="#2a1a3a"/></g>`}
 const EIXO=(t)=>`<g opacity=".9"><path d="M300 1000 A300 70 0 0 0 780 1000" fill="none" stroke="#ffe14d" stroke-width="10" stroke-dasharray="26 20" stroke-dashoffset="${-t*80}"/><path d="M780 1000 l-8 -40 l40 22Z" fill="#ffe14d" transform="rotate(30 780 1000)"/></g>`;
 Object.assign(CEN,{
- terra(t,k,ts){const rot=t*(k===2?.45:.12);return `${espaco(t)}${sol(-40,1000,190,t)}<path d="M150 1000 L1080 860 V1140Z" fill="#fff4b0" opacity=".05"/>${terra(560,1000,310,rot,{casa:k>=1?rot-.2+ts*.08:null})}
+ terra(t,k,ts){const rot=t*(k===2?.45:.12);return `${espaco(t)}${sol(-40,1000,190,t)}<path d="M150 1000 L1080 860 V1140Z" fill="#fff4b0" opacity=".05"/>${terra(560,1000,310,rot,{casa:k>=1?rot-.2+ts*.055:null})}
   ${k===0?EIXO(t)+etiqueta(560,1440,'a Terra gira',t,{ini:.8,ancora:'middle',tam:52}):''}${k===0?etiqueta(60,760,'Sol',t,{ini:.4}):''}
-  ${k===2?relogio(220,1520,150,ts*30*360/6,t,t-ts+.2)+etiqueta(400,1500,'1 volta = 24 h',t,{ini:t-ts+.8,tam:50}):''}`},
- giro(t,k,ts){const cx=540,cy=2350,R=1150,ang=-t*6,obj=[[-30,'casa'],[-18,'arvore'],[-8,'casa'],[2,'arvore'],[12,'predio'],[22,'arvore'],[32,'casa'],[42,'arvore'],[-42,'predio']];
+  ${k===2?relogio(220,1520,150,ts*30*360/6,t,t-ts+.2)+etiqueta(60,1290,'1 volta = 24 h',t,{ini:t-ts+.8,tam:50}):''}`},
+ giro(t,k,ts){const cx=540,cy=2350,R=1150,ang=-t*6,obj=Array.from({length:36},(_,i)=>[i*10,['casa','arvore','predio','arvore'][i%4]]);
   const peca=(a,tp)=>`<g transform="rotate(${a} ${cx} ${cy}) translate(${cx} ${cy-R})">${tp==='casa'?tri('M-50 0 V-70 L0 -120 L50 -70 V0Z',['#ff8a6a','#c8583a','#ffb89a'],{s:10}):tp==='predio'?tri('M-45 0 V-230 H45 V0Z',['#6a7ae0','#4a52b0','#9aa8ff'],{s:12}):tri(elip(0,-130,60,70),['#2f9a5a','#1d6a40','#5fd08a'],{s:12})+'<rect x="-10" y="-70" width="20" height="70" fill="#6a3a1c"/>'}</g>`;
-  const chao=`<g transform="rotate(${ang} ${cx} ${cy})">${tri(elip(cx,cy,R,R),['#3fbf6f','#25875a','#7fe8a0'],{s:0,l:30})}${obj.map(([a,tp])=>peca(a,tp)).join('')}${[-25,5,35].map(a=>`<g transform="rotate(${a} ${cx} ${cy}) translate(${cx} ${cy-R-240})">${nuvem(0,0,.7)}</g>`).join('')}</g>`;
+  const chao=`<g transform="rotate(${ang} ${cx} ${cy})">${tri(elip(cx,cy,R,R),['#3fbf6f','#25875a','#7fe8a0'],{s:0,l:30})}${obj.map(([a,tp])=>peca(a,tp)).join('')}${[-25,5,35,65,95,125,155,185,215,245,275,305,335].map(a=>`<g transform="rotate(${a} ${cx} ${cy}) translate(${cx} ${cy-R-240})">${nuvem(0,0,.7)}</g>`).join('')}</g>`;
   let barras='';if(k===1){const p1=eOut((ts-1)/1.2),p2=eOut((ts-2.2)/1.5);barras=`${etiqueta(60,620,'avião: 900 km/h',t,{ini:t-ts+.9,cor:'#fff',tam:44})}<rect x="60" y="660" width="${(520*p1).toFixed(0)}" height="40" rx="20" fill="#bff0ff"/>
    ${etiqueta(60,800,'Terra: 1.670 km/h',t,{ini:t-ts+2.1,tam:44})}<rect x="60" y="840" width="${(965*p2).toFixed(0)}" height="40" rx="20" fill="#ffe14d"/>
    <g transform="translate(${60+520*p1} 680) scale(${p1>0?1:0})"><path d="M-10 0 L50 -6 Q70 0 50 6Z M10 -4 L-10 -40 L4 -40 L30 -4Z M10 4 L-10 40 L4 40 L30 4Z M-30 -2 L-40 -20 L-32 -20 L-18 -2Z" fill="#fff"/></g>`}
