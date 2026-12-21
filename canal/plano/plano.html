@@ -1,7 +1,9 @@
 <!DOCTYPE html><html><head><meta charset="utf-8"><style>
-html,body{margin:0;width:1080px;height:1920px;overflow:hidden;background:#0b1030;font-family:Arial,Helvetica,sans-serif}
-#palco{position:absolute;inset:0}
-.txt{position:absolute;left:110px;width:860px;top:250px;text-align:center;font-weight:900;color:#fff;font-size:60px;line-height:1.15;text-shadow:0 6px 0 rgba(0,0,0,.35),0 0 30px rgba(10,15,50,.7);z-index:3}
-#titulo{top:300px;font-size:92px;color:#ffe676}
-#grao{position:absolute;inset:0;opacity:.07;z-index:4;mix-blend-mode:overlay;width:1080px;height:1920px}
-</style></head><body><div id="palco"></div><canvas id="grao" width="540" height="960"></canvas><div id="leg" class="txt"></div><script src="plano.js"></script></body></html>
+@font-face{font-family:M;font-weight:900;src:url(./fontes/montserrat-latin-900-normal.woff2)}@font-face{font-family:M;font-weight:800;src:url(./fontes/montserrat-latin-800-normal.woff2)}
+html,body{margin:0;width:1080px;height:1920px;overflow:hidden;background:#120a30;font-family:M,Arial,sans-serif}
+#palco{position:absolute;inset:0}svg{display:block}text{font-family:M}
+.txt{position:absolute;left:90px;width:900px;top:220px;text-align:center;font-weight:800;color:#fff;font-size:66px;line-height:1.2;z-index:3;
+ text-shadow:0 0 0 #120a30,4px 4px 0 #120a30,-4px 4px 0 #120a30,4px -4px 0 #120a30,-4px -4px 0 #120a30,0 5px 0 #120a30,0 -5px 0 #120a30,5px 0 0 #120a30,-5px 0 0 #120a30,0 10px 20px rgba(10,5,40,.6)}
+.dest{color:#ffe14d}
+#grao{position:absolute;left:-8px;top:-8px;opacity:.06;z-index:4;mix-blend-mode:overlay;width:1096px;height:1936px;pointer-events:none}
+</style></head><body><div id="palco"></div><canvas id="grao" width="548" height="968"></canvas><script src="estilo.js"></script><script src="plano.js"></script></body></html>

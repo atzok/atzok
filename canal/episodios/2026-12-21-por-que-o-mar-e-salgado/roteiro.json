@@ -1,0 +1,18 @@
+{
+  "tema": "Por que o mar é salgado?",
+  "titulo": "POR QUE o mar é salgado?",
+  "estilo": "plano",
+  "capa": {"linha1": "POR QUE O MAR", "linha2": "É SALGADO?", "personagem": "caetano", "expressao": "choque"},
+  "cenas": [
+    {"personagem": "caetano", "expressao": "duvida", "cenario": "praia", "fala": "Mãe! Por que a água do mar é salgada e a do rio não é?"},
+    {"personagem": "mae", "expressao": "risada", "cenario": "praia", "fala": "Boa pergunta, Caê! O sal vem das pedras, acredita?"},
+    {"personagem": "duda", "expressao": "pensando", "cenario": "rochas", "fala": "Quando chove, a água da chuva vai dissolvendo um pouquinho do sal que tem nas pedras."},
+    {"personagem": "mae", "expressao": "normal", "cenario": "rio", "fala": "Os rios levam esse sal até o mar. A água do rio tem sal, só que bem pouquinho."},
+    {"personagem": "duda", "expressao": "convencido", "cenario": "evapora", "fala": "No mar, o Sol evapora a água, mas o sal fica. E isso acontece há milhões de anos!"},
+    {"personagem": "caetano", "expressao": "estrela", "cenario": "sal", "fala": "Então se tirar todo o sal do mar dá pra fazer uma montanha?"},
+    {"personagem": "mae", "expressao": "normal", "cenario": "sal", "fala": "Dá muito mais! Ele cobriria os continentes com uma camada mais alta que um prédio de quarenta andares!"},
+    {"personagem": "pipoca", "expressao": "choque", "cenario": "praia", "fala": "Au! Então foi por isso que eu fiquei com sede depois de lamber a onda!"},
+    {"personagem": "caetano", "expressao": "risada", "cenario": "praia", "fala": "Comenta SAL se você também já engoliu água do mar!"}
+  ],
+  "comentario": "SAL"
+}

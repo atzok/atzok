@@ -55,3 +55,18 @@ function pessoa(k,o={}){const c=FAM[k],{expr='normal',abre=0,pisca=1,olhar=0,cab
  ${c.cabelo==='longo'?tri('M-160 -560 L-168 -330 L168 -330 L160 -560Z',c.cab,{s:16}):''}${pernas}${sap}${braco(-98,bE,-1)}${braco(98,bD,1)}
  ${tri(corpoD,c.roupa,{s:26,l:12})}${recorte(corpoD,luz,12,.75)}
  <g transform="translate(0 34) rotate(${cab} 0 -420)">${tri(elip(-152,-540,24,34),c.pele,{s:7})}${tri(elip(152,-540,24,34),c.pele,{s:7})}${tri(cabeca,c.pele,{s:30,l:14})}${recorte(cabeca,luz,14,.7)}${cabelo}${rosto}</g></g>`}
+// Pipoca de frente, sentado (pés em 0,0): orelhas caídas, mancha no olho, focinho claro, rabo que abana.
+const CAO={pelo:['#e8b46a','#b97a3e','#ffd89a'],mancha:['#9a5a2e','#6e3a1a','#c07a44'],claro:['#fff4e0','#e0c8a8','#ffffff']};
+function cao(o={}){const {expr='normal',abre=0,pisca=1,olhar=0,cab=0,rabo=0,luz='#7fe6ff'}=o,P=CAO;
+ const corpo='M-95 -250 Q-140 -130 -122 -34 Q0 -4 122 -34 Q140 -130 95 -250 Q0 -292 -95 -250Z',cabeca=rret(-140,-530,280,240,112);
+ const orelha=s=>tri(`M${s*-118} -500 Q${s*-215} -470 ${s*-204} -330 Q${s*-190} -282 ${s*-150} -312 Q${s*-138} -400 ${s*-100} -470Z`,P.mancha,{s:10,l:6});
+ const b0=-312,boca=expr==='risada'||abre>.12||expr==='choque'?`<path d="M-38 ${b0} Q0 ${b0+20+Math.max(abre,expr==='choque'?.7:.5)*70} 38 ${b0}Z" fill="#4a1030"/><ellipse cx="0" cy="${b0+18+Math.max(abre,.5)*36}" rx="20" ry="${10+Math.max(abre,.5)*14}" fill="#ff7a90"/>`
+  :`<path d="M-30 ${b0-4} Q-15 ${b0+12} 0 ${b0-4} Q15 ${b0+12} 30 ${b0-4}" fill="none" stroke="#4a1030" stroke-width="9" stroke-linecap="round"/>`;
+ const sob=(x,s)=>{const r=expr==='choque'?s*-16:expr==='risada'?s*-6:0;return `<path d="M${x-22} -478 Q${x} -490 ${x+22} -478" transform="rotate(${r} ${x} -478)" fill="none" stroke="#6e3a1a" stroke-width="11" stroke-linecap="round"/>`};
+ return `<g><ellipse cx="0" cy="2" rx="150" ry="20" fill="#1a0a30" opacity=".3"/>
+ <g transform="rotate(${rabo} 95 -80)"><path d="M95 -80 Q190 -110 175 -230" stroke="${P.pelo[1]}" stroke-width="40" fill="none" stroke-linecap="round"/><path d="M95 -80 Q185 -112 172 -226" stroke="${P.pelo[0]}" stroke-width="24" fill="none" stroke-linecap="round"/></g>
+ ${tri(corpo,P.pelo,{s:24,l:12})}${recorte(corpo,luz,12,.7)}${tri(elip(0,-130,62,84),P.claro,{s:12,l:6})}${tri(elip(-52,-22,44,26),P.claro,{s:9})}${tri(elip(52,-22,44,26),P.claro,{s:9})}
+ <g transform="rotate(${cab} 0 -290)">${orelha(1)}${orelha(-1)}${tri(cabeca,P.pelo,{s:28,l:14})}${recorte(cabeca,luz,14,.7)}${tri(elip(58,-430,62,58),P.mancha,{s:10,l:5})}
+ ${olhoG(-55,-425,{abre:pisca,olhar,expr,r:40,pele:P.pelo[0]})}${olhoG(55,-425,{abre:pisca,olhar,expr,r:40,pele:P.mancha[0]})}${sob(-55,-1)}${sob(55,1)}
+ ${tri(elip(0,-330,78,56),P.claro,{s:12,l:6})}${boca}${tri(elip(0,-362,28,19),['#3a2030','#1a0a14','#6a4a5a'],{s:6,l:4})}<ellipse cx="-8" cy="-368" rx="8" ry="5" fill="#fff" opacity=".7"/>
+ <ellipse cx="-100" cy="-345" rx="22" ry="12" fill="#ff6f8a" opacity=".4"/><ellipse cx="100" cy="-345" rx="22" ry="12" fill="#ff6f8a" opacity=".4"/></g></g>`}
