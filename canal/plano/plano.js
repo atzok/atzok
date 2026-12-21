@@ -41,12 +41,12 @@ const seta=(x1,y1,x2,y2,t,ini=0)=>{if(t<ini)return '';const p=eOut((t-ini)/.4),x
 const nuvem=(x,y,s,P=['#eef2ff','#aab4e0','#ffffff'])=>tri(`M${x-150*s} ${y} Q${x-170*s} ${y-70*s} ${x-95*s} ${y-80*s} Q${x-70*s} ${y-150*s} ${x+5*s} ${y-128*s} Q${x+60*s} ${y-175*s} ${x+110*s} ${y-105*s} Q${x+175*s} ${y-100*s} ${x+160*s} ${y}Z`,P,{s:16*s,l:10*s});
 
 const CEN={
- praia(t){return `<rect width="1080" height="1920" fill="url(#ceu2)"/>${pintas(60,0,0,1080,700,'#fff',.6,1.2,3,7)}${brilho4(860,240,14*(.6+.4*Math.abs(Math.sin(t*2))))}${brilho4(150,380,10*(.6+.4*Math.abs(Math.sin(t*2.6+1))))}
- <circle cx="560" cy="1060" r="${420+Math.sin(t*1.5)*25}" fill="url(#solg)"/>${tri(elip(560,1060,120,120),['#ffd45a','#ff8a3a','#fff4b0'],{s:22,l:14})}
+ praia(t,k,ts,n=false){return `<rect width="1080" height="1920" fill="url(#${n?'ceu':'ceu2'})"/>${pintas(60,0,0,1080,700,'#fff',.6,1.2,3,7)}${brilho4(860,240,14*(.6+.4*Math.abs(Math.sin(t*2))))}${brilho4(150,380,10*(.6+.4*Math.abs(Math.sin(t*2.6+1))))}
+ <circle cx="560" cy="1060" r="${420+Math.sin(t*1.5)*25}" fill="url(#${n?'gl':'solg'})" opacity="${n?.45:1}"/>${tri(elip(560,1060,120,120),n?['#f4f1ff','#b8b4e0','#ffffff']:['#ffd45a','#ff8a3a','#fff4b0'],{s:22,l:14})}
  ${tri('M560 1190 Q700 1040 840 1150 Q900 1090 980 1180 L980 1200 L560 1200Z',['#6a2a8a','#4a1a6e','#9a4ab0'],{s:10})}
  ${tri(onda(1190,10,0,t,16),['#6a3aa8','#4a2480','#9a6ae0'],{s:0,l:7})}<rect x="120" y="1200" width="360" height="160" fill="#ffd07a" opacity=".25"/>${tri(onda(1280,14,1,t,14),['#4a4ab8','#2f2f8a','#7a7ae8'],{s:0,l:8})}${tri(onda(1360,16,0,t,12),['#3a5fc8','#24409a','#6a90f0'],{s:0,l:9})}
  <path d="M-20 ${1395+Math.sin(t*1.2)*6} Q200 1375 420 1392 T860 1386 T1100 1396" stroke="#fff" stroke-width="10" fill="none" opacity=".7" stroke-linecap="round"/>
- ${tri('M-20 1420 Q540 1370 1100 1420 V1940 H-20Z',['#f6c07a','#d8905a','#ffe2a8'],{s:0,l:16})}${pintas(120,0,1430,1080,490,'#b8703a',.3,2,6,3)}${pintas(40,0,1430,1080,490,'#fff',.35,1.5,3,11)}
+ ${tri('M-20 1420 Q540 1370 1100 1420 V1940 H-20Z',n?['#9a8ac0','#6a5a98','#c0b0e8']:['#f6c07a','#d8905a','#ffe2a8'],{s:0,l:16})}${pintas(120,0,1430,1080,490,'#b8703a',.3,2,6,3)}${pintas(40,0,1430,1080,490,'#fff',.35,1.5,3,11)}
  ${tri('M95 1560 L150 1190 L162 1190 L112 1560Z',['#f4eefc','#b8b0d0','#fff'],{s:4})}${tri('M-20 1250 Q156 1100 332 1250 Q290 1230 250 1252 Q210 1228 156 1252 Q102 1228 62 1252 Q22 1230 -20 1250Z',['#ff4f7a','#c02a64','#ff9ab0'],{s:18,l:10})}`},
  rochas(t){const r=rng(3);let chuva='';for(let i=0;i<46;i++){const x=(i*97+r()*40)%1100-10,y=600+((t*1100+i*173)%900);chuva+=`<line x1="${x}" y1="${y}" x2="${x-14}" y2="${y+46}" stroke="#9fe8ff" stroke-width="5" stroke-linecap="round" opacity=".7"/>`}
   const monte='M-40 1560 L230 930 L400 1120 L640 800 L930 1180 L1120 1020 L1120 1560Z',pts=[[230,1000],[300,1120],[160,1180],[620,900],[560,1060],[700,1020],[640,1200],[900,1200],[1000,1120],[420,1250],[780,1300],[260,1330]];
@@ -104,6 +104,7 @@ function capaSvg(t,l1,l2,ator){const fs=s=>Math.min(150,980/(s.length*.74));
 const EXP={normal:'normal',risada:'risada',choque:'choque',duvida:'duvida',convencido:'convencido',pensando:'duvida',estrela:'choque',medo:'choque',raiva:'normal',triste:'normal',choro:'normal'};
 const BRACO={normal:[20,-20],risada:[40,-40],choque:[150,-150],duvida:[25,-120],convencido:[15,-70],pensando:[20,-135],estrela:[155,-155],medo:[120,-120],raiva:[-20,20]};
 const REACAO={choque:'choque',risada:'risada',medo:'choque',estrela:'risada',convencido:'duvida'};
+const CAPAS={mar:capaSvg};
 const LUZ={praia:'#ffb06a',rochas:'#7fe6ff',rio:'#bfffd8',evapora:'#ffd07a',sal:'#bff0ff'};
 const SLOTS={1:[540],2:[330,770],3:[200,540,880]},ESC={1:1.2,2:1.08,3:.9};
 function ator(k,o){return k==='pipoca'?cao(o):pessoa(k,o)}
@@ -142,7 +143,7 @@ function iris(f){const t=D.timeline,cortes=[CAPA,...B.slice(1).map(b=>b.inicio),
 function capaAtor(f){const c=D.roteiro.capa;return pessoa(c.personagem==='pipoca'?'caetano':c.personagem,{expr:EXP[c.expressao]||'choque',bE:160+Math.sin(f/3)*12,bD:-160-Math.sin(f/3+1)*12,olhar:.7,dy:-Math.abs(Math.sin(f/7))*30})}
 window.renderFrame=f=>{const p=document.getElementById('palco'),cap=D.roteiro.capa,g=document.getElementById('grao');if(g)g.style.transform=`translate(${(f*37)%9-4}px,${(f*53)%9-4}px)`;
  const st=estado(f);
- if(f<CAPA||!st){const t=f<CAPA?2+f/30:2+(f-D.timeline.loop.inicio)/30;p.innerHTML=`<svg width="1080" height="1920" viewBox="0 0 1080 1920">${capaSvg(t,cap.linha1,cap.linha2,capaAtor(f))}</svg>`+iris(f);return}
+ if(f<CAPA||!st){const t=f<CAPA?2+f/30:2+(f-D.timeline.loop.inicio)/30;p.innerHTML=`<svg width="1080" height="1920" viewBox="0 0 1080 1920">${(CAPAS[cap.fundo]||capaSvg)(t,cap.linha1,cap.linha2,capaAtor(f))}</svg>`+iris(f);return}
  const {c,i,falando}=st,b=B.find(b=>i>=b.ini&&i<=b.fimCena),expl=EXPL.includes(b.cenario),tb=(f-b.inicio)/30,kk=i-b.ini,ts=(f-c.inicio)/30;
  const elenco=expl?[c.personagem]:b.elenco,n=elenco.length;
  const atores=elenco.map((k,j)=>membro(k,j,n,f,st,b,expl)).join('');
@@ -152,4 +153,4 @@ window.renderFrame=f=>{const p=document.getElementById('palco'),cap=D.roteiro.ca
  const fundo=(CEN[b.cenario]||CEN.praia)(tb,kk,ts);
  p.innerHTML=`<svg width="1080" height="1920" viewBox="0 0 1080 1920">${DEFS}<g transform="translate(${tre.toFixed(1)} ${(tre*.6).toFixed(1)}) translate(${cx} ${cy}) scale(${z.toFixed(4)}) translate(${-cx} ${-cy})">${fundo}${atores}</g>
  <rect width="1080" height="1920" fill="url(#vinh)" opacity=".0"/></svg>${legenda(c.fala,falando?cl((f-c.inicio)/Math.max(1,c.fim-c.inicio)):1)}${iris(f)}`};
-window.renderCapa=()=>{const c=D.roteiro.capa;document.getElementById('palco').innerHTML=`<svg width="1080" height="1920" viewBox="0 0 1080 1920">${capaSvg(3,c.linha1,c.linha2,capaAtor(0))}</svg>`};
+window.renderCapa=()=>{const c=D.roteiro.capa;document.getElementById('palco').innerHTML=`<svg width="1080" height="1920" viewBox="0 0 1080 1920">${(CAPAS[c.fundo]||capaSvg)(3,c.linha1,c.linha2,capaAtor(0))}</svg>`};

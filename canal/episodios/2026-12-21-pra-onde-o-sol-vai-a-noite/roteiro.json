@@ -1,0 +1,18 @@
+{
+  "tema": "Por que existe dia e noite?",
+  "titulo": "Pra onde o Sol vai à noite?",
+  "estilo": "plano",
+  "capa": {"linha1": "PRA ONDE O SOL", "linha2": "VAI À NOITE?", "personagem": "caetano", "expressao": "duvida", "fundo": "terra"},
+  "cenas": [
+    {"personagem": "caetano", "expressao": "duvida", "cenario": "praia", "fala": "Vó, pra onde o Sol vai quando chega a noite? Ele vai dormir?"},
+    {"personagem": "vovo", "expressao": "risada", "cenario": "praia", "fala": "O Sol não vai a lugar nenhum, Caê! Quem se mexe somos nós!"},
+    {"personagem": "duda", "expressao": "pensando", "cenario": "terra", "fala": "A Terra é uma bola gigante que gira sem parar, como um pião."},
+    {"personagem": "vovo", "expressao": "normal", "cenario": "terra", "fala": "O lado virado pro Sol fica de dia. O outro lado fica no escuro, e lá é noite."},
+    {"personagem": "duda", "expressao": "convencido", "cenario": "terra", "fala": "E uma volta inteira demora vinte e quatro horas. Por isso o dia tem vinte e quatro horas!"},
+    {"personagem": "caetano", "expressao": "estrela", "cenario": "giro", "fala": "Então a gente tá girando agora? Por que eu não fico tonto?"},
+    {"personagem": "vovo", "expressao": "normal", "cenario": "giro", "fala": "Porque tudo gira junto com você: a casa, o ar, as nuvens. E perto do Equador, a Terra gira mais rápido que um avião!"},
+    {"personagem": "pipoca", "expressao": "choque", "cenario": "praiaNoite", "fala": "Au! Então eu corro atrás do rabo em cima de uma bola que gira? Que tontura!"},
+    {"personagem": "caetano", "expressao": "risada", "cenario": "praiaNoite", "fala": "Comenta GIRA se você também achava que o Sol ia dormir!"}
+  ],
+  "comentario": "GIRA"
+}
