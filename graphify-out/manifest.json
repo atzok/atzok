@@ -5526,9 +5526,9 @@
     "semantic_hash": ""
   },
   "docs/ATZOK.md": {
-    "mtime": 1797622230.0912507,
-    "seen": 1797623411.2873037,
-    "ast_hash": "a1a4f80e3db37b3d7f7ffaf36d9f3c90",
+    "mtime": 1797811731.300268,
+    "seen": 1797811750.4877083,
+    "ast_hash": "490b5cc2ca6a1130ef4cea83d6792e90",
     "semantic_hash": ""
   },
   "docs/figma-design-system-rules.md": {
@@ -8172,9 +8172,9 @@
     "semantic_hash": ""
   },
   "trabalhos/atzok/01-briefing.md": {
-    "mtime": 1797622230.0921435,
-    "seen": 1797623411.287386,
-    "ast_hash": "d333737bab6aef7a117608abdaf0a143",
+    "mtime": 1797811731.3005524,
+    "seen": 1797811750.487769,
+    "ast_hash": "e5020ebf75bbde79cc4c08f432936991",
     "semantic_hash": ""
   },
   "posts/agenda-xerox/anima.py": {
@@ -8442,9 +8442,9 @@
     "semantic_hash": ""
   },
   "videos/trip-hopped/episodio.py": {
-    "mtime": 1797621960.5172625,
-    "seen": 1797623411.2859557,
-    "ast_hash": "65d71ee4a439393974d29b09b57bb255",
+    "mtime": 1797811655.166901,
+    "seen": 1797811750.4870226,
+    "ast_hash": "631dcea7d2439148cd0c93cc5d532eec",
     "semantic_hash": ""
   },
   "videos/trip-hopped/episodios/001.json": {
@@ -8475,6 +8475,18 @@
     "mtime": 1797622513.4192402,
     "seen": 1797623411.2883196,
     "ast_hash": "fcc317919bc28cf36d2e5950c419a60c",
+    "semantic_hash": ""
+  },
+  "videos/trip-hopped/episodios/003.json": {
+    "mtime": 1797811666.3805127,
+    "seen": 1797811750.4870286,
+    "ast_hash": "fecc2c0bdead78b5807102f32b207a3d",
+    "semantic_hash": ""
+  },
+  "videos/trip-hopped/master.py": {
+    "mtime": 1797811616.4775367,
+    "seen": 1797811750.4870305,
+    "ast_hash": "abda03894faf503a5a592d695fa56f24",
     "semantic_hash": ""
   },
   "site/package-lock.json": {

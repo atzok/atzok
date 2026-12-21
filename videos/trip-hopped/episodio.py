@@ -3,7 +3,8 @@
 Visual: estilo A (marmorizado em gravura, psico.py modo "contornos") com a tag Ätzøk no meio
 soltando os próprios anéis; texto "ÄTZØK UNRELEASED", "#00N" e o nome da faixa em tarjas
 do corte com borda de goiva, dentro da área segura do Reels.
-Config em episodios/NNN.json: {"n", "faixa", "inicio", "duracao", "paleta", "destaque"}.
+Config em episodios/NNN.json: {"n", "faixa", "inicio", "duracao", "paleta", "destaque"}, e "master": true
+para masterizar o trecho antes (master.py, alvo -10,5 LUFS ou "alvo_lufs"); aí o vídeo reage ao áudio masterizado.
 Uso: python3 episodio.py episodios/001.json AUDIO [--prova QUADRO] [--previa]
 """
 import json
@@ -43,8 +44,14 @@ def camada_texto(cfg, papel, tinta, corte, destino):
     return pm, al, tarja
 
 
-def audio(src, ini, dur, destino):
-    """trecho com o volume acertado para -14 LUFS (só ganho, sem compressão) e o fim descendo"""
+def audio(src, ini, dur, destino, normaliza=True):
+    """trecho com o volume acertado para -14 LUFS (só ganho, sem compressão) e o fim descendo;
+    com normaliza=False (áudio já masterizado) só corta e faz as rampas"""
+    if not normaliza:
+        subprocess.run(["ffmpeg", "-v", "error", "-y", "-ss", str(ini), "-t", str(dur), "-i", src, "-af",
+                        "afade=t=in:d=0.04,afade=t=out:st=%.2f:d=%.2f" % (dur - FADE, FADE),
+                        "-c:a", "pcm_s24le", destino], check=True)
+        return None, 0.0
     med = subprocess.run(["ffmpeg", "-hide_banner", "-ss", str(ini), "-t", str(dur), "-i", src,
                           "-af", "ebur128=framelog=quiet", "-f", "null", "-"], capture_output=True, text=True).stderr
     lufs = float([ln for ln in med.splitlines() if ln.strip().startswith("I:")][-1].split()[1])
@@ -59,9 +66,16 @@ def main():
     cfg = json.load(open(sys.argv[1]))
     src = sys.argv[2]
     nome = os.path.splitext(sys.argv[1])[0]
+    ini = cfg["inicio"]
+    if cfg.get("master"):
+        mst = nome + "-master.wav"
+        if not os.path.exists(mst):
+            subprocess.run([sys.executable, os.path.join(os.path.dirname(os.path.abspath(__file__)), "master.py"), src,
+                            str(ini), str(cfg["duracao"]), mst, str(cfg.get("alvo_lufs", -10.5))], check=True)
+        src, ini = mst, 0.0
     npz = nome + ".npz"
     if not os.path.exists(npz):
-        np.savez(npz, **AN.analisa(AN.carrega(src, cfg["inicio"], cfg["duracao"])))
+        np.savez(npz, **AN.analisa(AN.carrega(src, ini, cfg["duracao"])))
     a = dict(np.load(npz))
     tintas, corte, papel = P.PALETAS[cfg["paleta"]]
     tinta = tintas[cfg.get("destaque", 0)]
@@ -85,8 +99,8 @@ def main():
         print("ok prova", n)
         return
     wav = nome + "-audio.wav"
-    lufs, ganho = audio(src, cfg["inicio"], cfg["duracao"], wav)
-    print("áudio: %.1f LUFS, ganho %+.1f dB" % (lufs, ganho))
+    lufs, ganho = audio(src, ini, cfg["duracao"], wav, normaliza=not cfg.get("master"))
+    print("áudio masterizado" if lufs is None else "áudio: %.1f LUFS, ganho %+.1f dB" % (lufs, ganho))
     saida = "%s-%s.mp4" % (nome, cfg["paleta"])
     n = int(a["n"])
     ff = subprocess.Popen(["ffmpeg", "-v", "error", "-y", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", "%dx%d" % (P.W, P.H),
