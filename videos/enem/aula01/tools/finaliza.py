@@ -32,7 +32,7 @@ ins, parts, labels = [], [], []
 for k in GER:
     ts = [t for tp, t in sfx if tp == k]
     if not ts: continue
-    base = len(ins)
+    base = len(ins) // 2
     for i, t in enumerate(ts):
         ins += ["-i", str(T / f"{k}.wav")]
         ms = int(max(t, 0) * 1000)
