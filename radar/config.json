@@ -1,0 +1,9 @@
+{
+  "casa": { "cep": "05551-180", "endereco": "Rua Antônio Tavares Velho, Jardim Raposo Tavares, São Paulo", "lat": -23.5890, "lng": -46.7608 },
+  "raioColetaKm": 10,
+  "buscas": {
+    "Dentista": ["dentista", "clínica odontológica", "implante dentário", "ortodontia"],
+    "Estética": ["clínica de estética", "harmonização facial", "estética facial e corporal"]
+  },
+  "redes": "odonto ?company|sorridents|oral ?sin|oral ?unic|odontoclinic|dentz|amor saúde|sorria|smile ?fit|dr\\.? ?consulta|odontoprev|uniodonto|orthodontic center|ortoplan|prevident|odonto excel+ence|brasil odonto|espaço ?laser|depil ?center|onodera|lady dai|gio ?estética|sodie|mais ?laser|botocenter|dermaclub|face doctor|hospital|faculdade|unip|uninove|fmu|ubs|ceo |sesc"
+}
