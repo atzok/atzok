@@ -17,25 +17,41 @@ function olho(x,y,{abre=1,olhar=0,expr='normal',r=30}={}){if(expr==='risada')ret
  return `<ellipse cx="${x}" cy="${y}" rx="${r*big}" ry="${ry*big}" fill="#fff"/><ellipse cx="${x}" cy="${y+ry*.35}" rx="${r*big}" ry="${ry*big*.55}" fill="#dfe3f5" opacity=".6" clip-path="none"/>
  <circle cx="${x+olhar*r*.35}" cy="${y+r*.1}" r="${pr}" fill="#2a2030"/><circle cx="${x+olhar*r*.35-pr*.35}" cy="${y-pr*.3}" r="${pr*.38}" fill="#fff"/>
  ${expr==='convencido'?`<path d="M${x-r-2} ${y-ry-4} h${2*r+4} v${ry*.95} h${-2*r-4}Z" fill="currentColor"/>`:''}`}
-// família no estilo plano (pés em 0,0)
-const FAM={caetano:{pele:T.pele,roupa:T.laranja,perna:T.jeans,cab:T.marrom,cabelo:'kid',h:.86},mae:{pele:T.peleM,roupa:T.rosa,perna:T.calca,cab:T.preto,cabelo:'coque',h:1},
+// contorno de luz colorida do cenário no lado oposto à luz principal (luz de recorte)
+function recorte(d,cor,r=12,op=.85,t=''){const id='r'+(++_uid);return `<g ${t?`transform="${t}"`:''}><defs><mask id="${id}"><path d="${d}" fill="#fff"/><path d="${d}" transform="translate(${-r} ${r*.3})" fill="#000"/></mask></defs><path d="${d}" fill="${cor}" opacity="${op}" mask="url(#${id})"/></g>`}
+// estrelinha de 4 pontas e bolinhas desfocadas
+const brilho4=(x,y,r,cor='#fff',op=1)=>`<path d="M${x} ${y-r} Q${x+r*.15} ${y-r*.15} ${x+r} ${y} Q${x+r*.15} ${y+r*.15} ${x} ${y+r} Q${x-r*.15} ${y+r*.15} ${x-r} ${y} Q${x-r*.15} ${y-r*.15} ${x} ${y-r}Z" fill="${cor}" opacity="${op}"/>`;
+const bokeh=(n,x0,y0,w,h,cor,seed=4)=>{let s=seed;const r=()=>(s=(s*16807)%2147483647)/2147483647;return Array.from({length:n},()=>`<circle cx="${(x0+r()*w).toFixed(0)}" cy="${(y0+r()*h).toFixed(0)}" r="${(10+r()*38).toFixed(0)}" fill="${cor}" opacity="${(.05+r()*.12).toFixed(2)}"/>`).join('')};
+// família "feijãozinho": cabeça grande, corpo arredondado, membros curtos, olhos enormes (pés em 0,0)
+const FAM={caetano:{pele:T.pele,roupa:T.laranja,perna:T.jeans,cab:T.marrom,cabelo:'kid',h:.85},mae:{pele:T.peleM,roupa:T.rosa,perna:T.calca,cab:T.preto,cabelo:'coque',h:1},
  duda:{pele:T.pele,roupa:T.azul,perna:T.preto,cab:T.rosaC,cabelo:'longo',h:.95},vovo:{pele:T.pele,roupa:T.verde,perna:T.verde,cab:T.cinza,cabelo:'vo',h:.95}};
-function pessoa(k,o={}){const c=FAM[k],{expr='normal',abre=0,pisca=1,olhar=0,cab=0,bE=20,bD=-20,dy=0,sx=1,sy=1}=o;
- const braco=(x,ang,lado)=>`<g transform="rotate(${ang} ${x} -380)"><path d="M${x} -380 L${x} -230" stroke="${c.roupa[0]}" stroke-width="44" stroke-linecap="round"/><path d="M${x+lado*12} -370 L${x+lado*12} -240" stroke="${c.roupa[1]}" stroke-width="14" stroke-linecap="round" opacity=".7"/>${tri(elip(x,-215,27,27),c.pele,{s:8,l:5})}</g>`;
- const pernas=c.cabelo==='vo'?tri('M-95 -200 Q0 -230 95 -200 L110 -60 Q0 -40 -110 -60Z',c.roupa,{s:18})+tri(rret(-50,-70,34,70,17),c.pele,{s:8})+tri(rret(16,-70,34,70,17),c.pele,{s:8}):tri(rret(-52,-210,44,210,22),c.perna,{s:10})+tri(rret(8,-210,44,210,22),c.perna,{s:10});
- const sap=tri(elip(-34,-8,40,20),['#ffffff','#c8c4e8','#ffffff'],{s:8})+tri(elip(34,-8,40,20),['#ffffff','#c8c4e8','#ffffff'],{s:8});
- const cabelo={kid:tri('M-120 -560 Q-130 -680 -40 -700 L-20 -740 L10 -700 L50 -735 L60 -695 Q130 -680 122 -560 Q60 -620 -10 -610 Q-80 -615 -120 -560Z',c.cab,{s:14}),
-  coque:tri(elip(0,-705,52,48),c.cab,{s:10})+tri('M-125 -540 Q-130 -690 0 -690 Q130 -690 125 -540 Q80 -630 0 -625 Q-80 -630 -125 -540Z',c.cab,{s:14}),
-  longo:tri('M-130 -560 Q-140 -700 0 -700 Q140 -700 130 -560 L135 -360 L80 -360 L82 -560 Q40 -620 -20 -615 Q-80 -610 -82 -560 L-80 -360 L-135 -360Z',c.cab,{s:14}),
-  vo:tri(elip(0,-700,48,44),c.cab,{s:10})+tri('M-122 -545 Q-128 -680 0 -682 Q128 -680 122 -545 Q90 -610 40 -600 Q0 -630 -40 -600 Q-90 -610 -122 -545Z',c.cab,{s:12})}[c.cabelo];
- const boca=expr==='risada'||abre>.55?`<path d="M-40 -455 Q0 ${-455+20+abre*60} 40 -455 Z" fill="#5a1630"/><path d="M-28 -446 Q0 ${-446+abre*40} 28 -446Z" fill="#ff7a90" opacity=".9"/>`:
-  abre>.15?`<ellipse cx="0" cy="-452" rx="${16+abre*10}" ry="${6+abre*22}" fill="#5a1630"/>`:expr==='duvida'?`<path d="M-26 -450 L26 -462" stroke="#5a1630" stroke-width="9" stroke-linecap="round"/>`:
-  expr==='convencido'?`<path d="M-30 -456 Q5 -440 32 -466" fill="none" stroke="#5a1630" stroke-width="9" stroke-linecap="round"/>`:expr==='choque'?`<ellipse cx="0" cy="-450" rx="18" ry="24" fill="#5a1630"/>`:`<path d="M-28 -460 Q0 -436 28 -460" fill="none" stroke="#5a1630" stroke-width="9" stroke-linecap="round"/>`;
- const sob=(x,s)=>{const r=expr==='choque'?s*-12:expr==='duvida'?(s>0?-18:8):expr==='convencido'?s*10:0,y=expr==='choque'?-612:-598;return `<path d="M${x-24} ${y} Q${x} ${y-10} ${x+24} ${y}" transform="rotate(${r} ${x} ${y})" fill="none" stroke="${c.cab[1]}" stroke-width="11" stroke-linecap="round"/>`};
- const rosto=`<g color="${c.pele[0]}">${olho(-44,-540,{abre:pisca,olhar,expr})}${olho(44,-540,{abre:pisca,olhar,expr})}</g>${sob(-44,-1)}${sob(44,1)}
-  <ellipse cx="-78" cy="-488" rx="22" ry="12" fill="#ff7f8f" opacity=".45"/><ellipse cx="78" cy="-488" rx="22" ry="12" fill="#ff7f8f" opacity=".45"/>${boca}
-  ${c.cabelo==='vo'?`<g fill="none" stroke="#e0b24a" stroke-width="7"><circle cx="-44" cy="-540" r="40"/><circle cx="44" cy="-540" r="40"/><path d="M-4 -545 Q0 -552 4 -545"/></g>`:''}`;
- return `<g transform="translate(0 ${dy}) scale(${c.h*sx} ${c.h*sy})"><ellipse cx="0" cy="4" rx="120" ry="18" fill="#000" opacity=".22"/>
- ${c.cabelo==='longo'?tri('M-128 -560 L-135 -330 L135 -330 L128 -560Z',c.cab,{s:14}):''}${pernas}${c.cabelo==='vo'?'':sap}${braco(-92,bE,-1)}${braco(92,bD,1)}
- ${tri(rret(-95,-420,190,230,70),c.roupa,{s:22,l:12})}
- <g transform="rotate(${cab} 0 -420)">${tri(elip(-128,-520,20,28),c.pele,{s:6})}${tri(elip(128,-520,20,28),c.pele,{s:6})}${tri(rret(-125,-655,250,240,110),c.pele,{s:26,l:12})}${cabelo}${rosto}</g></g>`}
+function olhoG(x,y,{abre=1,olhar=0,expr='normal',r=44,pele='#f6c49a'}={}){
+ if(expr==='risada')return `<path d="M${x-r*.75} ${y+8} Q${x} ${y-r} ${x+r*.75} ${y+8}" fill="none" stroke="#2a1a3a" stroke-width="13" stroke-linecap="round"/>`;
+ if(abre<.15)return `<path d="M${x-r*.75} ${y+4} Q${x} ${y+r*.45} ${x+r*.75} ${y+4}" fill="none" stroke="#2a1a3a" stroke-width="12" stroke-linecap="round"/>`;
+ const ry=r*1.12*abre,pr=expr==='choque'?r*.38:r*.62,px=x+olhar*r*.28,py=y+(expr==='choque'?0:r*.12);
+ return `<ellipse cx="${x}" cy="${y}" rx="${r}" ry="${ry}" fill="#fff"/><path d="M${x-r} ${y} A${r} ${ry} 0 0 0 ${x+r} ${y}Z" fill="#d6d9f2" opacity=".55"/>
+ <circle cx="${px}" cy="${py}" r="${pr}" fill="#2a1a3a"/><circle cx="${px}" cy="${py}" r="${pr*.62}" fill="#120a1c"/>
+ <circle cx="${px-pr*.38}" cy="${py-pr*.38}" r="${pr*.34}" fill="#fff"/><circle cx="${px+pr*.35}" cy="${py+pr*.3}" r="${pr*.14}" fill="#fff"/>
+ ${expr==='convencido'?`<path d="M${x-r-3} ${y-ry-3} H${x+r+3} V${y-ry*.05} Q${x} ${y+ry*.15} ${x-r-3} ${y-ry*.05}Z" fill="${pele}"/>`:''}`}
+function pessoa(k,o={}){const c=FAM[k],{expr='normal',abre=0,pisca=1,olhar=0,cab=0,bE=25,bD=-25,dy=0,sx=1,sy=1,luz='#7fe6ff'}=o;
+ const braco=(x,ang,lado)=>{const d=rret(x-22,-365,44,112,22);return `<g transform="rotate(${ang} ${x} -345)">${tri(d,c.roupa,{s:12,l:7})}${tri(elip(x,-245,27,27),c.pele,{s:9,l:5})}${lado>0?recorte(d,luz,9,.7):''}</g>`};
+ const corpoD='M-78 -400 Q-138 -250 -112 -122 Q0 -78 112 -122 Q138 -250 78 -400 Q0 -446 -78 -400Z';
+ const pernas=c.cabelo==='vo'?tri('M-118 -190 Q0 -215 118 -190 L128 -66 Q0 -46 -128 -66Z',c.roupa,{s:18})+tri(rret(-56,-80,40,80,20),c.pele,{s:8})+tri(rret(16,-80,40,80,20),c.pele,{s:8})
+  :tri(rret(-60,-120,50,120,25),c.perna,{s:12})+tri(rret(10,-120,50,120,25),c.perna,{s:12});
+ const sap=[-36,36].map(x=>tri(elip(x,-14,46,24),c.cabelo==='vo'?['#7a4a3a','#4a2a20','#a86a50']:['#ffffff','#c8c4e8','#ffffff'],{s:9})).join('');
+ const cabeca=rret(-150,-690,300,280,130);
+ const cabelo={kid:tri('M-152 -560 Q-160 -720 -40 -728 L-18 -775 L12 -728 L58 -770 L70 -722 Q160 -706 152 -560 Q110 -650 30 -655 Q-70 -660 -152 -560Z',c.cab,{s:16}),
+  coque:tri(elip(0,-735,62,56),c.cab,{s:12})+tri('M-154 -540 Q-160 -715 0 -718 Q160 -715 154 -540 Q120 -660 0 -660 Q-120 -660 -154 -540Z',c.cab,{s:16}),
+  longo:tri('M-160 -560 Q-168 -730 0 -730 Q168 -730 160 -560 L168 -330 L104 -330 L106 -560 Q50 -650 -20 -648 Q-100 -645 -106 -560 L-104 -330 L-168 -330Z',c.cab,{s:16}),
+  vo:tri(elip(0,-735,56,50),c.cab,{s:12})+tri('M-152 -545 Q-158 -712 0 -715 Q158 -712 152 -545 Q118 -640 50 -628 Q0 -662 -50 -628 Q-118 -640 -152 -545Z',c.cab,{s:14})}[c.cabelo];
+ const b0=-470;const boca=expr==='risada'||abre>.55?`<path d="M-46 ${b0} Q0 ${b0+26+abre*55} 46 ${b0}Z" fill="#4a1030"/><path d="M-30 ${b0+10} Q0 ${b0+10+abre*36} 30 ${b0+10}Z" fill="#ff7a90"/><path d="M-40 ${b0} H40 L36 ${b0+8} H-36Z" fill="#fff"/>`:
+  abre>.12?`<ellipse cx="0" cy="${b0+6}" rx="${16+abre*12}" ry="${6+abre*24}" fill="#4a1030"/>`:expr==='duvida'?`<path d="M-26 ${b0+4} L26 ${b0-8}" stroke="#4a1030" stroke-width="10" stroke-linecap="round"/>`:
+  expr==='convencido'?`<path d="M-30 ${b0} Q5 ${b0+16} 32 ${b0-10}" fill="none" stroke="#4a1030" stroke-width="10" stroke-linecap="round"/>`:expr==='choque'?`<ellipse cx="0" cy="${b0+8}" rx="20" ry="26" fill="#4a1030"/>`:`<path d="M-26 ${b0-2} Q0 ${b0+20} 26 ${b0-2}" fill="none" stroke="#4a1030" stroke-width="10" stroke-linecap="round"/>`;
+ const sob=(x,s)=>{const r=expr==='choque'?s*-14:expr==='duvida'?(s>0?-20:10):expr==='convencido'?s*12:expr==='risada'?s*-6:0,y=expr==='choque'?-622:-605;return `<path d="M${x-26} ${y} Q${x} ${y-12} ${x+26} ${y}" transform="rotate(${r} ${x} ${y})" fill="none" stroke="${c.cab[1]}" stroke-width="13" stroke-linecap="round"/>`};
+ const rosto=`${olhoG(-58,-545,{abre:pisca,olhar,expr,pele:c.pele[0]})}${olhoG(58,-545,{abre:pisca,olhar,expr,pele:c.pele[0]})}${sob(-58,-1)}${sob(58,1)}
+  <ellipse cx="-102" cy="-482" rx="26" ry="14" fill="#ff6f8a" opacity=".45"/><ellipse cx="102" cy="-482" rx="26" ry="14" fill="#ff6f8a" opacity=".45"/>${boca}
+  ${c.cabelo==='vo'?`<g fill="none" stroke="#f0c050" stroke-width="8"><circle cx="-58" cy="-545" r="54"/><circle cx="58" cy="-545" r="54"/></g>`:''}`;
+ return `<g transform="translate(0 ${dy}) scale(${c.h*sx} ${c.h*sy})"><ellipse cx="0" cy="2" rx="140" ry="20" fill="#1a0a30" opacity=".3"/>
+ ${c.cabelo==='longo'?tri('M-160 -560 L-168 -330 L168 -330 L160 -560Z',c.cab,{s:16}):''}${pernas}${sap}${braco(-98,bE,-1)}${braco(98,bD,1)}
+ ${tri(corpoD,c.roupa,{s:26,l:12})}${recorte(corpoD,luz,12,.75)}
+ <g transform="translate(0 34) rotate(${cab} 0 -420)">${tri(elip(-152,-540,24,34),c.pele,{s:7})}${tri(elip(152,-540,24,34),c.pele,{s:7})}${tri(cabeca,c.pele,{s:30,l:14})}${recorte(cabeca,luz,14,.7)}${cabelo}${rosto}</g></g>`}
