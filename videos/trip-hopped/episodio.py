@@ -104,7 +104,7 @@ def main():
     saida = "%s-%s.mp4" % (nome, cfg["paleta"])
     n = int(a["n"])
     ff = subprocess.Popen(["ffmpeg", "-v", "error", "-y", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", "%dx%d" % (P.W, P.H),
-                           "-r", str(P.FPS), "-i", "-", "-i", wav, "-map", "0:v", "-map", "1:a", "-c:a", "aac", "-b:a", "256k",
+                           "-r", str(P.FPS), "-i", "-", "-i", wav, "-map", "0:v", "-map", "1:a", "-c:a", "aac", "-b:a", "256k", "-aac_is", "0", "-aac_pns", "0",
                            "-shortest", "-c:v", "libx264", "-preset", "slow", "-crf", "20", "-pix_fmt", "yuv420p",
                            "-movflags", "+faststart", saida], stdin=subprocess.PIPE)
     for i in range(n):
@@ -116,7 +116,7 @@ def main():
     ff.wait()
     if "--previa" in sys.argv:
         subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", saida, "-vf", "scale=720:1280:flags=lanczos", "-c:v", "libx264",
-                        "-preset", "slow", "-crf", "28", "-pix_fmt", "yuv420p", "-c:a", "aac", "-b:a", "160k",
+                        "-preset", "slow", "-crf", "28", "-pix_fmt", "yuv420p", "-c:a", "aac", "-b:a", "256k", "-aac_is", "0", "-aac_pns", "0",
                         "-movflags", "+faststart", saida.replace(".mp4", "-previa.mp4")], check=True)
     print("ok", saida)
 
