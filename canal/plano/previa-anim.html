@@ -1,0 +1,51 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><style>@font-face{font-family:M;font-weight:900;src:url(./fontes/montserrat-latin-900-normal.woff2)}@font-face{font-family:M;font-weight:800;src:url(./fontes/montserrat-latin-800-normal.woff2)}body{margin:0}svg{display:block}text{font-family:M}</style></head><body><div id="a"></div>
+<script src="./estilo.js"></script><script>let TT=0;const cl=(v,a=0,b=1)=>Math.max(a,Math.min(b,v));
+const pop=(t,d)=>{const x=cl((t-d)/.45);if(x<=0)return 0.0001;const c=1.9;return 1+(c+1)*Math.pow(x-1,3)+c*Math.pow(x-1,2)};
+const pisc=t=>{const p=(t*30)%95;return p<2?.1:p<4?.5:1};
+const fala=(t,a,b)=>t>a&&t<b?Math.abs(Math.sin(t*14))*.7+Math.abs(Math.sin(t*23))*.3:0;
+
+const D=`<defs><linearGradient id="ceu" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0d0a2e"/><stop offset=".5" stop-color="#2b1466"/><stop offset="1" stop-color="#6a1f7a"/></linearGradient>
+<radialGradient id="gl"><stop offset="0" stop-color="#e8fbff" stop-opacity="1"/><stop offset=".25" stop-color="#6fe0ff" stop-opacity=".55"/><stop offset="1" stop-color="#6fe0ff" stop-opacity="0"/></radialGradient>
+<radialGradient id="neb"><stop offset="0" stop-color="#ff4fa8" stop-opacity=".35"/><stop offset="1" stop-color="#ff4fa8" stop-opacity="0"/></radialGradient>
+<radialGradient id="neb2"><stop offset="0" stop-color="#4f7bff" stop-opacity=".35"/><stop offset="1" stop-color="#4f7bff" stop-opacity="0"/></radialGradient>
+<filter id="bl"><feGaussianBlur stdDeviation="14"/></filter><linearGradient id="agua" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1a2fa0"/><stop offset="1" stop-color="#0a1250"/></linearGradient>
+<radialGradient id="refl" cx=".5" cy="0" r=".6"><stop offset="0" stop-color="#7fe6ff" stop-opacity=".5"/><stop offset="1" stop-color="#7fe6ff" stop-opacity="0"/></radialGradient></defs>`;
+const onda=(y,a,fase,n=12)=>{const sh=Math.sin(TT*1.6+y)*24;let d=`M${-80+sh} ${y}`;const w=1240/n;for(let i=0;i<n;i++)d+=` Q${-80+sh+i*w+w/2} ${y+((i+fase)%2?-a:a)} ${-80+sh+(i+1)*w} ${y}`;return d+` V1940 H-80Z`};
+const cristal=(x,y,s,rot,brilha=1)=>`<g transform="translate(${x} ${y}) rotate(${rot}) scale(${s})">
+ <path d="M-62 -40 L-20 -82 L60 -70 L72 30 L30 78 L-56 62Z" fill="#bff0ff"/><path d="M-20 -82 L60 -70 L20 -20 L-62 -40Z" fill="#ffffff"/><path d="M60 -70 L72 30 L30 78 L20 -20Z" fill="#6fc4ee"/><path d="M-62 -40 L20 -20 L30 78 L-56 62Z" fill="#a8e6ff"/>
+ <path d="M20 -20 L30 78 L-56 62Z" fill="#8fd6f6"/><path d="M-50 -36 L-22 -70 L-8 -66 L-40 -30Z" fill="#fff" opacity=".9"/><path d="M-62 -40 L-20 -82 L60 -70 L72 30 L30 78 L-56 62Z" fill="none" stroke="#e8fbff" stroke-width="3" opacity=".6"/></g>`;
+const fundoNoite=`<rect width="1080" height="1920" fill="url(#ceu)"/><circle cx="200" cy="520" r="420" fill="url(#neb)"/><circle cx="900" cy="300" r="380" fill="url(#neb2)"/>${pintas(120,0,0,1080,1250,'#fff',.7,1.2,3.2,5)}${[[160,180,14],[930,620,18],[90,900,10],[700,140,11],[990,1050,9]].map(([x,y,r])=>brilho4(x,y,r)).join('')}${bokeh(14,0,200,1080,900,'#ff8ad0',8)}`;
+const marNoite=`${tri(onda(1250,18,0),['#2a3fc0','#18268a','#5a70f0'],{s:0,l:9})}<rect x="0" y="1262" width="1080" height="80" fill="url(#refl)"/>${tri(onda(1360,22,1),['#1f55c8','#123a96','#4f88f0'],{s:0,l:10})}${tri(onda(1500,26,0),['#1a3fa8','#0f2a7a','#3f6fe0'],{s:0,l:11})}${tri(onda(1660,30,1),['#122e86','#0a1d5e','#2f58c8'],{s:0,l:12})}
+ ${Array.from({length:22},(_,i)=>`<circle cx="${(i*97)%1080}" cy="${1380+(i*131)%520}" r="${4+(i*7)%9}" fill="none" stroke="#9fe8ff" stroke-width="3" opacity=".45"/>`).join('')}${pintas(50,0,1380,1080,540,'#7fe6ff',.15,2,5,9)}`;
+const capa=(t,ab)=>`<svg width="1080" height="1920" viewBox="0 0 1080 1920">${D}${fundoNoite}<circle cx="560" cy="860" r="560" fill="url(#gl)" opacity=".75"/>
+ <g transform="translate(0 ${Math.sin(TT*1.3)*12})"><g filter="url(#bl)" opacity=".8">${cristal(560,880,2.9*pop(t,.1),-10+Math.sin(TT)*3)}</g>${cristal(560,880,2.9*pop(t,.1),-10+Math.sin(TT)*3)}${cristal(300,1120,1.4*pop(t,.35),18)}${cristal(820,1140,1.6*pop(t,.5),-24)}${cristal(660,1230,.9*pop(t,.65),40)}${cristal(420,1250,.7*pop(t,.75),-30)}</g>
+ ${Array.from({length:26},(_,i)=>brilho4(260+(i*137)%560,560+(i*89)%640,(6+(i%4)*4)*(.4+.6*Math.abs(Math.sin(TT*2.2+i))),'#e8fbff',.9*pop(t,.3))).join('')}${marNoite}
+ <g transform="translate(0 ${Math.sin(TT*2)*10}) rotate(${Math.sin(TT*2)*2} 220 1520)"><g transform="translate(210 1520) scale(.55)">${pessoa('caetano',{expr:'choque',bE:160+Math.sin(TT*9)*12,bD:-160-Math.sin(TT*9+1)*12,olhar:.7,dy:-Math.abs(Math.sin(TT*4.5))*30,pisca:pisc(t)})}</g>${tri('M40 1480 L400 1480 L350 1585 L90 1585Z',['#ff5a3c','#b8302a','#ff9a6a'],{s:16,l:9})}${recorte('M40 1480 L400 1480 L350 1585 L90 1585Z','#7fe6ff',10,.7)}</g>${tri(onda(1560,26,1),['#1a3fa8','#0f2a7a','#3f6fe0'],{s:0,l:11})}
+ <g transform="translate(${905+Math.sin(TT*5)*14} ${600-Math.sin(TT*5)*14}) rotate(140) scale(${pop(t,1.1)})"><path d="M0 -30 L120 -30 L120 -70 L210 0 L120 70 L120 30 L0 30Z" fill="#ff2f4f"/><path d="M0 10 L120 10 L120 30 L0 30Z M120 30 L120 70 L210 0 L175 0Z" fill="#c01f3a"/></g>
+ <text x="540" y="250" text-anchor="middle" font-weight="900" font-size="${128*pop(t,.2)}" fill="#fff" style="paint-order:stroke" stroke="#120a30" stroke-width="16">O MAR É</text>
+ <text x="540" y="390" text-anchor="middle" font-weight="900" font-size="${140*pop(t,.45)}" fill="#ffe14d" style="paint-order:stroke" stroke="#120a30" stroke-width="16">SALGADO?</text></svg>`;
+const D2=`<defs><linearGradient id="ceu2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1e1460"/><stop offset=".45" stop-color="#7a2a8a"/><stop offset=".75" stop-color="#ff5a7a"/><stop offset="1" stop-color="#ffb35a"/></linearGradient>
+<radialGradient id="solg"><stop offset="0" stop-color="#fff0a0" stop-opacity="1"/><stop offset=".3" stop-color="#ffb05a" stop-opacity=".6"/><stop offset="1" stop-color="#ff6a7a" stop-opacity="0"/></radialGradient></defs>`;
+const praia=(t,c1,c2)=>`<svg width="1080" height="1920" viewBox="0 0 1080 1920">${D2}<rect width="1080" height="1920" fill="url(#ceu2)"/>${pintas(60,0,0,1080,700,'#fff',.6,1.2,3,7)}${brilho4(860,240,14)}${brilho4(150,380,10)}
+ <circle cx="560" cy="1060" r="${420+Math.sin(TT*1.5)*25}" fill="url(#solg)"/>${tri(elip(560,1060,120,120),['#ffd45a','#ff8a3a','#fff4b0'],{s:22,l:14})}
+ ${tri('M560 1190 Q700 1040 840 1150 Q900 1090 980 1180 L980 1200 L560 1200Z',['#6a2a8a','#4a1a6e','#9a4ab0'],{s:10})}
+ ${tri(onda(1190,10,0,16),['#6a3aa8','#4a2480','#9a6ae0'],{s:0,l:7})}<rect x="120" y="1200" width="360" height="160" fill="#ffd07a" opacity=".25"/>${tri(onda(1280,14,1,14),['#4a4ab8','#2f2f8a','#7a7ae8'],{s:0,l:8})}${tri(onda(1360,16,0,12),['#3a5fc8','#24409a','#6a90f0'],{s:0,l:9})}
+ <path d="M-20 1395 Q200 1375 420 1392 T860 1386 T1100 1396" stroke="#fff" stroke-width="10" fill="none" opacity=".7" stroke-linecap="round"/>
+ ${tri('M-20 1420 Q540 1370 1100 1420 V1940 H-20Z',['#f6c07a','#d8905a','#ffe2a8'],{s:0,l:16})}${pintas(120,0,1430,1080,490,'#b8703a',.3,2,6,3)}${pintas(40,0,1430,1080,490,'#fff',.35,1.5,3,11)}
+ ${tri('M135 1540 L190 1170 L202 1170 L152 1540Z',['#f4eefc','#b8b0d0','#fff'],{s:4})}${tri('M20 1230 Q196 1080 372 1230 Q330 1210 290 1232 Q250 1208 196 1232 Q142 1208 102 1232 Q62 1210 20 1230Z',['#ff4f7a','#c02a64','#ff9ab0'],{s:18,l:10})}
+ <g transform="translate(355 1740) scale(${pop(t,.15)})">${pessoa('caetano',{expr:c1.e,abre:c1.ab,bE:30+c1.g*Math.sin(TT*7),bD:-120+c1.g*Math.sin(TT*6),olhar:.7,cab:-6+c1.g*.2*Math.sin(TT*4),pisca:pisc(t+.7),dy:c1.dy,luz:'#ffb06a'})}</g>
+ <g transform="translate(760 1760) scale(${pop(t,.3)})">${pessoa('mae',{expr:c2.e,abre:c2.ab,bE:30+c2.g*Math.sin(TT*7),bD:-30-c2.g*Math.sin(TT*6),olhar:-.7,cab:5+c2.g*.2*Math.sin(TT*5),pisca:pisc(t),dy:c2.dy,luz:'#ffb06a'})}</g>
+ <g opacity="${c1.leg}"><text x="540" y="320" text-anchor="middle" font-weight="800" font-size="60" fill="#fff" style="paint-order:stroke" stroke="rgba(20,8,50,.55)" stroke-width="12">Mãe! Por que a água do mar</text><text x="540" y="395" text-anchor="middle" font-weight="800" font-size="60" fill="#fff" style="paint-order:stroke" stroke="rgba(20,8,50,.55)" stroke-width="12">é salgada e a do rio não?</text></g><g opacity="${c2.leg}"><text x="540" y="320" text-anchor="middle" font-weight="800" font-size="60" fill="#fff" style="paint-order:stroke" stroke="rgba(20,8,50,.55)" stroke-width="12">Boa pergunta, Caê!</text><text x="540" y="395" text-anchor="middle" font-weight="800" font-size="60" fill="#fff" style="paint-order:stroke" stroke="rgba(20,8,50,.55)" stroke-width="12">O sal vem das pedras!</text></g>
+ <rect width="1080" height="1920" fill="none"/></svg>`;
+
+const ini=3.6,dur=9.6;
+window.renderFrame=f=>{const s=f/30;TT=s;let svg;
+ if(s<ini+.2){svg=capa(s)}else{const t=s-ini;const fC=fala(t,.6,2.9),fM=fala(t,3.2,5.6);
+  const c1={e:t>3.6?'risada':'duvida',ab:fC,g:fC?14:2,dy:t>3.6?-Math.abs(Math.sin(t*9))*14:0,leg:t<3.1?cl((t-.5)*5):0};
+  const c2={e:'risada',ab:t>3.2&&t<5.6?.6+fM*.4:0,g:fM?16:3,dy:t>3.2?-Math.abs(Math.sin(t*9))*20:0,leg:t>=3.1?cl((t-3.1)*5):0};svg=praia(t,c1,c2)}
+ // transição: círculo fecha e abre
+ const q=s-ini;let r=2400;if(q>-.35&&q<0)r=2400*(-q/.35);else if(q>=0&&q<.45)r=2400*Math.pow(q/.45,2);
+ const corte=r<2400?`<svg style="position:absolute;inset:0" width="1080" height="1920"><defs><mask id="iris"><rect width="1080" height="1920" fill="#fff"/><circle cx="540" cy="960" r="${r}" fill="#000"/></mask></defs><rect width="1080" height="1920" fill="#120a30" mask="url(#iris)"/></svg>`:'';
+ document.getElementById('a').innerHTML=`<div style="position:relative;width:1080px;height:1920px">${svg}${corte}</div>`};
+window.DUR=dur;
+</script></body></html>
