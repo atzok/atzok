@@ -1,5 +1,6 @@
 {
   "dependencies": {
+    "@fontsource/montserrat": "^5.3.1",
     "three": "^0.187.0"
   }
 }
