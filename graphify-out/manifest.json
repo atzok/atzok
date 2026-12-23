@@ -1788,15 +1788,15 @@
     "semantic_hash": ""
   },
   "canal/fabrica/render.mjs": {
-    "mtime": 1797831017.622453,
-    "seen": 1797831699.837519,
-    "ast_hash": "744c00dda89cc632646e32cb92ef0cce",
+    "mtime": 1798048011.9919672,
+    "seen": 1798048979.2062156,
+    "ast_hash": "18202d3fd408ac3d985248544ba932a1",
     "semantic_hash": ""
   },
   "canal/fabrica/roteiro.mjs": {
-    "mtime": 1797891524.4091928,
-    "seen": 1797893333.363039,
-    "ast_hash": "0c2dba52e4b507fbcafcc7ba6b5eff3d",
+    "mtime": 1798048011.9922957,
+    "seen": 1798048979.2062168,
+    "ast_hash": "858a5bd1f2d9c59e67ce7a506973718c",
     "semantic_hash": ""
   },
   "canal/fabrica/timeline.mjs": {
@@ -8573,9 +8573,39 @@
     "ast_hash": "d2e4eb8210253a142338dffa6235611d",
     "semantic_hash": ""
   },
+  "canal/episodios/2026-12-23-por-que-o-vulcao-explode/roteiro.json": {
+    "mtime": 1798048020.9768813,
+    "seen": 1798048979.2062101,
+    "ast_hash": "3641465bd474c551273cd61224c8d33f",
+    "semantic_hash": ""
+  },
+  "canal/stickman/tv.js": {
+    "mtime": 1798048521.2786305,
+    "seen": 1798048979.2062337,
+    "ast_hash": "bceb01a2aa31db3a09941f71ecf0cb1f",
+    "semantic_hash": ""
+  },
+  "canal/episodios/2026-12-21-pra-onde-o-sol-vai-a-noite/checklist.md": {
+    "mtime": 1797893309.6870992,
+    "seen": 1798048979.2070704,
+    "ast_hash": "bc3835cb4a44137857b226ed8c219dde",
+    "semantic_hash": ""
+  },
+  "canal/episodios/2026-12-21-pra-onde-o-sol-vai-a-noite/titulo.txt": {
+    "mtime": 1797893309.6870992,
+    "seen": 1798048979.207072,
+    "ast_hash": "cf1d5704a0a7094e361edab448f6a58b",
+    "semantic_hash": ""
+  },
+  "canal/stickman/tv.html": {
+    "mtime": 1798048521.2671762,
+    "seen": 1798048979.2070806,
+    "ast_hash": "e57fea3eb50fae9be2d17925f3069d54",
+    "semantic_hash": ""
+  },
   "canal/package-lock.json": {
-    "mtime": 1797830046.9060986,
-    "seen": 1797831699.8400524,
+    "mtime": 1798047523.9458368,
+    "seen": 1798048979.2073715,
     "ast_hash": "dec26a88c874e2e30f2ca0f8e6d70e9f",
     "semantic_hash": ""
   }

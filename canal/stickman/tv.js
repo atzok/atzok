@@ -117,6 +117,6 @@ window.renderFrame=f=>{const p=document.getElementById('palco'),st=estado(f);
  const {c,i,falando}=st,b=B.find(b=>i>=b.ini&&i<=b.fimCena),expl=EXPL.includes(b.cenario),tb=(f-b.inicio)/30,ts=(f-c.inicio)/30;
  const elenco=expl?[c.personagem]:b.elenco,atores=(expl?[]:elenco).map((k,j)=>ator(k,j,elenco.length,f,st,b,expl)).join('');
  const z=1+.03*cl((f-b.inicio)/Math.max(1,b.fim-b.inicio)),fx=expl?540:[[420],[230,560],[170,400,620]][elenco.length-1][Math.max(0,elenco.indexOf(c.personagem))];
- p.innerHTML=`<svg width="1080" height="1920">${DEFS}<rect width="1080" height="1920" fill="${BG}"/><g filter="url(#brilho)"><g transform="translate(${fx} 1300) scale(${z.toFixed(4)}) translate(${-fx} -1300)">${(CEN[b.cenario]||CEN.sala)(tb,i-b.ini,ts,c)}${atores}</g></g>${cabecalho(f)}</svg>
+ p.innerHTML=`<svg width="1080" height="1920">${DEFS}<rect width="1080" height="1920" fill="${BG}"/><g filter="url(#brilho)"><g transform="translate(${fx} 1300) scale(${z.toFixed(4)}) translate(${-fx} -1300)">${(CEN[b.cenario]||CEN.sala)(tb,i-b.ini,ts,c)}${atores}</g></g>${cabecalho(f)}</svg><div style="position:absolute;left:0;right:0;top:1420px;bottom:0;z-index:2;background:linear-gradient(transparent,rgba(5,5,7,.85) 35%)"></div>
  ${legenda(c.fala,falando?cl((f-c.inicio)/Math.max(1,c.fim-c.inicio)):1,expl?NOME[c.personagem]:'')}${interferencia(f)}`};
 window.renderCapa=()=>{document.getElementById('palco').innerHTML=`<svg width="1080" height="1920"><g filter="url(#brilho)">${capa(2.5)}</g></svg>`};
