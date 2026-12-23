@@ -1,0 +1,662 @@
+[
+{
+"text": "Frankenstein",
+"start": 0.0,
+"end": 0.685,
+"id": "w0"
+},
+{
+"text": "nasceu",
+"start": 0.708,
+"end": 1.033,
+"id": "w1"
+},
+{
+"text": "por",
+"start": 1.08,
+"end": 1.207,
+"id": "w2"
+},
+{
+"text": "causa",
+"start": 1.277,
+"end": 1.521,
+"id": "w3"
+},
+{
+"text": "de",
+"start": 1.567,
+"end": 1.614,
+"id": "w4"
+},
+{
+"text": "um",
+"start": 1.672,
+"end": 1.741,
+"id": "w5"
+},
+{
+"text": "vulcão.",
+"start": 1.788,
+"end": 2.334,
+"id": "w6"
+},
+{
+"text": "Junho",
+"start": 2.473,
+"end": 2.914,
+"id": "w7"
+},
+{
+"text": "de",
+"start": 2.961,
+"end": 3.03,
+"id": "w8"
+},
+{
+"text": "mil",
+"start": 3.1,
+"end": 3.239,
+"id": "w9"
+},
+{
+"text": "oitocentos",
+"start": 3.274,
+"end": 3.924,
+"id": "w10"
+},
+{
+"text": "e",
+"start": 3.982,
+"end": 4.005,
+"id": "w11"
+},
+{
+"text": "dezesseis,",
+"start": 4.052,
+"end": 4.807,
+"id": "w12"
+},
+{
+"text": "o",
+"start": 4.876,
+"end": 4.992,
+"id": "w13"
+},
+{
+"text": "ano",
+"start": 5.039,
+"end": 5.201,
+"id": "w14"
+},
+{
+"text": "sem",
+"start": 5.259,
+"end": 5.387,
+"id": "w15"
+},
+{
+"text": "verão.",
+"start": 5.433,
+"end": 5.886,
+"id": "w16"
+},
+{
+"text": "Na",
+"start": 6.002,
+"end": 6.142,
+"id": "w17"
+},
+{
+"text": "Suíça,",
+"start": 6.188,
+"end": 6.653,
+"id": "w18"
+},
+{
+"text": "chovia",
+"start": 6.676,
+"end": 7.036,
+"id": "w19"
+},
+{
+"text": "sem",
+"start": 7.105,
+"end": 7.245,
+"id": "w20"
+},
+{
+"text": "parar.",
+"start": 7.291,
+"end": 7.709,
+"id": "w21"
+},
+{
+"text": "Presos",
+"start": 7.744,
+"end": 8.104,
+"id": "w22"
+},
+{
+"text": "numa",
+"start": 8.15,
+"end": 8.324,
+"id": "w23"
+},
+{
+"text": "mansão",
+"start": 8.371,
+"end": 8.684,
+"id": "w24"
+},
+{
+"text": "à",
+"start": 8.731,
+"end": 8.754,
+"id": "w25"
+},
+{
+"text": "beira",
+"start": 8.8,
+"end": 8.998,
+"id": "w26"
+},
+{
+"text": "do",
+"start": 9.044,
+"end": 9.114,
+"id": "w27"
+},
+{
+"text": "lago",
+"start": 9.172,
+"end": 9.392,
+"id": "w28"
+},
+{
+"text": "de",
+"start": 9.439,
+"end": 9.497,
+"id": "w29"
+},
+{
+"text": "Genebra,",
+"start": 9.543,
+"end": 10.101,
+"id": "w30"
+},
+{
+"text": "Lord",
+"start": 10.17,
+"end": 10.437,
+"id": "w31"
+},
+{
+"text": "Byron",
+"start": 10.542,
+"end": 10.925,
+"id": "w32"
+},
+{
+"text": "e",
+"start": 10.983,
+"end": 11.006,
+"id": "w33"
+},
+{
+"text": "seus",
+"start": 11.064,
+"end": 11.215,
+"id": "w34"
+},
+{
+"text": "amigos",
+"start": 11.273,
+"end": 11.738,
+"id": "w35"
+},
+{
+"text": "morriam",
+"start": 11.819,
+"end": 12.202,
+"id": "w36"
+},
+{
+"text": "de",
+"start": 12.26,
+"end": 12.33,
+"id": "w37"
+},
+{
+"text": "tédio.",
+"start": 12.376,
+"end": 12.817,
+"id": "w38"
+},
+{
+"text": "Então",
+"start": 12.864,
+"end": 13.247,
+"id": "w39"
+},
+{
+"text": "Byron",
+"start": 13.293,
+"end": 13.572,
+"id": "w40"
+},
+{
+"text": "lançou",
+"start": 13.595,
+"end": 13.921,
+"id": "w41"
+},
+{
+"text": "um",
+"start": 14.002,
+"end": 14.06,
+"id": "w42"
+},
+{
+"text": "desafio:",
+"start": 14.106,
+"end": 14.664,
+"id": "w43"
+},
+{
+"text": "cada",
+"start": 14.71,
+"end": 15.0,
+"id": "w44"
+},
+{
+"text": "um",
+"start": 15.058,
+"end": 15.14,
+"id": "w45"
+},
+{
+"text": "escreveria",
+"start": 15.209,
+"end": 15.697,
+"id": "w46"
+},
+{
+"text": "uma",
+"start": 15.743,
+"end": 15.848,
+"id": "w47"
+},
+{
+"text": "história",
+"start": 15.871,
+"end": 16.301,
+"id": "w48"
+},
+{
+"text": "de",
+"start": 16.335,
+"end": 16.393,
+"id": "w49"
+},
+{
+"text": "terror.",
+"start": 16.44,
+"end": 16.8,
+"id": "w50"
+},
+{
+"text": "Uma",
+"start": 16.846,
+"end": 17.044,
+"id": "w51"
+},
+{
+"text": "jovem",
+"start": 17.125,
+"end": 17.45,
+"id": "w52"
+},
+{
+"text": "de",
+"start": 17.508,
+"end": 17.566,
+"id": "w53"
+},
+{
+"text": "dezoito",
+"start": 17.636,
+"end": 18.03,
+"id": "w54"
+},
+{
+"text": "anos,",
+"start": 18.089,
+"end": 18.46,
+"id": "w55"
+},
+{
+"text": "Mary",
+"start": 18.53,
+"end": 18.808,
+"id": "w56"
+},
+{
+"text": "Shelley,",
+"start": 18.866,
+"end": 19.284,
+"id": "w57"
+},
+{
+"text": "teve",
+"start": 19.331,
+"end": 19.563,
+"id": "w58"
+},
+{
+"text": "um",
+"start": 19.598,
+"end": 19.644,
+"id": "w59"
+},
+{
+"text": "pesadelo:",
+"start": 19.679,
+"end": 20.306,
+"id": "w60"
+},
+{
+"text": "um",
+"start": 20.364,
+"end": 20.492,
+"id": "w61"
+},
+{
+"text": "cientista",
+"start": 20.527,
+"end": 21.119,
+"id": "w62"
+},
+{
+"text": "dando",
+"start": 21.188,
+"end": 21.397,
+"id": "w63"
+},
+{
+"text": "vida",
+"start": 21.455,
+"end": 21.676,
+"id": "w64"
+},
+{
+"text": "a",
+"start": 21.699,
+"end": 21.722,
+"id": "w65"
+},
+{
+"text": "um",
+"start": 21.746,
+"end": 21.792,
+"id": "w66"
+},
+{
+"text": "corpo",
+"start": 21.862,
+"end": 22.14,
+"id": "w67"
+},
+{
+"text": "feito",
+"start": 22.21,
+"end": 22.489,
+"id": "w68"
+},
+{
+"text": "de",
+"start": 22.535,
+"end": 22.605,
+"id": "w69"
+},
+{
+"text": "pedaços",
+"start": 22.651,
+"end": 23.116,
+"id": "w70"
+},
+{
+"text": "de",
+"start": 23.15,
+"end": 23.197,
+"id": "w71"
+},
+{
+"text": "mortos.",
+"start": 23.255,
+"end": 23.754,
+"id": "w72"
+},
+{
+"text": "Nascia",
+"start": 23.777,
+"end": 24.172,
+"id": "w73"
+},
+{
+"text": "Frankenstein,",
+"start": 24.253,
+"end": 24.938,
+"id": "w74"
+},
+{
+"text": "considerado",
+"start": 24.973,
+"end": 25.554,
+"id": "w75"
+},
+{
+"text": "o",
+"start": 25.589,
+"end": 25.612,
+"id": "w76"
+},
+{
+"text": "primeiro",
+"start": 25.658,
+"end": 25.983,
+"id": "w77"
+},
+{
+"text": "romance",
+"start": 26.018,
+"end": 26.459,
+"id": "w78"
+},
+{
+"text": "de",
+"start": 26.505,
+"end": 26.575,
+"id": "w79"
+},
+{
+"text": "ficção",
+"start": 26.621,
+"end": 27.028,
+"id": "w80"
+},
+{
+"text": "científica.",
+"start": 27.051,
+"end": 27.736,
+"id": "w81"
+},
+{
+"text": "Do",
+"start": 27.782,
+"end": 27.875,
+"id": "w82"
+},
+{
+"text": "mesmo",
+"start": 27.922,
+"end": 28.189,
+"id": "w83"
+},
+{
+"text": "desafio",
+"start": 28.235,
+"end": 28.665,
+"id": "w84"
+},
+{
+"text": "saiu",
+"start": 28.723,
+"end": 29.048,
+"id": "w85"
+},
+{
+"text": "O",
+"start": 29.187,
+"end": 29.222,
+"id": "w86"
+},
+{
+"text": "Vampiro,",
+"start": 29.327,
+"end": 29.837,
+"id": "w87"
+},
+{
+"text": "de",
+"start": 29.919,
+"end": 30.0,
+"id": "w88"
+},
+{
+"text": "John",
+"start": 30.081,
+"end": 30.244,
+"id": "w89"
+},
+{
+"text": "Polidori,",
+"start": 30.29,
+"end": 30.882,
+"id": "w90"
+},
+{
+"text": "o",
+"start": 30.952,
+"end": 31.01,
+"id": "w91"
+},
+{
+"text": "primeiro",
+"start": 31.056,
+"end": 31.474,
+"id": "w92"
+},
+{
+"text": "vampiro",
+"start": 31.509,
+"end": 31.834,
+"id": "w93"
+},
+{
+"text": "moderno.",
+"start": 31.869,
+"end": 32.392,
+"id": "w94"
+},
+{
+"text": "Um",
+"start": 32.438,
+"end": 32.508,
+"id": "w95"
+},
+{
+"text": "vulcão",
+"start": 32.566,
+"end": 32.949,
+"id": "w96"
+},
+{
+"text": "deu",
+"start": 33.007,
+"end": 33.181,
+"id": "w97"
+},
+{
+"text": "ao",
+"start": 33.227,
+"end": 33.286,
+"id": "w98"
+},
+{
+"text": "mundo",
+"start": 33.32,
+"end": 33.587,
+"id": "w99"
+},
+{
+"text": "dois",
+"start": 33.657,
+"end": 33.878,
+"id": "w100"
+},
+{
+"text": "monstros.",
+"start": 33.947,
+"end": 34.539,
+"id": "w101"
+},
+{
+"text": "Qual",
+"start": 34.597,
+"end": 34.76,
+"id": "w102"
+},
+{
+"text": "catástrofe",
+"start": 34.795,
+"end": 35.445,
+"id": "w103"
+},
+{
+"text": "você",
+"start": 35.491,
+"end": 35.677,
+"id": "w104"
+},
+{
+"text": "quer",
+"start": 35.735,
+"end": 35.84,
+"id": "w105"
+},
+{
+"text": "ver",
+"start": 35.886,
+"end": 36.014,
+"id": "w106"
+},
+{
+"text": "agora?",
+"start": 36.06,
+"end": 36.56,
+"id": "w107"
+},
+{
+"text": "Comenta",
+"start": 36.594,
+"end": 36.966,
+"id": "w108"
+},
+{
+"text": "aí.",
+"start": 36.989,
+"end": 37.337,
+"id": "w109"
+}
+]

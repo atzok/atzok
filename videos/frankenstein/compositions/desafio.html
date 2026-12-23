@@ -1,0 +1,36 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; background: #0b0a09; }
+    .full { position: absolute; inset: 0; overflow: hidden; }
+    .cover { position: absolute; object-fit: cover; }
+    .shade { position: absolute; inset: 0; background: radial-gradient(ellipse 85% 60% at 50% 42%, rgba(0,0,0,.1) 0%, rgba(0,0,0,.62) 100%); }
+    .lbl { position: absolute; left: 120px; top: 330px; padding-left: 24px; }
+    .lbl i { position: absolute; left: 0; top: 6px; bottom: 6px; width: 7px; background: #FFD400; transform-origin: 50% 0; }
+    .lbl b { display: block; font-family: Oswald, sans-serif; font-weight: 600; font-size: 50px; letter-spacing: 0.04em; color: #fff; line-height: 1.05; text-shadow: 0 2px 10px rgba(0,0,0,.7); }
+    .lbl span { display: block; font-family: Oswald, sans-serif; font-weight: 500; font-size: 28px; letter-spacing: 0.15em; color: rgba(255,255,255,.85); text-shadow: 0 2px 8px rgba(0,0,0,.7); }
+    .big { position: absolute; left: 0; width: 1080px; text-align: center; font-family: Montserrat, sans-serif; font-weight: 900; line-height: 1; color: #FFD400; text-shadow: 0 8px 40px rgba(0,0,0,.75); }
+    .sub { position: absolute; left: 0; width: 1080px; text-align: center; font-family: Oswald, sans-serif; font-weight: 600; font-size: 40px; letter-spacing: .22em; color: #fff; text-shadow: 0 2px 10px rgba(0,0,0,.85); }
+    .reelbox { position: absolute; left: 0; width: 1080px; text-align: center; }
+    .reelnum { display: inline-flex; font-family: Montserrat, sans-serif; font-weight: 900; font-size: 150px; line-height: 1; color: #fff; text-shadow: 0 6px 24px rgba(0,0,0,.65); }
+    .reel { display: inline-block; height: 150px; overflow: hidden; position: relative; width: 0.72em; }
+    .reel .strip { position: absolute; left: 0; top: 0; width: 100%; display: flex; flex-direction: column; }
+    .reel .strip span { height: 150px; display: block; text-align: center; }
+#des-img { filter: brightness(.55) sepia(.3); }
+  </style>
+  <div id="root" data-composition-id="desafio" data-width="1080" data-height="1920">
+    <div id="des-w" class="full clip" data-start="0" data-duration="2.88" data-track-index="1"><img id="des-img" src="assets/img/gargula.jpg" alt="Le Stryge, Charles Meryon (1853), Art Institute of Chicago" style="position:absolute;left:-235px;top:0px;width:1410px;height:1920px" /><div class="shade"></div></div>
+    <div id="de-v" class=" clip" data-start="0" data-duration="2.88" data-track-index="2" style="position:absolute;inset:0;background:radial-gradient(ellipse 60% 45% at 50% 48%, rgba(255,170,60,.22) 0%, rgba(0,0,0,.55) 100%)"></div>
+    <div id="de-a" class="big clip" data-start="1.35" data-duration="1.53" data-track-index="3" style="top:330px;font-size:120px">O DESAFIO</div>
+    <div id="de-b" class="big clip" data-start="2.81" data-duration="0.07" data-track-index="4" style="top:480px;font-size:56px;line-height:1.1;color:#fff">CADA UM ESCREVE UMA<br>HISTÓRIA DE TERROR</div>
+  </div>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true });
+      tl.fromTo("#des-img",{scale:1.05,x:0,y:0,transformOrigin:"55% 45%"},{scale:1.18,x:0,y:0,duration:2.88,ease:"none"},0);
+      tl.fromTo("#de-v",{opacity:.75},{opacity:1,duration:0.13,ease:"none",yoyo:true,repeat:23},0);
+      tl.fromTo("#de-a",{opacity:0,scale:1.6},{opacity:1,scale:1,duration:0.24,ease:"power3.out"},1.35);
+      tl.fromTo("#de-b",{opacity:0,y:24},{opacity:1,y:0,duration:0.28,ease:"power3.out"},2.81);
+      window.__timelines["desafio"] = tl;
+    })();
+  </script>
+</template>

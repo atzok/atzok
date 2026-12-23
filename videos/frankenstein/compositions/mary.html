@@ -1,0 +1,38 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; background: #0b0a09; }
+    .full { position: absolute; inset: 0; overflow: hidden; }
+    .cover { position: absolute; object-fit: cover; }
+    .shade { position: absolute; inset: 0; background: radial-gradient(ellipse 85% 60% at 50% 42%, rgba(0,0,0,.1) 0%, rgba(0,0,0,.62) 100%); }
+    .lbl { position: absolute; left: 120px; top: 330px; padding-left: 24px; }
+    .lbl i { position: absolute; left: 0; top: 6px; bottom: 6px; width: 7px; background: #FFD400; transform-origin: 50% 0; }
+    .lbl b { display: block; font-family: Oswald, sans-serif; font-weight: 600; font-size: 50px; letter-spacing: 0.04em; color: #fff; line-height: 1.05; text-shadow: 0 2px 10px rgba(0,0,0,.7); }
+    .lbl span { display: block; font-family: Oswald, sans-serif; font-weight: 500; font-size: 28px; letter-spacing: 0.15em; color: rgba(255,255,255,.85); text-shadow: 0 2px 8px rgba(0,0,0,.7); }
+    .big { position: absolute; left: 0; width: 1080px; text-align: center; font-family: Montserrat, sans-serif; font-weight: 900; line-height: 1; color: #FFD400; text-shadow: 0 8px 40px rgba(0,0,0,.75); }
+    .sub { position: absolute; left: 0; width: 1080px; text-align: center; font-family: Oswald, sans-serif; font-weight: 600; font-size: 40px; letter-spacing: .22em; color: #fff; text-shadow: 0 2px 10px rgba(0,0,0,.85); }
+    .reelbox { position: absolute; left: 0; width: 1080px; text-align: center; }
+    .reelnum { display: inline-flex; font-family: Montserrat, sans-serif; font-weight: 900; font-size: 150px; line-height: 1; color: #fff; text-shadow: 0 6px 24px rgba(0,0,0,.65); }
+    .reel { display: inline-block; height: 150px; overflow: hidden; position: relative; width: 0.72em; }
+    .reel .strip { position: absolute; left: 0; top: 0; width: 100%; display: flex; flex-direction: column; }
+    .reel .strip span { height: 150px; display: block; text-align: center; }
+
+  </style>
+  <div id="root" data-composition-id="mary" data-width="1080" data-height="1920">
+    <div id="ma-w" class="full clip" data-start="0" data-duration="8.04" data-track-index="1" style="background:radial-gradient(ellipse 80% 60% at 50% 40%, #1d1a17 0%, #070606 100%)"><img id="ma-img" src="assets/img/mary.jpg" alt="Mary Shelley, a partir do retrato de Richard Rothwell, Library of Congress" style="position:absolute;left:300px;top:300px;width:480px;height:579px;border:6px solid #c9a85a;box-shadow:0 30px 80px rgba(0,0,0,.8);filter:sepia(.45)" /></div>
+    <div id="ma-a" class="sub clip" data-start="2.89" data-duration="5.15" data-track-index="2" style="top:909px;font-size:38px;color:#fff">MARY SHELLEY · 18 ANOS</div>
+    <div id="ma-f" class=" clip" data-start="4.04" data-duration="0.6" data-track-index="3" style="position:absolute;inset:0;background:#e8f0ff;opacity:0"></div>
+    <div id="ma-p" class="big clip" data-start="4.04" data-duration="2.13" data-track-index="4" style="top:979px;font-size:90px;color:#e0463a">UM PESADELO</div>
+    <div id="ma-c" class="big clip" data-start="6.22" data-duration="1.82" data-track-index="5" style="top:969px;font-size:50px;line-height:1.05;color:#fff">UM CORPO FEITO<br>DE PEDAÇOS DE MORTOS</div>
+  </div>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true });
+      tl.fromTo("#ma-img",{scale:1.0,y:20},{scale:1.08,y:0,duration:8.04,ease:"none"},0);
+      tl.fromTo("#ma-f",{opacity:0},{opacity:.85,duration:0.05},4.04);tl.to("#ma-f",{opacity:0,duration:0.08},4.11);tl.to("#ma-f",{opacity:.7,duration:0.04},4.24);tl.to("#ma-f",{opacity:0,duration:0.3},4.30);
+      tl.fromTo("#ma-a",{opacity:0,y:16},{opacity:1,y:0,duration:0.28,ease:"power3.out"},2.89);
+      tl.fromTo("#ma-p",{opacity:0,scale:1.6},{opacity:1,scale:1,duration:0.24,ease:"power3.out"},4.04);
+      tl.fromTo("#ma-c",{opacity:0,y:24},{opacity:1,y:0,duration:0.28,ease:"power3.out"},6.22);
+      window.__timelines["mary"] = tl;
+    })();
+  </script>
+</template>

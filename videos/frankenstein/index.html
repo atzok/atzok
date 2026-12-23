@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <style>
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { width: 1080px; height: 1920px; overflow: hidden; background: #0b0a09; }
+      #root { position: relative; width: 100%; height: 100%; overflow: hidden; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="42.24" data-width="1080" data-height="1920">
+      <div id="s00" data-composition-id="gancho" data-composition-src="compositions/gancho.html" data-start="0" data-duration="2.37" data-track-index="1" data-track-kind="graphics" data-width="1080" data-height="1920" style="z-index:1"></div>
+      <div id="s01" data-composition-id="chuva" data-composition-src="compositions/chuva.html" data-start="2.37" data-duration="5.27" data-track-index="1" data-track-kind="graphics" data-width="1080" data-height="1920" style="z-index:1"></div>
+      <div id="s02" data-composition-id="byron" data-composition-src="compositions/byron.html" data-start="7.64" data-duration="5.12" data-track-index="1" data-track-kind="graphics" data-width="1080" data-height="1920" style="z-index:1"></div>
+      <div id="s03" data-composition-id="desafio" data-composition-src="compositions/desafio.html" data-start="12.76" data-duration="2.88" data-track-index="1" data-track-kind="graphics" data-width="1080" data-height="1920" style="z-index:1"></div>
+      <div id="s04" data-composition-id="mary" data-composition-src="compositions/mary.html" data-start="15.64" data-duration="8.04" data-track-index="1" data-track-kind="graphics" data-width="1080" data-height="1920" style="z-index:1"></div>
+      <div id="s05" data-composition-id="frank" data-composition-src="compositions/frank.html" data-start="23.68" data-duration="4.0" data-track-index="1" data-track-kind="graphics" data-width="1080" data-height="1920" style="z-index:1"></div>
+      <div id="s06" data-composition-id="vampiro" data-composition-src="compositions/vampiro.html" data-start="27.68" data-duration="4.64" data-track-index="1" data-track-kind="graphics" data-width="1080" data-height="1920" style="z-index:1"></div>
+      <div id="s07" data-composition-id="monstros" data-composition-src="compositions/monstros.html" data-start="32.32" data-duration="2.18" data-track-index="1" data-track-kind="graphics" data-width="1080" data-height="1920" style="z-index:1"></div>
+      <div id="s08" data-composition-id="final" data-composition-src="compositions/final.html" data-start="34.5" data-duration="7.74" data-track-index="1" data-track-kind="graphics" data-width="1080" data-height="1920" style="z-index:1"></div>
+      <div id="sins" data-composition-id="inscreva" data-composition-src="compositions/inscreva.html" data-start="37.64" data-duration="4.6" data-track-index="7" data-track-kind="graphics" data-width="1080" data-height="1920" style="z-index:25"></div>
+      <div id="scapa" data-composition-id="capa" data-composition-src="compositions/capa.html" data-start="0" data-duration="0.6" data-track-index="8" data-track-kind="graphics" data-width="1080" data-height="1920" style="z-index:26"></div>
+      <div id="legendas" data-composition-id="legendas" data-composition-src="compositions/legendas.html" data-start="0" data-duration="42.24" data-track-index="2" data-track-kind="captions" data-width="1080" data-height="1920" style="z-index:20"></div>
+      <div id="granulacao" data-composition-id="granulacao" data-composition-src="compositions/granulacao.html" data-start="0" data-duration="42.24" data-track-index="3" data-track-kind="graphics" data-width="1080" data-height="1920" style="z-index:30"></div>
+      <audio id="narracao" class="clip" src="assets/audio/narracao.mp3" data-start="0" data-duration="37.34" data-track-index="5" data-volume="1"></audio>
+      <audio id="musica" class="clip" src="assets/audio/musica.mp3" data-start="0" data-duration="42.24" data-track-index="6" data-volume="0.16" data-fade-in="0.4" data-fade-out="2"></audio>
+    </div>
+    <script>
+      window.__timelines = window.__timelines || {};
+      window.__timelines["main"] = gsap.timeline({ paused: true });
+    </script>
+  </body>
+</html>

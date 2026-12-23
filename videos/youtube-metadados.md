@@ -196,3 +196,18 @@ Música: "Ice Flow", Kevin MacLeod (incompetech.com). Licença CC BY 4.0: http:/
 Imagens: John La Farge, Pierre-Jacques Volaire, Claude Monet e Sanford R. Gifford (Art Institute of Chicago, domínio público); cratera do Tambora vista do espaço (NASA, domínio público).
 
 **Hashtags:** #AnoSemVerão #Tambora #1816 #Vulcão #História #Curiosidades #Shorts
+
+---
+
+## 13. O ano sem verão, Parte 2: Frankenstein (#12)
+**Título:** Frankenstein nasceu por causa de um vulcão
+
+**Descrição:**
+Junho de 1816, o ano sem verão. A erupção do Tambora tinha escurecido o céu do planeta, e na Suíça chovia sem parar. Presos na Villa Diodati, à beira do lago de Genebra, Lord Byron e seus amigos fizeram um desafio: cada um escreveria uma história de terror. Mary Shelley, com 18 anos, teve um pesadelo com um cientista dando vida a um corpo feito de pedaços de mortos. Dali nasceu Frankenstein (1818), considerado o primeiro romance de ficção científica. Do mesmo desafio saiu O Vampiro (1819), de John Polidori, médico de Byron, o primeiro vampiro moderno da literatura. Um vulcão deu ao mundo dois monstros.
+
+Curiosidades Históricas #12 · Parte 2, o final da série "O ano sem verão". Qual catástrofe você quer ver agora? Comenta aí!
+
+Música: "Ice Flow", Kevin MacLeod (incompetech.com). Licença CC BY 4.0: http://creativecommons.org/licenses/by/4.0/
+Imagens: frontispício de Frankenstein (1831), Theodor von Holst (domínio público, via Project Gutenberg); Mary Shelley, a partir de Richard Rothwell (Library of Congress); Lord Byron, Rembrandt Peale; tecido "Le Vampire" (c. 1820); Georges Michel; Charles Meryon; Pierre-Jacques Volaire (Art Institute of Chicago, domínio público).
+
+**Hashtags:** #Frankenstein #MaryShelley #AnoSemVerão #LordByron #História #Curiosidades #Shorts
