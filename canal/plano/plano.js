@@ -111,7 +111,7 @@ function ator(k,o){return k==='pipoca'?cao(o):pessoa(k,o)}
 function estado(f){const t=D.timeline;if(f>=t.loop.inicio)return null;let i=t.cenas.findIndex(c=>f>=c.inicio&&f<c.fim);const falando=i>=0;
  if(i<0)i=t.cenas.findLastIndex(c=>c.inicio<=f);if(i<0)i=0;return {c:t.cenas[i],i,falando}}
 function membro(k,j,n,f,{c,i,falando},b,expl){const fala=k===c.personagem,ts=f-c.inicio,ph=j*2.1;
- const x=expl?810:SLOTS[n][j],xFala=expl?810:SLOTS[n][b.elenco.indexOf(c.personagem)];
+ const x=expl?880:SLOTS[n][j],xFala=expl?880:SLOTS[n][b.elenco.indexOf(c.personagem)];
  const olhar=fala?(expl?-.5:(n>1?(x<540?.6:-.6):0)):cl(xFala-x,-1,1);
  const exO=fala?c.expressao:(ts>6&&REACAO[c.expressao])||'normal',expr=EXP[exO]||'normal';
  const env=fala&&falando?envAt(i,ts):0,abre=exO==='estrela'&&fala?Math.max(.62,env):env;

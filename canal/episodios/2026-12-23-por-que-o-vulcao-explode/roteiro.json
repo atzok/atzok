@@ -1,8 +1,8 @@
 {
   "tema": "Por que o vulcão entra em erupção?",
   "titulo": "POR QUE o vulcão explode?",
-  "estilo": "tv",
-  "capa": {"linha1": "POR QUE O VULCÃO", "linha2": "EXPLODE?", "personagem": "caetano", "expressao": "medo"},
+  "estilo": "plano",
+  "capa": {"linha1": "POR QUE O VULCÃO", "linha2": "EXPLODE?", "personagem": "caetano", "expressao": "medo", "fundo": "vulcao"},
   "cenas": [
     {"personagem": "caetano", "expressao": "medo", "cenario": "sala", "fala": "Vó! O vulcão da TV tá cuspindo fogo! Ele tá bravo?!"},
     {"personagem": "vovo", "expressao": "risada", "cenario": "sala", "fala": "Bravo não, Caê! Ele só tá soltando a pressão lá de dentro."},
