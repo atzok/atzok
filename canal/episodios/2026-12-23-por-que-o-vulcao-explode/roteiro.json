@@ -1,0 +1,18 @@
+{
+  "tema": "Por que o vulcão entra em erupção?",
+  "titulo": "POR QUE o vulcão explode?",
+  "estilo": "tv",
+  "capa": {"linha1": "POR QUE O VULCÃO", "linha2": "EXPLODE?", "personagem": "caetano", "expressao": "medo"},
+  "cenas": [
+    {"personagem": "caetano", "expressao": "medo", "cenario": "sala", "fala": "Vó! O vulcão da TV tá cuspindo fogo! Ele tá bravo?!"},
+    {"personagem": "vovo", "expressao": "risada", "cenario": "sala", "fala": "Bravo não, Caê! Ele só tá soltando a pressão lá de dentro."},
+    {"personagem": "duda", "expressao": "pensando", "cenario": "corte", "fala": "Lá no fundo da Terra é tão quente que as rochas derretem. Isso se chama magma."},
+    {"personagem": "vovo", "expressao": "normal", "cenario": "corte", "fala": "O magma é mais leve que as rochas em volta. Ele vai subindo e se junta numa câmara embaixo do vulcão."},
+    {"personagem": "duda", "expressao": "convencido", "cenario": "pressao", "fala": "Junto com ele tem muito gás. Quando a pressão fica forte demais... BUM! É a erupção!"},
+    {"personagem": "caetano", "expressao": "estrela", "cenario": "garrafa", "fala": "Igual quando eu chacoalho o refrigerante e abro a garrafa!"},
+    {"personagem": "vovo", "expressao": "risada", "cenario": "lava", "fala": "Isso mesmo! E quando o magma sai lá fora, ele vira lava, que pode passar de mil graus!"},
+    {"personagem": "pipoca", "expressao": "choque", "cenario": "sala", "fala": "Au! Então é por isso que o Caê tá proibido de chacoalhar refrigerante!"},
+    {"personagem": "caetano", "expressao": "risada", "cenario": "sala", "fala": "Comenta BUM se você também já fez um refrigerante explodir!"}
+  ],
+  "comentario": "BUM"
+}
