@@ -8454,9 +8454,9 @@
     "semantic_hash": ""
   },
   "canal/plano/plano.js": {
-    "mtime": 1797891549.1813948,
-    "seen": 1797893333.36306,
-    "ast_hash": "fee750dde8b08a048589fc4df28a2f91",
+    "mtime": 1798056865.5760062,
+    "seen": 1798057488.3900356,
+    "ast_hash": "a22bbb8811a82189f76cd5e2393cb27a",
     "semantic_hash": ""
   },
   "canal/teste3d/cena3d.js": {
@@ -8484,9 +8484,9 @@
     "semantic_hash": ""
   },
   "canal/plano/plano.html": {
-    "mtime": 1797891474.1045625,
-    "seen": 1797893333.3644028,
-    "ast_hash": "4ecf6c63e08836c224b87d198520954e",
+    "mtime": 1798056848.5437045,
+    "seen": 1798057488.3911073,
+    "ast_hash": "9a59fffa9b11aa5fc48712a814ab2b83",
     "semantic_hash": ""
   },
   "canal/plano/previa-anim.html": {
@@ -8574,9 +8574,9 @@
     "semantic_hash": ""
   },
   "canal/episodios/2026-12-23-por-que-o-vulcao-explode/roteiro.json": {
-    "mtime": 1798048020.9768813,
-    "seen": 1798048979.2062101,
-    "ast_hash": "3641465bd474c551273cd61224c8d33f",
+    "mtime": 1798056848.546382,
+    "seen": 1798057488.3900013,
+    "ast_hash": "0c0eda5b248ccc2b9a4a40b90e8a53f5",
     "semantic_hash": ""
   },
   "canal/stickman/tv.js": {
@@ -8601,6 +8601,24 @@
     "mtime": 1798048521.2671762,
     "seen": 1798048979.2070806,
     "ast_hash": "e57fea3eb50fae9be2d17925f3069d54",
+    "semantic_hash": ""
+  },
+  "canal/plano/cenarios-vulcao.js": {
+    "mtime": 1798056865.575148,
+    "seen": 1798057488.39003,
+    "ast_hash": "8aeb07d03b41ed70c2f702cabbde27f4",
+    "semantic_hash": ""
+  },
+  "canal/episodios/2026-12-23-por-que-o-vulcao-explode/checklist.md": {
+    "mtime": 1798057464.3387916,
+    "seen": 1798057488.3911004,
+    "ast_hash": "ba853db149684b39fcea9ce67bba6b9c",
+    "semantic_hash": ""
+  },
+  "canal/episodios/2026-12-23-por-que-o-vulcao-explode/titulo.txt": {
+    "mtime": 1798057464.3387916,
+    "seen": 1798057488.3911018,
+    "ast_hash": "71cce34fdd4e6a80dc6d0737f8d5509d",
     "semantic_hash": ""
   },
   "canal/package-lock.json": {
