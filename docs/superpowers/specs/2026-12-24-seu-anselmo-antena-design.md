@@ -7,7 +7,8 @@ Canal novo de vídeos verticais que explicam coisas úteis e curiosas do dia a d
 - **Personagem:** Seu Anselmo Antena, senhor preto, bigode, sempre de boné, meio chato e ranzinza, que gosta de fazer as coisas e vai ensinando. Visual aprovado sem mudanças: `anselmo/referencia/visual-aprovado.jpg`.
 - **Voz:** Ätzøk, da conta do dono (`uryfaA1hk373NdUgXjsg`). Substitui a voz nordestina, reprovada depois do primeiro vídeo.
 - **Fala:** mineiro natural, pouca gíria, sem caricatura. A voz narra e o boneco age; não há sincronia de boca.
-- **Temas:** consertos e funcionamento das coisas da casa (caixa d'água, chuveiro, torneira, descarga), cultivo e quintal sustentável, terreno e construção, curiosidades. Variado, mas sempre útil ou interessante.
+- **Posicionamento:** arquitetura, sustentabilidade e a passagem da cidade pro campo.
+- **Temas:** quintal e varanda sustentável, casa fresca e bem construída, terreno, camping, conserto da casa. Sempre útil ou interessante.
 - **Canal separado** do canal da família do Caê.
 - **Nome e @:** Seu Anselmo Antena, `@seuanselmoantena`, se estiver livre.
 
@@ -53,7 +54,15 @@ O dono aprovou o visual de A no teste.
 ## Produção diária
 Tema → roteiro → **dono aprova o texto** → voz → cena → conferência dos quadros → render → **dono aprova o vídeo**. No teste, 13 s levaram cerca de 2min40 de render, então 75 s devem levar uns 15 a 17 min. IA gratuita sugere temas e títulos; o roteiro final é do Claude, porque as gratuitas escreveram mal no outro canal.
 
-## Dez primeiros temas
+## Episódios feitos
+1. Quintal sustentável
+2. Quintal nível máximo
+3. Varanda em São Paulo
+4. Barraca na chuva
+5. Casa quente
+6. Terreno em morro
+
+## Ideias da primeira lista (conserto da casa)
 1. Descarga que não para de correr
 2. Torneira pingando
 3. Como a caixa d'água enche e para sozinha

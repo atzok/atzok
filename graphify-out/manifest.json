@@ -8376,9 +8376,9 @@
     "semantic_hash": ""
   },
   "docs/superpowers/specs/2026-12-24-seu-anselmo-antena-design.md": {
-    "mtime": 1798092042.1090708,
-    "seen": 1798095867.846835,
-    "ast_hash": "4b24ec32f4703f6c3bd11009b8168170",
+    "mtime": 1798097389.1124797,
+    "seen": 1798097397.643423,
+    "ast_hash": "30ebc27d348dcb0fe0cf66381e9c8235",
     "semantic_hash": ""
   },
   "anselmo/referencia/visual-aprovado.jpg": {
@@ -8484,9 +8484,9 @@
     "semantic_hash": ""
   },
   "anselmo/motor/folha.sh": {
-    "mtime": 1798089699.940763,
-    "seen": 1798095867.8458018,
-    "ast_hash": "11f473d4a4696a47db107fd853d58929",
+    "mtime": 1798096715.1356099,
+    "seen": 1798097397.6423213,
+    "ast_hash": "11b5150c6c146be27a31b32b67c84f99",
     "semantic_hash": ""
   },
   "anselmo/motor/mixar.py": {
@@ -8508,15 +8508,15 @@
     "semantic_hash": ""
   },
   "anselmo/motor/render.cjs": {
-    "mtime": 1798089817.0057724,
-    "seen": 1798095867.8458054,
-    "ast_hash": "02cb055850b60198d808746cceef027d",
+    "mtime": 1798096811.5685775,
+    "seen": 1798097397.6423283,
+    "ast_hash": "7f26338c30b853f0ba391ea31846228d",
     "semantic_hash": ""
   },
   "anselmo/motor/sitio.js": {
-    "mtime": 1798094393.7746117,
-    "seen": 1798095867.8458064,
-    "ast_hash": "967be768b50557c5ae22c19dc65cfec9",
+    "mtime": 1798096495.198282,
+    "seen": 1798097397.64233,
+    "ast_hash": "3112c2cdcbf90f1bde853dfecdd1e5c1",
     "semantic_hash": ""
   },
   "anselmo/motor/voz.py": {
@@ -8532,9 +8532,9 @@
     "semantic_hash": ""
   },
   "anselmo/LEIA.md": {
-    "mtime": 1798092042.1080124,
-    "seen": 1798095867.8468153,
-    "ast_hash": "728e21e3970b7d0f2173cf4e919271c1",
+    "mtime": 1798097389.1118224,
+    "seen": 1798097397.6433907,
+    "ast_hash": "527ec4ecfbc692ff45a7424f0733c11e",
     "semantic_hash": ""
   },
   "anselmo/episodios/01-quintal/post.md": {
@@ -8691,6 +8691,222 @@
     "mtime": 1798089398.052367,
     "seen": 1798095867.8471286,
     "ast_hash": "93b94a0a106b7cd362a53e998ff853fa",
+    "semantic_hash": ""
+  },
+  "anselmo/episodios/03-varanda/cena.js": {
+    "mtime": 1798096538.8061173,
+    "seen": 1798097397.6422884,
+    "ast_hash": "4118c4cba6762d65a103eaf01d4b6fe1",
+    "semantic_hash": ""
+  },
+  "anselmo/episodios/03-varanda/palavras.json": {
+    "mtime": 1798096368.471285,
+    "seen": 1798097397.6422913,
+    "ast_hash": "a736f362a70a710b3f45aab6dd5afc5b",
+    "semantic_hash": ""
+  },
+  "anselmo/episodios/03-varanda/som.py": {
+    "mtime": 1798096495.2027178,
+    "seen": 1798097397.6422923,
+    "ast_hash": "4fb78ebc28f5c6164ca36d4971aa53c2",
+    "semantic_hash": ""
+  },
+  "anselmo/episodios/03-varanda/tempos.json": {
+    "mtime": 1798096539.283808,
+    "seen": 1798097397.6422932,
+    "ast_hash": "8ce753e15d931088267d528859ba5ed0",
+    "semantic_hash": ""
+  },
+  "anselmo/episodios/04-barraca/cena.js": {
+    "mtime": 1798096786.0321782,
+    "seen": 1798097397.6422942,
+    "ast_hash": "feafc50e6545d723b68a015e6656489b",
+    "semantic_hash": ""
+  },
+  "anselmo/episodios/04-barraca/palavras.json": {
+    "mtime": 1798096371.0869567,
+    "seen": 1798097397.642296,
+    "ast_hash": "50b0542ddcf7db0f7fcbe12518981bf1",
+    "semantic_hash": ""
+  },
+  "anselmo/episodios/04-barraca/som.py": {
+    "mtime": 1798096713.8933682,
+    "seen": 1798097397.6422977,
+    "ast_hash": "c2dd3646c19dc9f50ad39f4a4a4ef42c",
+    "semantic_hash": ""
+  },
+  "anselmo/episodios/04-barraca/tempos.json": {
+    "mtime": 1798096770.6878219,
+    "seen": 1798097397.6423,
+    "ast_hash": "73da548f4643bc4b478da52d6da9fac2",
+    "semantic_hash": ""
+  },
+  "anselmo/episodios/05-casa-quente/cena.js": {
+    "mtime": 1798097067.3718324,
+    "seen": 1798097397.6423008,
+    "ast_hash": "82a06fe2ccf242087d645370a4bd09f7",
+    "semantic_hash": ""
+  },
+  "anselmo/episodios/05-casa-quente/palavras.json": {
+    "mtime": 1798096370.313441,
+    "seen": 1798097397.642302,
+    "ast_hash": "cde134c736265e671bc3352f5a44ea0f",
+    "semantic_hash": ""
+  },
+  "anselmo/episodios/05-casa-quente/som.py": {
+    "mtime": 1798097027.5622962,
+    "seen": 1798097397.642303,
+    "ast_hash": "38f09c7658f56a1913f86fc8606ac897",
+    "semantic_hash": ""
+  },
+  "anselmo/episodios/05-casa-quente/tempos.json": {
+    "mtime": 1798097069.1838396,
+    "seen": 1798097397.6423044,
+    "ast_hash": "2777dffa1a43633ce78d73380133455d",
+    "semantic_hash": ""
+  },
+  "anselmo/episodios/06-terreno/cena.js": {
+    "mtime": 1798097366.305038,
+    "seen": 1798097397.6423056,
+    "ast_hash": "dbe5f942d9ccbbba9c22841e340ab797",
+    "semantic_hash": ""
+  },
+  "anselmo/episodios/06-terreno/palavras.json": {
+    "mtime": 1798096369.6035454,
+    "seen": 1798097397.6423075,
+    "ast_hash": "dfb30ff319cce2d1ff377442967b1482",
+    "semantic_hash": ""
+  },
+  "anselmo/episodios/06-terreno/som.py": {
+    "mtime": 1798097209.2979496,
+    "seen": 1798097397.6423087,
+    "ast_hash": "955047dd448d78fef72ee300bd5a06e5",
+    "semantic_hash": ""
+  },
+  "anselmo/episodios/06-terreno/tempos.json": {
+    "mtime": 1798097334.5758553,
+    "seen": 1798097397.64231,
+    "ast_hash": "49772340d3088077425b43d43a0353b4",
+    "semantic_hash": ""
+  },
+  "anselmo/motor/camping.js": {
+    "mtime": 1798096770.153118,
+    "seen": 1798097397.6423156,
+    "ast_hash": "bdc61eb396c3d5b2d5725a661739635e",
+    "semantic_hash": ""
+  },
+  "anselmo/motor/cidade.js": {
+    "mtime": 1798096495.198282,
+    "seen": 1798097397.6423166,
+    "ast_hash": "bca48cdb1fc60f8555d465a56042a86e",
+    "semantic_hash": ""
+  },
+  "anselmo/motor/corte.js": {
+    "mtime": 1798097067.3723857,
+    "seen": 1798097397.6423182,
+    "ast_hash": "4ba5b69bca988b303b6d4b2fa73136f9",
+    "semantic_hash": ""
+  },
+  "anselmo/motor/final.sh": {
+    "mtime": 1798096538.809936,
+    "seen": 1798097397.64232,
+    "ast_hash": "5dc1cf7cbda3deded11d13c6ed7a7d65",
+    "semantic_hash": ""
+  },
+  "anselmo/motor/morro.js": {
+    "mtime": 1798097312.8638494,
+    "seen": 1798097397.6423242,
+    "ast_hash": "ef4b45023f19257437bd306fe539c418",
+    "semantic_hash": ""
+  },
+  "anselmo/episodios/03-varanda/post.md": {
+    "mtime": 1798097389.0478587,
+    "seen": 1798097397.6433978,
+    "ast_hash": "b88ec1eba86ddf6dd480132cb73d9379",
+    "semantic_hash": ""
+  },
+  "anselmo/episodios/03-varanda/roteiro.txt": {
+    "mtime": 1798096350.7422116,
+    "seen": 1798097397.6433995,
+    "ast_hash": "5f0af034831f9ff8e3946491bd6cb021",
+    "semantic_hash": ""
+  },
+  "anselmo/episodios/04-barraca/post.md": {
+    "mtime": 1798097389.060753,
+    "seen": 1798097397.6434004,
+    "ast_hash": "47a49d4cc25512f88e3591278fb6d3c6",
+    "semantic_hash": ""
+  },
+  "anselmo/episodios/04-barraca/roteiro.txt": {
+    "mtime": 1798096350.7435365,
+    "seen": 1798097397.6434014,
+    "ast_hash": "8be320ba2a5f19e4dbbcacdbcf28d954",
+    "semantic_hash": ""
+  },
+  "anselmo/episodios/05-casa-quente/post.md": {
+    "mtime": 1798097389.0648277,
+    "seen": 1798097397.6434026,
+    "ast_hash": "3b40a68f47106ddd2009aa317ac076bd",
+    "semantic_hash": ""
+  },
+  "anselmo/episodios/05-casa-quente/roteiro.txt": {
+    "mtime": 1798096350.7448254,
+    "seen": 1798097397.6434033,
+    "ast_hash": "4a13c1260f9aff7756b5a49ab0bf41b9",
+    "semantic_hash": ""
+  },
+  "anselmo/episodios/06-terreno/post.md": {
+    "mtime": 1798097389.0687747,
+    "seen": 1798097397.6434042,
+    "ast_hash": "772e7e504d77533224a9377001469be0",
+    "semantic_hash": ""
+  },
+  "anselmo/episodios/06-terreno/roteiro.txt": {
+    "mtime": 1798096350.7460616,
+    "seen": 1798097397.6434052,
+    "ast_hash": "a1c448baf1fd04022deac12ea8fed000",
+    "semantic_hash": ""
+  },
+  "anselmo/episodios/03-varanda/capa.jpg": {
+    "mtime": 1798097167.9132438,
+    "seen": 1798097397.643744,
+    "ast_hash": "61cf2b6bbc793d2b60156865bdf55da4",
+    "semantic_hash": ""
+  },
+  "anselmo/episodios/03-varanda/fala.mp3": {
+    "mtime": 1798096368.463798,
+    "seen": 1798097397.6438417,
+    "ast_hash": "ec08b2050b97d62c984d9ae3411b13ed",
+    "semantic_hash": ""
+  },
+  "anselmo/episodios/03-varanda/video.mp4": {
+    "mtime": 1798097167.8958454,
+    "seen": 1798097397.6438427,
+    "ast_hash": "1611a95195168ce873fa9791464d1be1",
+    "semantic_hash": ""
+  },
+  "anselmo/episodios/04-barraca/fala.mp3": {
+    "mtime": 1798096371.0835226,
+    "seen": 1798097397.643844,
+    "ast_hash": "e67188396d142de51ffb18270f72f57f",
+    "semantic_hash": ""
+  },
+  "anselmo/episodios/05-casa-quente/fala.mp3": {
+    "mtime": 1798096370.303798,
+    "seen": 1798097397.643845,
+    "ast_hash": "58bed17eb9cf63da641ae634ad52686a",
+    "semantic_hash": ""
+  },
+  "anselmo/episodios/06-terreno/fala.mp3": {
+    "mtime": 1798096369.599798,
+    "seen": 1798097397.643846,
+    "ast_hash": "cca9927328318082a830aa2ac9841d0c",
+    "semantic_hash": ""
+  },
+  "anselmo/som/trovao.mp3": {
+    "mtime": 1798096715.1238186,
+    "seen": 1798097397.6438668,
+    "ast_hash": "de1bd795eb3ded12fc0ad734d2856af8",
     "semantic_hash": ""
   }
 }
