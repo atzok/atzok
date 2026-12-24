@@ -88,7 +88,7 @@ const planos=[{t:0,de:V(.45,1.6,5.9),para:V(.22,1.7,4.9),alvo:V(.04,1.44,2.2),mo
  {t:t.fin,de:V(.05,1.65,6.0),para:V(-.1,1.65,5.3),alvo:V(-.3,1.18,2)},{t:t.cmt,de:V(-.2,2.0,7.4),para:V(.5,4.6,10.6),alvo:V(-.15,1.1,1.2),alvo2:V(0,.8,-.6)}];
 window.CORTES=planos.map(p=>p.t);
 const vm='#d8232f',vd='#2c8a3f',az='#1f63b5',lj='#e4572e';
-const txt=textos(K,new Set(['morto','água','verdura','lixo','oito','adubo','telhado','oitocentos','litros','ralo','cisterna','mosquito','gotejamento','conta','metade','comida','preta','composteira','funcionária','galinha','ovo','roda','alface','couve','tomate','cebolinha','bom','quintal']),[
+const txt=textos(K,new Set(['morto','água','verdura','lixo','oito','adubo','telhado','oitocentos','litros','ralo','cisterna','mosquito','gotejamento','conta','metade','comida','preta','composteira','funcionária','galinha','ovo','roda','alface','couve','tomate','cebolinha','bão','quintal']),[
  {x:'ÁGUA: R$',c:az,a:q('água')-.05,b:t.verd-.15,p:V(-.6,.85,3.1)},{x:'VERDURA: R$',c:vd,a:t.verd-.05,b:t.lixo-.5,p:V(0,.75,3.25)},{x:'LIXO: R$',c:vm,a:t.lixo-.05,b:t.pois,p:V(.6,.8,3.1)},
  {x:'5 METROS',c:lj,a:t.cinco,b:t.agua,p:V(0,.1,4.35)},{x:'8 METROS',c:lj,a:t.oito,b:t.agua,p:V(2.5,.1,-1.2)},{x:'ÁGUA',c:az,a:t.agua,b:t.com0,p:V(-1.3,.4,-2.6)},{x:'COMIDA',c:vd,a:t.com,b:t.com0,p:V(.5,.4,-1.2)},{x:'ADUBO',c:'#7a4a22',a:t.adu,b:t.com0,p:V(-1.2,.4,.9)},
  {x:'40 m² DE TELHA',c:lj,a:t.quar,b:t.oitoc-.1,p:V(0,3.4,-4.8)},{x:'TUDO PRO RALO',c:vm,a:t.ralo-.25,b:t.entao,p:V(1.15,.95,-2.7)},{x:'CALHA',c:az,a:t.calha,b:t.cano-.1,p:V(.3,2.75,-3.7)},{x:'CANO',c:az,a:t.cano,b:t.tamb-.05,p:V(TX,2.35,-3.4)},{x:'TELA',c:vd,a:t.tela+.25,b:t.mosq-.1,p:V(TX,2.6,TZ),min:330},{x:'AQUI NÃO ENTRA!',c:vm,a:t.mosq,b:t.cis0,p:V(TX,2.6,TZ),min:330},

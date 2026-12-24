@@ -1,9 +1,9 @@
 # Post: quintal sustentável
-**Título (YouTube):** Teu quintal tá MORTO (e tu paga por isso)
+**Título (YouTube):** Seu quintal tá MORTO (e ocê paga por isso)
 
 **Legenda:**
 Um pedaço de 5×8 m que dá água, comida e adubo. Nada sai, tudo roda. 🌱🐔
-Comenta "quintal" se tu ainda compra cheiro-verde no mercado.
+Comenta "quintal" se ocê ainda compra cheiro-verde no mercado.
 
 Detalhes que valem ouro:
 • 800 litros = chuva de uns 30 mm em 40 m² de telhado, já contando a perda.
@@ -14,6 +14,6 @@ Detalhes que valem ouro:
 
 #quintalsustentavel #hortaemcasa #compostagem #aguadechuva #seuanselmoantena
 
-**Comentário fixado:** Qual parte tu quer ver passo a passo: cisterna, composteira ou galinheiro?
+**Comentário fixado:** Qual parte ocê quer ver passo a passo: cisterna, composteira ou galinheiro?
 
 **Ao postar:** público geral, não é conteúdo infantil. Usar a opção de conteúdo feito com IA quando a rede perguntar sobre voz sintética.
