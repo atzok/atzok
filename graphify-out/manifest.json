@@ -8376,9 +8376,9 @@
     "semantic_hash": ""
   },
   "docs/superpowers/specs/2026-12-24-seu-anselmo-antena-design.md": {
-    "mtime": 1798100586.4798315,
-    "seen": 1798100593.9637542,
-    "ast_hash": "a63d0cda8de61e3ab6e1dbce4a18e4cc",
+    "mtime": 1798134190.2205048,
+    "seen": 1798135871.3614228,
+    "ast_hash": "2a33a706e38cb535e5452e1170155d09",
     "semantic_hash": ""
   },
   "anselmo/referencia/visual-aprovado.jpg": {
@@ -8502,15 +8502,15 @@
     "semantic_hash": ""
   },
   "anselmo/motor/palco.js": {
-    "mtime": 1798094144.8825917,
-    "seen": 1798095867.8458045,
-    "ast_hash": "859601e99fe65f3e0a5bbed16aa429a4",
+    "mtime": 1798132373.0084383,
+    "seen": 1798135871.3597317,
+    "ast_hash": "e0b3af64863d5b3bf81cd8997be648e6",
     "semantic_hash": ""
   },
   "anselmo/motor/render.cjs": {
-    "mtime": 1798096811.5685775,
-    "seen": 1798097397.6423283,
-    "ast_hash": "7f26338c30b853f0ba391ea31846228d",
+    "mtime": 1798131558.1719077,
+    "seen": 1798135871.3597348,
+    "ast_hash": "a83265ebe0f5f8dc682d1e69cbb01587",
     "semantic_hash": ""
   },
   "anselmo/motor/sitio.js": {
@@ -8532,9 +8532,9 @@
     "semantic_hash": ""
   },
   "anselmo/LEIA.md": {
-    "mtime": 1798100586.4415102,
-    "seen": 1798100593.963687,
-    "ast_hash": "0a46099fa82d06c8cc1b17803011a80e",
+    "mtime": 1798134190.2165048,
+    "seen": 1798135871.3613386,
+    "ast_hash": "fc06f05d968f513b984e2a0ddb1000c9",
     "semantic_hash": ""
   },
   "anselmo/episodios/01-quintal/post.md": {
@@ -9018,9 +9018,9 @@
     "semantic_hash": ""
   },
   "anselmo/motor/roca.js": {
-    "mtime": 1798099401.3598053,
-    "seen": 1798099419.7784274,
-    "ast_hash": "0e80ad60f03f434988d48eb40db4d26a",
+    "mtime": 1798131606.3554842,
+    "seen": 1798135871.3597393,
+    "ast_hash": "77b5d1280a23286615fa8592ca66daab",
     "semantic_hash": ""
   },
   "anselmo/motor/tempo.js": {
@@ -9186,9 +9186,9 @@
     "semantic_hash": ""
   },
   "anselmo/motor/finais.sh": {
-    "mtime": 1798100527.8362586,
-    "seen": 1798100593.9626455,
-    "ast_hash": "ec76f80e6533bcbcba1b5c8ed6b1f9b9",
+    "mtime": 1798133186.9332035,
+    "seen": 1798135871.359718,
+    "ast_hash": "29c075f828ac39a4d26ad4f30c4bbd45",
     "semantic_hash": ""
   },
   "anselmo/motor/sitiozao.js": {
@@ -9228,9 +9228,9 @@
     "semantic_hash": ""
   },
   "anselmo/episodios/10-largar-a-cidade/capa.jpg": {
-    "mtime": 1798101516.474456,
-    "seen": 1798101521.3368099,
-    "ast_hash": "c9bec97376696d43b36ab4ac4a3e31be",
+    "mtime": 1798101539.8956707,
+    "seen": 1798135871.361939,
+    "ast_hash": "99e83540c8253a3ef0088baa115d9d90",
     "semantic_hash": ""
   },
   "anselmo/episodios/10-largar-a-cidade/video-instagram.mp4": {
@@ -9243,6 +9243,414 @@
     "mtime": 1798101508.3641036,
     "seen": 1798101521.3369145,
     "ast_hash": "30cb52d7eeb23dead57908fbbb7a88b8",
+    "semantic_hash": ""
+  },
+  "anselmo/episodios/11-enchente/cena.js": {
+    "mtime": 1798131683.2119446,
+    "seen": 1798135871.3596659,
+    "ast_hash": "e0574dfe9f445051e8795cf3970041bb",
+    "semantic_hash": ""
+  },
+  "anselmo/episodios/11-enchente/palavras.json": {
+    "mtime": 1798131306.734376,
+    "seen": 1798135871.3596685,
+    "ast_hash": "8ee7d2e860fe1f3308ca7b49353a6eb6",
+    "semantic_hash": ""
+  },
+  "anselmo/episodios/11-enchente/som.py": {
+    "mtime": 1798131647.5484118,
+    "seen": 1798135871.3596706,
+    "ast_hash": "cc06882e0ec3bdb89a380a660a66d9b2",
+    "semantic_hash": ""
+  },
+  "anselmo/episodios/11-enchente/tempos.json": {
+    "mtime": 1798131684.4084132,
+    "seen": 1798135871.3596723,
+    "ast_hash": "0876bcf6844aecacc12cc10685d39898",
+    "semantic_hash": ""
+  },
+  "anselmo/episodios/12-calor/cena.js": {
+    "mtime": 1798132090.8658018,
+    "seen": 1798135871.3596737,
+    "ast_hash": "f0ebae948b1940eb9421f11a65f401cb",
+    "semantic_hash": ""
+  },
+  "anselmo/episodios/12-calor/palavras.json": {
+    "mtime": 1798131779.0884166,
+    "seen": 1798135871.3596756,
+    "ast_hash": "adfe745bf052dbad3062941535943e0e",
+    "semantic_hash": ""
+  },
+  "anselmo/episodios/12-calor/som.py": {
+    "mtime": 1798132131.579693,
+    "seen": 1798135871.3596768,
+    "ast_hash": "851f306efc4820f9e3b1c9ed2e190661",
+    "semantic_hash": ""
+  },
+  "anselmo/episodios/12-calor/tempos.json": {
+    "mtime": 1798132094.324428,
+    "seen": 1798135871.3596785,
+    "ast_hash": "b87ac3008d6a0f9aeeb3e468e0e11ad6",
+    "semantic_hash": ""
+  },
+  "anselmo/episodios/13-rio-fedido/cena.js": {
+    "mtime": 1798132529.9265633,
+    "seen": 1798135871.3596795,
+    "ast_hash": "1d7f2908f99fa660e86dbeca2841545b",
+    "semantic_hash": ""
+  },
+  "anselmo/episodios/13-rio-fedido/palavras.json": {
+    "mtime": 1798132246.9636464,
+    "seen": 1798135871.3596807,
+    "ast_hash": "d0da29670c4f15cd882162c3a554a77b",
+    "semantic_hash": ""
+  },
+  "anselmo/episodios/13-rio-fedido/som.py": {
+    "mtime": 1798132540.791376,
+    "seen": 1798135871.3596823,
+    "ast_hash": "c6e01642b33c32d001029e4103346628",
+    "semantic_hash": ""
+  },
+  "anselmo/episodios/13-rio-fedido/tempos.json": {
+    "mtime": 1798132542.4564445,
+    "seen": 1798135871.3596835,
+    "ast_hash": "9287fdc9215c6dd8595725a3163beb90",
+    "semantic_hash": ""
+  },
+  "anselmo/episodios/14-transito/cena.js": {
+    "mtime": 1798133308.6451447,
+    "seen": 1798135871.3596847,
+    "ast_hash": "f5c93ceaf02ac3fd20ba855be7172bef",
+    "semantic_hash": ""
+  },
+  "anselmo/episodios/14-transito/palavras.json": {
+    "mtime": 1798132685.0382586,
+    "seen": 1798135871.359686,
+    "ast_hash": "d03f61979909010793e9e7e887aca990",
+    "semantic_hash": ""
+  },
+  "anselmo/episodios/14-transito/som.py": {
+    "mtime": 1798133308.64707,
+    "seen": 1798135871.3596873,
+    "ast_hash": "665da6425a4a5d661160077d3acced84",
+    "semantic_hash": ""
+  },
+  "anselmo/episodios/14-transito/tempos.json": {
+    "mtime": 1798133988.0684974,
+    "seen": 1798135871.3596892,
+    "ast_hash": "8b35aa0c563c5656aa03345e4ce59e4c",
+    "semantic_hash": ""
+  },
+  "anselmo/episodios/15-arvore-e-luz/cena.js": {
+    "mtime": 1798134074.7558239,
+    "seen": 1798135871.359691,
+    "ast_hash": "5c305af87101b53025adc261c1435825",
+    "semantic_hash": ""
+  },
+  "anselmo/episodios/15-arvore-e-luz/palavras.json": {
+    "mtime": 1798133643.7795103,
+    "seen": 1798135871.3596926,
+    "ast_hash": "0df3d3d0e126b6738f17778a4c338ee0",
+    "semantic_hash": ""
+  },
+  "anselmo/episodios/15-arvore-e-luz/som.py": {
+    "mtime": 1798133984.0593216,
+    "seen": 1798135871.3596938,
+    "ast_hash": "4cec4fcd8eb9278017b2cf2c281500b5",
+    "semantic_hash": ""
+  },
+  "anselmo/episodios/15-arvore-e-luz/tempos.json": {
+    "mtime": 1798134181.7365043,
+    "seen": 1798135871.3596952,
+    "ast_hash": "9234b14bc1757b2ced9d96382bfda9c2",
+    "semantic_hash": ""
+  },
+  "anselmo/motor/avenida.js": {
+    "mtime": 1798133308.6427405,
+    "seen": 1798135871.3597014,
+    "ast_hash": "64778a5fc466d674e54604d4f3cf0580",
+    "semantic_hash": ""
+  },
+  "anselmo/motor/bairro.js": {
+    "mtime": 1798131683.2113342,
+    "seen": 1798135871.359703,
+    "ast_hash": "6e7008518cb9196eca51ea11c1141e0d",
+    "semantic_hash": ""
+  },
+  "anselmo/motor/calcada.js": {
+    "mtime": 1798133911.110116,
+    "seen": 1798135871.3597066,
+    "ast_hash": "849beb0bcbed9db94644ff5638edac98",
+    "semantic_hash": ""
+  },
+  "anselmo/motor/doisfinais.py": {
+    "mtime": 1798131647.5525005,
+    "seen": 1798135871.359716,
+    "ast_hash": "b1829845bcda70a4d4768c86fb52ff37",
+    "semantic_hash": ""
+  },
+  "anselmo/motor/folhap.sh": {
+    "mtime": 1798131558.169564,
+    "seen": 1798135871.359724,
+    "ast_hash": "331d7b1ec7e43e49c4be4670d68fa149",
+    "semantic_hash": ""
+  },
+  "anselmo/motor/gente.js": {
+    "mtime": 1798133911.1096878,
+    "seen": 1798135871.3597252,
+    "ast_hash": "6e8345cd03cf4ee3135b6b0149a67c52",
+    "semantic_hash": ""
+  },
+  "anselmo/motor/quadra.js": {
+    "mtime": 1798132047.0658185,
+    "seen": 1798135871.359733,
+    "ast_hash": "dfa8b00b4d226262e1a04a66d88cd18d",
+    "semantic_hash": ""
+  },
+  "anselmo/motor/respira.py": {
+    "mtime": 1798132244.5044336,
+    "seen": 1798135871.359736,
+    "ast_hash": "abe9ea07effc16b19b963de25c3fe503",
+    "semantic_hash": ""
+  },
+  "anselmo/motor/rio.js": {
+    "mtime": 1798132529.9257896,
+    "seen": 1798135871.3597376,
+    "ast_hash": "0d7d9a5dd703ff6859c241ff21cf7f05",
+    "semantic_hash": ""
+  },
+  "anselmo/episodios/11-enchente/post.md": {
+    "mtime": 1798131757.9277346,
+    "seen": 1798135871.361383,
+    "ast_hash": "951685c7bf5c633b12daf72f14d799af",
+    "semantic_hash": ""
+  },
+  "anselmo/episodios/11-enchente/roteiro.txt": {
+    "mtime": 1798131269.3411214,
+    "seen": 1798135871.361385,
+    "ast_hash": "c9acddeaabf1285f285e2d4adc01f0c6",
+    "semantic_hash": ""
+  },
+  "anselmo/episodios/12-calor/post.md": {
+    "mtime": 1798132218.9764326,
+    "seen": 1798135871.361387,
+    "ast_hash": "9417b10b20e9089816598c373c61c661",
+    "semantic_hash": ""
+  },
+  "anselmo/episodios/12-calor/roteiro.txt": {
+    "mtime": 1798131724.3852997,
+    "seen": 1798135871.3613887,
+    "ast_hash": "f2bbda3ddf8b291d7d772edb1e89af4d",
+    "semantic_hash": ""
+  },
+  "anselmo/episodios/13-rio-fedido/post.md": {
+    "mtime": 1798132649.4435391,
+    "seen": 1798135871.3613908,
+    "ast_hash": "97a1dca6f10f235bd675ee5726c01c63",
+    "semantic_hash": ""
+  },
+  "anselmo/episodios/13-rio-fedido/roteiro.txt": {
+    "mtime": 1798132182.727666,
+    "seen": 1798135871.3613925,
+    "ast_hash": "12640bb158b5e7eabab95bcd8c66b53a",
+    "semantic_hash": ""
+  },
+  "anselmo/episodios/14-transito/post.md": {
+    "mtime": 1798133601.4475548,
+    "seen": 1798135871.3613942,
+    "ast_hash": "500fdc39bd3074433904090a24967ead",
+    "semantic_hash": ""
+  },
+  "anselmo/episodios/14-transito/roteiro.txt": {
+    "mtime": 1798132649.4475887,
+    "seen": 1798135871.361396,
+    "ast_hash": "734403f1fc00939f53c88d8e49bfb26f",
+    "semantic_hash": ""
+  },
+  "anselmo/episodios/15-arvore-e-luz/post.md": {
+    "mtime": 1798133984.0604973,
+    "seen": 1798135871.3613977,
+    "ast_hash": "1308e68d0acc6fd0f61f2f23a2f0f6fe",
+    "semantic_hash": ""
+  },
+  "anselmo/episodios/15-arvore-e-luz/roteiro.txt": {
+    "mtime": 1798133601.4580696,
+    "seen": 1798135871.3613997,
+    "ast_hash": "d4d107c803577a168104b9b581d11b6e",
+    "semantic_hash": ""
+  },
+  "anselmo/episodios/11-enchente/capa.jpg": {
+    "mtime": 1798132655.2944736,
+    "seen": 1798135871.3619416,
+    "ast_hash": "a2b92e5c0513df2675d2903fcef4c47d",
+    "semantic_hash": ""
+  },
+  "anselmo/episodios/12-calor/capa.jpg": {
+    "mtime": 1798133550.3368964,
+    "seen": 1798135871.3619432,
+    "ast_hash": "bfa6c5a52afce91a56e2c620d722259c",
+    "semantic_hash": ""
+  },
+  "anselmo/episodios/13-rio-fedido/capa.jpg": {
+    "mtime": 1798134296.0824177,
+    "seen": 1798135871.3619452,
+    "ast_hash": "3eac9153e8f45ff398492ad9a0fe3f73",
+    "semantic_hash": ""
+  },
+  "anselmo/episodios/14-transito/capa.jpg": {
+    "mtime": 1798135209.5734174,
+    "seen": 1798135871.361947,
+    "ast_hash": "69e0553f415c1aaaee40ab379e40bd3b",
+    "semantic_hash": ""
+  },
+  "anselmo/episodios/15-arvore-e-luz/capa.jpg": {
+    "mtime": 1798135853.3143666,
+    "seen": 1798135871.3619492,
+    "ast_hash": "7570b0e21a7367bf49901c14427e0e88",
+    "semantic_hash": ""
+  },
+  "anselmo/episodios/11-enchente/fala.mp3": {
+    "mtime": 1798131306.7323992,
+    "seen": 1798135871.362138,
+    "ast_hash": "e7c1c21636b96ad70f36848652631f7e",
+    "semantic_hash": ""
+  },
+  "anselmo/episodios/11-enchente/video-instagram.mp4": {
+    "mtime": 1798132640.128448,
+    "seen": 1798135871.36214,
+    "ast_hash": "e93976835d01eb5ceb36087457977ad5",
+    "semantic_hash": ""
+  },
+  "anselmo/episodios/11-enchente/video-youtube.mp4": {
+    "mtime": 1798133515.29648,
+    "seen": 1798135871.3621416,
+    "ast_hash": "5e7bae18cc77b25cba95e882eac6b5dc",
+    "semantic_hash": ""
+  },
+  "anselmo/episodios/12-calor/fala.mp3": {
+    "mtime": 1798131779.0832722,
+    "seen": 1798135871.3621433,
+    "ast_hash": "85f3501d074ca35f3f730635fe7cec51",
+    "semantic_hash": ""
+  },
+  "anselmo/episodios/12-calor/video-instagram.mp4": {
+    "mtime": 1798133360.4444745,
+    "seen": 1798135871.3621447,
+    "ast_hash": "af9bba6cd704e7bc9dbe2c1571040563",
+    "semantic_hash": ""
+  },
+  "anselmo/episodios/12-calor/video-youtube.mp4": {
+    "mtime": 1798133506.2364798,
+    "seen": 1798135871.3621464,
+    "ast_hash": "0317076d2555ae0830ea30d83ad4a873",
+    "semantic_hash": ""
+  },
+  "anselmo/episodios/13-rio-fedido/fala.mp3": {
+    "mtime": 1798132246.9564338,
+    "seen": 1798135871.3621478,
+    "ast_hash": "46f73862a1edc18d4a085d428ba3ea4b",
+    "semantic_hash": ""
+  },
+  "anselmo/episodios/13-rio-fedido/video-instagram.mp4": {
+    "mtime": 1798134262.5605073,
+    "seen": 1798135871.3621497,
+    "ast_hash": "6e369fdfb90392d091516af98f9e4101",
+    "semantic_hash": ""
+  },
+  "anselmo/episodios/13-rio-fedido/video-youtube.mp4": {
+    "mtime": 1798134262.1405072,
+    "seen": 1798135871.3621514,
+    "ast_hash": "18f277c6ba0063b5b422166c52af60ea",
+    "semantic_hash": ""
+  },
+  "anselmo/episodios/14-transito/fala.mp3": {
+    "mtime": 1798132685.0370634,
+    "seen": 1798135871.362153,
+    "ast_hash": "5b83e3ae18e4261a829db9f040a1f288",
+    "semantic_hash": ""
+  },
+  "anselmo/episodios/14-transito/video-instagram.mp4": {
+    "mtime": 1798135192.4285414,
+    "seen": 1798135871.3621545,
+    "ast_hash": "af6c2ed9451f3c30bbf315c9ee5dce2d",
+    "semantic_hash": ""
+  },
+  "anselmo/episodios/14-transito/video-youtube.mp4": {
+    "mtime": 1798135193.8005414,
+    "seen": 1798135871.362156,
+    "ast_hash": "75afbf2638302b15fa67278fdc47e0c3",
+    "semantic_hash": ""
+  },
+  "anselmo/episodios/15-arvore-e-luz/fala.mp3": {
+    "mtime": 1798133643.7788837,
+    "seen": 1798135871.3621576,
+    "ast_hash": "7d2f4597467311a83f51bb9a01782a66",
+    "semantic_hash": ""
+  },
+  "anselmo/episodios/15-arvore-e-luz/video-instagram.mp4": {
+    "mtime": 1798135837.9445648,
+    "seen": 1798135871.362159,
+    "ast_hash": "81cd7e2917b06b19e4ea2b32413bc92d",
+    "semantic_hash": ""
+  },
+  "anselmo/episodios/15-arvore-e-luz/video-youtube.mp4": {
+    "mtime": 1798135838.544565,
+    "seen": 1798135871.3621612,
+    "ast_hash": "3e12cbc983e92daca5fe46e7c3865a56",
+    "semantic_hash": ""
+  },
+  "anselmo/som/bolhas.mp3": {
+    "mtime": 1798132129.8317654,
+    "seen": 1798135871.3621712,
+    "ast_hash": "c33d18ee643623e7ede4f896c1df3719",
+    "semantic_hash": ""
+  },
+  "anselmo/som/buzina.mp3": {
+    "mtime": 1798132181.1364312,
+    "seen": 1798135871.362173,
+    "ast_hash": "89b6ad24be82f047bc243a9d784d39fc",
+    "semantic_hash": ""
+  },
+  "anselmo/som/estalo.mp3": {
+    "mtime": 1798132129.9984932,
+    "seen": 1798135871.3621829,
+    "ast_hash": "03a5bb186b212baa40a80adc789c2e83",
+    "semantic_hash": ""
+  },
+  "anselmo/som/faisca.mp3": {
+    "mtime": 1798132180.6204312,
+    "seen": 1798135871.3621848,
+    "ast_hash": "f2b9c54ce785a094e83baef82ae47d55",
+    "semantic_hash": ""
+  },
+  "anselmo/som/grilos.mp3": {
+    "mtime": 1798132129.6244295,
+    "seen": 1798135871.3621929,
+    "ast_hash": "7c0462aee9dcd0b84dcb7e1c7ece8f06",
+    "semantic_hash": ""
+  },
+  "anselmo/som/magica.mp3": {
+    "mtime": 1798132129.2364295,
+    "seen": 1798135871.3621962,
+    "ast_hash": "1a60e22fa950da4ba01242b1b62e2ae8",
+    "semantic_hash": ""
+  },
+  "anselmo/som/moscas.mp3": {
+    "mtime": 1798132180.3644311,
+    "seen": 1798135871.362198,
+    "ast_hash": "7c8bf88eb9ab2a67f3b604124a9573a5",
+    "semantic_hash": ""
+  },
+  "anselmo/som/motor.mp3": {
+    "mtime": 1798132180.1124313,
+    "seen": 1798135871.3621998,
+    "ast_hash": "52005abfa72c22fbdffe21c7b25ede19",
+    "semantic_hash": ""
+  },
+  "anselmo/som/vento.mp3": {
+    "mtime": 1798132180.8404312,
+    "seen": 1798135871.3622134,
+    "ast_hash": "dbd3700824adb98ea19f2314d244c3af",
     "semantic_hash": ""
   }
 }
