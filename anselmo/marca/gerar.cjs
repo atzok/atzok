@@ -1,0 +1,5 @@
+// node marca/gerar.cjs -> icone.png (1024) e capa-youtube.png (2560x1440)
+const {chromium}=require('playwright'),http=require('http'),fs=require('fs'),path=require('path'),D=path.resolve(__dirname,'..');
+(async()=>{const mt={'.js':'text/javascript','.html':'text/html'};const s=http.createServer((q,r)=>{const f=path.join(D,decodeURIComponent(q.url.split('?')[0]));if(!f.startsWith(D)||!fs.existsSync(f)){r.writeHead(404);return r.end()}r.writeHead(200,{'content-type':mt[path.extname(f)]||'application/octet-stream'});r.end(fs.readFileSync(f))}).listen(0,'127.0.0.1');await new Promise(r=>s.on('listening',r));
+const b=await chromium.launch({args:['--use-angle=swiftshader','--enable-unsafe-swiftshader','--ignore-gpu-blocklist']});
+for(const[n,w,h]of[['icone',1024,1024],['capa-youtube',2560,1440]]){const p=await b.newPage({viewport:{width:w,height:h}});p.on('pageerror',e=>console.log('ERRO',e.message));await p.goto(`http://127.0.0.1:${s.address().port}/marca/index.html?${n==='icone'?'icone':'banner'}`);await p.waitForFunction('window.pronto',null,{timeout:60000});await p.screenshot({path:path.join(__dirname,n+'.png')})}await b.close();s.close()})();
