@@ -8376,9 +8376,9 @@
     "semantic_hash": ""
   },
   "docs/superpowers/specs/2026-12-24-seu-anselmo-antena-design.md": {
-    "mtime": 1798088965.9934387,
-    "seen": 1798088976.6081421,
-    "ast_hash": "e12d392f8538fbd528e3385d0e0910d9",
+    "mtime": 1798092042.1090708,
+    "seen": 1798095867.846835,
+    "ast_hash": "4b24ec32f4703f6c3bd11009b8168170",
     "semantic_hash": ""
   },
   "anselmo/referencia/visual-aprovado.jpg": {
@@ -8415,6 +8415,282 @@
     "mtime": 1798070533.7323995,
     "seen": 1798088976.608427,
     "ast_hash": "7eaeaa22d56a571e669f5d4a5bb49a52",
+    "semantic_hash": ""
+  },
+  "anselmo/episodios/01-quintal/cena.js": {
+    "mtime": 1798092042.0846856,
+    "seen": 1798095867.8457892,
+    "ast_hash": "97fabc0222748143ef31405ecd7bdd94",
+    "semantic_hash": ""
+  },
+  "anselmo/episodios/01-quintal/palavras.json": {
+    "mtime": 1798092031.7813985,
+    "seen": 1798095867.8457913,
+    "ast_hash": "fbe6f67ebab3cf35a5d6a97d4d6874f7",
+    "semantic_hash": ""
+  },
+  "anselmo/episodios/01-quintal/som.py": {
+    "mtime": 1798089840.4017205,
+    "seen": 1798095867.8457925,
+    "ast_hash": "311b6747b9bb2a9b4369bd27bc6b1a5e",
+    "semantic_hash": ""
+  },
+  "anselmo/episodios/01-quintal/tempos.json": {
+    "mtime": 1798092043.2595408,
+    "seen": 1798095867.8457937,
+    "ast_hash": "dc95b3e759ef1735b6d330bfbe259a45",
+    "semantic_hash": ""
+  },
+  "anselmo/episodios/02-quintal-maximo/cena.js": {
+    "mtime": 1798094417.4823363,
+    "seen": 1798095867.8457952,
+    "ast_hash": "c64b076edb0868b16195da4d8a3eb3ba",
+    "semantic_hash": ""
+  },
+  "anselmo/episodios/02-quintal-maximo/palavras.json": {
+    "mtime": 1798094043.336325,
+    "seen": 1798095867.8457959,
+    "ast_hash": "91f67489782308229a5fbad590c12455",
+    "semantic_hash": ""
+  },
+  "anselmo/episodios/02-quintal-maximo/som.py": {
+    "mtime": 1798094294.8986385,
+    "seen": 1798095867.8457966,
+    "ast_hash": "d1829cb4eabd9868996d5f64e2c9944e",
+    "semantic_hash": ""
+  },
+  "anselmo/episodios/02-quintal-maximo/tempos.json": {
+    "mtime": 1798094418.123682,
+    "seen": 1798095867.8457975,
+    "ast_hash": "89c38f17543f540d0b1d8019c5948678",
+    "semantic_hash": ""
+  },
+  "anselmo/marca/gerar.cjs": {
+    "mtime": 1798092124.7515457,
+    "seen": 1798095867.8457985,
+    "ast_hash": "2e012411e84085ecd5f2a07675618577",
+    "semantic_hash": ""
+  },
+  "anselmo/motor/anselmo.js": {
+    "mtime": 1798089699.9366496,
+    "seen": 1798095867.8457992,
+    "ast_hash": "500240d2a2b88f3c39ba35e9e5308e54",
+    "semantic_hash": ""
+  },
+  "anselmo/motor/base.js": {
+    "mtime": 1798094393.7741709,
+    "seen": 1798095867.8458004,
+    "ast_hash": "27ecd9335d49ec53409e5f8a27f6dc4c",
+    "semantic_hash": ""
+  },
+  "anselmo/motor/folha.sh": {
+    "mtime": 1798089699.940763,
+    "seen": 1798095867.8458018,
+    "ast_hash": "11f473d4a4696a47db107fd853d58929",
+    "semantic_hash": ""
+  },
+  "anselmo/motor/mixar.py": {
+    "mtime": 1798094144.8836658,
+    "seen": 1798095867.8458025,
+    "ast_hash": "e065566dadce3d054da0ab06e6541c08",
+    "semantic_hash": ""
+  },
+  "anselmo/motor/objetos.js": {
+    "mtime": 1798089777.7447968,
+    "seen": 1798095867.8458035,
+    "ast_hash": "a3050e979f40884c93647c8fde4df902",
+    "semantic_hash": ""
+  },
+  "anselmo/motor/palco.js": {
+    "mtime": 1798094144.8825917,
+    "seen": 1798095867.8458045,
+    "ast_hash": "859601e99fe65f3e0a5bbed16aa429a4",
+    "semantic_hash": ""
+  },
+  "anselmo/motor/render.cjs": {
+    "mtime": 1798089817.0057724,
+    "seen": 1798095867.8458054,
+    "ast_hash": "02cb055850b60198d808746cceef027d",
+    "semantic_hash": ""
+  },
+  "anselmo/motor/sitio.js": {
+    "mtime": 1798094393.7746117,
+    "seen": 1798095867.8458064,
+    "ast_hash": "967be768b50557c5ae22c19dc65cfec9",
+    "semantic_hash": ""
+  },
+  "anselmo/motor/voz.py": {
+    "mtime": 1798092011.6943007,
+    "seen": 1798095867.8458073,
+    "ast_hash": "93fb3e490c990e926784f4934fa5a602",
+    "semantic_hash": ""
+  },
+  "anselmo/package.json": {
+    "mtime": 1798089501.9326093,
+    "seen": 1798095867.8458087,
+    "ast_hash": "06e255f4cf573e48d8243567f7a781e5",
+    "semantic_hash": ""
+  },
+  "anselmo/LEIA.md": {
+    "mtime": 1798092042.1080124,
+    "seen": 1798095867.8468153,
+    "ast_hash": "728e21e3970b7d0f2173cf4e919271c1",
+    "semantic_hash": ""
+  },
+  "anselmo/episodios/01-quintal/post.md": {
+    "mtime": 1798092067.547368,
+    "seen": 1798095867.8468168,
+    "ast_hash": "6f5522527fcf3787ed00e02a18acd58f",
+    "semantic_hash": ""
+  },
+  "anselmo/episodios/01-quintal/roteiro.txt": {
+    "mtime": 1798092011.691539,
+    "seen": 1798095867.8468177,
+    "ast_hash": "b7c903811fa11e239b7fad43ed0097ac",
+    "semantic_hash": ""
+  },
+  "anselmo/episodios/02-quintal-maximo/post.md": {
+    "mtime": 1798094424.5500953,
+    "seen": 1798095867.846819,
+    "ast_hash": "f62908970e51916e1065bcd209e625f5",
+    "semantic_hash": ""
+  },
+  "anselmo/episodios/02-quintal-maximo/roteiro.txt": {
+    "mtime": 1798094023.1938734,
+    "seen": 1798095867.8468199,
+    "ast_hash": "f9269e698fb94add75cf8855a03970de",
+    "semantic_hash": ""
+  },
+  "anselmo/marca/index.html": {
+    "mtime": 1798092139.6739979,
+    "seen": 1798095867.8468213,
+    "ast_hash": "b712e49ad923bf40a59e843072ef7ea7",
+    "semantic_hash": ""
+  },
+  "anselmo/motor/index.html": {
+    "mtime": 1798089501.9326093,
+    "seen": 1798095867.8468225,
+    "ast_hash": "d819c33a7c833b0769f8366e85fe862b",
+    "semantic_hash": ""
+  },
+  "anselmo/episodios/01-quintal/capa.jpg": {
+    "mtime": 1798093319.1065662,
+    "seen": 1798095867.847029,
+    "ast_hash": "5704303db3341d81f98b3d6d4ba06d3d",
+    "semantic_hash": ""
+  },
+  "anselmo/episodios/02-quintal-maximo/capa.jpg": {
+    "mtime": 1798095845.4848297,
+    "seen": 1798095867.8470306,
+    "ast_hash": "c04806c64a6359d40917d5ee532c0efd",
+    "semantic_hash": ""
+  },
+  "anselmo/marca/capa-youtube.png": {
+    "mtime": 1798092141.8075466,
+    "seen": 1798095867.8470318,
+    "ast_hash": "533d3faa6bed4bff109e7b7abb443f56",
+    "semantic_hash": ""
+  },
+  "anselmo/marca/icone.png": {
+    "mtime": 1798092140.7315466,
+    "seen": 1798095867.8470328,
+    "ast_hash": "8b788c2c1c765da6911a164b8c4a2e31",
+    "semantic_hash": ""
+  },
+  "anselmo/episodios/01-quintal/fala.mp3": {
+    "mtime": 1798092031.77554,
+    "seen": 1798095867.8471112,
+    "ast_hash": "a1531aec20d0616fcde87df02312c60a",
+    "semantic_hash": ""
+  },
+  "anselmo/episodios/01-quintal/video.mp4": {
+    "mtime": 1798093319.0716166,
+    "seen": 1798095867.8471124,
+    "ast_hash": "d502b9ad3ff96e1b2ef794b7e7f23a92",
+    "semantic_hash": ""
+  },
+  "anselmo/episodios/02-quintal-maximo/fala.mp3": {
+    "mtime": 1798094043.334401,
+    "seen": 1798095867.8471136,
+    "ast_hash": "2bdefd7fddb81f55eff57f05adbf6f53",
+    "semantic_hash": ""
+  },
+  "anselmo/episodios/02-quintal-maximo/video.mp4": {
+    "mtime": 1798095845.4637668,
+    "seen": 1798095867.847115,
+    "ast_hash": "0a5a5e365c6c1edb8db1baf4f4fc2b4c",
+    "semantic_hash": ""
+  },
+  "anselmo/som/abelha.mp3": {
+    "mtime": 1798094024.4887335,
+    "seen": 1798095867.8471184,
+    "ast_hash": "052610b59f42e2deebaee00920b71137",
+    "semantic_hash": ""
+  },
+  "anselmo/som/alerta.mp3": {
+    "mtime": 1798094024.4553435,
+    "seen": 1798095867.8471196,
+    "ast_hash": "3d38845a2d1f48e76c6b16da8449d7a2",
+    "semantic_hash": ""
+  },
+  "anselmo/som/cabra.mp3": {
+    "mtime": 1798094024.4410121,
+    "seen": 1798095867.8471203,
+    "ast_hash": "c098ae3c753db84355747a9da798ad67",
+    "semantic_hash": ""
+  },
+  "anselmo/som/caixa.mp3": {
+    "mtime": 1798089398.019583,
+    "seen": 1798095867.8471215,
+    "ast_hash": "bcb635a2d32bde0237c2f70cc01ffa81",
+    "semantic_hash": ""
+  },
+  "anselmo/som/chuva.mp3": {
+    "mtime": 1798089398.7776942,
+    "seen": 1798095867.8471222,
+    "ast_hash": "7ea7034829715d6d4e0e77b698675767",
+    "semantic_hash": ""
+  },
+  "anselmo/som/galinha.mp3": {
+    "mtime": 1798089398.2913623,
+    "seen": 1798095867.8471231,
+    "ast_hash": "b64fb1ed9779419d0a3a575b27a43048",
+    "semantic_hash": ""
+  },
+  "anselmo/som/gota.mp3": {
+    "mtime": 1798089419.4016955,
+    "seen": 1798095867.8471243,
+    "ast_hash": "04cbec47e83012bf55532ccaf8ca423d",
+    "semantic_hash": ""
+  },
+  "anselmo/som/impacto.mp3": {
+    "mtime": 1798089397.9332042,
+    "seen": 1798095867.8471253,
+    "ast_hash": "e6bb92ee98b3647258d1eaa599ac89b3",
+    "semantic_hash": ""
+  },
+  "anselmo/som/musica.mp3": {
+    "mtime": 1798089405.9696949,
+    "seen": 1798095867.847126,
+    "ast_hash": "abc7a05962e9ce7ae71c10b7244c2180",
+    "semantic_hash": ""
+  },
+  "anselmo/som/pop.mp3": {
+    "mtime": 1798089397.911541,
+    "seen": 1798095867.847127,
+    "ast_hash": "83f28bbed81a1c337c006eb05a94f972",
+    "semantic_hash": ""
+  },
+  "anselmo/som/splash.mp3": {
+    "mtime": 1798094024.4716587,
+    "seen": 1798095867.847128,
+    "ast_hash": "711fa049c1b776b065cf5ff24fa4fcc5",
+    "semantic_hash": ""
+  },
+  "anselmo/som/whoosh.mp3": {
+    "mtime": 1798089398.052367,
+    "seen": 1798095867.8471286,
+    "ast_hash": "93b94a0a106b7cd362a53e998ff853fa",
     "semantic_hash": ""
   }
 }
