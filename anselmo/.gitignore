@@ -5,3 +5,6 @@ quadros/
 fala-bruta.mp3
 trilha.wav
 __pycache__/
+episodios/*/tomadas/
+trilha-*.wav
+fala-??.wav

@@ -21,3 +21,10 @@
 ## Dois finais em todo vídeo (a partir do 10)
 - **Instagram** (`video-instagram.mp4`): comentar a palavra, seguir a página, salvar e compartilhar.
 - **YouTube** (`video-youtube.mp4`): comentar a palavra, se inscrever e ativar o sininho.
+
+Como fazer: uma só fala com as duas chamadas no fim (primeiro Instagram, depois YouTube) e um só render.
+1. `python3 motor/tomadas.py <episodio> 4` grava e mede quatro tomadas; `... usa <k>` escolhe.
+2. A cena usa `motor/convite.js` para os botões e marca `t.seg` (chamada do Instagram) e `t.insc` (chamada do YouTube).
+3. `bash motor/finais.sh <episodio> <quadro da capa>` monta os dois vídeos. Modelo: `episodios/10-largar-a-cidade`.
+
+`motor/sitiozao.js` é o sítio completo num lugar só (casa, estrada, portão, horta, pomar, galinheiro, mata em volta).

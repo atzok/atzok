@@ -8376,9 +8376,9 @@
     "semantic_hash": ""
   },
   "docs/superpowers/specs/2026-12-24-seu-anselmo-antena-design.md": {
-    "mtime": 1798099413.083843,
-    "seen": 1798099419.779258,
-    "ast_hash": "f56e35b721006c3fb36c547936419bdd",
+    "mtime": 1798100586.4798315,
+    "seen": 1798100593.9637542,
+    "ast_hash": "a63d0cda8de61e3ab6e1dbce4a18e4cc",
     "semantic_hash": ""
   },
   "anselmo/referencia/visual-aprovado.jpg": {
@@ -8490,9 +8490,9 @@
     "semantic_hash": ""
   },
   "anselmo/motor/mixar.py": {
-    "mtime": 1798094144.8836658,
-    "seen": 1798095867.8458025,
-    "ast_hash": "e065566dadce3d054da0ab06e6541c08",
+    "mtime": 1798100398.0871043,
+    "seen": 1798100593.9626515,
+    "ast_hash": "48531d9fd1298860a816213d1c8ebfbd",
     "semantic_hash": ""
   },
   "anselmo/motor/objetos.js": {
@@ -8532,9 +8532,9 @@
     "semantic_hash": ""
   },
   "anselmo/LEIA.md": {
-    "mtime": 1798099413.0878005,
-    "seen": 1798099419.7792258,
-    "ast_hash": "e6b5382b0f83ac6b5a9d74d67fb5219b",
+    "mtime": 1798100586.4415102,
+    "seen": 1798100593.963687,
+    "ast_hash": "0a46099fa82d06c8cc1b17803011a80e",
     "semantic_hash": ""
   },
   "anselmo/episodios/01-quintal/post.md": {
@@ -8982,27 +8982,27 @@
     "semantic_hash": ""
   },
   "anselmo/episodios/10-largar-a-cidade/cena.js": {
-    "mtime": 1798099365.2625618,
-    "seen": 1798099419.7784073,
-    "ast_hash": "561b8ae4cec547d44b7c5960dca7827e",
+    "mtime": 1798100545.0835116,
+    "seen": 1798100593.962625,
+    "ast_hash": "79e9e91079f8a5489eb906b8213ab52e",
     "semantic_hash": ""
   },
   "anselmo/episodios/10-largar-a-cidade/palavras.json": {
-    "mtime": 1798098566.003332,
-    "seen": 1798099419.7784083,
-    "ast_hash": "94624c235ad060195b3b079af656f687",
+    "mtime": 1798100080.477798,
+    "seen": 1798100593.9626276,
+    "ast_hash": "e281f949a8fec5497a12da37ddd3723d",
     "semantic_hash": ""
   },
   "anselmo/episodios/10-largar-a-cidade/som.py": {
-    "mtime": 1798099317.9827962,
-    "seen": 1798099419.778409,
-    "ast_hash": "744acc52b742e632698b3674a2f2a9cf",
+    "mtime": 1798100545.0802915,
+    "seen": 1798100593.9626288,
+    "ast_hash": "7b3ac17ef8d966dcce8162a1e95ae4a6",
     "semantic_hash": ""
   },
   "anselmo/episodios/10-largar-a-cidade/tempos.json": {
-    "mtime": 1798099402.8039782,
-    "seen": 1798099419.7784097,
-    "ast_hash": "1dc54e1e4a91668dc1a64e0d42f4347f",
+    "mtime": 1798100528.4520452,
+    "seen": 1798100593.9626298,
+    "ast_hash": "32dc36ea9944006ec6baa74d8b8e8493",
     "semantic_hash": ""
   },
   "anselmo/motor/agua.js": {
@@ -9072,15 +9072,15 @@
     "semantic_hash": ""
   },
   "anselmo/episodios/10-largar-a-cidade/post.md": {
-    "mtime": 1798099401.3887703,
-    "seen": 1798099419.7792442,
-    "ast_hash": "756069d79adaf4f87c4307dfcdd289f7",
+    "mtime": 1798100579.4901419,
+    "seen": 1798100593.963737,
+    "ast_hash": "9b532af595863f07a2b066eccaf9f62d",
     "semantic_hash": ""
   },
   "anselmo/episodios/10-largar-a-cidade/roteiro.txt": {
-    "mtime": 1798098545.8289137,
-    "seen": 1798099419.7792451,
-    "ast_hash": "ba7f2788ec316b28bd72059bba77dd7d",
+    "mtime": 1798100010.4827979,
+    "seen": 1798100593.9637387,
+    "ast_hash": "d2635eaa414f1bfb718fd7b2eca57205",
     "semantic_hash": ""
   },
   "anselmo/episodios/04-barraca/capa.jpg": {
@@ -9150,9 +9150,9 @@
     "semantic_hash": ""
   },
   "anselmo/episodios/10-largar-a-cidade/fala.mp3": {
-    "mtime": 1798098565.9959285,
-    "seen": 1798099419.7795358,
-    "ast_hash": "ba498c1da906207ae37c61adf26ee3bf",
+    "mtime": 1798100080.4756072,
+    "seen": 1798100593.964062,
+    "ast_hash": "172e326cc1acb585333392ccd94d24f3",
     "semantic_hash": ""
   },
   "anselmo/som/chiado.mp3": {
@@ -9177,6 +9177,54 @@
     "mtime": 1798098546.8279274,
     "seen": 1798099419.7795506,
     "ast_hash": "cbc1765405c7d84232eea8e871386d03",
+    "semantic_hash": ""
+  },
+  "anselmo/motor/convite.js": {
+    "mtime": 1798100206.536026,
+    "seen": 1798100593.9626412,
+    "ast_hash": "108458a8a5762812cb6607cdb5f1fc04",
+    "semantic_hash": ""
+  },
+  "anselmo/motor/finais.sh": {
+    "mtime": 1798100527.8362586,
+    "seen": 1798100593.9626455,
+    "ast_hash": "ec76f80e6533bcbcba1b5c8ed6b1f9b9",
+    "semantic_hash": ""
+  },
+  "anselmo/motor/sitiozao.js": {
+    "mtime": 1798100488.385248,
+    "seen": 1798100593.9626613,
+    "ast_hash": "2f32b49b6cc42e736b4ea2e879dfeb26",
+    "semantic_hash": ""
+  },
+  "anselmo/motor/tomadas.py": {
+    "mtime": 1798100080.3796287,
+    "seen": 1798100593.9626648,
+    "ast_hash": "7cad31902d92ef5efdbd3fdbef50c27b",
+    "semantic_hash": ""
+  },
+  "anselmo/episodios/08-casa-de-terra/capa.jpg": {
+    "mtime": 1798099576.317722,
+    "seen": 1798100593.9639509,
+    "ast_hash": "b0b0a80788793d0d9b2dff2692c7956c",
+    "semantic_hash": ""
+  },
+  "anselmo/episodios/09-fogueira/capa.jpg": {
+    "mtime": 1798099868.933817,
+    "seen": 1798100593.9639523,
+    "ast_hash": "9a2b5e3ec90e158235829c11a3afbd3c",
+    "semantic_hash": ""
+  },
+  "anselmo/episodios/08-casa-de-terra/video.mp4": {
+    "mtime": 1798099576.2959886,
+    "seen": 1798100593.9640527,
+    "ast_hash": "7bc5731a69805ee5af8f18225f34572c",
+    "semantic_hash": ""
+  },
+  "anselmo/episodios/09-fogueira/video.mp4": {
+    "mtime": 1798099911.2880085,
+    "seen": 1798100593.9640603,
+    "ast_hash": "f5bd17bcb27af55e9fcd768334896673",
     "semantic_hash": ""
   }
 }

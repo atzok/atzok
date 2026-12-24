@@ -93,3 +93,8 @@ Vale para caixa acoplada com obturador de borracha; na de torre com botão, a pe
 
 ## Fica para quem constrói
 Estrutura dos arquivos, formato do roteiro marcado, ajustes de luz, aceleração do render e correção dos defeitos do teste (braço atravessando o corpo ao virar, filetes de água simples).
+
+## Qualidade e chamadas (a partir do vídeo 10)
+- A régua é o vídeo 2: lugar único e cheio, câmera variada, Anselmo participando, frases que se ligam. Detalhes no `anselmo/LEIA.md`.
+- Vídeos 1 a 9 ficam como estão.
+- Cada vídeo sai em duas versões. Instagram: comentar, seguir, salvar, compartilhar. YouTube: comentar, se inscrever, sininho.

@@ -1,0 +1,16 @@
+// Convite do final, em HTML por cima da cena. ig(x): seguir, salvar, compartilhar. yt(x): inscrever-se e sininho. Tempos em segundos.
+import {pop,ss,lim} from './base.js';
+const S=(d,c='#fff',e='')=>`<svg viewBox="0 0 24 24" width="92" height="92" fill="none" stroke="${c}" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" ${e}>${d}</svg>`;
+const I={com:'<path d="M20.5 11.5a8.5 8.5 0 1 0-3.6 6.9L21 20l-1.3-4a8.4 8.4 0 0 0 .8-4.5z"/>',env:'<path d="M21 3 10.5 13.5M21 3l-6.5 18-4-7.5L3 9.500z"/>',sal:'<path d="M6 3h12v18l-6-5-6 5z"/>',sino:'<path d="M6 9.500a6 6 0 0 1 12 0c0 6 2.500 7.500 2.500 7.500h-17S6 15.500 6 9.500zM10 20.500a2.200 2.200 0 0 0 4 0"/>'};
+const el=(css,html='')=>{const e=document.body.appendChild(document.createElement('div'));e.style.cssText='position:absolute;left:540px;white-space:nowrap;display:none;z-index:9;'+css;e.innerHTML=html;return e};
+const fonte=()=>getComputedStyle(document.getElementById('tit')).fontFamily;
+const bt=(y)=>el(`top:${y}px;font-family:${fonte()};font-size:84px;color:#fff;border-radius:34px;padding:26px 62px;box-shadow:0 12px 0 #0004;border:7px solid #fff;`);
+const mao=()=>el('top:0;font-size:0',`<svg width="120" height="120" viewBox="0 0 24 24" fill="#fff" stroke="#1a1a1a" stroke-width="1.3" stroke-linejoin="round"><path d="M9 11V4.500a1.700 1.700 0 0 1 3.400 0V10l5.600 1.200c1.300.3 2 1.300 1.800 2.600l-.8 4.700A3 3 0 0 1 16 21h-4.200a3 3 0 0 1-2.300-1.100L5 14.500c-.7-.9-.5-2 .3-2.500.8-.5 1.700-.3 2.300.4z"/></svg>`);
+const poe=(e,s,x=540,r=0)=>{e.style.display=s>.01?'':'none';e.style.left=x+'px';e.style.transform=`translate(-50%,-50%) scale(${s}) rotate(${r}deg)`};
+export function convite(t){const b=bt(330),m=mao(),ic=[['com','Comenta'],['sal','Salva'],['env','Manda']].map(([k,n],i)=>{const e=el(`top:560px;text-align:center;font-family:${fonte()};font-size:40px;color:#fff;background:#1c1c22ee;border-radius:34px;padding:22px 30px 16px;width:190px;box-shadow:0 10px 0 #0004`,S(I[k])+`<br>${n}`);e.k=k;e.n=n;return e}),si=el('top:560px;background:#1c1c22ee;border-radius:50%;padding:38px;font-size:0;box-shadow:0 10px 0 #0004',S(I.sino,'#ffc93c','style="width:130px;height:130px;transform-origin:50% 10%"'));
+ const aperta=(x,a)=>1-.12*Math.max(0,1-Math.abs(x-a)/.12);
+ return (x,modo)=>{const ig=modo==='ig'&&x>=t.seg-.1,yt=modo==='yt'&&x>=t.insc-.1,a=ig?t.seg:t.insc,c=a+.75;[b,m,si,...ic].forEach(e=>e.style.display='none');if(!ig&&!yt)return;
+  const ok=x>=c;b.textContent=ig?(ok?'SEGUINDO ✓':'SEGUIR'):(ok?'INSCRITO ✓':'INSCREVER-SE');b.style.background=ok?'#4a4f57':ig?'#1877f2':'#e0202a';poe(b,pop(a-.1,x,.3)*aperta(x,c));
+  const some=x>c+.35?1-lim((x-c-.35)/.2):1;m.style.top=330+80+120*(1-ss(a+.15,c-.08,x))+'px';poe(m,(x>a+.1?1:0)*some*aperta(x,c),540+150+120*(1-ss(a+.15,c-.08,x)));
+  if(ig)ic.forEach((e,i)=>{const q=[t.seg+.25,t.salva,t.manda][i],on=x>=q&&i;e.style.background=on?'#ffc93cf5':'#1c1c22ee';e.style.color=on?'#1c1c22':'#fff';e.firstChild.setAttribute('stroke',on?'#1c1c22':'#fff');if(e.k==='sal')e.firstChild.setAttribute('fill',on?'#1c1c22':'none');poe(e,pop(t.seg+.15+i*.1,x,.3)*(1+.16*Math.max(0,1-Math.abs(x-q-.12)/.2)*(i?1:0)),270+i*270)});
+  if(yt){const s=x-t.sino;poe(si,pop(t.sino-.25,x,.3),540,s>0?22*Math.sin(s*22)*Math.exp(-s*1.3):0)}}}
