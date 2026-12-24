@@ -11,7 +11,7 @@
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `e2fa4c56`
+- Built from commit: `19ded643`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
@@ -700,10 +700,10 @@
   docs/superpowers/plans/2026-12-10-fabrica-shorts.md → canal/fabrica/timeline.mjs
 - `Custom effects` --references--> `resolve()`  [INFERRED]
   .agents/skills/remotion-best-practices/remotion-markup/effects.md → .claude/skills/ui-ux-pro-max/scripts/tests/test_skill_script_paths.py
-- `Task 4: Voices (ElevenLabs) and audio track` --references--> `sintetizar()`  [INFERRED]
-  docs/superpowers/plans/2026-12-10-fabrica-shorts.md → canal/fabrica/voz.mjs
-- `Task 1: Character module with mouth control` --references--> `dog()`  [INFERRED]
-  docs/superpowers/plans/2026-12-10-fabrica-shorts.md → canal/personagens/personagens.js
+- `Available effects` --references--> `outline()`  [INFERRED]
+  .agents/skills/remotion-best-practices/remotion-markup/effects.md → site/assets/diagrams/diagram.js
+- `Available effects` --references--> `outline()`  [INFERRED]
+  .agents/skills/remotion-best-practices/remotion-markup/REFERENCE.md → site/assets/diagrams/diagram.js
 
 ## Import Cycles
 - None detected.
@@ -3152,16 +3152,16 @@ Nodes (4): Comentário fixado (nos dois), Instagram (`video-instagram.mp4`), Pos
 ## Suggested Questions
 _Questions this graph is uniquely positioned to answer:_
 
-- **Why does `outline()` connect `diagram.js` to `test_skill_script_paths.py`, `.render`, `Color correction`, `Color correction`, `contrast`?**
-  _High betweenness centrality (0.071) - this node is a cross-community bridge._
+- **Why does `contrast()` connect `contrast` to `sloplint-render.mjs`, `test_skill_script_paths.py`, `Color correction`, `Color correction`?**
+  _High betweenness centrality (0.082) - this node is a cross-community bridge._
 - **Should `ref_node_fs` be split into smaller, more focused modules?**
   _Cohesion score 0.03531003937007874 - nodes in this community are weakly interconnected._
-- **Why does `contrast()` connect `contrast` to `sloplint-render.mjs`, `test_skill_script_paths.py`, `Color correction`, `Color correction`?**
-  _High betweenness centrality (0.069) - this node is a cross-community bridge._
+- **Why does `outline()` connect `diagram.js` to `test_skill_script_paths.py`, `.render`, `Color correction`, `Color correction`, `contrast`?**
+  _High betweenness centrality (0.080) - this node is a cross-community bridge._
 - **Should `preview.py` be split into smaller, more focused modules?**
   _Cohesion score 0.04596273291925466 - nodes in this community are weakly interconnected._
 - **Why does `h()` connect `diagram.js` to `Diagram`, `.render`, `01-quintal/cena.js`?**
-  _High betweenness centrality (0.059) - this node is a cross-community bridge._
+  _High betweenness centrality (0.070) - this node is a cross-community bridge._
 - **Should `DesignSystemGenerator` be split into smaller, more focused modules?**
   _Cohesion score 0.048530416951469584 - nodes in this community are weakly interconnected._
 - **Should `sloplint.mjs` be split into smaller, more focused modules?**

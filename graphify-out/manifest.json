@@ -8982,9 +8982,9 @@
     "semantic_hash": ""
   },
   "anselmo/episodios/10-largar-a-cidade/cena.js": {
-    "mtime": 1798100545.0835116,
-    "seen": 1798100593.962625,
-    "ast_hash": "79e9e91079f8a5489eb906b8213ab52e",
+    "mtime": 1798101323.5788715,
+    "seen": 1798101521.3355775,
+    "ast_hash": "795e12da974a21be5d42cf711faefcbd",
     "semantic_hash": ""
   },
   "anselmo/episodios/10-largar-a-cidade/palavras.json": {
@@ -9000,8 +9000,8 @@
     "semantic_hash": ""
   },
   "anselmo/episodios/10-largar-a-cidade/tempos.json": {
-    "mtime": 1798100528.4520452,
-    "seen": 1798100593.9626298,
+    "mtime": 1798101324.1240926,
+    "seen": 1798101521.3355832,
     "ast_hash": "32dc36ea9944006ec6baa74d8b8e8493",
     "semantic_hash": ""
   },
@@ -9225,6 +9225,24 @@
     "mtime": 1798099911.2880085,
     "seen": 1798100593.9640603,
     "ast_hash": "f5bd17bcb27af55e9fcd768334896673",
+    "semantic_hash": ""
+  },
+  "anselmo/episodios/10-largar-a-cidade/capa.jpg": {
+    "mtime": 1798101516.474456,
+    "seen": 1798101521.3368099,
+    "ast_hash": "c9bec97376696d43b36ab4ac4a3e31be",
+    "semantic_hash": ""
+  },
+  "anselmo/episodios/10-largar-a-cidade/video-instagram.mp4": {
+    "mtime": 1798101437.8000994,
+    "seen": 1798101521.3369133,
+    "ast_hash": "2acb40736b892fe4f552ee470269e53e",
+    "semantic_hash": ""
+  },
+  "anselmo/episodios/10-largar-a-cidade/video-youtube.mp4": {
+    "mtime": 1798101508.3641036,
+    "seen": 1798101521.3369145,
+    "ast_hash": "30cb52d7eeb23dead57908fbbb7a88b8",
     "semantic_hash": ""
   }
 }
