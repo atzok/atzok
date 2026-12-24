@@ -98,3 +98,6 @@ Estrutura dos arquivos, formato do roteiro marcado, ajustes de luz, aceleração
 - A régua é o vídeo 2: lugar único e cheio, câmera variada, Anselmo participando, frases que se ligam. Detalhes no `anselmo/LEIA.md`.
 - Vídeos 1 a 9 ficam como estão.
 - Cada vídeo sai em duas versões. Instagram: comentar, seguir, salvar, compartilhar. YouTube: comentar, se inscrever, sininho.
+
+## Série da cidade (vídeos 11 a 15)
+Enchente, calor, rio fedido, trânsito, árvore que cai e luz que acaba. Cada um mostra o problema, explica por que acontece e termina com o conserto. Fontes no `post.md` de cada episódio.

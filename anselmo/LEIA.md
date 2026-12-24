@@ -28,3 +28,10 @@ Como fazer: uma só fala com as duas chamadas no fim (primeiro Instagram, depois
 3. `bash motor/finais.sh <episodio> <quadro da capa>` monta os dois vídeos. Modelo: `episodios/10-largar-a-cidade`.
 
 `motor/sitiozao.js` é o sítio completo num lugar só (casa, estrada, portão, horta, pomar, galinheiro, mata em volta).
+
+## Episódios da cidade (11 a 15)
+- Cenários: `bairro.js` (11 enchente), `quadra.js` (12 calor), `rio.js` (13 rio), `avenida.js` (14 trânsito), `calcada.js` (15 árvore e luz). `gente.js` cria pessoas variadas (`pessoa(i, bravo)`).
+- `python3 motor/respira.py <episodio> 5.0`: alarga as pausas de fim de frase até o ritmo alvo, sem mexer na voz. Imprime o `SEG` e o `CORTE` da cena.
+- `som.py` só lista os efeitos em `ev(g,t)`; `motor/doisfinais.py` monta as duas trilhas.
+- `bash motor/folhap.sh <episodio> <saida.jpg> <segundos…>`: prévia em paralelo (menos de um minuto).
+- Conferir sempre o corte da versão YouTube quadro a quadro: nenhum botão do Instagram pode aparecer antes do "INSCREVER-SE".
