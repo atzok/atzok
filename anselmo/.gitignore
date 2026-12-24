@@ -1,0 +1,7 @@
+node_modules/
+package-lock.json
+quadros/
+*.previa.jpg
+fala-bruta.mp3
+trilha.wav
+__pycache__/
