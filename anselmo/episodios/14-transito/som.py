@@ -1,0 +1,8 @@
+import os,sys;P=os.path.dirname(os.path.abspath(__file__));sys.path.insert(0,P+'/../../motor');from doisfinais import dois
+def ev(g,t):
+  t['zero']=0
+  return [g('motor','zero',.3),g('buzina','zero',.6,.2),g('pop','zero',.5,.25),g('buzina','povo',.55,.6),g('impacto','pois',.4,.1),g('buzina','traz',.4,.2)]+[g('pop','traz',.4,.1+i*.14) for i in range(5)]+[g('pop','cinto',.55,.8),g('magica','com',.5,.5),g('pop','come',.45,.15),g('pop','come',.45,.45),g('pop','come',.45,.75),g('pop','igual',.45,.1),g('soca','abri',.55,.2),g('soca','abri',.5,.6),g('vento','vazia',.6),g('galinha','vazia',.5,.3)]+[g('pop','pensou',.5,.15+i*.16) for i in range(4)]+[
+  g('motor','agora',.25),g('motor','bus',.35),g('pop','bus',.5,.8),g('pop','bus',.5,1.02),g('pop','bus',.5,1.24),g('pop','pe',.5,.4),g('pop','pe',.5,.62),g('pop','pe',.5,.84),g('buzina','travou',.7,.15),g('impacto','travou',.5,.2),g('motor','travou',.3),g('buzina','rep',.2),g('pop','qua',.45,.1),g('pop','qua',.45,.3)]+[g('pop','cada',.38,.15+i*.1) for i in range(7)]+[g('buzina','cada',.4,.9),g('pop','mesm',.45,.1),g('impacto','cabe',.5,.1),g('magica','cabe',.5,.2),
+  g('buzina','outro',.18),g('soca','est',.5,.4),g('whoosh','est',.35,.7),g('pop','casa',.4,.1),g('pop','serv',.4,.1),g('buzina','pao',.45,.3),g('motor','pao',.25),g('magica','cons',.5,.9),g('motor','fxb',.3),g('pop','fxb',.5,.15),g('passaros','calc',.45),g('pop','calc',.45,.15),g('passaros','cic',.35),g('pop','cic',.45,.15),g('pop','pad',.45,.1),g('pop','esc',.45),g('pop','serv2',.45),
+  g('motor','preso',.3),g('buzina','preso',.3,.4),g('buzina','voce',.6,.6),g('impacto','voce',.5,.35),g('pop','cmt',.5,.1),g('passaros','cmt',.35)]
+dois(P,ev)
