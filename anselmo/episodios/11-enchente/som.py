@@ -1,0 +1,7 @@
+import os,sys;P=os.path.dirname(os.path.abspath(__file__));sys.path.insert(0,P+'/../../motor');from doisfinais import dois
+def ev(g,t):
+  return [g('chuva','virou',.5,-1.9),g('trovao','virou',.5,-1.7),g('splash','virou',.45),g('chuva','xinga',.35),g('trovao','brava',.35,.3),g('chuva','brava',.3),g('impacto','chao',.45),g('chuva','mato',.35),g('passaros','mato',.35),g('gota','desce',.8,.5),g('gota','desce',.8,1.3),g('gota','desce',.7,2.1),g('splash','sobra',.3,.4),
+  g('impacto','cid',.4,1.0),g('impacto','cid',.45,1.35),g('impacto','cid',.5,1.75),g('gota','asf',.8,.4),g('gota','tel',.8,.4),g('gota','qui',.8,.5),g('chuva','corre',.5),g('splash','corre',.45,.4),g('splash','mesmo',.45,.2),g('chuva','esse',.25),g('pop','rio',.5),g('splash','cano',.4,.3),g('splash','cima',.6),
+  g('passaros','antes',.4),g('splash','antes',.3,.8),g('pop','sala',.5,.1),g('pop','rua',.5,-.1),g('pop','loja',.5,-.1),g('pop','gar',.5,-.1),g('splash','inv',.45,.1),g('chuva','volt',.45),g('trovao','volt',.5,.1),g('pop','lixo',.45,.1),g('pop','lixo',.45,.3),g('pop','lixo',.45,.5),g('alerta','piora',.25),g('chiado','limpo',.3,.3),g('splash','limpo',.35,1.5),
+  g('soca','dev',.6,.35),g('impacto','dev',.5,.6),g('soca','dev',.5,1.2),g('gota','jar',.8,.7),g('splash','jar',.3,1.2),g('impacto','sem',.4),g('pop','sem',.5,.8),g('pop','arv',.5,.05),g('pop','arv',.5,.2),g('pop','arv',.5,.4),g('splash','par',.35,.9),g('pop','sofa',.5,.2),g('passaros','desc',.45),g('trovao','ela',.55,.15),g('pop','cmt',.5,.1)]
+dois(P,ev)
