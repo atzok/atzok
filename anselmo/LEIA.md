@@ -8,3 +8,16 @@
 - Voz: Ätzøk na ElevenLabs (`uryfaA1hk373NdUgXjsg`), modelo `eleven_v3`, fala natural, sem acelerar nem cortar pausas: `python3 motor/voz.py <episodio>`. Texto em mineiro leve (ocê, trem, sô, bão).
 - Cenários novos: `tempo.js` (campo, chuva, sol, lua, noite), `agua.js` (captação de chuva), `terra.js` (casa de terra), `fogo.js` (fogo, fumaça, corte do chão), `roca.js` (carro, trator, vizinho, galinheiro).
 - Cenários prontos: `cidade.js` (prédio e varandas), `camping.js` (barraca em camadas), `corte.js` (casa cortada ao meio), `morro.js` (terreno em rampa, casa em pilares), `sitio.js` (bichos e plantas).
+
+## Padrão de qualidade (o vídeo 2 é a régua)
+- **Um lugar só, coeso:** o cenário inteiro existe do começo ao fim e a câmera passeia nele. Nada de objeto solto num gramado vazio.
+- **Quadro cheio:** sempre algo perto da câmera, algo no meio e algo no fundo. Chão vazio ocupa no máximo um terço do quadro.
+- **Câmera variada:** perto, de cima, baixa, de lado. Nunca três planos seguidos de frente.
+- **Anselmo grande e fazendo alguma coisa:** pega, planta, aponta, anda. Mão na cintura só de vez em quando.
+- **Fala:** frases que se ligam, ritmo dos vídeos 1 e 2 (perto de 2,6 a 2,8 palavras por segundo). Gravar mais de uma tomada e escolher.
+- **Som:** cada ação importante tem o seu som. Volume perto de -14 LUFS e pico abaixo de -1 dB.
+- **Sem pressa:** um vídeo por vez, folha de conferência comparada com a do vídeo 2 antes de renderizar.
+
+## Dois finais em todo vídeo (a partir do 10)
+- **Instagram** (`video-instagram.mp4`): comentar a palavra, seguir a página, salvar e compartilhar.
+- **YouTube** (`video-youtube.mp4`): comentar a palavra, se inscrever e ativar o sininho.
