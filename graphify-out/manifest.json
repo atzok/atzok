@@ -8376,9 +8376,9 @@
     "semantic_hash": ""
   },
   "docs/superpowers/specs/2026-12-24-seu-anselmo-antena-design.md": {
-    "mtime": 1798097389.1124797,
-    "seen": 1798097397.643423,
-    "ast_hash": "30ebc27d348dcb0fe0cf66381e9c8235",
+    "mtime": 1798099413.083843,
+    "seen": 1798099419.779258,
+    "ast_hash": "f56e35b721006c3fb36c547936419bdd",
     "semantic_hash": ""
   },
   "anselmo/referencia/visual-aprovado.jpg": {
@@ -8532,9 +8532,9 @@
     "semantic_hash": ""
   },
   "anselmo/LEIA.md": {
-    "mtime": 1798097389.1118224,
-    "seen": 1798097397.6433907,
-    "ast_hash": "527ec4ecfbc692ff45a7424f0733c11e",
+    "mtime": 1798099413.0878005,
+    "seen": 1798099419.7792258,
+    "ast_hash": "e6b5382b0f83ac6b5a9d74d67fb5219b",
     "semantic_hash": ""
   },
   "anselmo/episodios/01-quintal/post.md": {
@@ -8742,9 +8742,9 @@
     "semantic_hash": ""
   },
   "anselmo/episodios/05-casa-quente/cena.js": {
-    "mtime": 1798097067.3718324,
-    "seen": 1798097397.6423008,
-    "ast_hash": "82a06fe2ccf242087d645370a4bd09f7",
+    "mtime": 1798097955.8028977,
+    "seen": 1798099419.7783587,
+    "ast_hash": "6f8e39e3c17197edd101657f6351540b",
     "semantic_hash": ""
   },
   "anselmo/episodios/05-casa-quente/palavras.json": {
@@ -8907,6 +8907,276 @@
     "mtime": 1798096715.1238186,
     "seen": 1798097397.6438668,
     "ast_hash": "de1bd795eb3ded12fc0ad734d2856af8",
+    "semantic_hash": ""
+  },
+  "anselmo/episodios/07-agua-da-chuva/cena.js": {
+    "mtime": 1798098855.341808,
+    "seen": 1798099419.7783952,
+    "ast_hash": "347bce57b86744e81e36c37c4df491e5",
+    "semantic_hash": ""
+  },
+  "anselmo/episodios/07-agua-da-chuva/palavras.json": {
+    "mtime": 1798098566.4892013,
+    "seen": 1798099419.7783968,
+    "ast_hash": "0c465ba721e2c2439cfcdaaee10f80e1",
+    "semantic_hash": ""
+  },
+  "anselmo/episodios/07-agua-da-chuva/som.py": {
+    "mtime": 1798098705.2284796,
+    "seen": 1798099419.778398,
+    "ast_hash": "3410c0bcffddfce4ef8dc9a1d7845d63",
+    "semantic_hash": ""
+  },
+  "anselmo/episodios/07-agua-da-chuva/tempos.json": {
+    "mtime": 1798098735.5479386,
+    "seen": 1798099419.778399,
+    "ast_hash": "41fd7d92c884a4546b2f2bd6f21d2881",
+    "semantic_hash": ""
+  },
+  "anselmo/episodios/08-casa-de-terra/cena.js": {
+    "mtime": 1798098933.9538028,
+    "seen": 1798099419.7784,
+    "ast_hash": "236c15b120ccb23f966f39d629752dbd",
+    "semantic_hash": ""
+  },
+  "anselmo/episodios/08-casa-de-terra/palavras.json": {
+    "mtime": 1798098561.1919284,
+    "seen": 1798099419.7784011,
+    "ast_hash": "aa57475d7df4670e8ac1397d2eab6f18",
+    "semantic_hash": ""
+  },
+  "anselmo/episodios/08-casa-de-terra/som.py": {
+    "mtime": 1798098855.472871,
+    "seen": 1798099419.778402,
+    "ast_hash": "6ed0109f2a514ee047408472717f0a41",
+    "semantic_hash": ""
+  },
+  "anselmo/episodios/08-casa-de-terra/tempos.json": {
+    "mtime": 1798098934.9639504,
+    "seen": 1798099419.7784028,
+    "ast_hash": "e1609204d358f1f273993e8c38070151",
+    "semantic_hash": ""
+  },
+  "anselmo/episodios/09-fogueira/cena.js": {
+    "mtime": 1798099146.3967166,
+    "seen": 1798099419.7784038,
+    "ast_hash": "f0c72b82a682c6cf8f102787887d8ce1",
+    "semantic_hash": ""
+  },
+  "anselmo/episodios/09-fogueira/palavras.json": {
+    "mtime": 1798098567.3996894,
+    "seen": 1798099419.7784052,
+    "ast_hash": "27d1415e0eb1d00cf5bc2ad3e1379017",
+    "semantic_hash": ""
+  },
+  "anselmo/episodios/09-fogueira/som.py": {
+    "mtime": 1798099096.0847268,
+    "seen": 1798099419.7784061,
+    "ast_hash": "4b223987f65a76e1731cc4d98419940c",
+    "semantic_hash": ""
+  },
+  "anselmo/episodios/09-fogueira/tempos.json": {
+    "mtime": 1798099147.1039631,
+    "seen": 1798099419.7784069,
+    "ast_hash": "2c70f2ff8940d80fc8800c69053f65a2",
+    "semantic_hash": ""
+  },
+  "anselmo/episodios/10-largar-a-cidade/cena.js": {
+    "mtime": 1798099365.2625618,
+    "seen": 1798099419.7784073,
+    "ast_hash": "561b8ae4cec547d44b7c5960dca7827e",
+    "semantic_hash": ""
+  },
+  "anselmo/episodios/10-largar-a-cidade/palavras.json": {
+    "mtime": 1798098566.003332,
+    "seen": 1798099419.7784083,
+    "ast_hash": "94624c235ad060195b3b079af656f687",
+    "semantic_hash": ""
+  },
+  "anselmo/episodios/10-largar-a-cidade/som.py": {
+    "mtime": 1798099317.9827962,
+    "seen": 1798099419.778409,
+    "ast_hash": "744acc52b742e632698b3674a2f2a9cf",
+    "semantic_hash": ""
+  },
+  "anselmo/episodios/10-largar-a-cidade/tempos.json": {
+    "mtime": 1798099402.8039782,
+    "seen": 1798099419.7784097,
+    "ast_hash": "1dc54e1e4a91668dc1a64e0d42f4347f",
+    "semantic_hash": ""
+  },
+  "anselmo/motor/agua.js": {
+    "mtime": 1798098705.2203605,
+    "seen": 1798099419.7784123,
+    "ast_hash": "0a3e0962e45e59833e773ca6654aba29",
+    "semantic_hash": ""
+  },
+  "anselmo/motor/fogo.js": {
+    "mtime": 1798099146.3951123,
+    "seen": 1798099419.7784207,
+    "ast_hash": "935745a83bd229055948bb680ab1f5d3",
+    "semantic_hash": ""
+  },
+  "anselmo/motor/roca.js": {
+    "mtime": 1798099401.3598053,
+    "seen": 1798099419.7784274,
+    "ast_hash": "0e80ad60f03f434988d48eb40db4d26a",
+    "semantic_hash": ""
+  },
+  "anselmo/motor/tempo.js": {
+    "mtime": 1798098705.2188368,
+    "seen": 1798099419.7784295,
+    "ast_hash": "ba79a2f4bd8a103006fb9753aa3597b7",
+    "semantic_hash": ""
+  },
+  "anselmo/motor/terra.js": {
+    "mtime": 1798098933.9531684,
+    "seen": 1798099419.7784302,
+    "ast_hash": "52e2429df5d8e524f65cb79298e9c172",
+    "semantic_hash": ""
+  },
+  "anselmo/episodios/07-agua-da-chuva/post.md": {
+    "mtime": 1798099401.3679783,
+    "seen": 1798099419.7792394,
+    "ast_hash": "0e3b0e941c8099d03d7426b7b310181d",
+    "semantic_hash": ""
+  },
+  "anselmo/episodios/07-agua-da-chuva/roteiro.txt": {
+    "mtime": 1798098545.823375,
+    "seen": 1798099419.7792404,
+    "ast_hash": "fec7ed652b20eb30e002bab7ab4422ed",
+    "semantic_hash": ""
+  },
+  "anselmo/episodios/08-casa-de-terra/post.md": {
+    "mtime": 1798099401.3767686,
+    "seen": 1798099419.7792413,
+    "ast_hash": "4e39c01968a616ea73db405eac5e8003",
+    "semantic_hash": ""
+  },
+  "anselmo/episodios/08-casa-de-terra/roteiro.txt": {
+    "mtime": 1798098545.8259058,
+    "seen": 1798099419.7792423,
+    "ast_hash": "a43f1eaf7d9ff88f612e1e7a06396f7e",
+    "semantic_hash": ""
+  },
+  "anselmo/episodios/09-fogueira/post.md": {
+    "mtime": 1798099401.3847342,
+    "seen": 1798099419.7792428,
+    "ast_hash": "6ff37c768436fd744f0d02806266f2a5",
+    "semantic_hash": ""
+  },
+  "anselmo/episodios/09-fogueira/roteiro.txt": {
+    "mtime": 1798098545.8274958,
+    "seen": 1798099419.7792437,
+    "ast_hash": "5910ffaaa0738c1fa53f2f72f3a797de",
+    "semantic_hash": ""
+  },
+  "anselmo/episodios/10-largar-a-cidade/post.md": {
+    "mtime": 1798099401.3887703,
+    "seen": 1798099419.7792442,
+    "ast_hash": "756069d79adaf4f87c4307dfcdd289f7",
+    "semantic_hash": ""
+  },
+  "anselmo/episodios/10-largar-a-cidade/roteiro.txt": {
+    "mtime": 1798098545.8289137,
+    "seen": 1798099419.7792451,
+    "ast_hash": "ba7f2788ec316b28bd72059bba77dd7d",
+    "semantic_hash": ""
+  },
+  "anselmo/episodios/04-barraca/capa.jpg": {
+    "mtime": 1798097621.6895556,
+    "seen": 1798099419.7794473,
+    "ast_hash": "6222c9b2d5e257ff0cd73ffef028e322",
+    "semantic_hash": ""
+  },
+  "anselmo/episodios/05-casa-quente/capa.jpg": {
+    "mtime": 1798098225.0517929,
+    "seen": 1798099419.7794485,
+    "ast_hash": "eeef8f5be5751d77e3d25ec001c2d70c",
+    "semantic_hash": ""
+  },
+  "anselmo/episodios/06-terreno/capa.jpg": {
+    "mtime": 1798098489.1936054,
+    "seen": 1798099419.7794497,
+    "ast_hash": "8657ae5ff56b72944e8bae6f594becab",
+    "semantic_hash": ""
+  },
+  "anselmo/episodios/07-agua-da-chuva/capa.jpg": {
+    "mtime": 1798099199.024784,
+    "seen": 1798099419.7794504,
+    "ast_hash": "f7520ae8ceab716783917879fca2e0a6",
+    "semantic_hash": ""
+  },
+  "anselmo/episodios/04-barraca/video.mp4": {
+    "mtime": 1798097621.6638725,
+    "seen": 1798099419.7795286,
+    "ast_hash": "131c2aaa8545277133e5cdb963fe2452",
+    "semantic_hash": ""
+  },
+  "anselmo/episodios/05-casa-quente/video.mp4": {
+    "mtime": 1798098224.9879084,
+    "seen": 1798099419.7795305,
+    "ast_hash": "4d9811caf2a061ed7dd3fb4c4cda4b74",
+    "semantic_hash": ""
+  },
+  "anselmo/episodios/06-terreno/video.mp4": {
+    "mtime": 1798098489.175924,
+    "seen": 1798099419.7795324,
+    "ast_hash": "50fca2e0c1503d19f250955f40356a4d",
+    "semantic_hash": ""
+  },
+  "anselmo/episodios/07-agua-da-chuva/fala.mp3": {
+    "mtime": 1798098566.4799285,
+    "seen": 1798099419.7795334,
+    "ast_hash": "04226f86421ea53593fa05c6187e94a7",
+    "semantic_hash": ""
+  },
+  "anselmo/episodios/07-agua-da-chuva/video.mp4": {
+    "mtime": 1798099199.0079663,
+    "seen": 1798099419.7795339,
+    "ast_hash": "7f4bc585eaa270305f1668d949eb9e2b",
+    "semantic_hash": ""
+  },
+  "anselmo/episodios/08-casa-de-terra/fala.mp3": {
+    "mtime": 1798098561.1879282,
+    "seen": 1798099419.7795346,
+    "ast_hash": "e9323ac51c52d8f658e1d66544d9e53c",
+    "semantic_hash": ""
+  },
+  "anselmo/episodios/09-fogueira/fala.mp3": {
+    "mtime": 1798098567.3919287,
+    "seen": 1798099419.7795353,
+    "ast_hash": "f12ce4979739495eadb9b08fc5c0558a",
+    "semantic_hash": ""
+  },
+  "anselmo/episodios/10-largar-a-cidade/fala.mp3": {
+    "mtime": 1798098565.9959285,
+    "seen": 1798099419.7795358,
+    "ast_hash": "ba498c1da906207ae37c61adf26ee3bf",
+    "semantic_hash": ""
+  },
+  "anselmo/som/chiado.mp3": {
+    "mtime": 1798098547.5582411,
+    "seen": 1798099419.7795422,
+    "ast_hash": "9051237d32a7705fcadab40bb4aa23e7",
+    "semantic_hash": ""
+  },
+  "anselmo/som/fogo.mp3": {
+    "mtime": 1798098547.3039274,
+    "seen": 1798099419.7795439,
+    "ast_hash": "7caa5ec5d9274bba1ec4fc07b166697c",
+    "semantic_hash": ""
+  },
+  "anselmo/som/passaros.mp3": {
+    "mtime": 1798098547.3119276,
+    "seen": 1798099419.7795486,
+    "ast_hash": "96aacfe983136847137fbeb3dc6205bc",
+    "semantic_hash": ""
+  },
+  "anselmo/som/soca.mp3": {
+    "mtime": 1798098546.8279274,
+    "seen": 1798099419.7795506,
+    "ast_hash": "cbc1765405c7d84232eea8e871386d03",
     "semantic_hash": ""
   }
 }

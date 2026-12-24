@@ -61,6 +61,10 @@ Tema → roteiro → **dono aprova o texto** → voz → cena → conferência d
 4. Barraca na chuva
 5. Casa quente
 6. Terreno em morro
+7. Água da chuva
+8. Casa de terra ensacada
+9. Fogueira com pouca fumaça
+10. Largar a cidade
 
 ## Ideias da primeira lista (conserto da casa)
 1. Descarga que não para de correr
