@@ -8530,5 +8530,41 @@
     "seen": 1798078494.5895035,
     "ast_hash": "b3ce537418cc112be1a38d650d5862b2",
     "semantic_hash": ""
+  },
+  "videos/reforma-banheiro-v3/capa.cjs": {
+    "mtime": 1798079086.4535787,
+    "seen": 1798079091.292278,
+    "ast_hash": "84218d2c820d0a141b311c0842297232",
+    "semantic_hash": ""
+  },
+  "videos/reforma-banheiro-v3/mix.py": {
+    "mtime": 1798079086.4535239,
+    "seen": 1798079091.2922804,
+    "ast_hash": "8f22f2ec36bdbaf058c5781204b96a8a",
+    "semantic_hash": ""
+  },
+  "videos/reforma-banheiro-v3/prep.py": {
+    "mtime": 1798079086.4534569,
+    "seen": 1798079091.2922819,
+    "ast_hash": "58eb812c997765ecde680b4967cef860",
+    "semantic_hash": ""
+  },
+  "videos/reforma-banheiro-v3/r.py": {
+    "mtime": 1798079086.4534206,
+    "seen": 1798079091.292283,
+    "ast_hash": "bb17ec2e6441b1295cf01528b1fcfbff",
+    "semantic_hash": ""
+  },
+  "videos/reforma-banheiro-v3/words.json": {
+    "mtime": 1798079086.4536068,
+    "seen": 1798079091.2922845,
+    "ast_hash": "ecb79dd953dd20fb3c3a7d6cb0f3becd",
+    "semantic_hash": ""
+  },
+  "videos/reforma-banheiro-v3/README.md": {
+    "mtime": 1798079086.4552505,
+    "seen": 1798079091.2937877,
+    "ast_hash": "ebd1955e8bfdd77396efcb83c67d0778",
+    "semantic_hash": ""
   }
 }

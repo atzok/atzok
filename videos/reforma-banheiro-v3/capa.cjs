@@ -1,0 +1,8 @@
+const {chromium}=require('playwright'),fs=require('fs');(async()=>{const b=await chromium.launch();const p=await b.newPage({viewport:{width:1080,height:1920}});const u=(f,m)=>`data:image/${m};base64,`+fs.readFileSync(f).toString('base64');
+const f='data:font/woff2;base64,'+fs.readFileSync('../node_modules/@fontsource/anton/files/anton-latin-400-normal.woff2').toString('base64');
+const eye=(x,y,r)=>`<circle cx=${x} cy=${y} r=${r} fill=#fff stroke=#222 stroke-width=${r*.09} /><circle cx=${x+r*.2} cy=${y+r*.3} r=${r*.52} fill=#111 /><circle cx=${x} cy=${y+r*.1} r=${r*.15} fill=#fff />`;
+await p.setContent(`<style>@font-face{font-family:Anton;src:url(${f})}*{margin:0}body{width:1080px;height:1920px;overflow:hidden;position:relative;font-family:Anton;background:#000}img.f{position:absolute;inset:0;width:1080px;height:1920px}.t{position:absolute;left:0;width:1080px;text-align:center;font-size:160px;line-height:1.1;color:#ffd900;-webkit-text-stroke:24px #000;paint-order:stroke fill;text-transform:uppercase;transform:rotate(-6deg)}svg{position:absolute;inset:0}</style>
+<div style="position:absolute;inset:0;clip-path:polygon(0 0,100% 0,100% 44%,0 50%);overflow:hidden"><img class=f src="${u('../v2/a.jpg','jpeg')}"></div><div style="position:absolute;inset:0;clip-path:polygon(0 50%,100% 44%,100% 100%,0 100%)"><img class=f style="top:330px" src="${u('../v2/d.jpg','jpeg')}"></div>
+<svg width=1080 height=1920><line x1=-10 y1=961 x2=1090 y2=844 stroke=#fff stroke-width=10 /></svg>
+<div class=t style="top:720px">Quem projetou<br>isso?!</div>`);
+await p.evaluate(()=>document.fonts.ready);await p.waitForTimeout(400);await p.screenshot({path:'capa.png'});await b.close()})()
