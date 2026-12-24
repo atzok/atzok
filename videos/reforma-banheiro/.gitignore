@@ -1,0 +1,10 @@
+node_modules/
+fr/
+aud/
+sfx/
+bundle.js
+*.mp4
+*.wav
+*.raw
+*.jpg
+*.png
