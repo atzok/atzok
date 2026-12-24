@@ -82,7 +82,7 @@ const planos=[{t:0,de:V(.45,1.6,5.9),para:V(.22,1.7,4.9),alvo:V(.04,1.44,2.2),mo
  {t:t.cis0,de:V(.95,1.65,1.1),para:V(1.1,1.6,.5),alvo:V(1.5,1.32,-3)},{t:t.ela,de:V(-.9,2.1,.9),para:V(-1.1,2.7,4.4),alvo:V(1.5,1.1,-3),alvo2:V(.75,.45,-.6),mola:2.2},
  {t:t.ping,de:V(.95,.78,-.05),para:V(.75,.62,-.4),alvo:V(.35,.33,-1.1)},{t:t.sem,de:V(-.35,1.55,3.6),para:V(-.3,1.5,3.2),alvo:V(-.3,1.12,0)},
  {t:t.agora,de:V(-.35,1.6,1.7),para:V(-.45,1.5,.95),alvo:V(-.6,1.16,-1.6)},{t:t.joga,de:V(-1.35,1.75,-.55),para:V(-1.6,1.2,-1.0),alvo:V(-1.72,.5,-2.85)},
- {t:t.comp-.25,de:V(-.7,1.7,.8),para:V(-.75,1.75,1.15),alvo:V(-1.15,1.0,-2.6)},{t:t.falta,de:V(-.75,.42,3.6),para:V(-.85,.5,3.35),alvo:V(-.95,.55,1.2)},{t:t.gal,de:V(.35,1.0,4.6),para:V(.1,.85,4.2),alvo:V(-.86,.36,2.0)},{t:t.ainda,de:V(.3,.8,4.6),para:V(0,.62,4.15),alvo:V(-.88,.36,1.95)},
+ {t:t.comp-.25,de:V(-.7,1.7,.8),para:V(-.75,1.75,1.15),alvo:V(-1.15,1.0,-2.6)},{t:t.falta,de:V(-.6,.55,4.5),para:V(-.75,.6,4.3),alvo:V(-.95,.78,1.4)},{t:t.gal,de:V(.35,1.0,4.6),para:V(.1,.85,4.2),alvo:V(-.86,.36,2.0)},{t:t.ainda,de:V(.3,.8,4.6),para:V(0,.62,4.15),alvo:V(-.88,.36,1.95)},
  {t:t.est,de:V(-1.7,9.5,9.3),para:V(1.7,10,9),alvo:V(-.35,.4,-.1)},{t:t.meses,de:V(-1.6,2.4,5.6),para:V(-.5,1.7,4.3),alvo:V(.7,.5,0)},
  {t:t.alf,de:V(-.85,1.5,.6),para:V(-.55,1.2,.3),alvo:bc(0,.36)},{t:t.cou,de:V(.45,1.6,1.0),para:V(.7,1.4,.7),alvo:bc(1,.55)},{t:t.tom,de:V(1.2,1.15,4.4),para:V(1.4,1.0,4.0),alvo:bc(3,.72)},{t:t.ceb,de:V(-.75,1.35,4.0),para:V(-.5,1.1,3.7),alvo:bc(2,.42)},{t:t.ovf,de:V(-.5,1.1,4.9),para:V(-.7,.9,4.5),alvo:V(-.98,.36,2.4)},
  {t:t.fin,de:V(.05,1.65,6.0),para:V(-.1,1.65,5.3),alvo:V(-.3,1.18,2)},{t:t.cmt,de:V(-.2,2.0,7.4),para:V(.5,4.6,10.6),alvo:V(-.15,1.1,1.2),alvo2:V(0,.8,-.6)}];
@@ -97,7 +97,7 @@ const txt=textos(K,new Set(['morto','água','verdura','lixo','oito','adubo','tel
  {x:'COME A SOBRA',c:lj,a:t.sobra-.3,b:t.cata-.1,p:V(-.85,1.7,1.95),min:330},{x:'CATA BICHO',c:vd,a:t.cata,b:t.ainda,p:V(-.85,1.7,1.95),min:330},{x:'ALUGUEL PAGO!',c:vd,a:t.ovo-.1,b:t.est,p:V(-.85,2.2,1.95),min:220},
  {x:'ESTERCO',c:'#7a4a22',a:t.est+.2,b:t.nada,p:V(-2.1,2.2,-1.1)},{x:'ADUBO',c:lj,a:t.c2,b:t.nada,p:V(.3,2.2,-2)},{x:'COMIDA',c:vd,a:t.cant2,b:t.nada,p:V(1,2.4,2.4)},{x:'SOBRA',c:vm,a:t.tu+.45,b:t.nada,p:V(-1.9,2.5,2.2)},
  {x:'ALFACE',c:vd,a:t.alf+.05,b:t.cou,p:V(.35,.95,-1.1)},{x:'COUVE',c:vd,a:t.cou+.05,b:t.tom,p:V(1.72,1.15,-1.1)},{x:'TOMATE',c:vm,a:t.tom+.05,b:t.ceb,p:V(1.72,1.6,1.5)},{x:'CEBOLINHA',c:vd,a:t.ceb+.05,b:t.ovf,p:V(.35,1.0,1.5)},{x:'OVO FRESCO',c:lj,a:t.ovf+.2,b:t.fin,p:V(-.95,.6,2.5)}],[
- {x:'QUINTAL<br>MORTO',a:q('quintal')-.2,b:t.paga-.05,g:140,y:265},{x:'800 LITROS',a:t.oitoc,b:t.deixa-.1,g:150},{x:'CISTERNA',a:t.cis,b:t.ela,g:150},{x:'GOTEJAMENTO',a:t.got,b:t.sem},{x:'COMPOSTEIRA',a:t.comp,b:t.falta},{x:'FUNCIONÁRIA<br>DO MÊS',a:t.func,b:t.gal},{x:'TUDO RODA!',a:t.nada,b:t.meses,g:150},{x:'3 MESES DEPOIS',a:t.meses+.1,b:t.alf,g:116},{x:'COMENTA<br>“QUINTAL”',a:t.cmt+.1,b:FIM+1,g:150}]);
+ {x:'QUINTAL<br>MORTO',a:q('quintal')-.2,b:t.paga-.05,g:140,y:265},{x:'800 LITROS',a:t.oitoc,b:t.deixa-.1,g:150},{x:'CISTERNA',a:t.cis,b:t.ela,g:150},{x:'GOTEJAMENTO',a:t.got,b:t.sem},{x:'COMPOSTEIRA',a:t.comp,b:t.falta},{x:'FUNCIONÁRIA<br>DO MÊS',a:t.func,b:t.gal,y:265},{x:'TUDO RODA!',a:t.nada,b:t.meses,g:150},{x:'3 MESES DEPOIS',a:t.meses+.1,b:t.alf,g:116},{x:'COMENTA<br>“QUINTAL”',a:t.cmt+.1,b:FIM+1,g:150}]);
 window.TOTAL=Math.round(FIM*FPS);
 const some=(m,s)=>{m.visible=s>.002;if(m.visible)m.scale.setScalar(s)};
 window.quadro=i=>{const T0=i/FPS,x=T0;
@@ -113,7 +113,7 @@ window.quadro=i=>{const T0=i/FPS,x=T0;
  // medidas
  moldura.visible=x>t.pois&&x<t.com0;const mw=ss(t.cinco-.2,t.cinco+.3,x),md=ss(t.oito-.2,t.oito+.35,x);lados.forEach((o,k)=>{k<2?o.scale.x=Math.max(.001,mw):o.scale.z=Math.max(.001,md)});
  // chuva
- chuva.visible=chove>.01;if(chuva.visible){chuva.material.opacity=.6*chove;for(let k=0;k<520;k++){const f=(x*1.9+rnd(k))%1;chuva.poe(k,(rnd(k+1000)-.5)*9,6.8-f*7,-7+rnd(k+2000)*8.5,1,0,0,.05)}chuva.instanceMatrix.needsUpdate=true}
+ chuva.visible=chove>.01;if(chuva.visible){chuva.material.opacity=.6*chove;for(let k=0;k<520;k++){const f=(x*1.9+rnd(k))%1;const X=(rnd(k+1000)-.5)*9,Z=-7+rnd(k+2000)*8.5;chuva.poe(k,X,6.8-f*7,Z,Math.hypot(X-cam.position.x,Z-cam.position.z)<1.6||Z>cam.position.z-.6?0:1,0,0,.05)}chuva.instanceMatrix.needsUpdate=true}
  const ca=pop(t.calha-.1,x,.4),beira=chove*(1-ss(t.calha,t.calha+.3,x));corre.visible=chove>.01;queda.visible=beira>.01;
  if(corre.visible){const a=Math.atan2(.95,1.7);for(let k=0;k<90;k++){const f=(x*(.9+.5*rnd(k))+rnd(k+300))%1,z=-5.75+f*2.02;corre.poe(k,(rnd(k+77)-.5)*5.2,3.52-(z+5.75)*Math.tan(a)+.03,z,chove*(.6+.5*rnd(k+9)),PI/2+a,0,0)}corre.instanceMatrix.needsUpdate=true}
  if(queda.visible){for(let k=0;k<260;k++){const f=(x*1.7+rnd(k))%1;queda.poe(k,(rnd(k+40)-.5)*5.1,2.3*(1-f*f),-3.7+f*.12,beira*(.7+.6*rnd(k+8)))}queda.instanceMatrix.needsUpdate=true}
