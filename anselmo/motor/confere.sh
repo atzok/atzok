@@ -1,0 +1,5 @@
+# bash motor/confere.sh <episodio>: som, duração, falas dos dois finais (transcrição) e quadros em volta do corte do YouTube. Saída: <ep>/corte.previa.jpg
+cd "$(dirname "$0")/.."; P=episodios/$1
+for f in instagram youtube; do v=$P/video-$f.mp4; echo "== $f $(ffprobe -v error -show_entries format=duration,size -of csv=p=0 $v)"; ffmpeg -hide_banner -i $v -vn -af loudnorm=print_format=summary -f null - 2>&1 | grep "Input [IT]"
+ffmpeg -v error -y -sseof -16 -i $v -vn -ac 1 -b:a 96k $P/fim.tmp.mp3; curl -s -m 60 https://api.elevenlabs.io/v1/speech-to-text -H "xi-api-key: x" --form-string model_id=scribe_v1 --form-string language_code=por -F file=@$P/fim.tmp.mp3 | python3 -c "import json,sys;d=json.load(sys.stdin);print(d.get('text',d))"; rm -f $P/fim.tmp.mp3; done
+C=$(python3 -c "import json;print(max(0,round(json.load(open('$P/tempos.json'))['seg']*30)-7))"); ffmpeg -v error -y -i $P/video-youtube.mp4 -vf "select='between(n,$C,$C+11)',scale=300:-1,tile=6x2" -fps_mode vfr -frames:v 1 $P/corte.previa.jpg
