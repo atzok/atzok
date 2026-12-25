@@ -8,3 +8,4 @@ __pycache__/
 episodios/*/tomadas/
 trilha-*.wav
 fala-??.wav
+lista-*.txt
