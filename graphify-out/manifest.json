@@ -8376,9 +8376,9 @@
     "semantic_hash": ""
   },
   "docs/superpowers/specs/2026-12-24-seu-anselmo-antena-design.md": {
-    "mtime": 1798134190.2205048,
-    "seen": 1798135871.3614228,
-    "ast_hash": "2a33a706e38cb535e5452e1170155d09",
+    "mtime": 1798191214.978162,
+    "seen": 1798196453.3403072,
+    "ast_hash": "2f0a2edc938bd869a459cebef02cf517",
     "semantic_hash": ""
   },
   "anselmo/referencia/visual-aprovado.jpg": {
@@ -8478,9 +8478,9 @@
     "semantic_hash": ""
   },
   "anselmo/motor/base.js": {
-    "mtime": 1798094393.7741709,
-    "seen": 1798095867.8458004,
-    "ast_hash": "27ecd9335d49ec53409e5f8a27f6dc4c",
+    "mtime": 1798191761.3549206,
+    "seen": 1798196453.3391402,
+    "ast_hash": "d3bbdb8770ec268aec4f83b1a32aed5c",
     "semantic_hash": ""
   },
   "anselmo/motor/folha.sh": {
@@ -8532,9 +8532,9 @@
     "semantic_hash": ""
   },
   "anselmo/LEIA.md": {
-    "mtime": 1798134190.2165048,
-    "seen": 1798135871.3613386,
-    "ast_hash": "fc06f05d968f513b984e2a0ddb1000c9",
+    "mtime": 1798192122.797231,
+    "seen": 1798196453.3402312,
+    "ast_hash": "37ad282d436f89f51b94bb390d82bfdd",
     "semantic_hash": ""
   },
   "anselmo/episodios/01-quintal/post.md": {
@@ -9651,6 +9651,360 @@
     "mtime": 1798132180.8404312,
     "seen": 1798135871.3622134,
     "ast_hash": "dbd3700824adb98ea19f2314d244c3af",
+    "semantic_hash": ""
+  },
+  "anselmo/episodios/16-casa-de-campo/cena.js": {
+    "mtime": 1798195852.5821152,
+    "seen": 1798196453.3390992,
+    "ast_hash": "2b7348f7ceb9f4e6d6c8860163a4cc97",
+    "semantic_hash": ""
+  },
+  "anselmo/episodios/16-casa-de-campo/palavras.json": {
+    "mtime": 1798189489.60209,
+    "seen": 1798196453.339101,
+    "ast_hash": "f94006fad475ab38bd47a3407406befc",
+    "semantic_hash": ""
+  },
+  "anselmo/episodios/16-casa-de-campo/som.py": {
+    "mtime": 1798189618.897943,
+    "seen": 1798196453.3391023,
+    "ast_hash": "3367c112d7b7d240be85b33bcd864ac7",
+    "semantic_hash": ""
+  },
+  "anselmo/episodios/16-casa-de-campo/tempos.json": {
+    "mtime": 1798192002.4630845,
+    "seen": 1798196453.3391035,
+    "ast_hash": "50943f54cd3c0234273c00d6b3edd7e2",
+    "semantic_hash": ""
+  },
+  "anselmo/episodios/17-sitio-em-rodas/cena.js": {
+    "mtime": 1798195852.582768,
+    "seen": 1798196453.3391044,
+    "ast_hash": "d4d5bee79768167cbfd8baae4834c3ee",
+    "semantic_hash": ""
+  },
+  "anselmo/episodios/17-sitio-em-rodas/palavras.json": {
+    "mtime": 1798189592.8575292,
+    "seen": 1798196453.3391054,
+    "ast_hash": "d84cf8e0fa11132bb23ac5c456f894ad",
+    "semantic_hash": ""
+  },
+  "anselmo/episodios/17-sitio-em-rodas/som.py": {
+    "mtime": 1798189955.5886903,
+    "seen": 1798196453.3391068,
+    "ast_hash": "627a8a507dfc2f418c9f2f24ea8f9cc7",
+    "semantic_hash": ""
+  },
+  "anselmo/episodios/17-sitio-em-rodas/tempos.json": {
+    "mtime": 1798192013.951085,
+    "seen": 1798196453.3391085,
+    "ast_hash": "99d449f09fb6371beb56cd4e9f0ba732",
+    "semantic_hash": ""
+  },
+  "anselmo/episodios/18-tres-porquinhos/cena.js": {
+    "mtime": 1798195852.5832508,
+    "seen": 1798196453.33911,
+    "ast_hash": "a757ccec224c32999a1fca76db53bc3a",
+    "semantic_hash": ""
+  },
+  "anselmo/episodios/18-tres-porquinhos/palavras.json": {
+    "mtime": 1798189593.528334,
+    "seen": 1798196453.339111,
+    "ast_hash": "87716c4f92085e6b0b9ded804b6178ee",
+    "semantic_hash": ""
+  },
+  "anselmo/episodios/18-tres-porquinhos/som.py": {
+    "mtime": 1798190251.5789804,
+    "seen": 1798196453.3391128,
+    "ast_hash": "2c45859ffd6d48f9b0596a2adc56d2e0",
+    "semantic_hash": ""
+  },
+  "anselmo/episodios/18-tres-porquinhos/tempos.json": {
+    "mtime": 1798195836.5113125,
+    "seen": 1798196453.3391142,
+    "ast_hash": "205f17354245e73d638767931bd07df5",
+    "semantic_hash": ""
+  },
+  "anselmo/episodios/19-epoca-de-plantar/cena.js": {
+    "mtime": 1798195852.5837178,
+    "seen": 1798196453.339116,
+    "ast_hash": "b07969e56f83a6a1fa1cfc3305fd5b06",
+    "semantic_hash": ""
+  },
+  "anselmo/episodios/19-epoca-de-plantar/palavras.json": {
+    "mtime": 1798189595.9443538,
+    "seen": 1798196453.3391173,
+    "ast_hash": "073b7c397279109665785d750f96a399",
+    "semantic_hash": ""
+  },
+  "anselmo/episodios/19-epoca-de-plantar/som.py": {
+    "mtime": 1798190603.3460004,
+    "seen": 1798196453.339119,
+    "ast_hash": "2cea07010e7593772dcdaadc625115c5",
+    "semantic_hash": ""
+  },
+  "anselmo/episodios/19-epoca-de-plantar/tempos.json": {
+    "mtime": 1798195822.3553116,
+    "seen": 1798196453.3391206,
+    "ast_hash": "34f73471e52d1b4ac6d4d488000a7a3e",
+    "semantic_hash": ""
+  },
+  "anselmo/episodios/20-casa-no-lote/cena.js": {
+    "mtime": 1798195852.5842638,
+    "seen": 1798196453.3391218,
+    "ast_hash": "7358db313e604474fd2fb625aab8d7da",
+    "semantic_hash": ""
+  },
+  "anselmo/episodios/20-casa-no-lote/palavras.json": {
+    "mtime": 1798189598.007927,
+    "seen": 1798196453.339124,
+    "ast_hash": "c9b5d20fb8c5a7aa8096ed70b3eb7c84",
+    "semantic_hash": ""
+  },
+  "anselmo/episodios/20-casa-no-lote/som.py": {
+    "mtime": 1798190934.9619486,
+    "seen": 1798196453.3391259,
+    "ast_hash": "8ea3c01e1a3a14350ba98e8487850f60",
+    "semantic_hash": ""
+  },
+  "anselmo/episodios/20-casa-no-lote/tempos.json": {
+    "mtime": 1798195836.7193124,
+    "seen": 1798196453.3391278,
+    "ast_hash": "e835cdaf97d59ad4f70586749553057f",
+    "semantic_hash": ""
+  },
+  "anselmo/motor/casona.js": {
+    "mtime": 1798191761.3628678,
+    "seen": 1798196453.3391461,
+    "ast_hash": "154499a9f71e18dd836c1542e9591b58",
+    "semantic_hash": ""
+  },
+  "anselmo/motor/confere.sh": {
+    "mtime": 1798190515.3378458,
+    "seen": 1798196453.3391497,
+    "ast_hash": "2bb52b7be72bd965362cf94faf24c160",
+    "semantic_hash": ""
+  },
+  "anselmo/motor/crit.sh": {
+    "mtime": 1798192001.6527388,
+    "seen": 1798196453.3391564,
+    "ast_hash": "5106ae3392fc846664c9e42c17a8bbf7",
+    "semantic_hash": ""
+  },
+  "anselmo/motor/estacoes.js": {
+    "mtime": 1798190603.2849355,
+    "seen": 1798196453.3391607,
+    "ast_hash": "78b6a3ed2523b2db5d392e6bf679ba86",
+    "semantic_hash": ""
+  },
+  "anselmo/motor/lote.js": {
+    "mtime": 1798195813.733899,
+    "seen": 1798196453.3391957,
+    "ast_hash": "e5c2016878f86fa06aa1488bf520136b",
+    "semantic_hash": ""
+  },
+  "anselmo/motor/plano.js": {
+    "mtime": 1798191565.4613795,
+    "seen": 1798196453.3392062,
+    "ast_hash": "8ff3d30d3b155ec0934842d25e8abf62",
+    "semantic_hash": ""
+  },
+  "anselmo/motor/porquinhos.js": {
+    "mtime": 1798190251.5649338,
+    "seen": 1798196453.3392076,
+    "ast_hash": "698d2fb97d7f4de4846acfef41708b48",
+    "semantic_hash": ""
+  },
+  "anselmo/motor/rodas.js": {
+    "mtime": 1798191761.3593738,
+    "seen": 1798196453.3392167,
+    "ast_hash": "9aaf044b581857292b3529c0fbf07d1d",
+    "semantic_hash": ""
+  },
+  "anselmo/motor/troca.py": {
+    "mtime": 1798189587.4887369,
+    "seen": 1798196453.339225,
+    "ast_hash": "b61f81b942f929c31614eec8c7622538",
+    "semantic_hash": ""
+  },
+  "anselmo/episodios/16-casa-de-campo/post.md": {
+    "mtime": 1798189618.8995361,
+    "seen": 1798196453.3402772,
+    "ast_hash": "c740e2c506e04fc7228eb4c955b7b452",
+    "semantic_hash": ""
+  },
+  "anselmo/episodios/16-casa-de-campo/roteiro.txt": {
+    "mtime": 1798189382.4378464,
+    "seen": 1798196453.3402786,
+    "ast_hash": "e55f0f1dd784742fc8b63187210876c8",
+    "semantic_hash": ""
+  },
+  "anselmo/episodios/17-sitio-em-rodas/post.md": {
+    "mtime": 1798189937.629791,
+    "seen": 1798196453.3402798,
+    "ast_hash": "3ab92b567ef0099444933d57ba865714",
+    "semantic_hash": ""
+  },
+  "anselmo/episodios/17-sitio-em-rodas/roteiro.txt": {
+    "mtime": 1798189382.44042,
+    "seen": 1798196453.340281,
+    "ast_hash": "732ba8f76e052c818ad7d775a0ad491a",
+    "semantic_hash": ""
+  },
+  "anselmo/episodios/18-tres-porquinhos/post.md": {
+    "mtime": 1798190251.5828774,
+    "seen": 1798196453.3402824,
+    "ast_hash": "b3c52fa2ef54428ecad429a150df3109",
+    "semantic_hash": ""
+  },
+  "anselmo/episodios/18-tres-porquinhos/roteiro.txt": {
+    "mtime": 1798189382.4422138,
+    "seen": 1798196453.3402836,
+    "ast_hash": "6e74ef05497cb0b53017155a81d87998",
+    "semantic_hash": ""
+  },
+  "anselmo/episodios/19-epoca-de-plantar/post.md": {
+    "mtime": 1798190603.3498552,
+    "seen": 1798196453.3402846,
+    "ast_hash": "e325afa80ae21224051b84d6ea53af85",
+    "semantic_hash": ""
+  },
+  "anselmo/episodios/19-epoca-de-plantar/roteiro.txt": {
+    "mtime": 1798189382.443697,
+    "seen": 1798196453.340286,
+    "ast_hash": "07eec23b82532324804bb6db1586e68e",
+    "semantic_hash": ""
+  },
+  "anselmo/episodios/20-casa-no-lote/post.md": {
+    "mtime": 1798190990.8539093,
+    "seen": 1798196453.3402867,
+    "ast_hash": "52f2cde9b5a17d3e0e77c2b1d4611e8a",
+    "semantic_hash": ""
+  },
+  "anselmo/episodios/20-casa-no-lote/roteiro.txt": {
+    "mtime": 1798189382.4450617,
+    "seen": 1798196453.340288,
+    "ast_hash": "82f85ba2d60210aadcf1602808f9fae7",
+    "semantic_hash": ""
+  },
+  "anselmo/episodios/16-casa-de-campo/capa.jpg": {
+    "mtime": 1798192760.5373414,
+    "seen": 1798196453.340535,
+    "ast_hash": "0014fd516c1143bab5f077056cbd5b1d",
+    "semantic_hash": ""
+  },
+  "anselmo/episodios/17-sitio-em-rodas/capa.jpg": {
+    "mtime": 1798193740.40191,
+    "seen": 1798196453.340536,
+    "ast_hash": "20ab22fdaceba89dfed4a7db947c6034",
+    "semantic_hash": ""
+  },
+  "anselmo/episodios/18-tres-porquinhos/capa.jpg": {
+    "mtime": 1798196036.9717228,
+    "seen": 1798196453.3405373,
+    "ast_hash": "d1cd83c5a723bac0aa53f6bc5ee38a84",
+    "semantic_hash": ""
+  },
+  "anselmo/episodios/19-epoca-de-plantar/capa.jpg": {
+    "mtime": 1798196221.1181142,
+    "seen": 1798196453.3405387,
+    "ast_hash": "3919c49e737f348459b90f625483c012",
+    "semantic_hash": ""
+  },
+  "anselmo/episodios/20-casa-no-lote/capa.jpg": {
+    "mtime": 1798196426.816859,
+    "seen": 1798196453.34054,
+    "ast_hash": "3c1275fe5f7be400c35d31c93abefb79",
+    "semantic_hash": ""
+  },
+  "anselmo/episodios/16-casa-de-campo/fala.mp3": {
+    "mtime": 1798189489.5909352,
+    "seen": 1798196453.340685,
+    "ast_hash": "7547977c42ce204c031635f5c9bb4a78",
+    "semantic_hash": ""
+  },
+  "anselmo/episodios/16-casa-de-campo/video-instagram.mp4": {
+    "mtime": 1798192748.3911288,
+    "seen": 1798196453.3406858,
+    "ast_hash": "f6bd9fb09d3f061f1757fe9876fe9b24",
+    "semantic_hash": ""
+  },
+  "anselmo/episodios/16-casa-de-campo/video-youtube.mp4": {
+    "mtime": 1798192748.359129,
+    "seen": 1798196453.3406868,
+    "ast_hash": "4014c2e6190c8c22977845bbfb0918dc",
+    "semantic_hash": ""
+  },
+  "anselmo/episodios/17-sitio-em-rodas/fala.mp3": {
+    "mtime": 1798189592.8568666,
+    "seen": 1798196453.340688,
+    "ast_hash": "426f4416953dc9e950221345e8f7f7a1",
+    "semantic_hash": ""
+  },
+  "anselmo/episodios/17-sitio-em-rodas/video-instagram.mp4": {
+    "mtime": 1798193727.103187,
+    "seen": 1798196453.3406892,
+    "ast_hash": "ebd34369ce6ea6862c55ea2c7eb52caa",
+    "semantic_hash": ""
+  },
+  "anselmo/episodios/17-sitio-em-rodas/video-youtube.mp4": {
+    "mtime": 1798193727.343187,
+    "seen": 1798196453.3406901,
+    "ast_hash": "e98826caba46e52af192c35dbaf7ddc1",
+    "semantic_hash": ""
+  },
+  "anselmo/episodios/18-tres-porquinhos/fala.mp3": {
+    "mtime": 1798189593.5276592,
+    "seen": 1798196453.3406909,
+    "ast_hash": "c8b1a9e4fae5ca7f7e6839271e8855e3",
+    "semantic_hash": ""
+  },
+  "anselmo/episodios/18-tres-porquinhos/video-instagram.mp4": {
+    "mtime": 1798196023.6633236,
+    "seen": 1798196453.340692,
+    "ast_hash": "b8c9b1017cd82ed8dd156df686e5f087",
+    "semantic_hash": ""
+  },
+  "anselmo/episodios/18-tres-porquinhos/video-youtube.mp4": {
+    "mtime": 1798196024.4393237,
+    "seen": 1798196453.340693,
+    "ast_hash": "48dcd5757c1435969455a141ed19c138",
+    "semantic_hash": ""
+  },
+  "anselmo/episodios/19-epoca-de-plantar/fala.mp3": {
+    "mtime": 1798189595.9349415,
+    "seen": 1798196453.340694,
+    "ast_hash": "2566421f53e0560440ff805374a70d5b",
+    "semantic_hash": ""
+  },
+  "anselmo/episodios/19-epoca-de-plantar/video-instagram.mp4": {
+    "mtime": 1798196207.5593345,
+    "seen": 1798196453.3406951,
+    "ast_hash": "95feabeabd5fddf0efe9c018831c2319",
+    "semantic_hash": ""
+  },
+  "anselmo/episodios/19-epoca-de-plantar/video-youtube.mp4": {
+    "mtime": 1798196208.1193345,
+    "seen": 1798196453.340696,
+    "ast_hash": "3e6a931ba9b8551ad99fdda99e6a709d",
+    "semantic_hash": ""
+  },
+  "anselmo/episodios/20-casa-no-lote/fala.mp3": {
+    "mtime": 1798189597.9989417,
+    "seen": 1798196453.3406968,
+    "ast_hash": "d57210257bca25804bf9c4ffec68cdda",
+    "semantic_hash": ""
+  },
+  "anselmo/episodios/20-casa-no-lote/video-instagram.mp4": {
+    "mtime": 1798196414.8793468,
+    "seen": 1798196453.3406975,
+    "ast_hash": "e6f3ae357cf843282b9e035af2ce681c",
+    "semantic_hash": ""
+  },
+  "anselmo/episodios/20-casa-no-lote/video-youtube.mp4": {
+    "mtime": 1798196413.8153467,
+    "seen": 1798196453.3406987,
+    "ast_hash": "a35ee13cd2d75765fae6c741c04282a2",
     "semantic_hash": ""
   }
 }
