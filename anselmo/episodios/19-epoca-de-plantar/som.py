@@ -1,0 +1,10 @@
+import os,sys;P=os.path.dirname(os.path.abspath(__file__));sys.path.insert(0,P+'/../../motor');from doisfinais import dois
+def ev(g,t):
+  t['zero']=0
+  mes=lambda k:[g('whoosh',k,.45),g('magica',k,.4,.55),g('pop',k,.5,.1)]
+  return [g('chiado','zero',.35,1.6),g('impacto','zero',.45,1.95),g('pop','cul',.4,.1),g('impacto','nad',.45,.3),g('impacto','mes',.4,.9),g('estalo','hor',.35,.3),g('estalo','hor',.3,.8),g('estalo','hor',.35,1.3)]+[g('pop','qte',.4,.1+i*.16) for i in range(4)]+[g('pop','fri',.4,.1+i*.14) for i in range(5)]+[g('whoosh','cal',.4,.2),g('magica','cal',.45,.8)]+mes('set')+[
+  g('vento','esq',.35),g('trovao','esq',.35,.8),g('pop','tur',.45,.1),g('soca','tur',.3,.5),g('soca','tur',.3,1.0)]+[g('pop','ent',.5,.12),g('pop','ent',.5,.62),g('pop','ent',.5,1.22),g('pop','ent',.5,1.82),g('magica','sol',.35,.4),g('gota','pe',.45),g('chuva','pe',.3),g('soca','mud',.45,.3),g('pop','mud',.4,.6),g('chuva','ceu',.5),g('trovao','ceu',.4,.1)]+mes('jan')+[
+  g('chuva','cho',.55),g('trovao','cho',.6,.2),g('splash','cho',.4,1.0),g('soca','cob',.4,.4),g('chiado','cob',.3,.4),g('impacto','pel',.45,1.2)]+mes('mar')+[g('vento','can',.4,.3)]+[g('pop','tf',.42,.2+i*.3) for i in range(4)]+[g('pop','alf',.45,.12),g('pop','alf',.45,.85),g('pop','alf',.45,1.5),g('pop','alf',.45,2.1),g('pop','alh',.45,.1),g('impacto','per',.4,.2),g('whoosh','per',.4,.3)]+mes('jul')+[
+  g('passaros','reg',.35),g('gota','reg',.45,.1),g('vento','gea',.5),g('whoosh','gea',.4,.3)]+mes('ago')+[g('soca','ag2',.5,.2),g('soca','ag2',.5,1.1),g('soca','adu',.5,.2),g('soca','adu',.5,1.1),g('pop','adu',.4,.1),g('whoosh','esp',.45,.4),g('impacto','esp',.4,.85),
+  g('whoosh','pul',.5,.4),g('magica','pul',.45,.9),g('pop','nao',.4,.2)]+[g('pop','sem',.48,.05+i*.42) for i in range(4)]+[g('magica','col',.4,.2),g('pop','rg2',.4,.6),g('pop','rg2',.4,1.2),g('pop','rg2',.4,2.1),g('pop','pac',.4,.1),g('impacto','uai',.35,1.2),g('passaros','cer',.45),g('magica','cer',.35,.3),g('estalo','err',.35,.4),g('estalo','lag',.4,.2),g('estalo','lag',.4,.6),g('estalo','lag',.4,1.0),g('pop','cmt',.5,.1)]
+dois(P,ev)

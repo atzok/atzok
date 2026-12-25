@@ -34,4 +34,17 @@ Como fazer: uma só fala com as duas chamadas no fim (primeiro Instagram, depois
 - `python3 motor/respira.py <episodio> 5.0`: alarga as pausas de fim de frase até o ritmo alvo, sem mexer na voz. Imprime o `SEG` e o `CORTE` da cena.
 - `som.py` só lista os efeitos em `ev(g,t)`; `motor/doisfinais.py` monta as duas trilhas.
 - `bash motor/folhap.sh <episodio> <saida.jpg> <segundos…>`: prévia em paralelo (menos de um minuto).
+- `bash motor/crit.sh <episodio> <saida.jpg> [.1|.62|.93]`: folha crítica, um quadro por plano no começo, meio ou fim. **Rodar as três antes de renderizar.**
+
+### Régua de direção de arte (a do primeiro vídeo)
+- Anselmo grande: câmera a ~2,7 m na conversa, ~4,5 m quando mostra um objeto. `motor/plano.js` (`aproxima`) refaz o enquadramento em volta dele; `semSol` tira o sol de trás do título.
+- Nada cortado na borda, nada tampando a câmera, nenhuma etiqueta em cima do assunto ou do título (`y` fixo na etiqueta resolve).
+- Pouco chão vazio, cor saturada, vidro verde-azulado com reflexo, casa com coisa dentro.
+- Mudou a cena? Apagar `quadros/*.jpg` antes do render (ele pula os que já existem).
 - Conferir sempre o corte da versão YouTube quadro a quadro: nenhum botão do Instagram pode aparecer antes do "INSCREVER-SE".
+
+## Episódios do campo (16 a 20)
+- Cenários: `casona.js` (16 casa de campo), `rodas.js` (17 sítio em rodas), `porquinhos.js` (18 bioconstrução), `estacoes.js` (19 época de plantar), `lote.js` (20 casa no lote).
+- `motor/troca.py`: `ed(arquivo,[(velho,novo)])` troca trechos que aparecem uma única vez.
+- `bash motor/confere.sh <episodio>`: duração, volume, transcrição dos finais e quadros em volta do corte do YouTube. Rodar em todo vídeo antes de entregar.
+- Fila de renders: esperar pelo número do processo (`tail --pid=N -f /dev/null`). Esperar por nome trava, porque o filtro acha a própria linha de comando.

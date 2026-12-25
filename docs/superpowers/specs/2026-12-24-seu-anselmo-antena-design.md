@@ -101,3 +101,15 @@ Estrutura dos arquivos, formato do roteiro marcado, ajustes de luz, aceleração
 
 ## Série da cidade (vídeos 11 a 15)
 Enchente, calor, rio fedido, trânsito, árvore que cai e luz que acaba. Cada um mostra o problema, explica por que acontece e termina com o conserto. Fontes no `post.md` de cada episódio.
+
+## Série do campo (vídeos 16 a 20)
+
+| Nº | Tema | Palavra para comentar |
+|---|---|---|
+| 16 | Casa de campo chique que não vira forno | casa |
+| 17 | Sítio que se sustenta em cinco rodas | sítio |
+| 18 | Bioconstrução contada pelos três porquinhos | palha, bambu ou barro |
+| 19 | Época certa de plantar no Sudeste | planta |
+| 20 | Onde pôr a casa num lote de 10 por 25 | lote |
+
+Mesmo padrão da série da cidade: um render, dois finais (Instagram e YouTube).
