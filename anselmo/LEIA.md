@@ -48,3 +48,11 @@ Como fazer: uma só fala com as duas chamadas no fim (primeiro Instagram, depois
 - `motor/troca.py`: `ed(arquivo,[(velho,novo)])` troca trechos que aparecem uma única vez.
 - `bash motor/confere.sh <episodio>`: duração, volume, transcrição dos finais e quadros em volta do corte do YouTube. Rodar em todo vídeo antes de entregar.
 - Fila de renders: esperar pelo número do processo (`tail --pid=N -f /dev/null`). Esperar por nome trava, porque o filtro acha a própria linha de comando.
+
+## Como se plantava antigamente (21 a 25)
+- 21 Ásia (arroz, peixe e pato), 22 Europa (três campos), 23 África (zaí), 24 Andes (terraços e chunho), 25 Amazônia (terra preta).
+- **Camiseta nova do 21 em diante:** `anselmo({camisa:'estrela'})`, vermelha com estrela branca no peito. Sem o parâmetro, volta o xadrez dos episódios 1 a 20.
+- `motor/filme.js`: monta o episódio por planos (`plano`, `rot`, `tit`, `forte`, `em(segundo)`, `roda`). O som usa o nome do plano como chave de tempo.
+- `motor/antigo.js` (chão, serra, mata, povo, terraços, corte do solo) e `motor/epoca.js` (boi, cavalo, lhama, casas, plantas).
+- `bash motor/folha.sh <episodio> <prefixo> [frações]`: grava `tempos.json` e gera as folhas críticas.
+- Povos reais: roupa simples, gente trabalhando, sem fantasia nem caricatura.

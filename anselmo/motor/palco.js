@@ -7,7 +7,7 @@ export function luzes(S){const ceu=new T.Color(0x8fd3f5);S.background=ceu.clone(
  return {ceu,hemi,sol,mira(alvo,amp){sol.target.position.copy(alvo);sol.position.copy(alvo).add(V(-5,11,8));Object.assign(sol.shadow.camera,{left:-amp,right:amp,top:amp,bottom:-amp,near:.5,far:34});sol.shadow.camera.updateProjectionMatrix()}}}
 export function seta(S,a,b,c,m,r=.1){const k=new T.QuadraticBezierCurve3(a,c,b),g=new T.TubeGeometry(k,60,r,10),t=mk(g,m,S),p=mk(new T.ConeGeometry(r*3.8,r*8,24),m,S);t.castShadow=p.castShadow=false;const n=g.index.count,L=k.getLength(),fim=1-r*6/L;return (f,pulsa=0)=>{t.visible=p.visible=f>.02;if(!t.visible)return;g.setDrawRange(0,floor(n*f*(fim-.02)/60)*60);const u=f*fim;p.position.copy(k.getPoint(u));p.quaternion.setFromUnitVectors(V(0,1,0),k.getTangent(u));p.scale.setScalar(1+pulsa)}}
 // ações: [tempo, pose, x, z, giro, bravura, transição, y]
-export function ator(S,A){const N=anselmo();S.add(N.g);return {N,mao:V(0,0,0),age(x,{nega=0,nod=0,olha=0}={}){
+export function ator(S,A,o){const N=anselmo(o);S.add(N.g);return {N,mao:V(0,0,0),age(x,{nega=0,nod=0,olha=0}={}){
  const n=Math.max(0,A.findLastIndex(a=>x>=a[0])),B=A[n],Z=A[n-1]??B,d=B[6]??.35,f=d?ss(0,d,x-B[0]):1,Q=POSES[B[1]],O=POSES[Z[1]],l=(a,b)=>V(...a).lerp(V(...b),f),anda=f<1&&d?Math.hypot(B[2]-Z[2],B[3]-Z[3]):0,fala=sin(x*9);
  N.g.position.set(mix(Z[2],B[2],f),mix(Z[7]??0,B[7]??0,f),mix(Z[3],B[3],f));N.g.rotation.y=mix(Z[4],B[4],f);const E=l(O[0],Q[0]),D=l(O[1],Q[1]);
  if(B[1]==='dedo'){D.x+=.035*fala;D.y+=.02*cos(x*9)}if(B[1]==='abre'){E.y+=.04*sin(x*6);D.y+=.04*sin(x*6)}

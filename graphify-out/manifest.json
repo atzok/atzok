@@ -8472,9 +8472,9 @@
     "semantic_hash": ""
   },
   "anselmo/motor/anselmo.js": {
-    "mtime": 1798089699.9366496,
-    "seen": 1798095867.8457992,
-    "ast_hash": "500240d2a2b88f3c39ba35e9e5308e54",
+    "mtime": 1798226361.093541,
+    "seen": 1798227623.3592725,
+    "ast_hash": "58e9f1f7d8e1be05674afc120b6177e2",
     "semantic_hash": ""
   },
   "anselmo/motor/base.js": {
@@ -8484,9 +8484,9 @@
     "semantic_hash": ""
   },
   "anselmo/motor/folha.sh": {
-    "mtime": 1798096715.1356099,
-    "seen": 1798097397.6423213,
-    "ast_hash": "11b5150c6c146be27a31b32b67c84f99",
+    "mtime": 1798226376.4317496,
+    "seen": 1798227623.3594034,
+    "ast_hash": "d00e361e37ecd96ca5ed09b687e5d642",
     "semantic_hash": ""
   },
   "anselmo/motor/mixar.py": {
@@ -8502,9 +8502,9 @@
     "semantic_hash": ""
   },
   "anselmo/motor/palco.js": {
-    "mtime": 1798132373.0084383,
-    "seen": 1798135871.3597317,
-    "ast_hash": "e0b3af64863d5b3bf81cd8997be648e6",
+    "mtime": 1798226225.41467,
+    "seen": 1798227623.3594291,
+    "ast_hash": "e9a0ba165c781fe0287b4a55830915a2",
     "semantic_hash": ""
   },
   "anselmo/motor/render.cjs": {
@@ -8532,9 +8532,9 @@
     "semantic_hash": ""
   },
   "anselmo/LEIA.md": {
-    "mtime": 1798192122.797231,
-    "seen": 1798196453.3402312,
-    "ast_hash": "37ad282d436f89f51b94bb390d82bfdd",
+    "mtime": 1798227536.0997772,
+    "seen": 1798227623.367196,
+    "ast_hash": "5ea08aaa4ac55a925bc1081d2bee90f8",
     "semantic_hash": ""
   },
   "anselmo/episodios/01-quintal/post.md": {
@@ -9024,9 +9024,9 @@
     "semantic_hash": ""
   },
   "anselmo/motor/tempo.js": {
-    "mtime": 1798098705.2188368,
-    "seen": 1798099419.7784295,
-    "ast_hash": "ba79a2f4bd8a103006fb9753aa3597b7",
+    "mtime": 1798226662.5641253,
+    "seen": 1798227623.3594713,
+    "ast_hash": "286cc283e08f4c38000e7b42e34e70ff",
     "semantic_hash": ""
   },
   "anselmo/motor/terra.js": {
@@ -10005,6 +10005,234 @@
     "mtime": 1798196413.8153467,
     "seen": 1798196453.3406987,
     "ast_hash": "a35ee13cd2d75765fae6c741c04282a2",
+    "semantic_hash": ""
+  },
+  "anselmo/episodios/21-arroz-peixe-pato/cena.js": {
+    "mtime": 1798226662.5671895,
+    "seen": 1798227623.3592002,
+    "ast_hash": "632e74bb913eded3653431d9f474a044",
+    "semantic_hash": ""
+  },
+  "anselmo/episodios/21-arroz-peixe-pato/palavras.json": {
+    "mtime": 1798226063.6436586,
+    "seen": 1798227623.359206,
+    "ast_hash": "f9e4baf7ac7de68547a50f2755d6d245",
+    "semantic_hash": ""
+  },
+  "anselmo/episodios/21-arroz-peixe-pato/som.py": {
+    "mtime": 1798227484.5865972,
+    "seen": 1798227623.3592093,
+    "ast_hash": "1842ec43a4dfcd34354c8e2468734c32",
+    "semantic_hash": ""
+  },
+  "anselmo/episodios/21-arroz-peixe-pato/tempos.json": {
+    "mtime": 1798227412.5157743,
+    "seen": 1798227623.3592124,
+    "ast_hash": "16e71fccad091597465aff2953bc0325",
+    "semantic_hash": ""
+  },
+  "anselmo/episodios/22-terra-cansada/cena.js": {
+    "mtime": 1798227484.5625448,
+    "seen": 1798227623.3592153,
+    "ast_hash": "0a16e6d9a0543a939a2d14b1f2cbedb6",
+    "semantic_hash": ""
+  },
+  "anselmo/episodios/22-terra-cansada/palavras.json": {
+    "mtime": 1798226068.1548855,
+    "seen": 1798227623.3592186,
+    "ast_hash": "1556d8794d5bc26aa09ebdf18446c163",
+    "semantic_hash": ""
+  },
+  "anselmo/episodios/22-terra-cansada/som.py": {
+    "mtime": 1798227484.586828,
+    "seen": 1798227623.3592212,
+    "ast_hash": "f0c1bbd819d86b97c3d9e0c7382fb8e5",
+    "semantic_hash": ""
+  },
+  "anselmo/episodios/22-terra-cansada/tempos.json": {
+    "mtime": 1798227421.6317747,
+    "seen": 1798227623.3592243,
+    "ast_hash": "b0da32eec375cd2772f7e4a474b751c1",
+    "semantic_hash": ""
+  },
+  "anselmo/episodios/23-covinha-e-cupim/cena.js": {
+    "mtime": 1798227082.619054,
+    "seen": 1798227623.3592277,
+    "ast_hash": "ab88e7d06f34c39e793b814a3e8b9bfe",
+    "semantic_hash": ""
+  },
+  "anselmo/episodios/23-covinha-e-cupim/palavras.json": {
+    "mtime": 1798226071.4477425,
+    "seen": 1798227623.3592305,
+    "ast_hash": "5ebd05a97d410da9014793e2ce78bd49",
+    "semantic_hash": ""
+  },
+  "anselmo/episodios/23-covinha-e-cupim/som.py": {
+    "mtime": 1798227484.587287,
+    "seen": 1798227623.3592336,
+    "ast_hash": "2c43e6086d62502117402ed4ea90c831",
+    "semantic_hash": ""
+  },
+  "anselmo/episodios/23-covinha-e-cupim/tempos.json": {
+    "mtime": 1798227433.8597748,
+    "seen": 1798227623.359236,
+    "ast_hash": "22fbb70ff0bb37985a661dd185d0ccb6",
+    "semantic_hash": ""
+  },
+  "anselmo/episodios/24-batata-dos-andes/cena.js": {
+    "mtime": 1798227361.7574847,
+    "seen": 1798227623.3592389,
+    "ast_hash": "c823df69d74bb240b35e1b5dfe94dd08",
+    "semantic_hash": ""
+  },
+  "anselmo/episodios/24-batata-dos-andes/palavras.json": {
+    "mtime": 1798226071.7928815,
+    "seen": 1798227623.3592422,
+    "ast_hash": "c3d65bcce7b4a82c4c172255752364c8",
+    "semantic_hash": ""
+  },
+  "anselmo/episodios/24-batata-dos-andes/som.py": {
+    "mtime": 1798227484.5875416,
+    "seen": 1798227623.3592448,
+    "ast_hash": "ee4c03ff4a26a7d5822f8f8b3dc768b1",
+    "semantic_hash": ""
+  },
+  "anselmo/episodios/24-batata-dos-andes/tempos.json": {
+    "mtime": 1798227442.527775,
+    "seen": 1798227623.3592477,
+    "ast_hash": "0ec20d44c5bbf58843ce821785f4dd43",
+    "semantic_hash": ""
+  },
+  "anselmo/episodios/25-terra-preta/cena.js": {
+    "mtime": 1798227361.7605746,
+    "seen": 1798227623.3592508,
+    "ast_hash": "7dc4c34eda0200a76828501f5a50575d",
+    "semantic_hash": ""
+  },
+  "anselmo/episodios/25-terra-preta/palavras.json": {
+    "mtime": 1798226073.0708508,
+    "seen": 1798227623.3592541,
+    "ast_hash": "de3962685bdbeb13a0bd2e7b20fad83c",
+    "semantic_hash": ""
+  },
+  "anselmo/episodios/25-terra-preta/som.py": {
+    "mtime": 1798227484.587798,
+    "seen": 1798227623.3592567,
+    "ast_hash": "577f501106da6deb77c94d10277d1e93",
+    "semantic_hash": ""
+  },
+  "anselmo/episodios/25-terra-preta/tempos.json": {
+    "mtime": 1798227386.9557738,
+    "seen": 1798227623.35926,
+    "ast_hash": "32940dd72cccb469d3c702b6a3388888",
+    "semantic_hash": ""
+  },
+  "anselmo/motor/antigo.js": {
+    "mtime": 1798226427.188867,
+    "seen": 1798227623.3592758,
+    "ast_hash": "0a2d73b84d9fcd31aaf217da3c843286",
+    "semantic_hash": ""
+  },
+  "anselmo/motor/epoca.js": {
+    "mtime": 1798226662.5777855,
+    "seen": 1798227623.3593805,
+    "ast_hash": "6095bfe0eee1e18b2975f3394dae6731",
+    "semantic_hash": ""
+  },
+  "anselmo/motor/filme.js": {
+    "mtime": 1798226717.153235,
+    "seen": 1798227623.3593876,
+    "ast_hash": "69a1aad3c12c01bdbc46d0e15f572510",
+    "semantic_hash": ""
+  },
+  "anselmo/episodios/21-arroz-peixe-pato/post.md": {
+    "mtime": 1798227536.095208,
+    "seen": 1798227623.3674157,
+    "ast_hash": "6261a99d14ad6026facf6d9fccfeef3c",
+    "semantic_hash": ""
+  },
+  "anselmo/episodios/21-arroz-peixe-pato/roteiro.txt": {
+    "mtime": 1798225881.6054013,
+    "seen": 1798227623.3674202,
+    "ast_hash": "994dd03b6f7a366f9981dd1b21b779d0",
+    "semantic_hash": ""
+  },
+  "anselmo/episodios/22-terra-cansada/post.md": {
+    "mtime": 1798227536.09532,
+    "seen": 1798227623.3674242,
+    "ast_hash": "7bf6ec80a2b43b34f1136aa5f106be4a",
+    "semantic_hash": ""
+  },
+  "anselmo/episodios/22-terra-cansada/roteiro.txt": {
+    "mtime": 1798225881.6098783,
+    "seen": 1798227623.3674276,
+    "ast_hash": "eb47c366917bc01fa286b8c442690612",
+    "semantic_hash": ""
+  },
+  "anselmo/episodios/23-covinha-e-cupim/post.md": {
+    "mtime": 1798227536.0954645,
+    "seen": 1798227623.3674307,
+    "ast_hash": "5fbd774bdbcb94d9bbd353f23dfe0821",
+    "semantic_hash": ""
+  },
+  "anselmo/episodios/23-covinha-e-cupim/roteiro.txt": {
+    "mtime": 1798225981.9714644,
+    "seen": 1798227623.3674338,
+    "ast_hash": "606606a5326669fd3ac1672ac587090c",
+    "semantic_hash": ""
+  },
+  "anselmo/episodios/24-batata-dos-andes/post.md": {
+    "mtime": 1798227536.0955436,
+    "seen": 1798227623.3674366,
+    "ast_hash": "b42df4aec2c847880f7c661e438dc675",
+    "semantic_hash": ""
+  },
+  "anselmo/episodios/24-batata-dos-andes/roteiro.txt": {
+    "mtime": 1798225881.6149673,
+    "seen": 1798227623.36744,
+    "ast_hash": "26241fce1faf0c1681341e03679e59c4",
+    "semantic_hash": ""
+  },
+  "anselmo/episodios/25-terra-preta/post.md": {
+    "mtime": 1798227536.0997772,
+    "seen": 1798227623.367444,
+    "ast_hash": "0e996ee1d1fc1ed004a3d8db644f14a7",
+    "semantic_hash": ""
+  },
+  "anselmo/episodios/25-terra-preta/roteiro.txt": {
+    "mtime": 1798225881.6168625,
+    "seen": 1798227623.3674474,
+    "ast_hash": "0cb9e695f3e37a1a71f443a5b5220d5e",
+    "semantic_hash": ""
+  },
+  "anselmo/episodios/21-arroz-peixe-pato/fala.mp3": {
+    "mtime": 1798226063.6412053,
+    "seen": 1798227623.372928,
+    "ast_hash": "fbc5239129399fade46e5b379d1af031",
+    "semantic_hash": ""
+  },
+  "anselmo/episodios/22-terra-cansada/fala.mp3": {
+    "mtime": 1798226068.1437423,
+    "seen": 1798227623.3729327,
+    "ast_hash": "cdbf10fcee381d1d4dc019240151e258",
+    "semantic_hash": ""
+  },
+  "anselmo/episodios/23-covinha-e-cupim/fala.mp3": {
+    "mtime": 1798226071.4357424,
+    "seen": 1798227623.3729365,
+    "ast_hash": "002b1796a58ea2f61bff2d9a41ef85e7",
+    "semantic_hash": ""
+  },
+  "anselmo/episodios/24-batata-dos-andes/fala.mp3": {
+    "mtime": 1798226071.7912507,
+    "seen": 1798227623.3729396,
+    "ast_hash": "0a297749634b63797ac6e84a68932fdd",
+    "semantic_hash": ""
+  },
+  "anselmo/episodios/25-terra-preta/fala.mp3": {
+    "mtime": 1798226073.0695248,
+    "seen": 1798227623.3729427,
+    "ast_hash": "655c9c1fd3bc6bc1cbf12235390d6f44",
     "semantic_hash": ""
   }
 }

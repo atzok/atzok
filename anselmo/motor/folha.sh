@@ -1,3 +1,2 @@
-# folha de prévias: bash motor/folha.sh <episodio> <saida> <segundos...>
-ep=$1; out=$2; shift 2; cd "$(dirname "$0")/.."; rm -f episodios/$ep/*.previa.jpg
-timeout 200 node motor/render.cjs $ep "$@" && ffmpeg -v error -y -framerate 1 -i episodios/$ep/%02d.previa.jpg -vf "scale=400:-1,tile=5x$(( ($#+4)/5 ))" -frames:v 1 -threads 1 $out
+# 1ª folha de um episódio novo: grava tempos.json e chama as três folhas críticas. folha.sh <ep> <prefixo de saída>
+cd "$(dirname "$0")/.."; T=$(mktemp -d); PREVIA=$T timeout 100 node motor/render.cjs $1 0.7 | grep -v " s$"; rm -rf $T; for f in ${3:-.62}; do bash motor/crit.sh $1 $2$f.jpg $f; done
