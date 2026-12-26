@@ -1,0 +1,1 @@
+{ "name": "segunda-via", "private": true, "type": "module", "scripts": { "estaticos": "node render.mjs" }, "dependencies": { "three": "^0.170.0" } }
