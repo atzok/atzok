@@ -8405,6 +8405,48 @@
     "ast_hash": "7eaeaa22d56a571e669f5d4a5bb49a52",
     "semantic_hash": ""
   },
+  "canal/novo/render-sombrio.mjs": {
+    "mtime": 1798256088.426998,
+    "seen": 1798256166.6224995,
+    "ast_hash": "06ac3dc69fb8634a09f6ebca4c65ab7b",
+    "semantic_hash": ""
+  },
+  "canal/novo/sombrio.js": {
+    "mtime": 1798256153.95809,
+    "seen": 1798256166.6225045,
+    "ast_hash": "6a4da4e73147f2000493fae282ec0783",
+    "semantic_hash": ""
+  },
+  "canal/novo/sombrio.html": {
+    "mtime": 1798256088.4250026,
+    "seen": 1798256166.6235955,
+    "ast_hash": "c96f1ae37d4c371ce20a248f21667276",
+    "semantic_hash": ""
+  },
+  "canal/novo/estaticos-v2/a1-falecido-no-balcao.png": {
+    "mtime": 1798256160.3550022,
+    "seen": 1798256166.6238627,
+    "ast_hash": "54810e9fb8c90233652f13aef90800c5",
+    "semantic_hash": ""
+  },
+  "canal/novo/estaticos-v2/a2-dupla-no-arquivo.png": {
+    "mtime": 1798256162.0670023,
+    "seen": 1798256166.6238642,
+    "ast_hash": "5bf6805baf7f50298729cea89282ceed",
+    "semantic_hash": ""
+  },
+  "canal/novo/estaticos-v2/a3-senha-0000.png": {
+    "mtime": 1798256162.4870024,
+    "seen": 1798256166.6238651,
+    "ast_hash": "50f6321152d0e6505d6cf0aee31def81",
+    "semantic_hash": ""
+  },
+  "canal/novo/estaticos-v2/b1-hq-falecido.png": {
+    "mtime": 1798256161.0990021,
+    "seen": 1798256166.623866,
+    "ast_hash": "5c9668c87156da5953e9e1400d6b4d14",
+    "semantic_hash": ""
+  },
   "canal/novo/package-lock.json": {
     "mtime": 1798255552.3290887,
     "seen": 1798255658.8383129,
